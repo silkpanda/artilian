@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 4 — Stage 5 (*Eye Realm Structures*)** Merged with Stage 4 (*Blinky Pet*) and all Phase 3–4 branches on `phase-4-stage-5-eye-realm-structures`; verifying `runData`, `build`, and `runGameTestServer` before PR into `main` and copying the release `.jar` to CurseForge. |
-| **Next** | 1. Live `./gradlew runClient` / CurseForge visual check & screenshot (`qa/evidence/eye-realm-structures-2026-11-22.png`) for Phase 4 Stage 5. 2. Begin **Phase 4 — Stage 6 (*The Great All-Seer*)**. |
+| **In progress** | **Phase 4 — Stage 6 (*The Great All-Seer*)** in flight in the working tree (uncommitted); **Pet spawn-rate boost** implemented & verified (`183/183` GameTests) on `pets/increase-spawn-rates` ready for PR into `main`. |
+| **Next** | 1. Open PR & merge `pets/increase-spawn-rates` into `main`. 2. Complete & verify **Phase 4 — Stage 6 (*The Great All-Seer*)** on `phase-4-stage-6-great-all-seer`. 3. Live `./gradlew runClient` / CurseForge visual check & screenshot (`qa/evidence/eye-realm-structures-2026-11-22.png`) for Phase 4 Stage 5. |
 | **Waiting on the owner** | 1. In-game look & screenshots when home for **Boss Framework** (*Training Golem* v2 + *Boss Altar*), **Tier 3 Arsenal**, and family LAN co-op playtest across Phases 1–3 (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, and **Zapkin** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. |
-| **Other work in flight** | None (all Phase 3–4 branches consolidated onto `phase-4-stage-5-eye-realm-structures` for PR into `main`). |
+| **Other work in flight** | Uncommitted `GreatAllSeer` boss implementation in the working tree (do not discard or overwrite). |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). `python tools/art/make_pets_art.py` regenerates `crystal_fox.png` over its hand-touched art-pass version; restore it with `git checkout` after running the script, or pass `--prismling` / `--sunbeam` / `--frogduck` / `--zapkin` to paint a single pet. |
 
 ---

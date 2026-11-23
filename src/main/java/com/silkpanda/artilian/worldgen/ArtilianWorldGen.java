@@ -263,7 +263,7 @@ public final class ArtilianWorldGen {
                 GenerationStep.Decoration.UNDERGROUND_ORES));
 
         MobSpawnSettings.SpawnerData cinderCragSpawn =
-                new MobSpawnSettings.SpawnerData(ArtilianEntities.CINDER_CRAG.get(), 8, 1, 2);
+                new MobSpawnSettings.SpawnerData(ArtilianEntities.CINDER_CRAG.get(), 16, 1, 3);
         context.register(ADD_CINDER_CRAG_OVERWORLD, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                 biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
                 cinderCragSpawn));
