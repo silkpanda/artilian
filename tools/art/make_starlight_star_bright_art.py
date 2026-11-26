@@ -1,12 +1,15 @@
-"""Generates GeckoLib model, animations, 256x256 texture, and glowmask for Starlight Star Bright.
+"""Generates GeckoLib model, animations, 256x256 texture, and glowmask for Starlight Star Bright (Pass 2).
 
-Starlight Star Bright is a kid-drawn Starlight / Shadow pet:
-- Domed sky-blue head with recessed cosmic-indigo brow sockets, 3 glowing 3D eyes with
-  vertical slit pupils, and a cheeky 3D smile
-- Slender faceted star-node torso with a glowing Starlight/Shadow core gem
-- 4 articulated outstretched arms (2 left, 2 right), each ending in a large sculpted
-  3D eyeball hand with glowing iris, vertical slit pupil, and 3D radiating star-ray eyelashes
-- 3 articulated legs in a splayed tripod stance with dark cosmic-indigo angled boots
+Art Pass 2 creative refinement keeping the kid's core structure (3 face eyes, 4 eyeball hands,
+3 legs) while elevating the silhouette and proportions into a polished storybook-fantasy creature:
+- Sculpted tapered celestial head with sweeping cosmic star-crest fins, recessed nebula-indigo
+  visor faceplate, 3 arched glowing eyes (elevated central third-eye + 2 side eyes), and glowing smile
+- Tapered star-weaver torso with sculpted shoulder mantle, recessed star-crystal core, slim waist,
+  and 2 floating astral crystal shards hovering behind the shoulders
+- 4 dynamically fanned arms (upper pair sweeping upward/forward, lower pair sweeping outward/down)
+  with glowing elbow rings and sculpted multi-layered ocular orbs + 4 fanned 3D star-ray lashes each
+- 3 sleek digitigrade-style tripod strider legs (front-left, front-right, rear-center) with
+  cosmic-indigo thigh plates, glowing cyan knee gems, tapered shins, and pointed star-boots
 """
 from __future__ import annotations
 
@@ -33,44 +36,44 @@ TEX_DIR = ASSETS / "textures" / "entity"
 SHEET_W = 256
 SHEET_H = 256
 
-# Deep cosmic indigo structural anchor (sockets, joints, hand-eye rims, spikes, boots)
-COSMIC_INDIGO_RAMP = [
-    (14, 20, 44, 255),
-    (20, 28, 58, 255),
-    (26, 36, 74, 255),
-    (32, 44, 88, 255),
-    (38, 52, 100, 255),
-    (44, 58, 108, 255),
+# Deep nebula indigo structural anchor (visor, mantle, joints, hand-eye orbs, spikes, boots)
+NEBULA_INDIGO_RAMP = [
+    (12, 18, 42, 255),
+    (18, 26, 56, 255),
+    (24, 34, 72, 255),
+    (30, 42, 86, 255),
+    (36, 50, 100, 255),
+    (42, 58, 114, 255),
 ]
 
-# Luminous starlight sky-blue primary body
-STARLIGHT_BLUE_RAMP = [
-    (36, 96, 162, 255),
-    (52, 122, 192, 255),
-    (68, 148, 218, 255),
-    (86, 174, 238, 255),
-    (104, 194, 250, 255),
-    (124, 212, 255, 255),
+# Celestial sky-blue primary body
+CELESTIAL_BLUE_RAMP = [
+    (42, 116, 198, 255),
+    (60, 140, 218, 255),
+    (80, 164, 234, 255),
+    (104, 188, 246, 255),
+    (130, 210, 254, 255),
+    (156, 228, 255, 255),
 ]
 
-# Bright starlight cyan glow (eyes, hand-eye irises, chest core, ray tips)
+# Radiant starlight cyan glow (eyes, hand-eye irises, chest core, knee gems, ray tips)
 STAR_CYAN_RAMP = [
-    (86, 208, 238, 255),
-    (118, 228, 248, 255),
-    (150, 240, 255, 255),
-    (182, 248, 255, 255),
-    (210, 252, 255, 255),
-    (232, 255, 255, 255),
+    (96, 224, 248, 255),
+    (130, 236, 252, 255),
+    (164, 244, 255, 255),
+    (194, 250, 255, 255),
+    (220, 254, 255, 255),
+    (242, 255, 255, 255),
 ]
 
-# Twilight violet shadow accent (slit pupils, shadow core trim)
+# Twilight amethyst/violet glow (vertical slit pupils, floating astral shards, Eye Realm trim)
 TWILIGHT_VIOLET_RAMP = [
-    (54, 22, 98, 255),
-    (78, 34, 134, 255),
-    (106, 48, 172, 255),
-    (136, 66, 212, 255),
-    (168, 86, 240, 255),
-    (204, 114, 255, 255),
+    (108, 44, 186, 255),
+    (134, 58, 208, 255),
+    (160, 74, 226, 255),
+    (184, 92, 240, 255),
+    (208, 110, 250, 255),
+    (228, 126, 255, 255),
 ]
 
 
@@ -126,74 +129,86 @@ def _paint_cube(
     seed: int,
 ) -> None:
     w, h, d = int(round(size[0])), int(round(size[1])), int(round(size[2]))
-    if kind == "starlight_blue":
-        paint_organic_shaded(tex, u, v, w, h, d, STARLIGHT_BLUE_RAMP, spot_color=(182, 248, 255, 110), seed=seed)
-    elif kind == "cosmic_indigo":
-        paint_weathered_stone(tex, u, v, w, h, d, COSMIC_INDIGO_RAMP, crack_color=(104, 194, 250, 80), seed=seed)
+    if kind == "celestial_blue":
+        paint_organic_shaded(tex, u, v, w, h, d, CELESTIAL_BLUE_RAMP, spot_color=(194, 250, 255, 115), seed=seed)
+    elif kind == "nebula_indigo":
+        paint_weathered_stone(tex, u, v, w, h, d, NEBULA_INDIGO_RAMP, crack_color=(130, 210, 254, 85), seed=seed)
     elif kind == "star_cyan":
-        paint_faceted_crystal(tex, u, v, w, h, d, STAR_CYAN_RAMP, vein_color=(232, 255, 255, 235), seed=seed)
+        paint_faceted_crystal(tex, u, v, w, h, d, STAR_CYAN_RAMP, vein_color=(242, 255, 255, 240), seed=seed)
         paint_faceted_crystal(glow, u, v, w, h, d, STAR_CYAN_RAMP, seed=seed)
     elif kind == "twilight_violet":
-        paint_faceted_crystal(tex, u, v, w, h, d, TWILIGHT_VIOLET_RAMP, vein_color=(210, 140, 255, 220), seed=seed)
+        paint_faceted_crystal(tex, u, v, w, h, d, TWILIGHT_VIOLET_RAMP, vein_color=(228, 126, 255, 225), seed=seed)
         paint_faceted_crystal(glow, u, v, w, h, d, TWILIGHT_VIOLET_RAMP, seed=seed)
-    elif kind == "ray_spike":
-        paint_weathered_stone(tex, u, v, w, h, d, COSMIC_INDIGO_RAMP, crack_color=(124, 212, 255, 110), seed=seed)
-        # Luminous starlight tip on the outer end of each radiating eyelash spike
+    elif kind == "ray_lash":
+        paint_weathered_stone(tex, u, v, w, h, d, NEBULA_INDIGO_RAMP, crack_color=(160, 74, 226, 120), seed=seed)
+        # Bright starlight tip on the outer end of each radiating star-ray lash
         faces = box_faces(u, v, w, h, d)
         for fx, fy, fw, fh in faces.values():
             if fw >= 1 and fh >= 1:
-                put_px(tex, fx + fw - 1, fy, (182, 248, 255, 255))
-                put_px(glow, fx + fw - 1, fy, (182, 248, 255, 220))
+                put_px(tex, fx + fw - 1, fy, (194, 250, 255, 255))
+                put_px(glow, fx + fw - 1, fy, (194, 250, 255, 230))
     else:
         raise ValueError(f"Unknown material kind: {kind}")
 
 
 def build_starlight_star_bright() -> None:
     parts: list[tuple[str, list[float], str]] = [
-        # Torso & star-node hub
-        ("torso_neck", [2, 3, 2], "starlight_blue"),
-        ("torso_hub", [4, 4, 3], "cosmic_indigo"),
+        # Tapered torso, sculpted mantle, star-core & floating astral shards
+        ("torso_waist", [3, 3, 3], "celestial_blue"),
+        ("torso_chest", [5, 5, 4], "celestial_blue"),
+        ("torso_mantle", [6, 2, 5], "nebula_indigo"),
+        ("torso_core_bezel", [3, 3, 1], "nebula_indigo"),
         ("torso_core_gem", [2, 2, 1], "star_cyan"),
-        ("torso_pelvis", [3, 2, 3], "starlight_blue"),
-        # Domed head + 3 face eyes + cheeky grin
-        ("head_main", [10, 6, 6], "starlight_blue"),
-        ("head_crown", [8, 2, 5], "starlight_blue"),
-        ("head_brow_recess", [9, 3, 1], "cosmic_indigo"),
-        ("head_smile_l", [2, 1, 1], "cosmic_indigo"),
-        ("head_smile_mid", [3, 1, 1], "cosmic_indigo"),
-        ("head_smile_r", [2, 2, 1], "cosmic_indigo"),
-        ("face_eye_rim_l", [2, 2, 1], "cosmic_indigo"),
+        ("torso_neck", [2, 2, 2], "celestial_blue"),
+        ("shard_l", [2, 4, 1], "twilight_violet"),
+        ("shard_r", [2, 4, 1], "twilight_violet"),
+        # Sculpted celestial head + crest fins + 3 arched eyes + glowing smile
+        ("head_jaw", [7, 2, 5], "celestial_blue"),
+        ("head_face", [9, 5, 6], "celestial_blue"),
+        ("head_crown", [7, 2, 5], "celestial_blue"),
+        ("head_crest_l", [2, 4, 2], "nebula_indigo"),
+        ("head_crest_r", [2, 4, 2], "nebula_indigo"),
+        ("head_visor", [8, 4, 1], "nebula_indigo"),
+        ("head_smile_l", [2, 1, 1], "star_cyan"),
+        ("head_smile_mid", [3, 1, 1], "star_cyan"),
+        ("head_smile_r", [2, 2, 1], "star_cyan"),
+        # 3 face eyes (left, elevated larger center third-eye, right)
+        ("face_eye_rim_l", [2, 2, 1], "nebula_indigo"),
         ("face_eye_glow_l", [2, 2, 1], "star_cyan"),
         ("face_eye_pupil_l", [1, 2, 1], "twilight_violet"),
-        ("face_eye_rim_c", [2, 2, 1], "cosmic_indigo"),
-        ("face_eye_glow_c", [2, 2, 1], "star_cyan"),
+        ("face_eye_rim_c", [3, 3, 1], "nebula_indigo"),
+        ("face_eye_glow_c", [2, 3, 1], "star_cyan"),
         ("face_eye_pupil_c", [1, 2, 1], "twilight_violet"),
-        ("face_eye_rim_r", [2, 2, 1], "cosmic_indigo"),
+        ("face_eye_rim_r", [2, 2, 1], "nebula_indigo"),
         ("face_eye_glow_r", [2, 2, 1], "star_cyan"),
         ("face_eye_pupil_r", [1, 2, 1], "twilight_violet"),
     ]
 
-    # 3 articulated legs (left, center, right)
+    # 3 sleek digitigrade-style tripod strider legs (left, rear-center, right)
     for leg_id in ("l", "c", "r"):
         parts.extend([
-            (f"leg_{leg_id}_thigh", [2, 5, 2], "starlight_blue"),
-            (f"leg_{leg_id}_knee", [2, 2, 2], "cosmic_indigo"),
-            (f"leg_{leg_id}_shin", [2, 4, 2], "starlight_blue"),
-            (f"leg_{leg_id}_boot", [2, 2, 3], "cosmic_indigo"),
+            (f"leg_{leg_id}_hip", [2, 2, 2], "nebula_indigo"),
+            (f"leg_{leg_id}_thigh", [2, 5, 2], "celestial_blue"),
+            (f"leg_{leg_id}_knee_gem", [2, 2, 2], "star_cyan"),
+            (f"leg_{leg_id}_shin", [2, 5, 2], "celestial_blue"),
+            (f"leg_{leg_id}_boot", [2, 2, 3], "nebula_indigo"),
         ])
 
-    # 4 articulated arms (upper/lower left & right) with eyeball hands + 3 radiating ray spikes each
+    # 4 dynamically fanned arms (upper/lower left & right) with sculpted ocular orbs + 4 star-ray lashes each
     for arm_id in ("ul", "ll", "ur", "lr"):
         parts.extend([
-            (f"arm_{arm_id}_upper", [5, 2, 2], "starlight_blue"),
-            (f"arm_{arm_id}_joint", [2, 2, 2], "cosmic_indigo"),
-            (f"arm_{arm_id}_fore", [4, 2, 2], "starlight_blue"),
-            (f"hand_{arm_id}_rim", [4, 4, 2], "cosmic_indigo"),
+            (f"arm_{arm_id}_upper", [5, 2, 2], "celestial_blue"),
+            (f"arm_{arm_id}_elbow", [2, 2, 2], "star_cyan"),
+            (f"arm_{arm_id}_fore", [4, 2, 2], "celestial_blue"),
+            (f"hand_{arm_id}_orb_core", [4, 4, 3], "nebula_indigo"),
+            (f"hand_{arm_id}_orb_cap_t", [3, 1, 2], "nebula_indigo"),
+            (f"hand_{arm_id}_orb_cap_b", [3, 1, 2], "nebula_indigo"),
             (f"hand_{arm_id}_iris", [3, 3, 1], "star_cyan"),
             (f"hand_{arm_id}_pupil", [1, 2, 1], "twilight_violet"),
-            (f"hand_{arm_id}_ray_top", [3, 1, 1], "ray_spike"),
-            (f"hand_{arm_id}_ray_mid", [3, 1, 1], "ray_spike"),
-            (f"hand_{arm_id}_ray_bot", [3, 1, 1], "ray_spike"),
+            (f"hand_{arm_id}_ray_1", [3, 1, 1], "ray_lash"),
+            (f"hand_{arm_id}_ray_2", [3, 1, 1], "ray_lash"),
+            (f"hand_{arm_id}_ray_3", [3, 1, 1], "ray_lash"),
+            (f"hand_{arm_id}_ray_4", [3, 1, 1], "ray_lash"),
         ])
 
     uvs = _pack_uvs(parts)
@@ -201,59 +216,46 @@ def build_starlight_star_bright() -> None:
     glow = Image.new("RGBA", (SHEET_W, SHEET_H), (0, 0, 0, 0))
     for i, (name, size, kind) in enumerate(parts):
         u, v = uvs[name]
-        _paint_cube(tex, glow, u, v, size, kind, seed=2100 + i)
+        _paint_cube(tex, glow, u, v, size, kind, seed=2400 + i)
 
     def _make_arm_bones(
         bone_prefix: str,
-        side: int,  # +1 for left (+X), -1 for right (-X)
+        side: int,        # +1 for left (+X), -1 for right (-X)
         pivot_y: float,
         upper_z_rot: float,
+        upper_y_rot: float,
         fore_z_rot: float,
         z_offset: float,
     ) -> list[dict]:
-        # Upper arm extends outward along +X (side=+1) or -X (side=-1)
-        upper_origin_x = 1.5 if side > 0 else -6.5
-        joint_x = 6.5 * side
-        fore_origin_x = 6.5 if side > 0 else -10.5
-        hand_x = 10.5 * side
-        hand_rim_origin_x = 10.5 if side > 0 else -14.5
-        hand_iris_origin_x = 11.0 if side > 0 else -14.0
-        hand_pupil_origin_x = 12.0 if side > 0 else -13.0
-        ray_origin_x = 14.2 if side > 0 else -17.2
-        ray_pivot_x = 14.2 * side
+        upper_origin_x = 2.0 if side > 0 else -7.0
+        elbow_x = 7.0 * side
+        fore_origin_x = 7.0 if side > 0 else -11.0
+        hand_x = 11.0 * side
+        orb_origin_x = 11.0 if side > 0 else -15.0
+        cap_origin_x = 11.5 if side > 0 else -14.5
+        iris_origin_x = 11.5 if side > 0 else -14.5
+        pupil_origin_x = 12.5 if side > 0 else -13.5
+        ray_origin_x = 14.6 if side > 0 else -17.6
+        ray_pivot_x = 14.6 * side
 
         return [
             {
                 "name": f"arm_{bone_prefix}",
                 "parent": "body",
-                "pivot": [1.5 * side, pivot_y, z_offset],
+                "pivot": [2.0 * side, pivot_y, z_offset],
+                "rotation": [0, upper_y_rot * side, upper_z_rot * side],
                 "cubes": [
-                    _cube(
-                        [upper_origin_x, pivot_y - 1.0, z_offset - 1.0],
-                        [5, 2, 2],
-                        list(uvs[f"arm_{bone_prefix}_upper"]),
-                        rotation=[0, 0, upper_z_rot * side],
-                        pivot=[1.5 * side, pivot_y, z_offset],
-                    ),
+                    _cube([upper_origin_x, pivot_y - 1.0, z_offset - 1.0], [5, 2, 2], list(uvs[f"arm_{bone_prefix}_upper"])),
                 ],
             },
             {
                 "name": f"forearm_{bone_prefix}",
                 "parent": f"arm_{bone_prefix}",
-                "pivot": [joint_x, pivot_y, z_offset],
+                "pivot": [elbow_x, pivot_y, z_offset],
+                "rotation": [0, -10.0 * side, fore_z_rot * side],
                 "cubes": [
-                    _cube(
-                        [joint_x - 1.0, pivot_y - 1.0, z_offset - 1.0],
-                        [2, 2, 2],
-                        list(uvs[f"arm_{bone_prefix}_joint"]),
-                    ),
-                    _cube(
-                        [fore_origin_x, pivot_y - 1.0, z_offset - 1.0],
-                        [4, 2, 2],
-                        list(uvs[f"arm_{bone_prefix}_fore"]),
-                        rotation=[0, 0, fore_z_rot * side],
-                        pivot=[joint_x, pivot_y, z_offset],
-                    ),
+                    _cube([elbow_x - 1.0, pivot_y - 1.0, z_offset - 1.0], [2, 2, 2], list(uvs[f"arm_{bone_prefix}_elbow"])),
+                    _cube([fore_origin_x, pivot_y - 1.0, z_offset - 1.0], [4, 2, 2], list(uvs[f"arm_{bone_prefix}_fore"])),
                 ],
             },
             {
@@ -261,30 +263,20 @@ def build_starlight_star_bright() -> None:
                 "parent": f"forearm_{bone_prefix}",
                 "pivot": [hand_x, pivot_y, z_offset],
                 "cubes": [
-                    _cube([hand_rim_origin_x, pivot_y - 2.0, z_offset - 1.0], [4, 4, 2], list(uvs[f"hand_{bone_prefix}_rim"])),
-                    _cube([hand_iris_origin_x, pivot_y - 1.5, z_offset - 1.4], [3, 3, 1], list(uvs[f"hand_{bone_prefix}_iris"])),
-                    _cube([hand_pupil_origin_x, pivot_y - 1.0, z_offset - 1.7], [1, 2, 1], list(uvs[f"hand_{bone_prefix}_pupil"])),
-                    _cube(
-                        [ray_origin_x, pivot_y + 1.1, z_offset - 0.5],
-                        [3, 1, 1],
-                        list(uvs[f"hand_{bone_prefix}_ray_top"]),
-                        rotation=[0, 0, -28 * side],
-                        pivot=[ray_pivot_x, pivot_y + 1.5, z_offset],
-                    ),
-                    _cube(
-                        [ray_origin_x, pivot_y - 0.5, z_offset - 0.5],
-                        [3, 1, 1],
-                        list(uvs[f"hand_{bone_prefix}_ray_mid"]),
-                        rotation=[0, 0, 0],
-                        pivot=[ray_pivot_x, pivot_y, z_offset],
-                    ),
-                    _cube(
-                        [ray_origin_x, pivot_y - 2.1, z_offset - 0.5],
-                        [3, 1, 1],
-                        list(uvs[f"hand_{bone_prefix}_ray_bot"]),
-                        rotation=[0, 0, 28 * side],
-                        pivot=[ray_pivot_x, pivot_y - 1.5, z_offset],
-                    ),
+                    _cube([orb_origin_x, pivot_y - 2.0, z_offset - 1.5], [4, 4, 3], list(uvs[f"hand_{bone_prefix}_orb_core"])),
+                    _cube([cap_origin_x, pivot_y + 1.8, z_offset - 1.0], [3, 1, 2], list(uvs[f"hand_{bone_prefix}_orb_cap_t"])),
+                    _cube([cap_origin_x, pivot_y - 2.8, z_offset - 1.0], [3, 1, 2], list(uvs[f"hand_{bone_prefix}_orb_cap_b"])),
+                    _cube([iris_origin_x, pivot_y - 1.5, z_offset - 1.9], [3, 3, 1], list(uvs[f"hand_{bone_prefix}_iris"])),
+                    _cube([pupil_origin_x, pivot_y - 1.0, z_offset - 2.2], [1, 2, 1], list(uvs[f"hand_{bone_prefix}_pupil"])),
+                    # 4 fanned 3D star-ray finger-lashes
+                    _cube([ray_origin_x, pivot_y + 1.5, z_offset - 0.5], [3, 1, 1], list(uvs[f"hand_{bone_prefix}_ray_1"]),
+                          rotation=[0, -8 * side, -38 * side], pivot=[ray_pivot_x, pivot_y + 2.0, z_offset]),
+                    _cube([ray_origin_x, pivot_y + 0.5, z_offset - 0.5], [3, 1, 1], list(uvs[f"hand_{bone_prefix}_ray_2"]),
+                          rotation=[0, -6 * side, -12 * side], pivot=[ray_pivot_x, pivot_y + 0.8, z_offset]),
+                    _cube([ray_origin_x, pivot_y - 0.8, z_offset - 0.5], [3, 1, 1], list(uvs[f"hand_{bone_prefix}_ray_3"]),
+                          rotation=[0, -6 * side, 12 * side], pivot=[ray_pivot_x, pivot_y - 0.5, z_offset]),
+                    _cube([ray_origin_x, pivot_y - 2.0, z_offset - 0.5], [3, 1, 1], list(uvs[f"hand_{bone_prefix}_ray_4"]),
+                          rotation=[0, -8 * side, 38 * side], pivot=[ray_pivot_x, pivot_y - 1.5, z_offset]),
                 ],
             },
         ]
@@ -297,84 +289,103 @@ def build_starlight_star_bright() -> None:
                     "identifier": "geometry.starlight_star_bright",
                     "texture_width": SHEET_W,
                     "texture_height": SHEET_H,
-                    "visible_bounds_width": 2.8,
-                    "visible_bounds_height": 2.2,
-                    "visible_bounds_offset": [0, 0.9, 0],
+                    "visible_bounds_width": 3.0,
+                    "visible_bounds_height": 2.5,
+                    "visible_bounds_offset": [0, 1.0, 0],
                 },
                 "bones": [
                     {"name": "root", "pivot": [0, 0, 0]},
                     {
                         "name": "body",
                         "parent": "root",
-                        "pivot": [0, 9.5, 0],
+                        "pivot": [0, 10.5, 0],
                         "cubes": [
-                            _cube([-1.5, 7.5, -1.5], [3, 2, 3], list(uvs["torso_pelvis"])),
-                            _cube([-2.0, 9.0, -1.5], [4, 4, 3], list(uvs["torso_hub"])),
-                            _cube([-1.0, 10.0, -1.9], [2, 2, 1], list(uvs["torso_core_gem"])),
-                            _cube([-1.0, 13.0, -1.0], [2, 3, 2], list(uvs["torso_neck"])),
+                            _cube([-1.5, 8.2, -1.5], [3, 3, 3], list(uvs["torso_waist"])),
+                            _cube([-2.5, 11.0, -2.0], [5, 5, 4], list(uvs["torso_chest"])),
+                            _cube([-3.0, 14.6, -2.5], [6, 2, 5], list(uvs["torso_mantle"])),
+                            _cube([-1.5, 11.8, -2.3], [3, 3, 1], list(uvs["torso_core_bezel"])),
+                            _cube([-1.0, 12.3, -2.7], [2, 2, 1], list(uvs["torso_core_gem"])),
+                            _cube([-1.0, 16.4, -1.0], [2, 2, 2], list(uvs["torso_neck"])),
+                        ],
+                    },
+                    {
+                        "name": "astral_shards",
+                        "parent": "body",
+                        "pivot": [0, 15.5, 3.0],
+                        "cubes": [
+                            _cube([3.2, 15.0, 2.2], [2, 4, 1], list(uvs["shard_l"]), rotation=[-14, 10, -24], pivot=[4.2, 17.0, 2.7]),
+                            _cube([-5.2, 15.0, 2.2], [2, 4, 1], list(uvs["shard_r"]), rotation=[-14, -10, 24], pivot=[-4.2, 17.0, 2.7]),
                         ],
                     },
                     {
                         "name": "head",
                         "parent": "body",
-                        "pivot": [0, 15.5, 0],
+                        "pivot": [0, 18.0, 0],
                         "cubes": [
-                            _cube([-5.0, 15.5, -3.0], [10, 6, 6], list(uvs["head_main"])),
-                            _cube([-4.0, 21.5, -2.5], [8, 2, 5], list(uvs["head_crown"])),
-                            _cube([-4.5, 18.2, -3.2], [9, 3, 1], list(uvs["head_brow_recess"])),
-                            # Cheeky smile (curved up on right)
-                            _cube([-2.5, 16.8, -3.3], [2, 1, 1], list(uvs["head_smile_l"]), rotation=[0, 0, 14]),
-                            _cube([-0.8, 16.4, -3.3], [3, 1, 1], list(uvs["head_smile_mid"])),
-                            _cube([1.8, 16.8, -3.3], [2, 2, 1], list(uvs["head_smile_r"]), rotation=[0, 0, -22]),
-                            # 3 face eyes (Left, Center, Right)
-                            _cube([2.2, 18.6, -3.6], [2, 2, 1], list(uvs["face_eye_rim_l"])),
-                            _cube([2.2, 18.6, -3.9], [2, 2, 1], list(uvs["face_eye_glow_l"])),
-                            _cube([2.7, 18.6, -4.2], [1, 2, 1], list(uvs["face_eye_pupil_l"])),
-                            _cube([-1.0, 18.8, -3.6], [2, 2, 1], list(uvs["face_eye_rim_c"])),
-                            _cube([-1.0, 18.8, -3.9], [2, 2, 1], list(uvs["face_eye_glow_c"])),
-                            _cube([-0.5, 18.8, -4.2], [1, 2, 1], list(uvs["face_eye_pupil_c"])),
-                            _cube([-4.2, 18.6, -3.6], [2, 2, 1], list(uvs["face_eye_rim_r"])),
-                            _cube([-4.2, 18.6, -3.9], [2, 2, 1], list(uvs["face_eye_glow_r"])),
-                            _cube([-3.7, 18.6, -4.2], [1, 2, 1], list(uvs["face_eye_pupil_r"])),
+                            _cube([-3.5, 17.5, -2.5], [7, 2, 5], list(uvs["head_jaw"])),
+                            _cube([-4.5, 19.2, -3.0], [9, 5, 6], list(uvs["head_face"])),
+                            _cube([-3.5, 24.0, -2.5], [7, 2, 5], list(uvs["head_crown"])),
+                            # Sweeping cosmic star-crest fins
+                            _cube([3.4, 22.8, -0.5], [2, 4, 2], list(uvs["head_crest_l"]), rotation=[-22, 8, -28], pivot=[4.2, 24.0, 0.5]),
+                            _cube([-5.4, 22.8, -0.5], [2, 4, 2], list(uvs["head_crest_r"]), rotation=[-22, -8, 28], pivot=[-4.2, 24.0, 0.5]),
+                            # Recessed nebula-indigo visor faceplate
+                            _cube([-4.0, 19.8, -3.3], [8, 4, 1], list(uvs["head_visor"])),
+                            # Glowing crescent smile
+                            _cube([-2.4, 18.4, -3.3], [2, 1, 1], list(uvs["head_smile_l"]), rotation=[0, 0, 14]),
+                            _cube([-0.8, 18.1, -3.3], [3, 1, 1], list(uvs["head_smile_mid"])),
+                            _cube([1.6, 18.4, -3.3], [2, 2, 1], list(uvs["head_smile_r"]), rotation=[0, 0, -20]),
+                            # 3 arched face eyes (Left, elevated larger Center third-eye, Right)
+                            _cube([2.0, 20.6, -3.6], [2, 2, 1], list(uvs["face_eye_rim_l"])),
+                            _cube([2.0, 20.6, -3.9], [2, 2, 1], list(uvs["face_eye_glow_l"])),
+                            _cube([2.5, 20.6, -4.2], [1, 2, 1], list(uvs["face_eye_pupil_l"])),
+                            _cube([-1.5, 21.0, -3.7], [3, 3, 1], list(uvs["face_eye_rim_c"])),
+                            _cube([-1.0, 21.0, -4.0], [2, 3, 1], list(uvs["face_eye_glow_c"])),
+                            _cube([-0.5, 21.5, -4.3], [1, 2, 1], list(uvs["face_eye_pupil_c"])),
+                            _cube([-4.0, 20.6, -3.6], [2, 2, 1], list(uvs["face_eye_rim_r"])),
+                            _cube([-4.0, 20.6, -3.9], [2, 2, 1], list(uvs["face_eye_glow_r"])),
+                            _cube([-3.5, 20.6, -4.2], [1, 2, 1], list(uvs["face_eye_pupil_r"])),
                         ],
                     },
-                    # 4 arms with eyeball hands
-                    *_make_arm_bones("ul", 1, 12.5, -14.0, 8.0, -0.3),
-                    *_make_arm_bones("ll", 1, 9.6, 12.0, -8.0, 0.3),
-                    *_make_arm_bones("ur", -1, 12.5, -14.0, 8.0, -0.3),
-                    *_make_arm_bones("lr", -1, 9.6, 12.0, -8.0, 0.3),
-                    # 3 splayed tripod legs (left, center, right)
+                    # 4 dynamically fanned arms (upper sweeping up, lower sweeping out/down)
+                    *_make_arm_bones("ul", 1, 14.8, 24.0, 12.0, 10.0, -0.4),
+                    *_make_arm_bones("ll", 1, 11.2, -20.0, 14.0, -10.0, 0.4),
+                    *_make_arm_bones("ur", -1, 14.8, 24.0, 12.0, 10.0, -0.4),
+                    *_make_arm_bones("lr", -1, 11.2, -20.0, 14.0, -10.0, 0.4),
+                    # 3 sleek digitigrade-style tripod strider legs
                     {
                         "name": "leg_l",
                         "parent": "root",
-                        "pivot": [1.8, 8.0, -0.6],
+                        "pivot": [1.8, 9.0, -0.8],
                         "cubes": [
-                            _cube([1.2, 3.6, -1.6], [2, 5, 2], list(uvs["leg_l_thigh"]), rotation=[0, 0, -22], pivot=[1.8, 8.0, -0.6]),
-                            _cube([2.8, 2.8, -1.6], [2, 2, 2], list(uvs["leg_l_knee"])),
-                            _cube([3.0, 0.6, -1.6], [2, 4, 2], list(uvs["leg_l_shin"]), rotation=[0, 0, -10], pivot=[3.8, 3.6, -0.6]),
-                            _cube([3.4, 0.0, -2.8], [2, 2, 3], list(uvs["leg_l_boot"]), rotation=[0, -18, 0], pivot=[4.4, 1.0, -1.3]),
+                            _cube([1.0, 7.6, -1.8], [2, 2, 2], list(uvs["leg_l_hip"])),
+                            _cube([1.6, 3.8, -2.0], [2, 5, 2], list(uvs["leg_l_thigh"]), rotation=[-12, 0, -20], pivot=[2.0, 8.6, -1.0]),
+                            _cube([2.6, 3.4, -2.6], [2, 2, 2], list(uvs["leg_l_knee_gem"])),
+                            _cube([2.8, 0.6, -1.8], [2, 5, 2], list(uvs["leg_l_shin"]), rotation=[12, 0, -6], pivot=[3.6, 4.2, -1.2]),
+                            _cube([3.0, 0.0, -3.0], [2, 2, 3], list(uvs["leg_l_boot"]), rotation=[0, -16, 0], pivot=[4.0, 1.0, -1.5]),
                         ],
                     },
                     {
                         "name": "leg_c",
                         "parent": "root",
-                        "pivot": [0, 8.0, 1.2],
+                        "pivot": [0, 9.0, 1.4],
                         "cubes": [
-                            _cube([-1.0, 3.6, 0.4], [2, 5, 2], list(uvs["leg_c_thigh"]), rotation=[14, 0, 0], pivot=[0, 8.0, 1.2]),
-                            _cube([-1.0, 2.6, 1.4], [2, 2, 2], list(uvs["leg_c_knee"])),
-                            _cube([-1.0, 0.2, 1.6], [2, 4, 2], list(uvs["leg_c_shin"]), rotation=[8, 0, 0], pivot=[0, 3.4, 2.4]),
-                            _cube([-1.0, 0.0, 1.0], [2, 2, 3], list(uvs["leg_c_boot"])),
+                            _cube([-1.0, 7.6, 0.6], [2, 2, 2], list(uvs["leg_c_hip"])),
+                            _cube([-1.0, 3.8, 1.0], [2, 5, 2], list(uvs["leg_c_thigh"]), rotation=[20, 0, 0], pivot=[0, 8.6, 1.6]),
+                            _cube([-1.0, 3.4, 2.0], [2, 2, 2], list(uvs["leg_c_knee_gem"])),
+                            _cube([-1.0, 0.4, 1.8], [2, 5, 2], list(uvs["leg_c_shin"]), rotation=[-8, 0, 0], pivot=[0, 4.2, 2.8]),
+                            _cube([-1.0, 0.0, 1.2], [2, 2, 3], list(uvs["leg_c_boot"])),
                         ],
                     },
                     {
                         "name": "leg_r",
                         "parent": "root",
-                        "pivot": [-1.8, 8.0, -0.6],
+                        "pivot": [-1.8, 9.0, -0.8],
                         "cubes": [
-                            _cube([-3.2, 3.6, -1.6], [2, 5, 2], list(uvs["leg_r_thigh"]), rotation=[0, 0, 22], pivot=[-1.8, 8.0, -0.6]),
-                            _cube([-4.8, 2.8, -1.6], [2, 2, 2], list(uvs["leg_r_knee"])),
-                            _cube([-5.0, 0.6, -1.6], [2, 4, 2], list(uvs["leg_r_shin"]), rotation=[0, 0, 10], pivot=[-3.8, 3.6, -0.6]),
-                            _cube([-5.4, 0.0, -2.8], [2, 2, 3], list(uvs["leg_r_boot"]), rotation=[0, 18, 0], pivot=[-4.4, 1.0, -1.3]),
+                            _cube([-3.0, 7.6, -1.8], [2, 2, 2], list(uvs["leg_r_hip"])),
+                            _cube([-3.6, 3.8, -2.0], [2, 5, 2], list(uvs["leg_r_thigh"]), rotation=[-12, 0, 20], pivot=[-2.0, 8.6, -1.0]),
+                            _cube([-4.6, 3.4, -2.6], [2, 2, 2], list(uvs["leg_r_knee_gem"])),
+                            _cube([-4.8, 0.6, -1.8], [2, 5, 2], list(uvs["leg_r_shin"]), rotation=[12, 0, 6], pivot=[-3.6, 4.2, -1.2]),
+                            _cube([-5.0, 0.0, -3.0], [2, 2, 3], list(uvs["leg_r_boot"]), rotation=[0, 16, 0], pivot=[-4.0, 1.0, -1.5]),
                         ],
                     },
                 ],
@@ -395,14 +406,15 @@ def build_starlight_star_bright() -> None:
                 "loop": True,
                 "animation_length": 2.4,
                 "bones": {
-                    "body": {"position": {"0.0": [0, 0, 0], "1.2": [0, 0.45, 0], "2.4": [0, 0, 0]}},
-                    "head": {"rotation": {"0.0": [0, 0, -2], "1.2": [3, 0, 2], "2.4": [0, 0, -2]}},
-                    "arm_ul": {"rotation": {"0.0": [0, 0, -6], "1.2": [6, -6, 6], "2.4": [0, 0, -6]}},
-                    "arm_ll": {"rotation": {"0.0": [0, 0, 6], "1.2": [-6, -6, -6], "2.4": [0, 0, 6]}},
-                    "arm_ur": {"rotation": {"0.0": [0, 0, 6], "1.2": [6, 6, -6], "2.4": [0, 0, 6]}},
-                    "arm_lr": {"rotation": {"0.0": [0, 0, -6], "1.2": [-6, 6, 6], "2.4": [0, 0, -6]}},
-                    "hand_eye_ul": {"rotation": {"0.0": [0, 0, 0], "1.2": [0, -14, 0], "2.4": [0, 0, 0]}},
-                    "hand_eye_ur": {"rotation": {"0.0": [0, 0, 0], "1.2": [0, 14, 0], "2.4": [0, 0, 0]}},
+                    "body": {"position": {"0.0": [0, 0, 0], "1.2": [0, 0.55, 0], "2.4": [0, 0, 0]}},
+                    "astral_shards": {"position": {"0.0": [0, 0, 0], "1.2": [0, 0.9, 0], "2.4": [0, 0, 0]}},
+                    "head": {"rotation": {"0.0": [0, 0, -2], "1.2": [4, 0, 2], "2.4": [0, 0, -2]}},
+                    "arm_ul": {"rotation": {"0.0": [0, 0, -4], "1.2": [6, -6, 6], "2.4": [0, 0, -4]}},
+                    "arm_ll": {"rotation": {"0.0": [0, 0, 4], "1.2": [-6, -6, -6], "2.4": [0, 0, 4]}},
+                    "arm_ur": {"rotation": {"0.0": [0, 0, 4], "1.2": [6, 6, -6], "2.4": [0, 0, 4]}},
+                    "arm_lr": {"rotation": {"0.0": [0, 0, -4], "1.2": [-6, 6, 6], "2.4": [0, 0, -4]}},
+                    "hand_eye_ul": {"rotation": {"0.0": [0, 0, 0], "1.2": [0, -16, 0], "2.4": [0, 0, 0]}},
+                    "hand_eye_ur": {"rotation": {"0.0": [0, 0, 0], "1.2": [0, 16, 0], "2.4": [0, 0, 0]}},
                 },
             },
             "animation.starlight_star_bright.walk": {
@@ -424,7 +436,7 @@ def build_starlight_star_bright() -> None:
                 "loop": True,
                 "animation_length": 2.4,
                 "bones": {
-                    "body": {"position": {"0.0": [0, -2.5, 0], "1.2": [0, -2.2, 0], "2.4": [0, -2.5, 0]}},
+                    "body": {"position": {"0.0": [0, -2.6, 0], "1.2": [0, -2.3, 0], "2.4": [0, -2.6, 0]}},
                     "head": {"rotation": {"0.0": [12, 0, 0], "1.2": [15, 0, 0], "2.4": [12, 0, 0]}},
                     "leg_l": {"rotation": {"0.0": [-28, 0, -10], "1.2": [-28, 0, -10], "2.4": [-28, 0, -10]}},
                     "leg_r": {"rotation": {"0.0": [-28, 0, 10], "1.2": [-28, 0, 10], "2.4": [-28, 0, 10]}},
@@ -449,7 +461,7 @@ def build_starlight_star_bright() -> None:
         },
     }
     _save_json(ANIM_DIR / "starlight_star_bright.animation.json", anims)
-    print("Generated Starlight Star Bright 256x256 art, glowmask, geo, and animations.")
+    print("Generated Starlight Star Bright Pass 2 256x256 art, glowmask, geo, and animations.")
 
 
 if __name__ == "__main__":
