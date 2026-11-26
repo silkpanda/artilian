@@ -166,8 +166,9 @@ def build_starlight_star_bright() -> None:
         ("head_jaw", [7, 2, 5], "celestial_blue"),
         ("head_face", [9, 5, 6], "celestial_blue"),
         ("head_crown", [7, 2, 5], "celestial_blue"),
-        ("head_crest_l", [2, 4, 2], "nebula_indigo"),
-        ("head_crest_r", [2, 4, 2], "nebula_indigo"),
+        ("head_dome_cap", [5, 1, 4], "celestial_blue"),
+        ("head_star_v", [1, 3, 1], "star_cyan"),
+        ("head_star_h", [3, 1, 1], "star_cyan"),
         ("head_visor", [8, 4, 1], "nebula_indigo"),
         ("head_smile_l", [2, 1, 1], "star_cyan"),
         ("head_smile_mid", [3, 1, 1], "star_cyan"),
@@ -325,9 +326,7 @@ def build_starlight_star_bright() -> None:
                             _cube([-3.5, 17.5, -2.5], [7, 2, 5], list(uvs["head_jaw"])),
                             _cube([-4.5, 19.2, -3.0], [9, 5, 6], list(uvs["head_face"])),
                             _cube([-3.5, 24.0, -2.5], [7, 2, 5], list(uvs["head_crown"])),
-                            # Sweeping cosmic star-crest fins
-                            _cube([3.4, 22.8, -0.5], [2, 4, 2], list(uvs["head_crest_l"]), rotation=[-22, 8, -28], pivot=[4.2, 24.0, 0.5]),
-                            _cube([-5.4, 22.8, -0.5], [2, 4, 2], list(uvs["head_crest_r"]), rotation=[-22, -8, 28], pivot=[-4.2, 24.0, 0.5]),
+                            _cube([-2.5, 25.8, -2.0], [5, 1, 4], list(uvs["head_dome_cap"])),
                             # Recessed nebula-indigo visor faceplate
                             _cube([-4.0, 19.8, -3.3], [8, 4, 1], list(uvs["head_visor"])),
                             # Glowing crescent smile
@@ -344,6 +343,15 @@ def build_starlight_star_bright() -> None:
                             _cube([-4.0, 20.6, -3.6], [2, 2, 1], list(uvs["face_eye_rim_r"])),
                             _cube([-4.0, 20.6, -3.9], [2, 2, 1], list(uvs["face_eye_glow_r"])),
                             _cube([-3.5, 20.6, -4.2], [1, 2, 1], list(uvs["face_eye_pupil_r"])),
+                        ],
+                    },
+                    {
+                        "name": "head_star",
+                        "parent": "head",
+                        "pivot": [0, 29.0, 0],
+                        "cubes": [
+                            _cube([-0.5, 27.5, -0.5], [1, 3, 1], list(uvs["head_star_v"])),
+                            _cube([-1.5, 28.5, -0.5], [3, 1, 1], list(uvs["head_star_h"])),
                         ],
                     },
                     # 4 dynamically fanned arms (upper sweeping up, lower sweeping out/down)
@@ -408,6 +416,10 @@ def build_starlight_star_bright() -> None:
                 "bones": {
                     "body": {"position": {"0.0": [0, 0, 0], "1.2": [0, 0.55, 0], "2.4": [0, 0, 0]}},
                     "astral_shards": {"position": {"0.0": [0, 0, 0], "1.2": [0, 0.9, 0], "2.4": [0, 0, 0]}},
+                    "head_star": {
+                        "position": {"0.0": [0, 0, 0], "1.2": [0, 0.7, 0], "2.4": [0, 0, 0]},
+                        "rotation": {"0.0": [0, 0, 0], "1.2": [0, 180, 0], "2.4": [0, 360, 0]},
+                    },
                     "head": {"rotation": {"0.0": [0, 0, -2], "1.2": [4, 0, 2], "2.4": [0, 0, -2]}},
                     "arm_ul": {"rotation": {"0.0": [0, 0, -4], "1.2": [6, -6, 6], "2.4": [0, 0, -4]}},
                     "arm_ll": {"rotation": {"0.0": [0, 0, 4], "1.2": [-6, -6, -6], "2.4": [0, 0, 4]}},
