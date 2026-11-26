@@ -41,3 +41,8 @@ Phase 2 Stage 5 pets (Shadow Wisp, Cinder Crag, Zaphox, Galecorn) and Stage 6 pe
 
 - **Viner (official name):** Plant / Water creature drawn sideways on the original page (rotated 90° CCW in `viner-drawing-upright-2026-11-25.jpg`).
 - Blue water-core flower head ringed with yellow-and-teal petals, two long hooked teal vine arms extending outward, and a leafy teal stem at the bottom.
+
+## solarwing-drawing-2026-11-26.jpg
+
+- **Sunsteel Bat (working name: Solarwing):** Orange/copper boxy bat drawn upright.
+- Pointed bat ears on top, curved side head-flaps framing both sides of the head, two big round eyes, a fanged grin, yellow/gold neck collar, upright torso with a radiating sun emblem on the chest, two clawed outstretched bat wings, and two sturdy legs.
