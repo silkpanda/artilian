@@ -221,6 +221,9 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         // Phase 4 Stage 4: Blinky Pet
         this.addEntityType(ArtilianEntities.BLINKY, "Blinky");
         this.addItem(ArtilianItems.BLINKY_SPAWN_EGG, "Blinky Spawn Egg");
+        // Starlight Star Bright Pet
+        this.addEntityType(ArtilianEntities.STARLIGHT_STAR_BRIGHT, "Starlight Star Bright");
+        this.addItem(ArtilianItems.STARLIGHT_STAR_BRIGHT_SPAWN_EGG, "Starlight Star Bright Spawn Egg");
         // Phase 4 Stage 6: The Great All-Seer
         this.addEntityType(ArtilianEntities.GREAT_ALL_SEER, "The Great All-Seer");
         this.addItem(ArtilianItems.GREAT_ALL_SEER_SPAWN_EGG, "Great All-Seer Spawn Egg");

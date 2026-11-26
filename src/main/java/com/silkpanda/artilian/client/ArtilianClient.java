@@ -58,6 +58,7 @@ public final class ArtilianClient {
         event.registerEntityRenderer(ArtilianEntities.LENS_GUARDIAN.get(),
                 ctx -> new EyeRealmEnemyRenderer<>(ctx, "lens_guardian", 0.65F));
         event.registerEntityRenderer(ArtilianEntities.BLINKY.get(), BlinkyRenderer::new);
+        event.registerEntityRenderer(ArtilianEntities.STARLIGHT_STAR_BRIGHT.get(), StarlightStarBrightRenderer::new);
         event.registerEntityRenderer(ArtilianEntities.TRAINING_GOLEM.get(),
                 ctx -> new TrainingGolemRenderer<>(ctx, "training_golem", 1.0F));
         event.registerEntityRenderer(ArtilianEntities.CRYSTAL_COLOSSUS.get(), CrystalColossusRenderer::new);

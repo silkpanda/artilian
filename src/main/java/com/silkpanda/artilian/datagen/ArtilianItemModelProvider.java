@@ -42,6 +42,7 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.withExistingParent("oculus_slime_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("lens_guardian_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("blinky_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.withExistingParent("starlight_star_bright_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.basicItem(ArtilianItems.OCULAR_KEY.get());
         this.basicItem(ArtilianItems.ALL_SEERS_LENS.get());
         this.withExistingParent("great_all_seer_spawn_egg", mcLoc("item/template_spawn_egg"));
