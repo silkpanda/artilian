@@ -41,26 +41,26 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addItem(ArtilianItems.STARLIGHT_CRYSTAL, "Starlight Crystal");
 
         this.addItem(ArtilianItems.SUNSTEEL_SWORD, "Sunsteel Sword");
-        this.add("item.artilian.sunsteel_sword.tooltip", "Right-Click (15 Mana) — Solar Slash golden arc + Speed!");
+        this.add("item.artilian.sunsteel_sword.tooltip", "Right-Click (15 Mana) — Solar Guard barrier bounces attackers!");
         this.addItem(ArtilianItems.SUNSTEEL_PICKAXE, "Sunsteel Pickaxe");
-        this.add("item.artilian.sunsteel_pickaxe.tooltip", "Ore Haste + Shift+Click (10 Mana) Solar Flare light!");
+        this.add("item.artilian.sunsteel_pickaxe.tooltip", "Dark-Cave Haste + Shift+Click (10 Mana) Sun-Lantern 16-block light orb!");
         this.addItem(ArtilianItems.SUNSTEEL_AXE, "Sunsteel Axe");
-        this.add("item.artilian.sunsteel_axe.tooltip", "Right-Click (15 Mana) — Sun-Cleave sweep + Slow!");
+        this.add("item.artilian.sunsteel_axe.tooltip", "Right-Click (15 Mana) — Springboard Slam hop & stun!");
         this.addItem(ArtilianItems.SUNSTEEL_SHOVEL, "Sunsteel Shovel");
-        this.add("item.artilian.sunsteel_shovel.tooltip", "Warm Scoop — Speed boost + pulls nearby drops!");
+        this.add("item.artilian.sunsteel_shovel.tooltip", "Warm Scoop + Shift+Click (15 Mana) 5-block Sun-Bridge!");
         this.addItem(ArtilianItems.SUNSTEEL_HOE, "Sunsteel Hoe");
-        this.add("item.artilian.sunsteel_hoe.tooltip", "Shift+Click Crop (15 Mana) — 3x3 Sunburst Growth!");
+        this.add("item.artilian.sunsteel_hoe.tooltip", "Shift+Click (15 Mana) — Sun-Sprout 3x3 crops or healing flowers on grass!");
 
         this.addItem(ArtilianItems.STARLIGHT_SWORD, "Starlight Sword");
         this.add("item.artilian.starlight_sword.tooltip", "Right-Click (20 Mana) — Starstep Dash lunge + Levitation & Slow Falling!");
         this.addItem(ArtilianItems.STARLIGHT_PICKAXE, "Starlight Pickaxe");
-        this.add("item.artilian.starlight_pickaxe.tooltip", "Starlit Magnet + Shift+Click (15 Mana) Constellation Pulse ore scan!");
+        this.add("item.artilian.starlight_pickaxe.tooltip", "Starlit Magnet + Shift+Click (15 Mana) Cosmic Sonar & 16-block Item Vacuum!");
         this.addItem(ArtilianItems.STARLIGHT_AXE, "Starlight Axe");
         this.add("item.artilian.starlight_axe.tooltip", "Right-Click (20 Mana) — Gravity Vortex pull & Levitation!");
         this.addItem(ArtilianItems.STARLIGHT_SHOVEL, "Starlight Shovel");
-        this.add("item.artilian.starlight_shovel.tooltip", "Meteor Scoop + Shift+Click (15 Mana) Star-Hop low-gravity jump!");
+        this.add("item.artilian.starlight_shovel.tooltip", "Meteor Scoop + Shift+Click (15 Mana) Moon-Bounce Pad trampoline!");
         this.addItem(ArtilianItems.STARLIGHT_HOE, "Starlight Hoe");
-        this.add("item.artilian.starlight_hoe.tooltip", "Shift+Click Crop (20 Mana) — 5x5 Astral Bloom & farmland hydration!");
+        this.add("item.artilian.starlight_hoe.tooltip", "Right-Click (20 Mana) Star-Seed bouncing bolt | Shift+Click Crop: 8-block Star-Row!");
 
         this.addItem(ArtilianItems.SUNSTEEL_HELMET, "Sunsteel Helmet");
         this.addItem(ArtilianItems.SUNSTEEL_CHESTPLATE, "Sunsteel Chestplate");
@@ -73,15 +73,15 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addItem(ArtilianItems.STARLIGHT_BOOTS, "Starlight Boots");
 
         this.addItem(ArtilianItems.PRISMATIC_SWORD, "Prismatic Sword");
-        this.add("item.artilian.prismatic_sword.tooltip", "Right-Click (25 Mana) — Prism Beam + Glowing & Embers!");
+        this.add("item.artilian.prismatic_sword.tooltip", "Right-Click (25 Mana) — Prism Boomerang slices out & back!");
         this.addItem(ArtilianItems.PRISMATIC_PICKAXE, "Prismatic Pickaxe");
-        this.add("item.artilian.prismatic_pickaxe.tooltip", "Prism Smelt + Shift+Click Ore (20 Mana) Vein Pulse!");
+        this.add("item.artilian.prismatic_pickaxe.tooltip", "Prism Smelt + Shift+Click Ore (20 Mana) 12-block Chain Vein-Mine!");
         this.addItem(ArtilianItems.PRISMATIC_AXE, "Prismatic Axe");
-        this.add("item.artilian.prismatic_axe.tooltip", "Right-Click (25 Mana) — Brimstone Slam shockwave!");
+        this.add("item.artilian.prismatic_axe.tooltip", "Right-Click (25 Mana) — Brimstone Leap & fiery slam!");
         this.addItem(ArtilianItems.PRISMATIC_SHOVEL, "Prismatic Shovel");
-        this.add("item.artilian.prismatic_shovel.tooltip", "Molten Scoop + Shift+Click (20 Mana) 3x3 Excavation!");
+        this.add("item.artilian.prismatic_shovel.tooltip", "Magma-Sieve treasure + Shift+Click Sand/Gravel (20 Mana) 3x3 Smelt!");
         this.addItem(ArtilianItems.PRISMATIC_HOE, "Prismatic Hoe");
-        this.add("item.artilian.prismatic_hoe.tooltip", "Shift+Click Crop (25 Mana) — 7x7 Growth & 5x5 Replant!");
+        this.add("item.artilian.prismatic_hoe.tooltip", "Right-Click (25 Mana) — Fire-Scythe whirlwind with life-steal & crop harvest!");
         this.addItem(ArtilianItems.PRISMATIC_HELMET, "Prismatic Helmet");
         this.addItem(ArtilianItems.PRISMATIC_CHESTPLATE, "Prismatic Chestplate");
         this.addItem(ArtilianItems.PRISMATIC_LEGGINGS, "Prismatic Leggings");
@@ -97,7 +97,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addItem(ArtilianItems.DRAGONSCALE_SHOVEL, "Dragonscale Shovel");
         this.add("item.artilian.dragonscale_shovel.tooltip", "Sovereign Scoop + Shift+Click (25 Mana) 3x3x2 Terra Rake!");
         this.addItem(ArtilianItems.DRAGONSCALE_HOE, "Dragonscale Hoe");
-        this.add("item.artilian.dragonscale_hoe.tooltip", "Shift+Click Crop (25 Mana) — 9x9 Growth & 7x7 Replant!");
+        this.add("item.artilian.dragonscale_hoe.tooltip", "Right-Click (25 Mana) Primal Vines snare | Shift+Click Sapling: Instant Tree!");
         this.addItem(ArtilianItems.DRAGONSCALE_HELMET, "Dragonscale Helmet");
         this.addItem(ArtilianItems.DRAGONSCALE_CHESTPLATE, "Dragonscale Chestplate");
         this.addItem(ArtilianItems.DRAGONSCALE_LEGGINGS, "Dragonscale Leggings");
@@ -365,18 +365,18 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addItem(ArtilianItems.TWIN_STAR_CORE, "Twin-Star Core");
         this.add("item.artilian.twin_star_core.tooltip", "Unites the Eye Realm and Dragon Jungle in twin-star harmony!");
         this.addItem(ArtilianItems.TWIN_STAR_BLADE, "Twin-Star Blade");
-        this.add("item.artilian.twin_star_blade.tooltip", "Right-Click (35 Mana): Eclipse Twin-Slash — heals allies & blasts foes; ignites & weakens on hit!");
+        this.add("item.artilian.twin_star_blade.tooltip", "Right-Click (35 Mana): Eclipse Blink-Strike — teleports behind foe & heals allies!");
         this.addItem(ArtilianItems.TWIN_STAR_STAFF, "Twin-Star Harmony Staff");
         this.add("item.artilian.twin_star_staff.tooltip", "50 Mana — Heals allies & pets while blasting nearby foes!");
         this.add("item.artilian.twin_star_staff.sanctuary_tooltip", "Shift + Right-Click (40 Mana): Twin-Star Sanctuary — cleanses & shields allies!");
         this.addItem(ArtilianItems.TWIN_STAR_PICKAXE, "Twin-Star Pickaxe");
-        this.add("item.artilian.twin_star_pickaxe.tooltip", "Astral Sight (auto-smelt + Haste III) & Shift + Right-Click (30 Mana): 3x3x2 Quarry + Ore Pulse!");
+        this.add("item.artilian.twin_star_pickaxe.tooltip", "Astral Sight + Shift + Right-Click (30 Mana): Astral Phase warps drops into Chester!");
         this.addItem(ArtilianItems.TWIN_STAR_AXE, "Twin-Star Axe");
-        this.add("item.artilian.twin_star_axe.tooltip", "Right-Click (35 Mana): Sovereign Gaze | Shift + Right-Click Log (25 Mana): Worldtree Harvest!");
+        this.add("item.artilian.twin_star_axe.tooltip", "Right-Click (35 Mana): Twin-Realm Orbit — 2 auto-zapping sparks for 8s!");
         this.addItem(ArtilianItems.TWIN_STAR_SHOVEL, "Twin-Star Shovel");
-        this.add("item.artilian.twin_star_shovel.tooltip", "Starlight Glide (Speed II + Haste II) & Shift + Right-Click (25 Mana): 5x5 Eclipse Excavate!");
+        this.add("item.artilian.twin_star_shovel.tooltip", "Starlight Glide + Shift + Right-Click (25 Mana): 5s Star-Glide hover!");
         this.addItem(ArtilianItems.TWIN_STAR_HOE, "Twin-Star Hoe");
-        this.add("item.artilian.twin_star_hoe.tooltip", "Shift + Right-Click Crop/Farmland (30 Mana): 11x11 Twin-Realm Genesis & 9x9 Auto-Replant!");
+        this.add("item.artilian.twin_star_hoe.tooltip", "Right-Click (25 Mana): Pet Rally | Shift+Click Crop (30 Mana): 11x11 Genesis!");
         this.addItem(ArtilianItems.TWIN_STAR_HELMET, "Twin-Star Helmet");
         this.addItem(ArtilianItems.TWIN_STAR_CHESTPLATE, "Twin-Star Chestplate");
         this.addItem(ArtilianItems.TWIN_STAR_LEGGINGS, "Twin-Star Leggings");

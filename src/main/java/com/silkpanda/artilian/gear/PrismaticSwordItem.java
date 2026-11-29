@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 
 /**
  * Tier 3 boss-forged sword combining Crystal Colossus and Captain Brimstone power.
- * Lights targets up with Glowing + brief Brimstone embers on hit, and casts Prism Beam on Right-Click.
+ * Lights targets up with Glowing + brief Brimstone embers on hit, and hurls a Prism Boomerang on Right-Click.
  */
 public final class PrismaticSwordItem extends ArtilianSwordItem {
     public PrismaticSwordItem(Tier tier, Properties properties, String tooltipKey, ChatFormatting tooltipColor) {
@@ -29,7 +29,7 @@ public final class PrismaticSwordItem extends ArtilianSwordItem {
         if (level.isClientSide) {
             return InteractionResultHolder.success(stack);
         }
-        if (level instanceof ServerLevel serverLevel && PrismaticAbilities.castPrismBeam(serverLevel, player, this)) {
+        if (level instanceof ServerLevel serverLevel && PrismaticAbilities.castPrismBoomerang(serverLevel, player, this)) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResultHolder.consume(stack);
         }

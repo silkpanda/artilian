@@ -17,10 +17,11 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** Starlight Shovel with Meteor Scoop passive and Star-Hop (Shift + Right-Click) active. */
+/** Starlight Shovel with Meteor Scoop passive and Moon-Bounce Pad (Shift + Right-Click) active. */
 public final class StarlightShovelItem extends ShovelItem {
     public StarlightShovelItem(Tier tier, Properties properties) {
         super(tier, properties);
@@ -44,7 +45,9 @@ public final class StarlightShovelItem extends ShovelItem {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (level instanceof ServerLevel serverLevel && StarlightAbilities.castStarHop(serverLevel, player, this)) {
+        Vec3 padCenter = Vec3.atBottomCenterOf(context.getClickedPos().relative(context.getClickedFace()));
+        if (level instanceof ServerLevel serverLevel
+                && StarlightAbilities.castMoonBouncePad(serverLevel, player, this, padCenter)) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResult.CONSUME;
         }
@@ -60,7 +63,8 @@ public final class StarlightShovelItem extends ShovelItem {
         if (level.isClientSide) {
             return InteractionResultHolder.success(stack);
         }
-        if (level instanceof ServerLevel serverLevel && StarlightAbilities.castStarHop(serverLevel, player, this)) {
+        if (level instanceof ServerLevel serverLevel
+                && StarlightAbilities.castMoonBouncePad(serverLevel, player, this, player.position())) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResultHolder.consume(stack);
         }
