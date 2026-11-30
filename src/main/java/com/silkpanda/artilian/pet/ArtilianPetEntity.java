@@ -67,6 +67,8 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
             SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SITTING =
             SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> STANCE =
+            SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.INT);
 
     private static final String KEY_OWNER = "Owner";
     private static final String KEY_OWNER_NAME = "OwnerName";
@@ -74,6 +76,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     private static final String KEY_AFFINITY = "Affinity";
     private static final String KEY_BEFRIENDED = "Befriended";
     private static final String KEY_SITTING = "Sitting";
+    private static final String KEY_STANCE = "Stance";
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private String ownerName = "";
@@ -117,6 +120,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         builder.define(AFFINITY, 0);
         builder.define(BEFRIENDED, false);
         builder.define(SITTING, false);
+        builder.define(STANCE, PetStance.GUARD.ordinal());
     }
 
     @Override
@@ -132,9 +136,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         this.targetSelector.addGoal(1, new PetOwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new PetOwnerHurtTargetGoal(this));
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Mob.class, 5, true, false,
-                candidate -> this.isTamed() && !this.isSitting()
-                        && PetService.isValidAutonomousBattleTarget(this.getOwnerInLevel(), candidate)));
+        this.targetSelector.addGoal(4, new PetAutonomousTargetGoal(this));
     }
 
     public static boolean checkPetSpawnRules(
@@ -238,10 +240,37 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         }
     }
 
+    public PetStance getStance() {
+        return PetStance.byId(this.entityData.get(STANCE));
+    }
+
+    public void setStance(PetStance stance) {
+        PetStance resolved = stance == null ? PetStance.GUARD : stance;
+        this.entityData.set(STANCE, resolved.ordinal());
+        if (resolved == PetStance.PASSIVE || resolved == PetStance.HOLD) {
+            this.setTarget(null);
+        }
+        if (resolved == PetStance.HOLD) {
+            this.getNavigation().stop();
+        }
+    }
+
+    public PetStance cycleStance() {
+        PetStance next = this.getStance().next();
+        this.setStance(next);
+        return next;
+    }
+
+    public boolean isHoldingPosition() {
+        return this.isSitting() || this.getStance() == PetStance.HOLD;
+    }
+
     @Override
     public boolean canAttack(LivingEntity target) {
+        PetStance stance = this.getStance();
         return this.isTamed()
-                && !this.isSitting()
+                && !this.isHoldingPosition()
+                && stance != PetStance.PASSIVE
                 && PetService.isValidBattleTarget(this.getOwnerInLevel(), target)
                 && super.canAttack(target);
     }
@@ -255,7 +284,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     }
 
     public boolean canFollow() {
-        return this.isTamed() && !this.isSitting();
+        return this.isTamed() && !this.isHoldingPosition();
     }
 
     public boolean isTooFarFromOwner() {
@@ -315,7 +344,8 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
             if (this.signatureCooldownTicks > 0) {
                 this.signatureCooldownTicks--;
             }
-            if (this.getTarget() != null && (!this.isTamed() || this.isSitting() || !this.canAttack(this.getTarget()))) {
+            if (this.getTarget() != null && (!this.isTamed() || this.isHoldingPosition()
+                    || this.getStance() == PetStance.PASSIVE || !this.canAttack(this.getTarget()))) {
                 this.setTarget(null);
             }
             if (this.tickCount % 10 == 0 && this.getServer() != null && this.isTamed()) {
@@ -389,6 +419,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         tag.putInt(KEY_AFFINITY, this.getAffinity());
         tag.putBoolean(KEY_BEFRIENDED, this.isBefriended());
         tag.putBoolean(KEY_SITTING, this.isSitting());
+        tag.putInt(KEY_STANCE, this.getStance().ordinal());
     }
 
     @Override
@@ -400,6 +431,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         this.entityData.set(AFFINITY, tag.getInt(KEY_AFFINITY));
         this.entityData.set(BEFRIENDED, tag.getBoolean(KEY_BEFRIENDED));
         this.entityData.set(SITTING, tag.getBoolean(KEY_SITTING));
+        this.entityData.set(STANCE, tag.contains(KEY_STANCE) ? PetStance.byId(tag.getInt(KEY_STANCE)).ordinal() : PetStance.GUARD.ordinal());
         if (this.isTamed() || this.isBefriended()) {
             this.setPersistenceRequired();
         }
@@ -421,7 +453,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
         @Override
         public boolean canUse() {
-            return this.pet.isTamed() && !this.pet.isInWaterOrBubble() && this.pet.isSitting();
+            return this.pet.isTamed() && !this.pet.isInWaterOrBubble() && this.pet.isHoldingPosition();
         }
 
         @Override
@@ -441,12 +473,16 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
         @Override
         public boolean canUse() {
-            return this.pet.isTamed() && !this.pet.isSitting() && !this.pet.isTooFarFromOwner() && super.canUse();
+            return this.pet.isTamed() && !this.pet.isHoldingPosition()
+                    && this.pet.getStance() != PetStance.PASSIVE
+                    && !this.pet.isTooFarFromOwner() && super.canUse();
         }
 
         @Override
         public boolean canContinueToUse() {
-            return this.pet.isTamed() && !this.pet.isSitting() && !this.pet.isTooFarFromOwner() && super.canContinueToUse();
+            return this.pet.isTamed() && !this.pet.isHoldingPosition()
+                    && this.pet.getStance() != PetStance.PASSIVE
+                    && !this.pet.isTooFarFromOwner() && super.canContinueToUse();
         }
     }
 
@@ -465,7 +501,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
         @Override
         public boolean canUse() {
-            if (!this.pet.isTamed() || this.pet.isSitting()) {
+            if (!this.pet.isTamed() || this.pet.isHoldingPosition() || this.pet.getStance() == PetStance.PASSIVE) {
                 return false;
             }
             Player owner = this.pet.getOwnerInLevel();
@@ -506,7 +542,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
         @Override
         public boolean canUse() {
-            if (!this.pet.isTamed() || this.pet.isSitting()) {
+            if (!this.pet.isTamed() || this.pet.isHoldingPosition() || this.pet.getStance() == PetStance.PASSIVE) {
                 return false;
             }
             Player owner = this.pet.getOwnerInLevel();
@@ -529,6 +565,34 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
                 this.timestamp = owner.getLastHurtMobTimestamp();
             }
             super.start();
+        }
+    }
+
+    /** Autonomous hostile scan respecting Guard/Aggressive/Passive/Hold stances. */
+    private static final class PetAutonomousTargetGoal extends NearestAttackableTargetGoal<Mob> {
+        private final ArtilianPetEntity pet;
+
+        private PetAutonomousTargetGoal(ArtilianPetEntity pet) {
+            super(pet, Mob.class, 5, true, false,
+                    candidate -> pet.isTamed() && !pet.isHoldingPosition()
+                            && pet.getStance() != PetStance.PASSIVE
+                            && PetService.isValidAutonomousBattleTarget(pet.getOwnerInLevel(), candidate));
+            this.pet = pet;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (!this.pet.isTamed() || this.pet.isHoldingPosition() || this.pet.getStance() == PetStance.PASSIVE) {
+                return false;
+            }
+            return super.canUse();
+        }
+
+        @Override
+        protected double getFollowDistance() {
+            return this.pet != null && this.pet.getStance() == PetStance.AGGRESSIVE
+                    ? Math.max(16.0, super.getFollowDistance())
+                    : super.getFollowDistance();
         }
     }
 }

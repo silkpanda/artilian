@@ -397,5 +397,23 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addItem(ArtilianItems.TWIN_STAR_LEGGINGS, "Twin-Star Leggings");
         this.addItem(ArtilianItems.TWIN_STAR_BOOTS, "Twin-Star Boots");
         this.add("item.artilian.twin_star_armor.tooltip", "Full Set — Grants Fire Resistance, Strength, Night Vision & Regeneration!");
+
+        // Phase 6 Stage 3: Pet Signature Abilities, Stances & Elemental Synergies
+        this.addItem(ArtilianItems.PET_WHISTLE, "Pet Command Whistle");
+        this.add("item.artilian.pet_whistle.tooltip", "Click Pet: Cycle Stance | Air: Rally | Shift+Air: All Stances!");
+        this.add("stance.artilian.guard", "Guard");
+        this.add("stance.artilian.aggressive", "Aggressive");
+        this.add("stance.artilian.passive", "Passive");
+        this.add("stance.artilian.hold", "Hold");
+        this.add("message.artilian.pet_whistle.stance_single", "%s stance: %s");
+        this.add("message.artilian.pet_whistle.stance_all", "All %s nearby pets set to: %s");
+        this.add("message.artilian.pet_whistle.rallied", "Rallied %s pets!");
+        this.add("message.artilian.pet_whistle.none_nearby", "No tamed pets nearby to command!");
+        this.add("synergy.artilian.steam_surge", "Steam Surge");
+        this.add("synergy.artilian.superconductor", "Superconductor");
+        this.add("synergy.artilian.bloom_tide", "Bloom Tide");
+        this.add("synergy.artilian.eclipse_harmony", "Eclipse Harmony");
+        this.add("synergy.artilian.prismatic_storm", "Prismatic Storm");
+        this.add("synergy.artilian.solar_bastion", "Solar Bastion");
     }
 }

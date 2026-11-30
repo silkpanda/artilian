@@ -38,6 +38,7 @@ import com.silkpanda.artilian.mana.ArtilianWandItem;
 import com.silkpanda.artilian.mana.WandSpell;
 import com.silkpanda.artilian.pet.BiomeTreatItem;
 import com.silkpanda.artilian.pet.CaptureCrystalItem;
+import com.silkpanda.artilian.pet.PetWhistleItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ArmorItem;
@@ -67,6 +68,8 @@ public class ArtilianItems {
             ITEMS.register("capture_crystal", () -> new CaptureCrystalItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BiomeTreatItem> BIOME_TREAT =
             ITEMS.register("biome_treat", () -> new BiomeTreatItem(new Item.Properties().stacksTo(64)));
+    public static final DeferredItem<PetWhistleItem> PET_WHISTLE =
+            ITEMS.register("pet_whistle", () -> new PetWhistleItem(new Item.Properties().stacksTo(1)));
 
     // Creative spawn eggs (all living entities)
     public static final DeferredItem<DeferredSpawnEggItem> CHESTER_SPAWN_EGG =

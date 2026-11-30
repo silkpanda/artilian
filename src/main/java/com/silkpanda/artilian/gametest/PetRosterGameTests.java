@@ -633,6 +633,7 @@ public class PetRosterGameTests {
         helper.assertTrue(creeper.isOnFire() && creeper.hasEffect(MobEffects.GLOWING),
                 "Ember Drake DRAGON signature hit should ignite and apply Glowing");
         creeper.discard();
+        drake.discard();
 
         PeepkinEntity peepkin = ArtilianEntities.PEEPKIN.get().create(level);
         BlockPos peepPos = helper.absolutePos(new BlockPos(9, 1, 7));
