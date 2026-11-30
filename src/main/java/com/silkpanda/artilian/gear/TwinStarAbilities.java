@@ -74,6 +74,7 @@ public final class TwinStarAbilities {
     public static final int TWIN_REALM_ORBIT_DURATION_TICKS = 160;
     public static final double TWIN_REALM_ORBIT_RADIUS = 5.5;
     public static final float TWIN_REALM_ORBIT_ZAP_DAMAGE = 4.5F;
+    public static final int TWIN_REALM_ORBIT_ZAP_INTERVAL_TICKS = 20;
 
     public static final int STARLIGHT_GLIDE_SPEED_TICKS = 100;
     public static final int STARLIGHT_GLIDE_HASTE_TICKS = 80;
@@ -457,7 +458,7 @@ public final class TwinStarAbilities {
         if (gameTime < orbit.nextZapTick) {
             return;
         }
-        orbit.nextZapTick = gameTime + 10;
+        orbit.nextZapTick = gameTime + TWIN_REALM_ORBIT_ZAP_INTERVAL_TICKS;
 
         double maxDistSqr = TWIN_REALM_ORBIT_RADIUS * TWIN_REALM_ORBIT_RADIUS;
         AABB searchBox = owner.getBoundingBox().inflate(TWIN_REALM_ORBIT_RADIUS);
