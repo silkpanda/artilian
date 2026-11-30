@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 6 Stage 1F (`1.0.6` Ability Diversity Overhaul)** on `phase-6-stage-1f-ability-diversity-overhaul` (`266/266` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.0.6.jar` built). |
-| **Next** | Merge the Phase 6 Stage 1F PR to `main` once CI is green, playtest the new ability lineup with Alex & Steve, and begin **Phase 6 Stage 2 (Armor Set Bonuses & Visual/Passive Identity Pass)**. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6` ability variety (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | `phase-6-stage-1e-twin-star-abilities` → `main`, `phase-6-stage-1f-ability-diversity-overhaul`, `pets/fangwing`, `pets/viner`, `pets/solarwing`, `pets/starlight-star-bright`. |
+| **In progress** | **Phase 6 Stage 2 (`1.0.7` Armor Set Bonuses & Visual/Passive Identity Pass)** on `phase-6-stage-2-armor-set-bonuses` (`272/272` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.0.7.jar` built). |
+| **Next** | Merge the Phase 6 Stage 1F and Stage 2 PRs to `main` once CI is green, playtest the `1.0.7` armor set visuals with Alex & Steve, and begin **Phase 6 Stage 3 (Pet Signature Abilities, Stances & Elemental Synergies Pass)**. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6` ability variety and `1.0.7` armor visuals (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | `phase-6-stage-1e-twin-star-abilities` → `main`, `phase-6-stage-1f-ability-diversity-overhaul`, `phase-6-stage-2-armor-set-bonuses`, `pets/fangwing`, `pets/viner`, `pets/solarwing`, `pets/starlight-star-bright`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -889,7 +889,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
 | 1 | `1.0.1` | Weapons & Tools Active Abilities Pass | Distinct right-click/hit skills & harvest perks across Sunsteel, Starlight, Tier 3, Dragonscale, and Twin-Star gear (`KidSafeTargets`-filtered, Mana/cooldown-balanced). **Stage 1A–1E (`1.0.5`)** + **Stage 1F Ability Diversity Overhaul (`1.0.6`, `266/266` green)**. | ✅ 1A–1F Complete (`1.0.6`) |
-| 2 | `1.0.2` | Armor Set Bonuses & Visual/Passive Identity Pass | Distinct 2-piece & 4-piece passive/reactive perks across all 5 armor sets with clear HUD/particle cues | ⏹ Planned |
+| 2 | `1.0.7` | Armor Set Bonuses & Visual/Passive Identity Pass | Distinct 2-piece & 4-piece big-visual passive/reactive perks across all 5 armor sets with HUD badge & particle cues (`272/272` green) | ✅ Complete (`1.0.7`) |
 | 3 | `1.0.3` | Pet Signature Abilities, Stances & Elemental Synergies Pass | Upgraded active signature skills for all 16 pets, elemental combo bonuses, pet stance/command whistle controls, battle telegraphs/VFX | ⏹ Planned |
 | 4 | `1.1.0` | Phase 6 Balance, `KidSafeTargets` Security Audit (`P6-01`) & `1.1.0` Checkpoint | Co-op balance pass, red-proven `P6-01` probe across all new abilities, and `1.1.0` CurseForge JAR | ⏹ Planned |
 
@@ -1097,6 +1097,28 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
   - Red-proof #2: bypassed air-only / `BlockEntity` guard in `SunsteelAbilities.castSunBridge` → `sunbridgeplacesaironlyglassandexpires` failed (exit 1) → restored green.
 - **Security Gate:** Feeds into Phase 6 `P6-01` (`KidSafeTargets` across all new combat/counter/boomerang/orbit skills, air-only & zero-`BlockEntity` `Sun-Lantern`/`Sun-Bridge`, collision-safe `Brimstone Leap`/`Eclipse Blink-Strike`, Chester-bound `Astral Phase`).
 - **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`266/266` green), `adventures-in-artilian-1.0.6.jar` built.
+
+#### Phase 6 — Stage 2: Armor Set Bonuses & Visual/Passive Identity Pass (`1.0.7`)
+- [x] **Complete (`272/272` GameTests Green, Red-Proofs Confirmed, `1.0.7` JAR Built)**
+- **Why & Decisions:** Give every armor set an unmistakable **always-visible co-op signature** at 2 pieces and a **big spectacle trigger** at 4 pieces, plus a color-coded `ArmorSetHudOverlay` badge above the Mana bar and `(2/4)` / `(4/4)` hover tooltips:
+  - **Sunsteel (Solar Paladin):** 2pc **Walking Sun** (moving air-only `minecraft:light` halo + golden trail); 4pc **Solar Nova** (reactive golden flame + firework shockwave launching `KidSafeTargets` hostiles back with `Glowing` + `Absorption II`).
+  - **Starlight (Cosmic Comet):** 2pc **Comet Jump** (`Jump Boost II` + cyan starlight jump rings + 50% fall damage reduction); 4pc **Meteor Slam** (mid-air Sneak comet dive landing in a `SONIC_BOOM` + cyan-violet galaxy shockwave floating `KidSafeTargets` hostiles with `Levitation II` + `Slow Falling`).
+  - **Prismatic (Rainbow Forge):** 2pc **Rainbow Trail** (`Fire Resistance` + cycling rainbow sprint ribbon); 4pc **Orbiting Prism Crystals** (3 visibly orbiting rainbow orbs auto-zapping nearby hostiles every `30`t + reactive rainbow firework dome on hit).
+  - **Dragonscale (Primal Dragon):** 2pc **Dragon Wings Glide** (`Fire Resistance` + giant emerald-amber particle dragon wings in mid-air + Sneak `Slow Falling` glide); 4pc **Dragon's Breath Vortex** (`Strength I` + Ender Dragon roar + swirling `DRAGON_BREATH` vortex when wearer or nearby owned pet is hit, granting `Resistance I` to wearer, Chester, and pets).
+  - **Twin-Star (Mythic Co-op):** 2pc **Twin-Star Halo & Sibling Tether** (`Night Vision` + `Fire Resistance` + orbiting gold/violet halo + starlight tether beams to nearby allies/Chester/pets); 4pc **Supernova Sanctuary** (`Strength I` + `Regeneration I` + `-25%` Mana discount on abilities + towering double-helix healing/buffing allies & blasting hostiles).
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Core armor bonuses, Mana discount & events | `phase-6-stage-2-armor-set-bonuses` | `ArtilianArmorItem` (`countSetPieces`, `hasTwoPieceSet`, `hasFullSet`, tooltips), `SunsteelAbilities#consumeAbilityMana` (`-25%` Twin-Star discount), `ArmorSetBonuses`, `ArmorSetEvents`. |
+  | 2 HUD badge, lang keys & datagen | `phase-6-stage-2-armor-set-bonuses` | `ArmorSetHudOverlay`, `ArtilianClient` HUD layer registration, `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, red-proofs & `1.0.7` build | `phase-6-stage-2-armor-set-bonuses` | `ArmorSetBonusesGameTests` (`6` new tests, `272/272` green), `mod_version=1.0.7` (`adventures-in-artilian-1.0.7.jar`). |
+
+- **Tests & Red-proofs (`ArmorSetBonusesGameTests`, `272/272` green):**
+  - Red-proof #1: bypassed `KidSafeTargets.isValidOffensiveTarget` in `ArmorSetBonuses.triggerSolarNova` → `sunsteelsolarnovablastshostilesspareskidsafeandshields` failed (exit 1) → restored green.
+  - Red-proof #2: bypassed air-only / `BlockEntity` guard in `ArmorSetBonuses.updateWalkingSunLight` / `chooseAirLightPos` → `sunsteelwalkingsunplacesaironlylightandcleansup` failed (exit 1) → restored green.
+- **Security Gate:** Feeds into Phase 6 `P6-01` (`KidSafeTargets` across all reactive/auto-zap/shockwave armor triggers, zero fire blocks placed, zero block breaking, air-only & zero-`BlockEntity` `Walking Sun` light placement).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`272/272` green), `adventures-in-artilian-1.0.7.jar` built.
 
 ### Phase 7: In-Game Guidebook, Quests & Advancements (`1.1.1` → `1.2.0`)
 
