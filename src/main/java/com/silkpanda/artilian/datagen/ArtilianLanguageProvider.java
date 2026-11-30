@@ -133,6 +133,21 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("item.artilian.brimstone_meteor_staff.tooltip", "45 Mana — Calls a safe fiery meteor!");
         this.add("message.artilian.mana.not_enough", "Need %s Mana (have %s)");
         this.add("hud.artilian.mana", "%s / %s");
+        this.add("hud.artilian.armor_set.sunsteel", "Sunsteel %s/4");
+        this.add("hud.artilian.armor_set.starlight", "Starlight %s/4");
+        this.add("hud.artilian.armor_set.prismatic", "Prismatic %s/4");
+        this.add("hud.artilian.armor_set.dragonscale", "Dragonscale %s/4");
+        this.add("hud.artilian.armor_set.twin_star", "Twin-Star %s/4");
+        this.add("item.artilian.sunsteel_armor.tooltip_2pc", "2/4 Walking Sun — Lights dark caves & golden trail!");
+        this.add("item.artilian.sunsteel_armor.tooltip_4pc", "4/4 Solar Nova — Hit triggers golden blast + Absorption II!");
+        this.add("item.artilian.starlight_armor.tooltip_2pc", "2/4 Comet Jump — Jump Boost II, star rings & half fall dmg!");
+        this.add("item.artilian.starlight_armor.tooltip_4pc", "4/4 Meteor Slam — Sneak mid-air to slam & float foes!");
+        this.add("item.artilian.prismatic_armor.tooltip_2pc", "2/4 Rainbow Trail — Fire Resistance & rainbow sprint!");
+        this.add("item.artilian.prismatic_armor.tooltip_4pc", "4/4 Orbiting Crystals — Auto-zap beams & rainbow firework dome!");
+        this.add("item.artilian.dragonscale_armor.tooltip_2pc", "2/4 Dragon Wings — Fire Resistance & mid-air Sneak glide!");
+        this.add("item.artilian.dragonscale_armor.tooltip_4pc", "4/4 Dragon Vortex — Strength I + roar shield for you & pets!");
+        this.add("item.artilian.twin_star_armor.tooltip_2pc", "2/4 Twin-Star Halo — Night Vision, Fire Res & co-op tether!");
+        this.add("item.artilian.twin_star_armor.tooltip_4pc", "4/4 Supernova — Strength, Regen, -25% Mana & ally heal blast!");
 
         this.addBlock(ArtilianBlocks.CRYSTAL_TURF, "Crystal Turf");
         this.addBlock(ArtilianBlocks.CRYSTAL_CANOPY_LOG, "Crystal Canopy Log");

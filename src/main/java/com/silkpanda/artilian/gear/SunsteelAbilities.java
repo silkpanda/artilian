@@ -87,12 +87,15 @@ public final class SunsteelAbilities {
 
     private SunsteelAbilities() {}
 
-    /** Consumes Mana for an ability in Survival, or succeeds freely in Creative. */
+    /** Consumes Mana for an ability in Survival (with Twin-Star 4-piece -25% discount), or succeeds freely in Creative. */
     public static boolean consumeAbilityMana(Player player, int cost) {
         if (player.isCreative()) {
             return true;
         }
-        return ManaService.tryConsumeMana(player, cost);
+        int effectiveCost = ArtilianArmorItem.hasFullSet(player, "twin_star")
+                ? Math.max(1, (int) Math.round(cost * 0.75))
+                : cost;
+        return ManaService.tryConsumeMana(player, effectiveCost);
     }
 
     /**

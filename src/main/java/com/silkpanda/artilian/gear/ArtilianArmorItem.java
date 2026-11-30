@@ -10,9 +10,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -75,46 +72,45 @@ public final class ArtilianArmorItem extends ArmorItem implements GeoItem {
         return this.set;
     }
 
-    /** True when {@code player} is wearing all 4 pieces of the named Artilian armor set. */
-    public static boolean hasFullSet(Player player, String set) {
+    /** Counts how many equipped armor pieces belong to the named Artilian armor set. */
+    public static int countSetPieces(Player player, String set) {
+        int count = 0;
         for (ItemStack armorStack : player.getInventory().armor) {
-            if (!(armorStack.getItem() instanceof ArtilianArmorItem artilianArmor)
-                    || !set.equals(artilianArmor.set)) {
-                return false;
+            if (armorStack.getItem() instanceof ArtilianArmorItem artilianArmor
+                    && set.equals(artilianArmor.set)) {
+                count++;
             }
         }
-        return true;
+        return count;
     }
 
-    /** Applies passive full-set bonuses (Prismatic: Fire Resistance; Dragonscale: Fire Resistance + Strength; Twin-Star: Fire Resistance + Strength + Night Vision + Regeneration). */
+    /** True when {@code player} is wearing at least 2 pieces of the named Artilian armor set. */
+    public static boolean hasTwoPieceSet(Player player, String set) {
+        return countSetPieces(player, set) >= 2;
+    }
+
+    /** True when {@code player} is wearing all 4 pieces of the named Artilian armor set. */
+    public static boolean hasFullSet(Player player, String set) {
+        return countSetPieces(player, set) == 4;
+    }
+
+    /** Applies 2-piece and 4-piece passive/visual set bonuses for all 5 Artilian armor sets. */
     public static void applySetBonus(Player player) {
-        if (!player.level().isClientSide && player.isAlive()) {
-            if (hasFullSet(player, "twin_star")) {
-                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, true, false, true));
-                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, true));
-                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, false, true));
-            } else if (hasFullSet(player, "dragonscale")) {
-                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, true, false, true));
-            } else if (hasFullSet(player, "prismatic")) {
-                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
-            }
-        }
+        ArmorSetBonuses.tickPlayerArmor(player);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
-        if ("twin_star".equals(this.set)) {
-            tooltip.add(Component.translatable("item.artilian.twin_star_armor.tooltip")
-                    .withStyle(ChatFormatting.AQUA));
-        } else if ("dragonscale".equals(this.set)) {
-            tooltip.add(Component.translatable("item.artilian.dragonscale_armor.tooltip")
-                    .withStyle(ChatFormatting.GREEN));
-        } else if ("prismatic".equals(this.set)) {
-            tooltip.add(Component.translatable("item.artilian.prismatic_armor.tooltip")
-                    .withStyle(ChatFormatting.LIGHT_PURPLE));
-        }
+        ChatFormatting accent = switch (this.set) {
+            case "sunsteel" -> ChatFormatting.GOLD;
+            case "starlight" -> ChatFormatting.AQUA;
+            case "prismatic" -> ChatFormatting.LIGHT_PURPLE;
+            case "dragonscale" -> ChatFormatting.GREEN;
+            case "twin_star" -> ChatFormatting.YELLOW;
+            default -> ChatFormatting.GRAY;
+        };
+        tooltip.add(Component.translatable("item.artilian." + this.set + "_armor.tooltip_2pc").withStyle(accent));
+        tooltip.add(Component.translatable("item.artilian." + this.set + "_armor.tooltip_4pc").withStyle(accent));
     }
 
     @Override

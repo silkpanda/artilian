@@ -83,6 +83,7 @@ public final class ArtilianClient {
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, ArtilianMod.id("mana_bar"), ManaHudOverlay::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ArtilianMod.id("armor_set_badge"), ArmorSetHudOverlay::render);
     }
 
     @SubscribeEvent
