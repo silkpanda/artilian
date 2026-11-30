@@ -19,6 +19,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
@@ -51,7 +52,8 @@ public class PrismaticAbilitiesGameTests {
         ServerLevel level = helper.getLevel();
         ServerPlayer player = spawnTestPlayer(helper, "AlexPrismSword", new Vec3(7.5, 2.0, 2.5));
 
-        Zombie frontZombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(7, 2, 5));
+        // Husk has identical stats/hitbox to Zombie but is sun-immune, avoiding daylight-burn flakes over the 15-tick delay
+        Husk frontZombie = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(7, 2, 5));
         Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(7, 2, 4));
 
         ChesterEntity chester = new ChesterEntity(ArtilianEntities.CHESTER.get(), level);
@@ -64,7 +66,7 @@ public class PrismaticAbilitiesGameTests {
         for (int dy = 0; dy <= 2; dy++) {
             helper.setBlock(new BlockPos(7, 2 + dy, 7), Blocks.STONE);
         }
-        Zombie behindWallZombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(7, 2, 9));
+        Husk behindWallZombie = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(7, 2, 9));
 
         player.lookAt(EntityAnchorArgument.Anchor.EYES, frontZombie.getEyePosition());
         float frontHpBefore = frontZombie.getHealth();
@@ -82,7 +84,8 @@ public class PrismaticAbilitiesGameTests {
                     "Prism Boomerang should slice Zombie both outbound and on return (hp before="
                             + frontHpBefore + ", after=" + frontZombie.getHealth() + ")");
             helper.assertTrue(behindWallZombie.getHealth() == behindHpBefore,
-                    "Prism Boomerang must bounce back at solid walls");
+                    "Prism Boomerang must bounce back at solid walls (hp before="
+                            + behindHpBefore + ", after=" + behindWallZombie.getHealth() + ")");
             helper.assertTrue(villager.getHealth() == villagerHpBefore && !villager.hasEffect(MobEffects.GLOWING),
                     "Prism Boomerang must spare Villager");
             helper.assertTrue(chester.getHealth() == chesterHpBefore && !chester.hasEffect(MobEffects.GLOWING),
