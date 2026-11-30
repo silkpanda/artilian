@@ -2,6 +2,7 @@ package com.silkpanda.artilian.client;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.dimension.EyeRealmDimension;
+import com.silkpanda.artilian.guide.FieldGuideItem;
 import com.silkpanda.artilian.pet.CaptureCrystalItem;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
@@ -23,10 +24,13 @@ public final class ArtilianClient {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemProperties.register(
-                ArtilianItems.CAPTURE_CRYSTAL.get(),
-                ArtilianMod.id("crystal_state"),
-                (stack, level, entity, seed) -> CaptureCrystalItem.getVisualState(stack)));
+        event.enqueueWork(() -> {
+            FieldGuideItem.setClientOpener(FieldGuideScreen::open);
+            ItemProperties.register(
+                    ArtilianItems.CAPTURE_CRYSTAL.get(),
+                    ArtilianMod.id("crystal_state"),
+                    (stack, level, entity, seed) -> CaptureCrystalItem.getVisualState(stack));
+        });
     }
 
     @SubscribeEvent

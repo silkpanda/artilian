@@ -37,6 +37,12 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_gold_nugget", has(Items.GOLD_NUGGET))
                 .save(output);
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ArtilianItems.FIELD_GUIDE.get())
+                .requires(Items.BOOK)
+                .requires(Items.GOLD_NUGGET)
+                .unlockedBy("has_book", has(Items.BOOK))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.PET_WHISTLE.get())
                 .pattern(" C ")
                 .pattern("SAS")

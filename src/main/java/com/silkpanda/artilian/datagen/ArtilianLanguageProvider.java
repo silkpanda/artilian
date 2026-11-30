@@ -415,5 +415,158 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("synergy.artilian.eclipse_harmony", "Eclipse Harmony");
         this.add("synergy.artilian.prismatic_storm", "Prismatic Storm");
         this.add("synergy.artilian.solar_bastion", "Solar Bastion");
+
+        // Phase 7 Stage 1: Artilian Field Guide
+        this.addItem(ArtilianItems.FIELD_GUIDE, "Artilian Field Guide");
+        this.add("item.artilian.field_guide.tooltip", "Right-Click to read about biomes, pets, bosses & gear!");
+        this.add("gui.artilian.field_guide.title", "Artilian Field Guide");
+        this.add("gui.artilian.field_guide.prev", "< Prev");
+        this.add("gui.artilian.field_guide.next", "Next >");
+        this.add("gui.artilian.field_guide.done", "Done");
+        this.add("gui.artilian.field_guide.page_counter", "Page %s / %s");
+        this.add("gui.artilian.field_guide.tip_prefix", "Tip: ");
+
+        this.add("guide.artilian.chapter.welcome", "Welcome");
+        this.add("guide.artilian.chapter.gear", "Gear & Ores");
+        this.add("guide.artilian.chapter.magic", "Magic & TNT");
+        this.add("guide.artilian.chapter.biomes", "Biomes");
+        this.add("guide.artilian.chapter.pets", "Pets");
+        this.add("guide.artilian.chapter.bosses", "Bosses");
+        this.add("guide.artilian.chapter.eye_realm", "Eye Realm");
+        this.add("guide.artilian.chapter.dragon_jungle", "Dragon Jungle");
+
+        // Chapter 1: Welcome
+        this.add("guide.artilian.page.meet_chester.title", "Meet Chester!");
+        this.add("guide.artilian.page.meet_chester.summary", "Chester is your loyal living chest friend who keeps your loot safe.");
+        this.add("guide.artilian.page.meet_chester.b1", "Right-Click Chester to open your private 27-slot bag.");
+        this.add("guide.artilian.page.meet_chester.b2", "Shift + Right-Click Chester to make him sleep like a chest.");
+        this.add("guide.artilian.page.meet_chester.b3", "Blow your Chester Whistle anytime to call him back.");
+        this.add("guide.artilian.page.meet_chester.tip", "Chester's items stay safe with you even if you respawn!");
+
+        this.add("guide.artilian.page.kid_safe_rules.title", "Kid-Safe Co-op Rules");
+        this.add("guide.artilian.page.kid_safe_rules.summary", "Artilian is built for fun family co-op without losing gear or builds.");
+        this.add("guide.artilian.page.kid_safe_rules.b1", "Custom TNTs never break your house by default.");
+        this.add("guide.artilian.page.kid_safe_rules.b2", "Tamed pets faint instead of dying and heal inside their Crystal.");
+        this.add("guide.artilian.page.kid_safe_rules.b3", "Hero skills and pet attacks never hurt players or villagers.");
+        this.add("guide.artilian.page.kid_safe_rules.tip", "Craft a spare Field Guide anytime with 1 Book + 1 Gold Nugget.");
+
+        // Chapter 2: Gear & Ores
+        this.add("guide.artilian.page.ores_and_tiers.title", "Ores & Gear Tiers");
+        this.add("guide.artilian.page.ores_and_tiers.summary", "Mine glowing ores underground to climb 5 Artilian gear tiers.");
+        this.add("guide.artilian.page.ores_and_tiers.b1", "Sunsteel Ore (Stone pick) shines orange-gold in caves.");
+        this.add("guide.artilian.page.ores_and_tiers.b2", "Starlight Crystal Ore (Iron pick) glows deep underground.");
+        this.add("guide.artilian.page.ores_and_tiers.b3", "Boss drops unlock Prismatic, Dragonscale, and Twin-Star gear!");
+        this.add("guide.artilian.page.ores_and_tiers.tip", "Carry Starlight Blocks for bright, kid-friendly cave lighting.");
+
+        this.add("guide.artilian.page.weapon_tool_skills.title", "Weapon & Tool Skills");
+        this.add("guide.artilian.page.weapon_tool_skills.summary", "Every sword, pickaxe, axe, shovel, and hoe has a special ability.");
+        this.add("guide.artilian.page.weapon_tool_skills.b1", "Right-Click weapons for Solar Guard, Starstep Dash, or Boomerang!");
+        this.add("guide.artilian.page.weapon_tool_skills.b2", "Shift + Right-Click tools for Sun-Bridges, Sonar, or Vein-Mine.");
+        this.add("guide.artilian.page.weapon_tool_skills.b3", "Twin-Star Pickaxe warps mined ores straight into Chester!");
+        this.add("guide.artilian.page.weapon_tool_skills.tip", "Hover any Artilian tool in your bag to read its exact Mana skill.");
+
+        this.add("guide.artilian.page.armor_set_bonuses.title", "Armor Set Bonuses");
+        this.add("guide.artilian.page.armor_set_bonuses.summary", "Wear 2 or 4 matching armor pieces to unlock glowing set powers.");
+        this.add("guide.artilian.page.armor_set_bonuses.b1", "2 Pieces: Walking Sun, Comet Jump, Rainbow Trail, or Dragon Glide.");
+        this.add("guide.artilian.page.armor_set_bonuses.b2", "4 Pieces: Solar Nova, Meteor Slam, Orbiting Prisms, or Vortex!");
+        this.add("guide.artilian.page.armor_set_bonuses.b3", "Full Twin-Star Armor cuts Mana costs by 25% and heals allies.");
+        this.add("guide.artilian.page.armor_set_bonuses.tip", "Watch the badge above your Mana bar to check your 2/4 or 4/4 set.");
+
+        // Chapter 3: Magic & TNT
+        this.add("guide.artilian.page.mana_and_wands.title", "Mana, Wands & Staves");
+        this.add("guide.artilian.page.mana_and_wands.summary", "Cast spells using your auto-refilling Mana bar above the hotbar.");
+        this.add("guide.artilian.page.mana_and_wands.b1", "Mana refills from empty to full in about 11 seconds.");
+        this.add("guide.artilian.page.mana_and_wands.b2", "Spark Wand zaps foes; Heart-Bloom Staff heals players and pets.");
+        this.add("guide.artilian.page.mana_and_wands.b3", "Zephyr Dash launches you forward; boss staves unleash meteors!");
+        this.add("guide.artilian.page.mana_and_wands.tip", "Zapkin pets can even recharge your Mana during battle!");
+
+        this.add("guide.artilian.page.safe_tnts.title", "Playful Safe TNTs");
+        this.add("guide.artilian.page.safe_tnts.summary", "Light colorful TNTs for parties, big jumps, and safe cave fun.");
+        this.add("guide.artilian.page.safe_tnts.b1", "Every TNT plays a bright ring and rising chime before popping.");
+        this.add("guide.artilian.page.safe_tnts.b2", "Party, Bounce, and Frost Nova TNTs never break solid blocks.");
+        this.add("guide.artilian.page.safe_tnts.b3", "Starlight Gravity and Brimstone Meteor TNTs help in boss fights.");
+        this.add("guide.artilian.page.safe_tnts.tip", "Use Bounce TNT with Feather Falling or Starlight Armor for sky hops!");
+
+        // Chapter 4: Biomes
+        this.add("guide.artilian.page.overworld_biomes.title", "Overworld Biomes");
+        this.add("guide.artilian.page.overworld_biomes.summary", "Explore 4 custom Overworld biomes packed with new trees and pets.");
+        this.add("guide.artilian.page.overworld_biomes.b1", "Crystal Canopy & Emberwood Groves glow with colorful wood and blooms.");
+        this.add("guide.artilian.page.overworld_biomes.b2", "Frostpine Peaks & Starlight Meadow host rare icy and cosmic pets.");
+        this.add("guide.artilian.page.overworld_biomes.b3", "Collect logs, flowers, and glowing turf to decorate your base.");
+        this.add("guide.artilian.page.overworld_biomes.tip", "Each Artilian biome is home to its own wild pet species!");
+
+        this.add("guide.artilian.page.shrines_and_ruins.title", "Shrines & Ruins");
+        this.add("guide.artilian.page.shrines_and_ruins.summary", "Discover ancient structures guarded by Sentinel, Raider, and Stalker foes.");
+        this.add("guide.artilian.page.shrines_and_ruins.b1", "Prism Shrines, Ember Outposts, and Starlight Ruins hold chest loot.");
+        this.add("guide.artilian.page.shrines_and_ruins.b2", "Boss Altars let you summon and rematch bosses whenever you are ready.");
+        this.add("guide.artilian.page.shrines_and_ruins.b3", "Use a Brimstone Compass to point toward Brimstone pirate coves.");
+        this.add("guide.artilian.page.shrines_and_ruins.tip", "Bring Heart-Bloom Staff and a pet friend before raiding a ruin.");
+
+        // Chapter 5: Pets
+        this.add("guide.artilian.page.capture_and_treats.title", "Befriending & Capture");
+        this.add("guide.artilian.page.capture_and_treats.summary", "Feed wild Artilian creatures Biome Treats, then catch them in a Crystal!");
+        this.add("guide.artilian.page.capture_and_treats.b1", "Feed a Biome Treat until hearts appear and the pet is befriended.");
+        this.add("guide.artilian.page.capture_and_treats.b2", "Right-Click with a Capture Crystal to store and carry your pet.");
+        this.add("guide.artilian.page.capture_and_treats.b3", "Recall fainted pets into their Crystal to heal them back to full.");
+        this.add("guide.artilian.page.capture_and_treats.tip", "Shift + Right-Click a tamed pet to make it sit and stay safe.");
+
+        this.add("guide.artilian.page.pet_whistle_stances.title", "Pet Whistle & Stances");
+        this.add("guide.artilian.page.pet_whistle_stances.summary", "Command your whole pet team with the Pet Command Whistle.");
+        this.add("guide.artilian.page.pet_whistle_stances.b1", "Click a pet with the whistle to cycle Guard, Aggressive, Passive, Hold.");
+        this.add("guide.artilian.page.pet_whistle_stances.b2", "Right-Click in the air to rally and heal all nearby pets.");
+        this.add("guide.artilian.page.pet_whistle_stances.b3", "Shift + Right-Click in air to switch every nearby pet's stance.");
+        this.add("guide.artilian.page.pet_whistle_stances.tip", "Switch pets to Passive when building so they stay relaxed.");
+
+        this.add("guide.artilian.page.pet_synergies.title", "Skills & Team Synergies");
+        this.add("guide.artilian.page.pet_synergies.summary", "All 18 pets have signature attacks and team up for elemental combos!");
+        this.add("guide.artilian.page.pet_synergies.b1", "Pair 2+ pets of matching elements within 16 blocks for bonus buffs.");
+        this.add("guide.artilian.page.pet_synergies.b2", "Fire + Water triggers Steam Surge; Electric + Ice triggers Superconductor.");
+        this.add("guide.artilian.page.pet_synergies.b3", "Prismling counts as a wildcard element to complete any team combo!");
+        this.add("guide.artilian.page.pet_synergies.tip", "Bring 2 different elemental pets in co-op for constant team buffs.");
+
+        // Chapter 6: Bosses
+        this.add("guide.artilian.page.crystal_colossus.title", "Crystal Colossus");
+        this.add("guide.artilian.page.crystal_colossus.summary", "A towering stone-and-prism guardian summoned with a Colossus Heart.");
+        this.add("guide.artilian.page.crystal_colossus.b1", "Craft a Colossus Heart and use it at a Shrine Altar or open arena.");
+        this.add("guide.artilian.page.crystal_colossus.b2", "Watch the red ground telegraph rings before its shockwave slams.");
+        this.add("guide.artilian.page.crystal_colossus.b3", "Drops Prism Cores to forge Tier 3 Prismatic gear and staves.");
+        this.add("guide.artilian.page.crystal_colossus.tip", "Dash sideways with Zephyr Dash or Starstep Dash when the ring glows.");
+
+        this.add("guide.artilian.page.captain_brimstone.title", "Captain Brimstone");
+        this.add("guide.artilian.page.captain_brimstone.summary", "A fiery pirate boss who rains ember volleys from his Brimstone Cove.");
+        this.add("guide.artilian.page.captain_brimstone.b1", "Follow the Brimstone Compass or summon him with his pirate relic.");
+        this.add("guide.artilian.page.captain_brimstone.b2", "Fire Resistance from Prismatic Armor or potions helps a ton!");
+        this.add("guide.artilian.page.captain_brimstone.b3", "Drops Brimstone Doubloons for the Brimstone Meteor Staff.");
+        this.add("guide.artilian.page.captain_brimstone.tip", "Combine Prism Cores + Brimstone Doubloons for full Tier 3 gear.");
+
+        // Chapter 7: Eye Realm
+        this.add("guide.artilian.page.eye_portal_blinky.title", "The Eye Realm & Blinky");
+        this.add("guide.artilian.page.eye_portal_blinky.summary", "Alex's twilight dimension of floating ocular islands and glowing eyes.");
+        this.add("guide.artilian.page.eye_portal_blinky.b1", "Build an Eye Realm portal frame and light it with a Gazing Eye.");
+        this.add("guide.artilian.page.eye_portal_blinky.b2", "Watch out for Peepers, Oculus Slimes, and Lens Guardians.");
+        this.add("guide.artilian.page.eye_portal_blinky.b3", "Befriend Blinky, a floating friendly eye pet with a gaze beam!");
+        this.add("guide.artilian.page.eye_portal_blinky.tip", "Bring a spare Gazing Eye and Biome Treats on your first trip.");
+
+        this.add("guide.artilian.page.great_all_seer.title", "The Great All-Seer");
+        this.add("guide.artilian.page.great_all_seer.summary", "Master of the Eye Realm Sanctum, unlocked with an Ocular Key.");
+        this.add("guide.artilian.page.great_all_seer.b1", "Find or craft an Ocular Key to challenge the Great All-Seer.");
+        this.add("guide.artilian.page.great_all_seer.b2", "Dodge its sweeping twilight beams using cover and dashes.");
+        this.add("guide.artilian.page.great_all_seer.b3", "Drops the All-Seer's Lens, half of the mythic Twin-Star Core!");
+        this.add("guide.artilian.page.great_all_seer.tip", "Keep All-Seer's Lens safe in Chester until you beat Dragon Jungle.");
+
+        // Chapter 8: Dragon Jungle
+        this.add("guide.artilian.page.dragon_portal_hatchlings.title", "Dragon Jungle & Hatchlings");
+        this.add("guide.artilian.page.dragon_portal_hatchlings.summary", "Steve's giant jungle dimension of towering wyverns and dragon eggs.");
+        this.add("guide.artilian.page.dragon_portal_hatchlings.b1", "Gather Dragon Scales from wild wyverns to forge Dragonscale gear.");
+        this.add("guide.artilian.page.dragon_portal_hatchlings.b2", "Find Canopy, Amber, and Storm Dragon Eggs in jungle nests.");
+        this.add("guide.artilian.page.dragon_portal_hatchlings.b3", "Hatch adorable dragonlings to fight beside you with breath skills!");
+        this.add("guide.artilian.page.dragon_portal_hatchlings.tip", "Dragonscale Armor gives dragon wings for safe gliding in the canopy.");
+
+        this.add("guide.artilian.page.embercrown_twin_star.title", "Embercrown & Twin-Star");
+        this.add("guide.artilian.page.embercrown_twin_star.summary", "Defeat the Embercrown Sovereign to forge the ultimate Twin-Star set!");
+        this.add("guide.artilian.page.embercrown_twin_star.b1", "Use a Primal Dragon Crest at the Dragon Sanctum to summon the boss.");
+        this.add("guide.artilian.page.embercrown_twin_star.b2", "Combine Sovereign's Ember Heart + All-Seer's Lens into Twin-Star Core.");
+        this.add("guide.artilian.page.embercrown_twin_star.b3", "Craft Twin-Star Blade, Staff, Tools, and Armor for co-op mastery!");
+        this.add("guide.artilian.page.embercrown_twin_star.tip", "Twin-Star Harmony links Alex & Steve's teams for the grand finale!");
     }
 }

@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 6 Stage 4 (`1.1.0` Balance, `KidSafeTargets` Security Audit `P6-01` & `1.1.0` Checkpoint)** on `phase-6-stage-4-balance-security-audit` (`284/284` GameTests green, `P6-01` red-proofs confirmed, `adventures-in-artilian-1.1.0.jar` built). |
-| **Next** | Merge PR #23 (`1.0.7`), Stage 3 (`1.0.8`), and Stage 4 (`1.1.0`) PRs once CI is green, playtest `1.1.0` with Alex & Steve, and begin **Phase 7 Stage 1 (`1.1.1` Artilian Field Guide)**. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.1.0` abilities, armor visuals, and pet stances/synergies (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | PR #23 (`phase-6-stage-2-armor-set-bonuses` → `main` open), `phase-6-stage-3-pet-abilities-stances-synergies`, `phase-6-stage-4-balance-security-audit`, `pets/solarwing`, `pets/starlight-star-bright`. |
+| **In progress** | **Phase 7 Stage 1 (`1.1.1` Artilian Field Guide)** on `phase-7-stage-1-field-guide` (`288/288` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.1.1.jar` built). |
+| **Next** | Merge PR #23 (`1.0.7`), Stage 3 (`1.0.8`), Stage 4 (`1.1.0`), and Phase 7 Stage 1 (`1.1.1`) PRs once CI is green, playtest `1.1.1` with Alex & Steve, and begin **Phase 7 Stage 2 (`1.1.2` Advancement Tree & Progression Tracker)**. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.1.1` abilities, armor visuals, pet stances/synergies, and the Artilian Field Guide (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | PR #23 (`phase-6-stage-2-armor-set-bonuses` → `main` open), `phase-6-stage-3-pet-abilities-stances-synergies`, `phase-6-stage-4-balance-security-audit`, `phase-7-stage-1-field-guide`, `pets/solarwing`, `pets/starlight-star-bright`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -31,7 +31,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 4 | Alex's Dimension: The Eye Realm | 7 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 5 | Steve's Dimension: Giant Dragon Jungle & Grand Finale | 10 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
-| 7 | In-Game Guidebook, Quests & Advancements | 4 | `1.1.1` → `1.2.0` | ⏹ Planned |
+| 7 | In-Game Guidebook, Quests & Advancements | 4 | `1.1.1` → `1.2.0` | 🔄 In progress (Stage 1: `1.1.1`) |
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ⏹ Planned |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
 | 10 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.4.1` → `2.0.0` | ⏹ Planned |
@@ -1167,10 +1167,29 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.1.1` | Artilian Field Guide | Illustrated kid-friendly in-game guidebook granted on first login + craftable | ⏹ Planned |
+| 1 | `1.1.1` | Artilian Field Guide | Illustrated kid-friendly in-game guidebook granted on first login + craftable | ✅ Complete (`1.1.1`) |
 | 2 | `1.1.2` | Advancement Tree & Progression Tracker | Full `artilian` Advancement tab covering Phases 1–5 + `2.0` milestones | ⏹ Planned |
 | 3 | `1.1.3` | Bestiary & Pet-Dex Discovery Log | Auto-unlocking entries for pets, mobs, dragons, and bosses with elemental matchups & treats | ⏹ Planned |
 | 4 | `1.2.0` | Co-op Quest Board & `1.2.0` Checkpoint | Repeatable co-op bounty quests with treat/cosmetic rewards and `1.2.0` CurseForge JAR | ⏹ Planned |
+
+#### Phase 7 — Stage 1: Artilian Field Guide (`1.1.1`)
+- [x] **Complete (`288/288` GameTests Green, Red-Proofs Confirmed, `1.1.1` JAR Built)**
+- **Why & Decisions:** Give Alex & Steve an illustrated, zero-dependency in-game guidebook granted once on first login and cheaply craftable (`Book + Gold Nugget`), covering Phases 1–6:
+  1. **Per-player starter grant (`FieldGuideData`, `ArtilianAttachments.FIELD_GUIDE`, `copyOnDeath()`):** `FieldGuideService.handleLogin` grants 1 `FieldGuideItem` on first join and sets `starterGuideGranted = true` so subsequent logins never duplicate it.
+  2. **Dist-safe content & screen (`FieldGuideContent`, `FieldGuideItem`, `FieldGuideScreen`):** 8 chapters / 18 pages with `Supplier<Item>` showcase icons, hover item tooltips, wrapped early-reader text, `DESIGN.md` arcane slate/gold/teal styling, keyboard navigation, and `isPauseScreen() == false` for LAN co-op.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Data, attachment, service & events | `phase-7-stage-1-field-guide` | `FieldGuideData`, `ArtilianAttachments.FIELD_GUIDE`, `FieldGuideService`, `FieldGuideEvents`. |
+  | 2 Content model, item, screen & art | `phase-7-stage-1-field-guide` | `FieldGuideContent` (8 chapters / 18 pages), `FieldGuideItem`, `FieldGuideScreen`, `ArtilianClient`, `make_field_guide_art.py`, `ArtilianItemModelProvider`, `ArtilianRecipeProvider`, `ArtilianLanguageProvider`. |
+  | 3 GameTests, red-proofs & `1.1.1` build | `phase-7-stage-1-field-guide` | `FieldGuideGameTests` (`4` new tests, `288/288` green), `mod_version=1.1.1` (`adventures-in-artilian-1.1.1.jar`). |
+
+- **Tests & Red-proofs (`FieldGuideGameTests`, `288/288` green):**
+  - Red-proof #1: bypassed `if (data.isStarterGuideGranted()) return false;` in `FieldGuideService.handleLogin` → `firstlogingrantsfieldguideonceandsecondlogindoesnotduplicate` failed (exit 1) → restored green.
+  - Red-proof #2: skipped `KEY_STARTER_GUIDE_GRANTED` in `FieldGuideData.serializeNBT` → `fieldguidedatasurvivessaveloadanddeathcopy` failed (exit 1) → restored green.
+- **Security Gate:** `n/a` (client-side read-only UI + per-player starter grant flag).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`288/288` green), `adventures-in-artilian-1.1.1.jar` built.
 
 ### Phase 8: Pet Evolution, Rideable Dragons & Battle Arenas (`1.2.1` → `1.3.0`)
 

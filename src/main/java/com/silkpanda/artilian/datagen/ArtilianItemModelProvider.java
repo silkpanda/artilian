@@ -14,6 +14,7 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         this.basicItem(ArtilianItems.CHESTER_WHISTLE.get());
+        this.basicItem(ArtilianItems.FIELD_GUIDE.get());
         this.basicItem(ArtilianItems.PET_WHISTLE.get());
         this.withExistingParent("chester_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.basicItem(ArtilianItems.BIOME_TREAT.get());

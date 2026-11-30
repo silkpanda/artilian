@@ -2,6 +2,7 @@ package com.silkpanda.artilian.registry;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.chester.ChesterData;
+import com.silkpanda.artilian.guide.FieldGuideData;
 import com.silkpanda.artilian.mana.ManaData;
 import com.silkpanda.artilian.pet.PetRosterData;
 import net.neoforged.bus.api.IEventBus;
@@ -32,6 +33,12 @@ public class ArtilianAttachments {
     /** Per-player captured pet state, preserved across death to prevent pet loss or duplication. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<PetRosterData>> PETS =
             ATTACHMENT_TYPES.register("pets", () -> AttachmentType.serializable(PetRosterData::new)
+                    .copyOnDeath()
+                    .build());
+
+    /** Per-player Field Guide starter-grant flag, preserved across death. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<FieldGuideData>> FIELD_GUIDE =
+            ATTACHMENT_TYPES.register("field_guide", () -> AttachmentType.serializable(FieldGuideData::new)
                     .copyOnDeath()
                     .build());
 
