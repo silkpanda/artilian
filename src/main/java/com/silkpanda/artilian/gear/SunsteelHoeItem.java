@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** Sunsteel Hoe with Sunburst Growth (Shift + Right-Click on crops/saplings) without blocking vanilla tilling. */
+/** Sunsteel Hoe with Sun-Sprout (Shift + Right-Click on crops/saplings or grass/dirt). */
 public final class SunsteelHoeItem extends HoeItem {
     public SunsteelHoeItem(Tier tier, Properties properties) {
         super(tier, properties);
@@ -28,12 +28,12 @@ public final class SunsteelHoeItem extends HoeItem {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         if (player != null && player.isShiftKeyDown()
-                && SunsteelAbilities.isSunburstTarget(level.getBlockState(pos))) {
+                && SunsteelAbilities.isSunSproutTarget(level.getBlockState(pos))) {
             if (level.isClientSide) {
                 return InteractionResult.SUCCESS;
             }
             if (level instanceof ServerLevel serverLevel
-                    && SunsteelAbilities.castSunburstGrowth(serverLevel, player, this, pos)) {
+                    && SunsteelAbilities.castSunSprout(serverLevel, player, this, pos)) {
                 player.awardStat(Stats.ITEM_USED.get(this));
                 return InteractionResult.CONSUME;
             }

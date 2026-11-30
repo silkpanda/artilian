@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** Prismatic Axe with the Brimstone Slam right-click shockwave ability (never conflicts with log stripping). */
+/** Prismatic Axe with the Brimstone Leap right-click leap-and-slam ability (never conflicts with log stripping). */
 public final class PrismaticAxeItem extends AxeItem {
     public PrismaticAxeItem(Tier tier, Properties properties) {
         super(tier, properties);
@@ -27,7 +27,7 @@ public final class PrismaticAxeItem extends AxeItem {
         if (level.isClientSide) {
             return InteractionResultHolder.success(stack);
         }
-        if (level instanceof ServerLevel serverLevel && PrismaticAbilities.castBrimstoneSlam(serverLevel, player, this)) {
+        if (level instanceof ServerLevel serverLevel && PrismaticAbilities.castBrimstoneLeap(serverLevel, player, this)) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResultHolder.consume(stack);
         }

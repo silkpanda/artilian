@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
 
-/** Sunsteel Sword with the Solar Slash right-click active ability. */
+/** Sunsteel Sword with the Solar Guard right-click barrier &amp; counter-bounce ability. */
 public final class SunsteelSwordItem extends ArtilianSwordItem {
     public SunsteelSwordItem(Tier tier, Properties properties, String tooltipKey, ChatFormatting tooltipColor) {
         super(tier, properties, tooltipKey, tooltipColor);
@@ -22,7 +22,7 @@ public final class SunsteelSwordItem extends ArtilianSwordItem {
         if (level.isClientSide) {
             return InteractionResultHolder.success(stack);
         }
-        if (level instanceof ServerLevel serverLevel && SunsteelAbilities.castSolarSlash(serverLevel, player, this)) {
+        if (level instanceof ServerLevel serverLevel && SunsteelAbilities.castSolarGuard(serverLevel, player, this)) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResultHolder.consume(stack);
         }

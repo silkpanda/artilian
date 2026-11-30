@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** Sunsteel Axe with the Sun-Cleave right-click sweep ability (never conflicts with log stripping). */
+/** Sunsteel Axe with the Springboard Slam right-click hop &amp; stun ability (never conflicts with log stripping). */
 public final class SunsteelAxeItem extends AxeItem {
     public SunsteelAxeItem(Tier tier, Properties properties) {
         super(tier, properties);
@@ -27,7 +27,7 @@ public final class SunsteelAxeItem extends AxeItem {
         if (level.isClientSide) {
             return InteractionResultHolder.success(stack);
         }
-        if (level instanceof ServerLevel serverLevel && SunsteelAbilities.castSunCleave(serverLevel, player, this)) {
+        if (level instanceof ServerLevel serverLevel && SunsteelAbilities.castSpringboardSlam(serverLevel, player, this)) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResultHolder.consume(stack);
         }

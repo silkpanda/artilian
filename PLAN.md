@@ -6,15 +6,15 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-11-26 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-11-29 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **Phase 6 Stage 1 (1A–1E, `1.0.5`) locked in with PR open to `main`** (`268/268` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.0.5.jar` built; all 5 weapons & tools tiers complete). |
-| **Next** | Merge the Phase 6 Stage 1 PR to `main` once CI is green, run live co-op playtest / `./gradlew runClient` visual showcases, and begin **Phase 6 Stage 2 (Armor Set Bonuses & Visual/Passive Identity Pass)**. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.0` in CurseForge (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | `release/1.0.0` → `main`, `plan/2026-11-25-phase6-sunsteel`, `phase-6-stage-1a-sunsteel-abilities`, `phase-6-stage-1b-starlight-abilities`, `phase-6-stage-1c-prismatic-abilities`, `phase-6-stage-1d-dragonscale-abilities`, `phase-6-stage-1e-twin-star-abilities`, `pets/fangwing`, `pets/viner`. |
-| **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Pass `--crystal-fox` / `--shadow-wisp` / `--cinder-crag` / `--zaphox` / `--galecorn` / `--ember-drake` / `--peepkin` / `--prismling` / `--flurrywing` / `--sunbeam` / `--frogduck` / `--zapkin` to `tools/art/make_pets_art.py` to regenerate a single pet (`make_crystal_fox()`..`make_flurrywing()` and `make_frogduck()` target `128×64` at `256×128`; `make_sunbeam()` and `make_zapkin()` target `128×128` at `256×256`). |
+| **In progress** | **Phase 6 Stage 1F (`1.0.6` Ability Diversity Overhaul)** on `phase-6-stage-1f-ability-diversity-overhaul` (`266/266` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.0.6.jar` built). |
+| **Next** | Merge the Phase 6 Stage 1F PR to `main` once CI is green, playtest the new ability lineup with Alex & Steve, and begin **Phase 6 Stage 2 (Armor Set Bonuses & Visual/Passive Identity Pass)**. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6` ability variety (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | `phase-6-stage-1e-twin-star-abilities` → `main`, `phase-6-stage-1f-ability-diversity-overhaul`, `pets/fangwing`, `pets/viner`, `pets/solarwing`, `pets/starlight-star-bright`. |
+| **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
 
@@ -888,7 +888,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.0.1` | Weapons & Tools Active Abilities Pass | Distinct right-click/hit skills & harvest perks across Sunsteel, Starlight, Tier 3, Dragonscale, and Twin-Star gear (`KidSafeTargets`-filtered, Mana/cooldown-balanced). **Stage 1A (Sunsteel, `1.0.1`) `235/235` green**; **Stage 1B (Starlight, `1.0.4`) `260/260` green**; **Stage 1C (Prismatic, `1.0.2`) `241/241` green**; **Stage 1D (Dragonscale, `1.0.3`) `248/248` green**; **Stage 1E (Twin-Star, `1.0.5`) `268/268` green**. | ✅ 1A–1E Locked In (PR Open, `1.0.5`) |
+| 1 | `1.0.1` | Weapons & Tools Active Abilities Pass | Distinct right-click/hit skills & harvest perks across Sunsteel, Starlight, Tier 3, Dragonscale, and Twin-Star gear (`KidSafeTargets`-filtered, Mana/cooldown-balanced). **Stage 1A–1E (`1.0.5`)** + **Stage 1F Ability Diversity Overhaul (`1.0.6`, `266/266` green)**. | ✅ 1A–1F Complete (`1.0.6`) |
 | 2 | `1.0.2` | Armor Set Bonuses & Visual/Passive Identity Pass | Distinct 2-piece & 4-piece passive/reactive perks across all 5 armor sets with clear HUD/particle cues | ⏹ Planned |
 | 3 | `1.0.3` | Pet Signature Abilities, Stances & Elemental Synergies Pass | Upgraded active signature skills for all 16 pets, elemental combo bonuses, pet stance/command whistle controls, battle telegraphs/VFX | ⏹ Planned |
 | 4 | `1.1.0` | Phase 6 Balance, `KidSafeTargets` Security Audit (`P6-01`) & `1.1.0` Checkpoint | Co-op balance pass, red-proven `P6-01` probe across all new abilities, and `1.1.0` CurseForge JAR | ⏹ Planned |
@@ -1083,6 +1083,20 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
   - `twinRealmGenesisGrowsHydratesElevenByElevenAndReplantsNineByNine`
 - **Security Gate:** Feeds into Phase 6 `P6-01` (`KidSafeTargets` offensive filtering, zero fire blocks placed, tag-only & zero-`BlockEntity` block breaking, obsidian/unbreakable protection, wall-stop raycast).
 - **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` green locally & in CI; live `./gradlew runClient` verifies all 6 Twin-Star items in-game; `adventures-in-artilian-1.0.5.jar` built.
+
+#### Phase 6 — Stage 1F: Ability Diversity Overhaul (`1.0.6`)
+- [x] **Complete (`266/266` GameTests Green, Red-Proofs Confirmed, `1.0.6` JAR Built)**
+- **Why & Decisions:** Alex & Steve felt Stages 1A–1E repeated the same mechanics across tiers (e.g., 5 bonemeal+replant hoes, 3 AoE-dig shovels, 4 forward-wave swords). Stage 1F gives each tier and slot its own distinct toy:
+  - **Sunsteel (Paladin & Light):** Sword **Solar Guard** (3s Absorption II + Resistance I barrier that counter-bounces attackers), Pickaxe **Sun-Lantern** (16-block raycast air-only light orb lasting 30s + dark-cave Haste), Axe **Springboard Slam** (upward hop + Slowness II stun), Shovel **Sun-Bridge** (5-block temporary yellow glass bridge in air for 6s), Hoe **Sun-Sprout** (`3×3` crop bloom or healing dandelions on grass/dirt).
+  - **Starlight (Cosmic & Physics):** Sword **Starstep Dash** *(kept)*, Pickaxe **Cosmic Sonar & Item Vacuum** (14-block read-only ore scan + 16-block item vacuum), Axe **Gravity Vortex** *(kept)*, Shovel **Moon-Bounce Pad** (8s co-op trampoline launching allies with Slow Falling + Jump Boost II), Hoe **Star-Seed** (5-bounce homing bolt in air / 8-block row replant on crops).
+  - **Prismatic (Crystal & Forge):** Sword **Prism Boomerang** (12-block out-and-back rainbow slice hitting twice, wall-safe), Pickaxe **Chain Vein-Mine** (12-block connected ore pop + auto-smelt, respects Silk Touch), Axe **Brimstone Leap** (collision-safe leap into fiery slam + Fire Resistance), Shovel **Magma-Sieve** (25% bonus treasure drops + `3×3` Sand→Glass / Gravel→Flint smelt), Hoe **Fire-Scythe Whirlwind** (5-block ember spin with life-steal + mature crop replant).
+  - **Dragonscale (Primal & Heavy):** Keeps **Dragonfire Breath**, **Dragon Bore** (`3×3` tunnel), **Wingbeat Roar + Canopy Fell**, and **Terra Rake** (`3×3×2` dig) as the sole tier for each; Hoe becomes **Primal Vines** (`Slowness IV` + `Weakness I` vine snare in air / instant 8-pulse sapling-to-tree on saplings).
+  - **Twin-Star (Mythic & Co-op):** Blade **Eclipse Blink-Strike** (12-block lock-on teleport behind target + cleave + ally heal), Harmony Staff *(kept)*, Pickaxe **Astral Phase** (10s buff warping mined drops straight into Chester), Axe **Twin-Realm Orbit** (2 orbiting sparks auto-zapping nearby hostiles for 8s + ally Absorption I), Shovel **Star-Glide** (5s low-gravity hover-glide with zero fall damage), Hoe **Pet Rally** (48-block pet teleport + heal/buff in air / `11×11` Twin-Realm Genesis on crops).
+- **Tests & Red-proofs (`266/266` green):**
+  - Red-proof #1: bypassed `KidSafeTargets` in `SunsteelAbilities.handleSolarGuardHit` → `solarguardshieldsplayerbounceshostilesandspareskidsafe` failed (exit 1) → restored green.
+  - Red-proof #2: bypassed air-only / `BlockEntity` guard in `SunsteelAbilities.castSunBridge` → `sunbridgeplacesaironlyglassandexpires` failed (exit 1) → restored green.
+- **Security Gate:** Feeds into Phase 6 `P6-01` (`KidSafeTargets` across all new combat/counter/boomerang/orbit skills, air-only & zero-`BlockEntity` `Sun-Lantern`/`Sun-Bridge`, collision-safe `Brimstone Leap`/`Eclipse Blink-Strike`, Chester-bound `Astral Phase`).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`266/266` green), `adventures-in-artilian-1.0.6.jar` built.
 
 ### Phase 7: In-Game Guidebook, Quests & Advancements (`1.1.1` → `1.2.0`)
 

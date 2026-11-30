@@ -1,8 +1,10 @@
 package com.silkpanda.artilian.gear;
 
+import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.mana.ManaService;
 import com.silkpanda.artilian.safety.KidSafeTargets;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -13,12 +15,17 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -26,16 +33,21 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * Server-side Cosmic / Astral ability service for all five Phase 6 Stage 1B Starlight items.
+ * Server-side Cosmic / Astral ability service for all five Starlight items.
  * Every offensive and pull skill filters targets through {@link KidSafeTargets}, Mana costs go
  * through {@link ManaService}, Starstep Dash stops before solid blocks, and Constellation Pulse
- * performs a strictly read-only ore scan.
+ * performs a strictly read-only ore scan plus 16-block item vacuum.
  */
 public final class StarlightAbilities {
     public static final int STARSTEP_DASH_MANA = 20;
@@ -51,7 +63,8 @@ public final class StarlightAbilities {
     public static final int CONSTELLATION_PULSE_MANA = 15;
     public static final int CONSTELLATION_PULSE_COOLDOWN = 100;
     public static final int CONSTELLATION_PULSE_NIGHT_VISION_TICKS = 160;
-    public static final int CONSTELLATION_PULSE_SCAN_RADIUS = 12;
+    public static final int CONSTELLATION_PULSE_SCAN_RADIUS = 14;
+    public static final double COSMIC_VACUUM_RADIUS = 16.0;
 
     public static final int GRAVITY_VORTEX_MANA = 20;
     public static final int GRAVITY_VORTEX_COOLDOWN = 90;
@@ -63,17 +76,27 @@ public final class StarlightAbilities {
     public static final int METEOR_SCOOP_SPEED_TICKS = 60;
     public static final double METEOR_SCOOP_PULL_RADIUS = 5.0;
 
-    public static final int STAR_HOP_MANA = 15;
-    public static final int STAR_HOP_COOLDOWN = 80;
-    public static final int STAR_HOP_SLOW_FALLING_TICKS = 60;
+    public static final int MOON_BOUNCE_PAD_MANA = 15;
+    public static final int MOON_BOUNCE_PAD_COOLDOWN = 90;
+    public static final int MOON_BOUNCE_PAD_DURATION_TICKS = 160;
+    public static final int MOON_BOUNCE_SLOW_FALLING_TICKS = 80;
+    public static final int MOON_BOUNCE_JUMP_BOOST_TICKS = 60;
 
-    public static final int ASTRAL_BLOOM_MANA = 20;
-    public static final int ASTRAL_BLOOM_COOLDOWN = 90;
-    public static final int ASTRAL_BLOOM_RADIUS = 2;
+    public static final int STAR_SEED_MANA = 20;
+    public static final int STAR_SEED_COOLDOWN = 80;
+    public static final int STAR_SEED_MAX_BOUNCES = 5;
+    public static final double STAR_SEED_INITIAL_RANGE = 12.0;
+    public static final double STAR_SEED_HOP_RANGE = 6.0;
+    public static final float STAR_SEED_DAMAGE = 5.5F;
+    public static final int STAR_ROW_LENGTH = 8;
 
     private record PendingDropPull(ResourceKey<Level> dimension, UUID minerId, BlockPos pos, double radius) {}
 
+    private record BouncePad(ResourceKey<Level> dimension, Vec3 center, long expiresAt) {}
+
     private static final List<PendingDropPull> PENDING_DROP_PULLS = new ArrayList<>();
+    private static final List<BouncePad> ACTIVE_BOUNCE_PADS = new CopyOnWriteArrayList<>();
+    private static final Map<UUID, Long> LAST_BOUNCE_TICK = new ConcurrentHashMap<>();
 
     private StarlightAbilities() {}
 
@@ -166,8 +189,9 @@ public final class StarlightAbilities {
     }
 
     /**
-     * Starlight Pickaxe active: grants Night Vision (160t) and performs a strictly read-only
-     * 12-block ore scan marking nearby ores with cyan starlight particle beacons.
+     * Starlight Pickaxe active (Cosmic Sonar &amp; Item Vacuum): grants Night Vision (160t), performs
+     * a strictly read-only 14-block ore scan marking nearby ores with cyan beacons, and vacuums
+     * all loose item entities within 16 blocks into the player's inventory.
      *
      * @return number of ore blocks detected, or {@code -1} if on cooldown / insufficient Mana
      */
@@ -206,6 +230,25 @@ public final class StarlightAbilities {
                                 2, 0.2, 0.2, 0.2, 0.01);
                     }
                 }
+            }
+        }
+
+        double vacMaxSqr = COSMIC_VACUUM_RADIUS * COSMIC_VACUUM_RADIUS;
+        AABB vacBox = player.getBoundingBox().inflate(COSMIC_VACUUM_RADIUS);
+        List<ItemEntity> drops = level.getEntitiesOfClass(
+                ItemEntity.class,
+                vacBox,
+                drop -> drop.isAlive() && drop.position().distanceToSqr(player.position()) <= vacMaxSqr);
+        for (ItemEntity drop : drops) {
+            ItemStack stack = drop.getItem().copy();
+            level.sendParticles(ParticleTypes.END_ROD,
+                    drop.getX(), drop.getY() + 0.25, drop.getZ(), 4, 0.15, 0.15, 0.15, 0.02);
+            player.getInventory().add(stack);
+            if (stack.isEmpty()) {
+                drop.discard();
+            } else {
+                drop.setItem(stack);
+                drop.setPos(player.getX(), player.getY() + 0.4, player.getZ());
             }
         }
 
@@ -280,93 +323,258 @@ public final class StarlightAbilities {
                 5, 0.25, 0.2, 0.25, 0.02);
     }
 
-    /** Starlight Shovel active: launches the player upward/forward in a low-gravity hop with Slow Falling (60t). */
-    public static boolean castStarHop(ServerLevel level, Player player, Item item) {
+    /**
+     * Starlight Shovel active: drops a glowing co-op Moon-Bounce Pad for 8 seconds (zero block changes)
+     * that launches friendly players, Chester, and tamed pets upward with Slow Falling &amp; Jump Boost II.
+     */
+    public static boolean castMoonBouncePad(ServerLevel level, Player player, Item item, Vec3 padCenter) {
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!SunsteelAbilities.consumeAbilityMana(player, STAR_HOP_MANA)) {
+        if (!SunsteelAbilities.consumeAbilityMana(player, MOON_BOUNCE_PAD_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, STAR_HOP_COOLDOWN);
+        player.getCooldowns().addCooldown(item, MOON_BOUNCE_PAD_COOLDOWN);
 
-        Vec3 look = player.getLookAngle();
-        double horizLen = Math.hypot(look.x, look.z);
-        double hx = horizLen > 1.0E-4 ? look.x / horizLen : 0.0;
-        double hz = horizLen > 1.0E-4 ? look.z / horizLen : 0.0;
+        BouncePad pad = new BouncePad(level.dimension(), padCenter, level.getGameTime() + MOON_BOUNCE_PAD_DURATION_TICKS);
+        ACTIVE_BOUNCE_PADS.add(pad);
+        emitBouncePadParticles(level, padCenter);
+        triggerBouncePad(level, pad, level.getGameTime());
 
-        player.setDeltaMovement(hx * 0.65, 0.85, hz * 0.65);
-        player.hurtMarked = true;
-        player.hasImpulse = true;
-        player.fallDistance = 0.0F;
-        player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, STAR_HOP_SLOW_FALLING_TICKS, 0));
+        level.playSound(null, padCenter.x, padCenter.y, padCenter.z,
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.5F);
+        return true;
+    }
 
-        level.sendParticles(ParticleTypes.END_ROD,
-                player.getX(), player.getY(0.25), player.getZ(),
-                12, 0.35, 0.15, 0.35, 0.04);
-        level.sendParticles(ParticleTypes.CLOUD,
-                player.getX(), player.getY(0.1), player.getZ(),
-                8, 0.3, 0.1, 0.3, 0.03);
+    private static void emitBouncePadParticles(ServerLevel level, Vec3 center) {
+        for (int i = 0; i < 10; i++) {
+            double angle = (Math.PI * 2.0 * i) / 10.0;
+            double px = center.x + Math.cos(angle) * 1.3;
+            double pz = center.z + Math.sin(angle) * 1.3;
+            level.sendParticles(ParticleTypes.END_ROD, px, center.y + 0.15, pz, 1, 0.05, 0.05, 0.05, 0.01);
+            level.sendParticles(ParticleTypes.GLOW, px, center.y + 0.15, pz, 1, 0.05, 0.05, 0.05, 0.01);
+        }
+    }
+
+    private static void triggerBouncePad(ServerLevel level, BouncePad pad, long gameTime) {
+        AABB box = new AABB(
+                pad.center().x - 1.6, pad.center().y - 0.6, pad.center().z - 1.6,
+                pad.center().x + 1.6, pad.center().y + 1.4, pad.center().z + 1.6);
+        List<LivingEntity> candidates = level.getEntitiesOfClass(
+                LivingEntity.class,
+                box,
+                entity -> entity.isAlive() && isBouncePadAlly(entity));
+        for (LivingEntity ally : candidates) {
+            Long last = LAST_BOUNCE_TICK.get(ally.getUUID());
+            if (last != null && gameTime - last < 15) {
+                continue;
+            }
+            LAST_BOUNCE_TICK.put(ally.getUUID(), gameTime);
+            Vec3 current = ally.getDeltaMovement();
+            ally.setDeltaMovement(current.x, 0.95, current.z);
+            ally.hurtMarked = true;
+            ally.hasImpulse = true;
+            ally.fallDistance = 0.0F;
+            ally.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, MOON_BOUNCE_SLOW_FALLING_TICKS, 0));
+            ally.addEffect(new MobEffectInstance(MobEffects.JUMP, MOON_BOUNCE_JUMP_BOOST_TICKS, 1));
+            level.playSound(null, ally.getX(), ally.getY(), ally.getZ(),
+                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.75F, 1.6F);
+        }
+    }
+
+    private static boolean isBouncePadAlly(LivingEntity entity) {
+        if (entity instanceof Player || entity instanceof ChesterEntity) {
+            return true;
+        }
+        if (entity instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) {
+            return true;
+        }
+        return entity instanceof TamableAnimal tamable && tamable.isTame();
+    }
+
+    /** True when the block is a crop, sapling, stem, berry bush, or farmland eligible for Star-Row Replant. */
+    public static boolean isAstralBloomTarget(BlockState state) {
+        return SunsteelAbilities.isSunburstTarget(state) || state.is(Blocks.FARMLAND);
+    }
+
+    /**
+     * Starlight Hoe utility active: hydrates farmland and bone-meals / auto-harvests+replants
+     * a straight 8-block row in the player's facing direction.
+     */
+    public static boolean castStarRowReplant(
+            ServerLevel level, Player player, ItemStack stack, Item item, BlockPos startPos) {
+        BlockState startState = level.getBlockState(startPos);
+        if (!isAstralBloomTarget(startState)) {
+            return false;
+        }
+        if (player.getCooldowns().isOnCooldown(item)) {
+            return false;
+        }
+        if (!SunsteelAbilities.consumeAbilityMana(player, STAR_SEED_MANA)) {
+            return false;
+        }
+        player.getCooldowns().addCooldown(item, STAR_SEED_COOLDOWN);
+
+        Direction facing = player.getDirection();
+        int farmlandY = startState.is(Blocks.FARMLAND) ? startPos.getY() : startPos.getY() - 1;
+        int cropY = startState.is(Blocks.FARMLAND) ? startPos.getY() + 1 : startPos.getY();
+
+        for (int i = 0; i < STAR_ROW_LENGTH; i++) {
+            BlockPos stepOffset = startPos.relative(facing, i);
+            BlockPos farmPos = new BlockPos(stepOffset.getX(), farmlandY, stepOffset.getZ());
+            BlockState farmState = level.getBlockState(farmPos);
+            if (farmState.is(Blocks.FARMLAND)
+                    && farmState.getValue(FarmBlock.MOISTURE) < FarmBlock.MAX_MOISTURE) {
+                level.setBlock(farmPos, farmState.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), 2);
+            }
+
+            BlockPos cropPos = new BlockPos(stepOffset.getX(), cropY, stepOffset.getZ());
+            BlockState cropState = level.getBlockState(cropPos);
+            if (cropState.getBlock() instanceof CropBlock crop && crop.isMaxAge(cropState)) {
+                List<ItemStack> drops = Block.getDrops(cropState, level, cropPos, null, player, stack);
+                level.setBlock(cropPos, crop.getStateForAge(0), 3);
+                for (ItemStack drop : drops) {
+                    ItemEntity itemEntity = new ItemEntity(
+                            level, cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5, drop);
+                    level.addFreshEntity(itemEntity);
+                }
+                pullNearbyDrops(level, player, cropPos, 10.0);
+                level.sendParticles(ParticleTypes.END_ROD,
+                        cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
+                        4, 0.2, 0.2, 0.2, 0.02);
+            } else if (SunsteelAbilities.isSunburstTarget(cropState)
+                    && cropState.getBlock() instanceof BonemealableBlock bonemealable
+                    && bonemealable.isValidBonemealTarget(level, cropPos, cropState)) {
+                bonemealable.performBonemeal(level, level.random, cropPos, cropState);
+                level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                        cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
+                        4, 0.25, 0.2, 0.25, 0.02);
+            }
+        }
+
+        level.playSound(null, startPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 1.2F);
+        level.playSound(null, startPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7F, 1.4F);
+        return true;
+    }
+
+    /**
+     * Starlight Hoe combat active: fires a homing Star-Seed bolt that bounces between up to 5
+     * {@link KidSafeTargets} hostiles, dealing 5.5 dmg + Glowing (80t) with cyan particle trails.
+     */
+    public static boolean castStarSeedBolt(ServerLevel level, Player player, Item item) {
+        if (player.getCooldowns().isOnCooldown(item)) {
+            return false;
+        }
+        Vec3 origin = player.getEyePosition();
+        Vec3 look = player.getLookAngle().normalize();
+
+        LivingEntity first = findInitialBoltTarget(level, player, origin, look);
+        if (first == null) {
+            return false;
+        }
+        if (!SunsteelAbilities.consumeAbilityMana(player, STAR_SEED_MANA)) {
+            return false;
+        }
+        player.getCooldowns().addCooldown(item, STAR_SEED_COOLDOWN);
+
+        Set<UUID> hitIds = new HashSet<>();
+        Vec3 prevPos = origin;
+        LivingEntity current = first;
+
+        for (int bounce = 0; bounce < STAR_SEED_MAX_BOUNCES && current != null; bounce++) {
+            hitIds.add(current.getUUID());
+            Vec3 targetPos = current.getBoundingBox().getCenter();
+            emitParticleLine(level, prevPos, targetPos);
+
+            current.hurt(level.damageSources().playerAttack(player), STAR_SEED_DAMAGE);
+            current.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+
+            prevPos = targetPos;
+            current = findNextBoltTarget(level, player, targetPos, hitIds);
+        }
+
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.5F);
         return true;
     }
 
-    /** True when the block is a crop, sapling, stem, berry bush, or farmland eligible for Astral Bloom. */
-    public static boolean isAstralBloomTarget(BlockState state) {
-        return SunsteelAbilities.isSunburstTarget(state) || state.is(Blocks.FARMLAND);
-    }
-
-    /** Starlight Hoe active: applies a 5x5 bone-meal growth pulse and hydrates dry farmland in 5x5. */
-    public static boolean castAstralBloom(ServerLevel level, Player player, Item item, BlockPos centerPos) {
-        BlockState centerState = level.getBlockState(centerPos);
-        if (!isAstralBloomTarget(centerState)) {
-            return false;
-        }
-        if (player.getCooldowns().isOnCooldown(item)) {
-            return false;
-        }
-        if (!SunsteelAbilities.consumeAbilityMana(player, ASTRAL_BLOOM_MANA)) {
-            return false;
-        }
-        player.getCooldowns().addCooldown(item, ASTRAL_BLOOM_COOLDOWN);
-
-        int farmlandY = centerState.is(Blocks.FARMLAND) ? centerPos.getY() : centerPos.getY() - 1;
-        int cropY = centerState.is(Blocks.FARMLAND) ? centerPos.getY() + 1 : centerPos.getY();
-
-        for (int dx = -ASTRAL_BLOOM_RADIUS; dx <= ASTRAL_BLOOM_RADIUS; dx++) {
-            for (int dz = -ASTRAL_BLOOM_RADIUS; dz <= ASTRAL_BLOOM_RADIUS; dz++) {
-                BlockPos farmPos = new BlockPos(centerPos.getX() + dx, farmlandY, centerPos.getZ() + dz);
-                BlockState farmState = level.getBlockState(farmPos);
-                if (farmState.is(Blocks.FARMLAND)
-                        && farmState.getValue(FarmBlock.MOISTURE) < FarmBlock.MAX_MOISTURE) {
-                    level.setBlock(farmPos, farmState.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), 2);
-                }
-
-                BlockPos cropPos = new BlockPos(centerPos.getX() + dx, cropY, centerPos.getZ() + dz);
-                BlockState cropState = level.getBlockState(cropPos);
-                if (SunsteelAbilities.isSunburstTarget(cropState)
-                        && cropState.getBlock() instanceof BonemealableBlock bonemealable
-                        && bonemealable.isValidBonemealTarget(level, cropPos, cropState)) {
-                    bonemealable.performBonemeal(level, level.random, cropPos, cropState);
-                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                            cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                            4, 0.25, 0.2, 0.25, 0.02);
-                    level.sendParticles(ParticleTypes.GLOW,
-                            cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                            2, 0.2, 0.2, 0.2, 0.01);
-                }
+    private static LivingEntity findInitialBoltTarget(ServerLevel level, Player player, Vec3 origin, Vec3 look) {
+        AABB box = player.getBoundingBox().inflate(STAR_SEED_INITIAL_RANGE);
+        double maxDistSqr = STAR_SEED_INITIAL_RANGE * STAR_SEED_INITIAL_RANGE;
+        List<LivingEntity> candidates = level.getEntitiesOfClass(
+                LivingEntity.class,
+                box,
+                entity -> entity.distanceToSqr(player) <= maxDistSqr
+                        && KidSafeTargets.isValidOffensiveTarget(player, entity));
+        LivingEntity best = null;
+        double bestScore = Double.NEGATIVE_INFINITY;
+        for (LivingEntity candidate : candidates) {
+            Vec3 to = candidate.getBoundingBox().getCenter().subtract(origin);
+            double dist = Math.max(0.5, to.length());
+            double dot = look.dot(to.normalize());
+            double score = dot * 2.0 - dist * 0.08;
+            if (score > bestScore) {
+                bestScore = score;
+                best = candidate;
             }
         }
-
-        level.playSound(null, centerPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 1.15F);
-        level.playSound(null, centerPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7F, 1.35F);
-        return true;
+        return best;
     }
 
-    /** Processes queued Starlit Magnet and Meteor Scoop drop pulls for {@code level}. */
+    private static LivingEntity findNextBoltTarget(
+            ServerLevel level, Player player, Vec3 fromPos, Set<UUID> hitIds) {
+        AABB box = new AABB(fromPos, fromPos).inflate(STAR_SEED_HOP_RANGE);
+        double maxDistSqr = STAR_SEED_HOP_RANGE * STAR_SEED_HOP_RANGE;
+        List<LivingEntity> candidates = level.getEntitiesOfClass(
+                LivingEntity.class,
+                box,
+                entity -> !hitIds.contains(entity.getUUID())
+                        && entity.position().distanceToSqr(fromPos) <= maxDistSqr
+                        && KidSafeTargets.isValidOffensiveTarget(player, entity));
+        LivingEntity closest = null;
+        double bestDistSqr = Double.MAX_VALUE;
+        for (LivingEntity candidate : candidates) {
+            double d = candidate.position().distanceToSqr(fromPos);
+            if (d < bestDistSqr) {
+                bestDistSqr = d;
+                closest = candidate;
+            }
+        }
+        return closest;
+    }
+
+    private static void emitParticleLine(ServerLevel level, Vec3 from, Vec3 to) {
+        Vec3 delta = to.subtract(from);
+        double len = delta.length();
+        int steps = Math.max(4, (int) Math.ceil(len * 3.0));
+        for (int i = 0; i <= steps; i++) {
+            double t = i / (double) steps;
+            Vec3 pt = from.add(delta.scale(t));
+            level.sendParticles(ParticleTypes.END_ROD, pt.x, pt.y, pt.z, 1, 0.04, 0.04, 0.04, 0.01);
+        }
+    }
+
+    /** Processes queued drop pulls and active Moon-Bounce Pads for {@code level}. */
     public static void tickServerLevel(ServerLevel level) {
+        long gameTime = level.getGameTime();
         ResourceKey<Level> dimension = level.dimension();
+
+        Iterator<BouncePad> padIt = ACTIVE_BOUNCE_PADS.iterator();
+        while (padIt.hasNext()) {
+            BouncePad pad = padIt.next();
+            if (!pad.dimension().equals(dimension)) {
+                continue;
+            }
+            if (gameTime >= pad.expiresAt()) {
+                ACTIVE_BOUNCE_PADS.remove(pad);
+                continue;
+            }
+            if (gameTime % 4 == 0) {
+                emitBouncePadParticles(level, pad.center());
+            }
+            triggerBouncePad(level, pad, gameTime);
+        }
+
         List<PendingDropPull> pulls = List.of();
         synchronized (PENDING_DROP_PULLS) {
             if (!PENDING_DROP_PULLS.isEmpty()) {

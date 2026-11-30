@@ -74,8 +74,12 @@ public final class DragonscaleAbilities {
     public static final int TERRA_RAKE_MANA = 25;
     public static final int TERRA_RAKE_COOLDOWN = 90;
 
-    public static final int PRIMAL_OVERGROWTH_MANA = 25;
-    public static final int PRIMAL_OVERGROWTH_COOLDOWN = 90;
+    public static final int PRIMAL_VINES_MANA = 25;
+    public static final int PRIMAL_VINES_COOLDOWN = 90;
+    public static final double PRIMAL_VINES_RANGE = 6.5;
+    public static final float PRIMAL_VINES_DAMAGE = 5.0F;
+    public static final int PRIMAL_VINES_SLOWNESS_TICKS = 80;
+    public static final int PRIMAL_VINES_POISON_TICKS = 60;
 
     private record PendingDropAction(ResourceKey<Level> dimension, UUID minerId, BlockPos pos, boolean smelt) {}
 
@@ -433,74 +437,75 @@ public final class DragonscaleAbilities {
         return broken > 0;
     }
 
-    /** Dragonscale Hoe active: 9x9 double bonemeal + farmland hydration, 7x7 auto-harvest + replant, and Regeneration I. */
-    public static boolean castPrimalOvergrowth(
-            ServerLevel level, Player player, ItemStack stack, Item item, BlockPos clickedPos) {
-        BlockState clickedState = level.getBlockState(clickedPos);
-        if (!PrismaticAbilities.isPrismaticHarvestTarget(clickedState)) {
+    /**
+     * Dragonscale Hoe combat active: roots {@link KidSafeTargets} hostiles within 6.5 blocks in
+     * jungle vines (5.0 thorn dmg + Slowness IV + Poison I) and grants caster Regeneration I.
+     */
+    public static boolean castPrimalVines(ServerLevel level, Player player, Item item) {
+        if (player.getCooldowns().isOnCooldown(item)) {
+            return false;
+        }
+        if (!SunsteelAbilities.consumeAbilityMana(player, PRIMAL_VINES_MANA)) {
+            return false;
+        }
+        player.getCooldowns().addCooldown(item, PRIMAL_VINES_COOLDOWN);
+
+        double maxDistSqr = PRIMAL_VINES_RANGE * PRIMAL_VINES_RANGE;
+        AABB searchBox = player.getBoundingBox().inflate(PRIMAL_VINES_RANGE);
+        List<LivingEntity> targets = level.getEntitiesOfClass(
+                LivingEntity.class,
+                searchBox,
+                entity -> entity.distanceToSqr(player) <= maxDistSqr
+                        && KidSafeTargets.isValidOffensiveTarget(player, entity));
+
+        for (LivingEntity target : targets) {
+            target.hurt(level.damageSources().playerAttack(player), PRIMAL_VINES_DAMAGE);
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, PRIMAL_VINES_SLOWNESS_TICKS, 3));
+            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, PRIMAL_VINES_POISON_TICKS, 0));
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                    target.getX(), target.getY(0.5), target.getZ(), 8, 0.35, 0.4, 0.35, 0.02);
+            level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR,
+                    target.getX(), target.getY(0.6), target.getZ(), 6, 0.3, 0.3, 0.3, 0.02);
+        }
+
+        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0));
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.VINE_STEP, SoundSource.PLAYERS, 1.0F, 0.9F);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.65F, 1.35F);
+        return true;
+    }
+
+    /** Dragonscale Hoe utility active: instantly grows a targeted sapling with up to 8 bonemeal pulses. */
+    public static boolean castPrimalSaplingGrowth(ServerLevel level, Player player, Item item, BlockPos saplingPos) {
+        BlockState state = level.getBlockState(saplingPos);
+        if (!(state.is(BlockTags.SAPLINGS) || state.getBlock() instanceof net.minecraft.world.level.block.SaplingBlock)
+                || !(state.getBlock() instanceof BonemealableBlock)) {
             return false;
         }
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!SunsteelAbilities.consumeAbilityMana(player, PRIMAL_OVERGROWTH_MANA)) {
+        if (!SunsteelAbilities.consumeAbilityMana(player, PRIMAL_VINES_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, PRIMAL_OVERGROWTH_COOLDOWN);
+        player.getCooldowns().addCooldown(item, PRIMAL_VINES_COOLDOWN);
 
-        BlockPos baseCropPos = clickedState.is(Blocks.FARMLAND) ? clickedPos.above() : clickedPos;
-        for (int dx = -4; dx <= 4; dx++) {
-            for (int dz = -4; dz <= 4; dz++) {
-                BlockPos farmPos = baseCropPos.offset(dx, -1, dz);
-                BlockState farmState = level.getBlockState(farmPos);
-                if (farmState.is(Blocks.FARMLAND) && farmState.getValue(FarmBlock.MOISTURE) < FarmBlock.MAX_MOISTURE) {
-                    level.setBlock(farmPos, farmState.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), 3);
-                    level.sendParticles(ParticleTypes.SPLASH,
-                            farmPos.getX() + 0.5, farmPos.getY() + 1.02, farmPos.getZ() + 0.5,
-                            3, 0.25, 0.05, 0.25, 0.02);
-                }
-
-                BlockPos cropPos = baseCropPos.offset(dx, 0, dz);
-                BlockState cropState = level.getBlockState(cropPos);
-                if (Math.abs(dx) <= 3 && Math.abs(dz) <= 3
-                        && cropState.getBlock() instanceof CropBlock crop
-                        && crop.isMaxAge(cropState)
-                        && level.getBlockEntity(cropPos) == null) {
-                    List<ItemStack> drops = Block.getDrops(cropState, level, cropPos, null, player, stack);
-                    level.setBlock(cropPos, crop.getStateForAge(0), 3);
-                    for (ItemStack drop : drops) {
-                        spawnAndPullDrop(level, player, cropPos, drop);
-                    }
-                    level.sendParticles(ParticleTypes.DRAGON_BREATH,
-                            cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                            4, 0.2, 0.2, 0.2, 0.02);
-                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                            cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                            3, 0.2, 0.2, 0.2, 0.02);
-                } else {
-                    for (int pulse = 0; pulse < 2; pulse++) {
-                        BlockState currentState = level.getBlockState(cropPos);
-                        if (SunsteelAbilities.isSunburstTarget(currentState)
-                                && currentState.getBlock() instanceof BonemealableBlock bonemealable
-                                && bonemealable.isValidBonemealTarget(level, cropPos, currentState)) {
-                            bonemealable.performBonemeal(level, level.random, cropPos, currentState);
-                            level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                                    cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                                    3, 0.2, 0.2, 0.2, 0.02);
-                            level.sendParticles(ParticleTypes.DRAGON_BREATH,
-                                    cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                                    2, 0.2, 0.2, 0.2, 0.02);
-                        } else {
-                            break;
-                        }
-                    }
-                }
+        for (int pulse = 0; pulse < 8; pulse++) {
+            BlockState current = level.getBlockState(saplingPos);
+            if ((current.is(BlockTags.SAPLINGS) || current.getBlock() instanceof net.minecraft.world.level.block.SaplingBlock)
+                    && current.getBlock() instanceof BonemealableBlock bonemealable
+                    && bonemealable.isValidBonemealTarget(level, saplingPos, current)) {
+                bonemealable.performBonemeal(level, level.random, saplingPos, current);
+            } else {
+                break;
             }
         }
 
-        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0));
-        level.playSound(null, baseCropPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 1.1F);
-        level.playSound(null, baseCropPos, SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.65F, 1.35F);
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                saplingPos.getX() + 0.5, saplingPos.getY() + 0.5, saplingPos.getZ() + 0.5,
+                10, 0.4, 0.4, 0.4, 0.03);
+        level.playSound(null, saplingPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 1.05F);
         return true;
     }
 

@@ -5,7 +5,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -18,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 
-/** Twin-Star Pickaxe with Astral Sight passive and Twin-Star Quarry (Shift + Right-Click) 3x3x2 active. */
+/** Twin-Star Pickaxe with Astral Sight passive and Astral Phase (Shift + Right-Click) Chester warp. */
 public final class TwinStarPickaxeItem extends PickaxeItem {
     public TwinStarPickaxeItem(Tier tier, Properties properties) {
         super(tier, properties);
@@ -43,13 +45,28 @@ public final class TwinStarPickaxeItem extends PickaxeItem {
             return InteractionResult.SUCCESS;
         }
         if (level instanceof ServerLevel serverLevel
-                && TwinStarAbilities.castTwinStarQuarry(
-                        serverLevel, player, context.getItemInHand(), this,
-                        context.getClickedPos(), context.getClickedFace())) {
+                && TwinStarAbilities.castAstralPhase(serverLevel, player, this)) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+        ItemStack stack = player.getItemInHand(usedHand);
+        if (!player.isShiftKeyDown()) {
+            return InteractionResultHolder.pass(stack);
+        }
+        if (level.isClientSide) {
+            return InteractionResultHolder.success(stack);
+        }
+        if (level instanceof ServerLevel serverLevel
+                && TwinStarAbilities.castAstralPhase(serverLevel, player, this)) {
+            player.awardStat(Stats.ITEM_USED.get(this));
+            return InteractionResultHolder.consume(stack);
+        }
+        return InteractionResultHolder.pass(stack);
     }
 
     @Override

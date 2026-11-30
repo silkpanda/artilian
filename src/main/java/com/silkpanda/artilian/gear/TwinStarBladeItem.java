@@ -15,8 +15,8 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
 
 /**
- * Phase 5 Stage 9 / Phase 6 Stage 1E Twin-Star Blade uniting Alex's Eye Realm and Steve's Dragon Jungle.
- * Ignites targets with dragonfire, weakens/glows them, and casts Eclipse Twin-Slash on Right-Click.
+ * Twin-Star Blade uniting Alex's Eye Realm and Steve's Dragon Jungle.
+ * Ignites targets with dragonfire, weakens/glows them, and casts Eclipse Blink-Strike on Right-Click.
  */
 public final class TwinStarBladeItem extends ArtilianSwordItem {
     public TwinStarBladeItem(Tier tier, Properties properties, String tooltipKey, ChatFormatting tooltipColor) {
@@ -30,7 +30,7 @@ public final class TwinStarBladeItem extends ArtilianSwordItem {
             return InteractionResultHolder.success(stack);
         }
         if (level instanceof ServerLevel serverLevel
-                && TwinStarAbilities.castEclipseTwinSlash(serverLevel, player, this)) {
+                && TwinStarAbilities.castEclipseBlinkStrike(serverLevel, player, this)) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResultHolder.consume(stack);
         }

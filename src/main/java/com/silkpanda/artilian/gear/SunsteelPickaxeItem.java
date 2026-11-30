@@ -17,11 +17,10 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** Sunsteel Pickaxe with Sunlit Mining passive and Solar Flare (Shift + Right-Click) active. */
+/** Sunsteel Pickaxe with Sunlit Mining passive and Sun-Lantern (Shift + Right-Click) 16-block light orb. */
 public final class SunsteelPickaxeItem extends PickaxeItem {
     public SunsteelPickaxeItem(Tier tier, Properties properties) {
         super(tier, properties);
@@ -63,10 +62,8 @@ public final class SunsteelPickaxeItem extends PickaxeItem {
         if (level.isClientSide) {
             return InteractionResultHolder.success(stack);
         }
-        Vec3 pos = player.getEyePosition().add(player.getLookAngle().normalize().scale(2.5));
-        BlockPos airTarget = BlockPos.containing(pos);
         if (level instanceof ServerLevel serverLevel
-                && SunsteelAbilities.castSolarFlare(serverLevel, player, this, airTarget)) {
+                && SunsteelAbilities.castSunLantern(serverLevel, player, this)) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResultHolder.consume(stack);
         }

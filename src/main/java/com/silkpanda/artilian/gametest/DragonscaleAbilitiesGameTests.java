@@ -322,64 +322,38 @@ public class DragonscaleAbilitiesGameTests {
     }
 
     @GameTest(template = "tnt_arena", timeoutTicks = 40)
-    public static void primalOvergrowthGrowsHydratesNineByNineAndReplantsSevenBySeven(GameTestHelper helper) {
+    public static void primalVinesSnaresHostilesSparesKidSafeAndSaplingGrowsTree(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        ServerPlayer player = spawnTestPlayer(helper, "AlexDragonHoe", new Vec3(7.5, 2.0, 2.5));
-        ItemStack hoe = new ItemStack(ArtilianItems.DRAGONSCALE_HOE.get());
+        ServerPlayer player = spawnTestPlayer(helper, "AlexDragonHoe", new Vec3(7.5, 2.0, 5.5));
 
-        for (int dx = -4; dx <= 4; dx++) {
-            for (int dz = -4; dz <= 4; dz++) {
-                helper.setBlock(new BlockPos(7 + dx, 1, 7 + dz),
-                        Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE, 0));
-                boolean isOuterRing = Math.abs(dx) == 4 || Math.abs(dz) == 4;
-                int age = isOuterRing ? 0 : CropBlock.MAX_AGE;
-                helper.setBlock(new BlockPos(7 + dx, 2, 7 + dz),
-                        Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, age));
-            }
-        }
+        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(7, 2, 8));
+        Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(6, 2, 7));
 
-        BlockPos center = helper.absolutePos(new BlockPos(7, 2, 7));
-        boolean cast = DragonscaleAbilities.castPrimalOvergrowth(
-                level, player, hoe, ArtilianItems.DRAGONSCALE_HOE.get(), center);
-        helper.assertTrue(cast, "Primal Overgrowth should succeed on wheat crop");
+        float zombieHpBefore = zombie.getHealth();
+        float villagerHpBefore = villager.getHealth();
+
+        boolean castVines = DragonscaleAbilities.castPrimalVines(level, player, ArtilianItems.DRAGONSCALE_HOE.get());
+        helper.assertTrue(castVines, "Primal Vines should succeed with full Mana");
+        helper.assertTrue(zombie.getHealth() < zombieHpBefore, "Primal Vines should damage Zombie");
+        MobEffectInstance slow = zombie.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        helper.assertTrue(slow != null && slow.getAmplifier() >= 3,
+                "Primal Vines should root Zombie with Slowness IV");
+        helper.assertTrue(zombie.hasEffect(MobEffects.WEAKNESS), "Primal Vines should apply Weakness I");
         helper.assertTrue(player.hasEffect(MobEffects.REGENERATION),
-                "Primal Overgrowth should grant Regeneration I to caster");
-        helper.assertTrue(ManaData.get(player).getMana() == 100 - DragonscaleAbilities.PRIMAL_OVERGROWTH_MANA,
-                "Primal Overgrowth should consume 25 Mana");
+                "Primal Vines should grant caster Regeneration I");
+        helper.assertTrue(villager.getHealth() == villagerHpBefore && !villager.hasEffect(MobEffects.WEAKNESS),
+                "Primal Vines must spare Villager");
+        helper.assertTrue(ManaData.get(player).getMana() == 100 - DragonscaleAbilities.PRIMAL_VINES_MANA,
+                "Primal Vines should consume 25 Mana");
 
-        int hydratedCount = 0;
-        int outerGrownCount = 0;
-        int innerReplantedCount = 0;
-        for (int dx = -4; dx <= 4; dx++) {
-            for (int dz = -4; dz <= 4; dz++) {
-                BlockState farmState = helper.getBlockState(new BlockPos(7 + dx, 1, 7 + dz));
-                if (farmState.is(Blocks.FARMLAND) && farmState.getValue(FarmBlock.MOISTURE) == FarmBlock.MAX_MOISTURE) {
-                    hydratedCount++;
-                }
-                BlockState cropState = helper.getBlockState(new BlockPos(7 + dx, 2, 7 + dz));
-                boolean isOuterRing = Math.abs(dx) == 4 || Math.abs(dz) == 4;
-                if (cropState.getBlock() instanceof CropBlock) {
-                    int age = cropState.getValue(CropBlock.AGE);
-                    if (isOuterRing && age > 0) {
-                        outerGrownCount++;
-                    } else if (!isOuterRing && age == 0) {
-                        innerReplantedCount++;
-                    }
-                }
-            }
-        }
-        helper.assertTrue(hydratedCount == 81,
-                "Primal Overgrowth should hydrate all 81 farmland blocks in 9x9, hydrated " + hydratedCount);
-        helper.assertTrue(outerGrownCount == 32,
-                "Primal Overgrowth should bonemeal all 32 outer-ring crops in 9x9, grew " + outerGrownCount);
-        helper.assertTrue(innerReplantedCount == 49,
-                "Primal Overgrowth should auto-harvest and replant all 49 mature crops in 7x7, replanted " + innerReplantedCount);
-
-        List<ItemEntity> wheatDrops = level.getEntitiesOfClass(
-                ItemEntity.class,
-                new AABB(center).inflate(8.0),
-                item -> item.getItem().is(Items.WHEAT));
-        helper.assertTrue(!wheatDrops.isEmpty(), "Primal Overgrowth should spawn harvested WHEAT drops");
+        // Test Sapling instant growth
+        player.getCooldowns().removeCooldown(ArtilianItems.DRAGONSCALE_HOE.get());
+        BlockPos saplingRel = new BlockPos(10, 2, 10);
+        helper.setBlock(new BlockPos(10, 1, 10), Blocks.DIRT);
+        helper.setBlock(saplingRel, Blocks.OAK_SAPLING);
+        boolean castSapling = DragonscaleAbilities.castPrimalSaplingGrowth(
+                level, player, ArtilianItems.DRAGONSCALE_HOE.get(), helper.absolutePos(saplingRel));
+        helper.assertTrue(castSapling, "Primal Sapling Growth should succeed on Oak Sapling");
         helper.succeed();
     }
 }

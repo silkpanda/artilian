@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -30,9 +32,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -41,98 +41,165 @@ import net.neoforged.neoforge.common.Tags;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Queue;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * Server-side Tier 3 Prismatic Brimstone ability service for all five Phase 6 Stage 1C items.
+ * Server-side Tier 3 Prismatic Brimstone ability service for all five Prismatic items.
  * Every offensive skill filters targets through {@link KidSafeTargets}, Mana costs go through
  * {@link SunsteelAbilities#consumeAbilityMana}, and block-breaking skills never touch BlockEntities
  * or place terrain fire.
  */
 public final class PrismaticAbilities {
-    public static final int PRISM_BEAM_MANA = 25;
-    public static final int PRISM_BEAM_COOLDOWN = 80;
-    public static final double PRISM_BEAM_RANGE = 10.0;
-    public static final float PRISM_BEAM_DAMAGE = 9.5F;
+    public static final int PRISM_BOOMERANG_MANA = 25;
+    public static final int PRISM_BOOMERANG_COOLDOWN = 80;
+    public static final double PRISM_BOOMERANG_MAX_RANGE = 12.0;
+    public static final float PRISM_BOOMERANG_DAMAGE = 6.0F;
 
     public static final int PRISM_SMELT_HASTE_TICKS = 80;
     public static final double PRISM_PULL_RADIUS = 6.0;
 
     public static final int VEIN_PULSE_MANA = 20;
     public static final int VEIN_PULSE_COOLDOWN = 100;
-    public static final int VEIN_PULSE_MAX_BLOCKS = 8;
+    public static final int VEIN_PULSE_MAX_BLOCKS = 12;
 
-    public static final int BRIMSTONE_SLAM_MANA = 25;
-    public static final int BRIMSTONE_SLAM_COOLDOWN = 100;
-    public static final double BRIMSTONE_SLAM_RANGE = 5.5;
-    public static final float BRIMSTONE_SLAM_DAMAGE = 9.0F;
-    public static final int BRIMSTONE_SLAM_WEAKNESS_TICKS = 80;
+    public static final int BRIMSTONE_LEAP_MANA = 25;
+    public static final int BRIMSTONE_LEAP_COOLDOWN = 90;
+    public static final double BRIMSTONE_LEAP_DISTANCE = 4.5;
+    public static final double BRIMSTONE_LEAP_RANGE = 5.0;
+    public static final float BRIMSTONE_LEAP_DAMAGE = 9.5F;
+    public static final int BRIMSTONE_LEAP_WEAKNESS_TICKS = 80;
 
-    public static final int MOLTEN_SCOOP_SPEED_TICKS = 60;
-    public static final int PRISM_EXCAVATION_MANA = 20;
-    public static final int PRISM_EXCAVATION_COOLDOWN = 80;
+    public static final int MAGMA_SIEVE_SPEED_TICKS = 60;
+    public static final int MAGMA_SIEVE_MANA = 20;
+    public static final int MAGMA_SIEVE_COOLDOWN = 80;
 
-    public static final int PRISMATIC_HARVEST_MANA = 25;
-    public static final int PRISMATIC_HARVEST_COOLDOWN = 100;
+    public static final int FIRE_SCYTHE_MANA = 25;
+    public static final int FIRE_SCYTHE_COOLDOWN = 90;
+    public static final double FIRE_SCYTHE_RANGE = 5.0;
+    public static final float FIRE_SCYTHE_DAMAGE = 8.0F;
 
     private record PendingDropAction(ResourceKey<Level> dimension, UUID minerId, BlockPos pos, boolean smelt) {}
 
+    private static final class ActiveBoomerang {
+        final ResourceKey<Level> dimension;
+        final UUID ownerId;
+        Vec3 pos;
+        final Vec3 dir;
+        double traveled;
+        boolean returning;
+        int age;
+        final Set<UUID> hitOutbound = new HashSet<>();
+        final Set<UUID> hitReturn = new HashSet<>();
+
+        ActiveBoomerang(ResourceKey<Level> dimension, UUID ownerId, Vec3 pos, Vec3 dir) {
+            this.dimension = dimension;
+            this.ownerId = ownerId;
+            this.pos = pos;
+            this.dir = dir;
+        }
+    }
+
     private static final List<PendingDropAction> PENDING_DROP_ACTIONS = new ArrayList<>();
+    private static final List<ActiveBoomerang> ACTIVE_BOOMERANGS = new CopyOnWriteArrayList<>();
 
     private PrismaticAbilities() {}
 
-    /** Prismatic Sword active: piercing 10-block rainbow-and-ember beam stopping at solid walls. */
-    public static boolean castPrismBeam(ServerLevel level, Player player, Item item) {
+    /**
+     * Prismatic Sword active: hurls a spinning Prism Boomerang out up to 12 blocks (stopping at
+     * solid walls) and curves back to the caster, slicing {@link KidSafeTargets} hostiles twice.
+     */
+    public static boolean castPrismBoomerang(ServerLevel level, Player player, Item item) {
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!SunsteelAbilities.consumeAbilityMana(player, PRISM_BEAM_MANA)) {
+        if (!SunsteelAbilities.consumeAbilityMana(player, PRISM_BOOMERANG_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, PRISM_BEAM_COOLDOWN);
+        player.getCooldowns().addCooldown(item, PRISM_BOOMERANG_COOLDOWN);
 
-        Vec3 origin = player.getEyePosition();
-        Vec3 look = player.getLookAngle().normalize();
-        Set<LivingEntity> hitTargets = new LinkedHashSet<>();
-
-        for (double d = 0.5; d <= PRISM_BEAM_RANGE; d += 0.5) {
-            Vec3 point = origin.add(look.scale(d));
-            BlockPos bp = BlockPos.containing(point);
-            if (!level.isInWorldBounds(bp) || !level.getBlockState(bp).getCollisionShape(level, bp).isEmpty()) {
-                break;
-            }
-            AABB stepBox = AABB.ofSize(point, 1.4, 1.4, 1.4);
-            List<LivingEntity> found = level.getEntitiesOfClass(
-                    LivingEntity.class,
-                    stepBox,
-                    entity -> KidSafeTargets.isValidOffensiveTarget(player, entity));
-            hitTargets.addAll(found);
-
-            level.sendParticles(ParticleTypes.END_ROD, point.x, point.y, point.z, 1, 0.08, 0.08, 0.08, 0.01);
-            level.sendParticles(ParticleTypes.FLAME, point.x, point.y, point.z, 1, 0.08, 0.08, 0.08, 0.01);
-            if (((int) Math.round(d * 2.0)) % 2 == 0) {
-                level.sendParticles(ParticleTypes.ENCHANTED_HIT, point.x, point.y, point.z, 2, 0.12, 0.12, 0.12, 0.02);
-            }
+        Vec3 start = player.getEyePosition().subtract(0.0, 0.25, 0.0);
+        Vec3 dir = player.getLookAngle().normalize();
+        ActiveBoomerang boomerang = new ActiveBoomerang(level.dimension(), player.getUUID(), start, dir);
+        if (!stepBoomerang(level, boomerang)) {
+            ACTIVE_BOOMERANGS.add(boomerang);
         }
 
-        for (LivingEntity target : hitTargets) {
-            target.hurt(level.damageSources().playerAttack(player), PRISM_BEAM_DAMAGE);
-            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
-            target.igniteForSeconds(3);
-        }
-
-        player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 80, 0));
-        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.25F);
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.3F);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.75F, 1.2F);
+                SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.65F, 1.25F);
         return true;
+    }
+
+    private static boolean stepBoomerang(ServerLevel level, ActiveBoomerang b) {
+        b.age++;
+        if (b.age > 28) {
+            return true;
+        }
+        Entity ownerEntity = level.getEntity(b.ownerId);
+        if (!(ownerEntity instanceof Player owner) || !owner.isAlive()) {
+            return true;
+        }
+
+        if (!b.returning) {
+            for (int sub = 0; sub < 2; sub++) {
+                Vec3 next = b.pos.add(b.dir.scale(0.6));
+                BlockPos bp = BlockPos.containing(next);
+                if (!level.isInWorldBounds(bp) || !level.getBlockState(bp).getCollisionShape(level, bp).isEmpty()) {
+                    b.returning = true;
+                    break;
+                }
+                b.pos = next;
+                b.traveled += 0.6;
+                if (b.traveled >= PRISM_BOOMERANG_MAX_RANGE) {
+                    b.returning = true;
+                    break;
+                }
+            }
+
+            AABB hitBox = AABB.ofSize(b.pos, 3.0, 2.4, 3.0);
+            List<LivingEntity> targets = level.getEntitiesOfClass(
+                    LivingEntity.class,
+                    hitBox,
+                    entity -> KidSafeTargets.isValidOffensiveTarget(owner, entity));
+            for (LivingEntity target : targets) {
+                if (b.hitOutbound.add(target.getUUID())) {
+                    target.hurt(level.damageSources().playerAttack(owner), PRISM_BOOMERANG_DAMAGE);
+                    target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+                }
+            }
+        } else {
+            Vec3 target = owner.getEyePosition().subtract(0.0, 0.35, 0.0);
+            Vec3 toOwner = target.subtract(b.pos);
+            double dist = toOwner.length();
+            if (dist <= 1.4) {
+                return true;
+            }
+            b.pos = b.pos.add(toOwner.scale(Math.min(1.3, dist) / dist));
+
+            AABB hitBox = AABB.ofSize(b.pos, 3.0, 2.4, 3.0);
+            List<LivingEntity> targets = level.getEntitiesOfClass(
+                    LivingEntity.class,
+                    hitBox,
+                    entity -> KidSafeTargets.isValidOffensiveTarget(owner, entity));
+            for (LivingEntity entity : targets) {
+                if (b.hitReturn.add(entity.getUUID())) {
+                    entity.invulnerableTime = 0;
+                    entity.hurt(level.damageSources().playerAttack(owner), PRISM_BOOMERANG_DAMAGE);
+                    entity.igniteForSeconds(2);
+                }
+            }
+        }
+
+        level.sendParticles(ParticleTypes.END_ROD, b.pos.x, b.pos.y, b.pos.z, 2, 0.12, 0.12, 0.12, 0.02);
+        level.sendParticles(ParticleTypes.FLAME, b.pos.x, b.pos.y, b.pos.z, 2, 0.12, 0.12, 0.12, 0.02);
+        level.sendParticles(ParticleTypes.ENCHANTED_HIT, b.pos.x, b.pos.y, b.pos.z, 2, 0.15, 0.15, 0.15, 0.03);
+        return false;
     }
 
     /** Returns true if {@code stack} has Silk Touch enchanted. */
@@ -179,7 +246,7 @@ public final class PrismaticAbilities {
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.02);
     }
 
-    /** Prismatic Pickaxe active: breaks up to 8 connected matching ore blocks in 3x3x3 without touching BlockEntities. */
+    /** Prismatic Pickaxe active: breaks up to 12 connected matching ore blocks without touching BlockEntities. */
     public static boolean castVeinPulse(ServerLevel level, Player player, ItemStack stack, Item item, BlockPos originPos) {
         BlockState originState = level.getBlockState(originPos);
         if (!originState.is(Tags.Blocks.ORES) || level.getBlockEntity(originPos) != null) {
@@ -216,9 +283,9 @@ public final class PrismaticAbilities {
                             continue;
                         }
                         BlockPos next = current.offset(dx, dy, dz);
-                        if (Math.abs(next.getX() - start.getX()) <= 1
-                                && Math.abs(next.getY() - start.getY()) <= 1
-                                && Math.abs(next.getZ() - start.getZ()) <= 1
+                        if (Math.abs(next.getX() - start.getX()) <= 2
+                                && Math.abs(next.getY() - start.getY()) <= 2
+                                && Math.abs(next.getZ() - start.getZ()) <= 2
                                 && visited.add(next)) {
                             queue.add(next);
                         }
@@ -256,18 +323,44 @@ public final class PrismaticAbilities {
         return broken > 0;
     }
 
-    /** Prismatic Axe active: 5.5-block fiery-prism shockwave ring dealing 9.0 dmg, 3s fire, Weakness I, and knockback. */
-    public static boolean castBrimstoneSlam(ServerLevel level, Player player, Item item) {
+    /**
+     * Prismatic Axe active: collision-safe forward Brimstone Leap (up to 4.5 blocks) into a 5.0-block
+     * fiery-prism slam dealing 9.5 dmg, 3s fire, Weakness I, and knockback while granting Fire Resistance.
+     */
+    public static boolean castBrimstoneLeap(ServerLevel level, Player player, Item item) {
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!SunsteelAbilities.consumeAbilityMana(player, BRIMSTONE_SLAM_MANA)) {
+        if (!SunsteelAbilities.consumeAbilityMana(player, BRIMSTONE_LEAP_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, BRIMSTONE_SLAM_COOLDOWN);
+        player.getCooldowns().addCooldown(item, BRIMSTONE_LEAP_COOLDOWN);
 
-        double maxDistSqr = BRIMSTONE_SLAM_RANGE * BRIMSTONE_SLAM_RANGE;
-        AABB searchBox = player.getBoundingBox().inflate(BRIMSTONE_SLAM_RANGE);
+        Vec3 start = player.position();
+        Vec3 look = player.getLookAngle();
+        double horizLen = Math.hypot(look.x, look.z);
+        Vec3 forward = horizLen > 1.0E-4
+                ? new Vec3(look.x / horizLen, 0.0, look.z / horizLen)
+                : new Vec3(0.0, 0.0, 1.0);
+        Vec3 safePos = start;
+
+        for (double step = 0.5; step <= BRIMSTONE_LEAP_DISTANCE; step += 0.5) {
+            Vec3 candidate = start.add(forward.scale(step));
+            BlockPos footPos = BlockPos.containing(candidate.x, candidate.y, candidate.z);
+            BlockPos headPos = BlockPos.containing(candidate.x, candidate.y + 1.0, candidate.z);
+            if (!isPassable(level, footPos) || !isPassable(level, headPos)) {
+                break;
+            }
+            safePos = candidate;
+            level.sendParticles(ParticleTypes.FLAME,
+                    candidate.x, candidate.y + 0.5, candidate.z, 2, 0.15, 0.15, 0.15, 0.02);
+        }
+
+        player.teleportTo(safePos.x, safePos.y, safePos.z);
+        player.fallDistance = 0.0F;
+
+        double maxDistSqr = BRIMSTONE_LEAP_RANGE * BRIMSTONE_LEAP_RANGE;
+        AABB searchBox = player.getBoundingBox().inflate(BRIMSTONE_LEAP_RANGE);
         List<LivingEntity> targets = level.getEntitiesOfClass(
                 LivingEntity.class,
                 searchBox,
@@ -275,9 +368,9 @@ public final class PrismaticAbilities {
                         && KidSafeTargets.isValidOffensiveTarget(player, entity));
 
         for (LivingEntity target : targets) {
-            target.hurt(level.damageSources().playerAttack(player), BRIMSTONE_SLAM_DAMAGE);
+            target.hurt(level.damageSources().playerAttack(player), BRIMSTONE_LEAP_DAMAGE);
             target.igniteForSeconds(3);
-            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, BRIMSTONE_SLAM_WEAKNESS_TICKS, 0));
+            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, BRIMSTONE_LEAP_WEAKNESS_TICKS, 0));
 
             double rx = target.getX() - player.getX();
             double rz = target.getZ() - player.getZ();
@@ -289,13 +382,14 @@ public final class PrismaticAbilities {
             target.hasImpulse = true;
         }
 
+        player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 100, 0));
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 0));
 
         for (int i = 0; i < 16; i++) {
             double angle = (Math.PI * 2.0 * i) / 16.0;
-            double px = player.getX() + Math.cos(angle) * 3.0;
+            double px = player.getX() + Math.cos(angle) * 2.8;
             double py = player.getY(0.25);
-            double pz = player.getZ() + Math.sin(angle) * 3.0;
+            double pz = player.getZ() + Math.sin(angle) * 2.8;
             level.sendParticles(ParticleTypes.FLAME, px, py, pz, 2, 0.12, 0.1, 0.12, 0.03);
             level.sendParticles(ParticleTypes.END_ROD, px, py, pz, 1, 0.1, 0.1, 0.1, 0.02);
         }
@@ -306,12 +400,36 @@ public final class PrismaticAbilities {
         return true;
     }
 
-    /** Prismatic Shovel passive: breaking shovel-mineable blocks grants Speed II and pulls drops within 6 blocks. */
-    public static void onMoltenScoop(ServerLevel level, LivingEntity miner, BlockState state, BlockPos pos) {
+    private static boolean isPassable(ServerLevel level, BlockPos pos) {
+        if (!level.isInWorldBounds(pos)) {
+            return false;
+        }
+        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+    }
+
+    /** Rolls a bonus treasure item for the Magma-Sieve shovel passive. */
+    public static ItemStack rollMagmaSieveTreasure(RandomSource random) {
+        return switch (random.nextInt(5)) {
+            case 0 -> new ItemStack(Items.GOLD_NUGGET);
+            case 1 -> new ItemStack(Items.IRON_NUGGET);
+            case 2 -> new ItemStack(Items.GLOWSTONE_DUST);
+            case 3 -> new ItemStack(Items.COAL);
+            default -> new ItemStack(Items.FLINT);
+        };
+    }
+
+    /** Prismatic Shovel passive: grants Speed II, pulls drops, and has a 25% chance for bonus treasure. */
+    public static void onMagmaSieve(ServerLevel level, LivingEntity miner, BlockState state, BlockPos pos) {
         if (!state.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
             return;
         }
-        miner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MOLTEN_SCOOP_SPEED_TICKS, 1));
+        miner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MAGMA_SIEVE_SPEED_TICKS, 1));
+        if (level.random.nextFloat() < 0.25F) {
+            ItemEntity bonus = new ItemEntity(
+                    level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, rollMagmaSieveTreasure(level.random));
+            bonus.setDefaultPickUpDelay();
+            level.addFreshEntity(bonus);
+        }
         processNearbyDrops(level, miner, pos, false);
         synchronized (PENDING_DROP_ACTIONS) {
             PENDING_DROP_ACTIONS.add(new PendingDropAction(level.dimension(), miner.getUUID(), pos.immutable(), false));
@@ -320,11 +438,19 @@ public final class PrismaticAbilities {
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.25, 0.2, 0.25, 0.02);
     }
 
-    /** Prismatic Shovel active: clears a 3x3 face of matching MINEABLE_WITH_SHOVEL blocks safely. */
-    public static boolean castPrismExcavation(
+    /** True when the block is Sand, Red Sand, or Gravel eligible for Magma-Sieve Smelt. */
+    public static boolean isMagmaSieveTarget(BlockState state) {
+        return state.is(Blocks.SAND) || state.is(Blocks.RED_SAND) || state.is(Blocks.GRAVEL);
+    }
+
+    /**
+     * Prismatic Shovel active: smelts a 3x3 face of matching Sand/Red Sand (to Glass) or
+     * Gravel (to Flint) safely without touching BlockEntities or fluids.
+     */
+    public static boolean castMagmaSieveSmelt(
             ServerLevel level, Player player, ItemStack stack, Item item, BlockPos originPos, Direction face) {
         BlockState originState = level.getBlockState(originPos);
-        if (!originState.is(BlockTags.MINEABLE_WITH_SHOVEL)
+        if (!isMagmaSieveTarget(originState)
                 || !originState.getFluidState().isEmpty()
                 || level.getBlockEntity(originPos) != null) {
             return false;
@@ -332,10 +458,10 @@ public final class PrismaticAbilities {
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!SunsteelAbilities.consumeAbilityMana(player, PRISM_EXCAVATION_MANA)) {
+        if (!SunsteelAbilities.consumeAbilityMana(player, MAGMA_SIEVE_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, PRISM_EXCAVATION_COOLDOWN);
+        player.getCooldowns().addCooldown(item, MAGMA_SIEVE_COOLDOWN);
 
         int broken = 0;
         Direction.Axis axis = face.getAxis();
@@ -348,21 +474,20 @@ public final class PrismaticAbilities {
                 };
                 BlockState targetState = level.getBlockState(targetPos);
                 if (!targetState.is(originState.getBlock())
-                        || !targetState.is(BlockTags.MINEABLE_WITH_SHOVEL)
                         || !targetState.getFluidState().isEmpty()
                         || level.getBlockEntity(targetPos) != null) {
                     continue;
                 }
-                List<ItemStack> drops = Block.getDrops(targetState, level, targetPos, null, player, stack);
                 level.removeBlock(targetPos, false);
                 broken++;
-                for (ItemStack drop : drops) {
-                    spawnAndPullDrop(level, player, targetPos, drop);
-                }
-                level.sendParticles(ParticleTypes.END_ROD,
+                ItemStack smeltedDrop = targetState.is(Blocks.GRAVEL)
+                        ? new ItemStack(Items.FLINT)
+                        : new ItemStack(Items.GLASS);
+                spawnAndPullDrop(level, player, targetPos, smeltedDrop);
+                level.sendParticles(ParticleTypes.FLAME,
                         targetPos.getX() + 0.5, targetPos.getY() + 0.5, targetPos.getZ() + 0.5,
                         3, 0.2, 0.2, 0.2, 0.02);
-                level.sendParticles(ParticleTypes.FLAME,
+                level.sendParticles(ParticleTypes.END_ROD,
                         targetPos.getX() + 0.5, targetPos.getY() + 0.5, targetPos.getZ() + 0.5,
                         2, 0.15, 0.15, 0.15, 0.02);
             }
@@ -371,82 +496,94 @@ public final class PrismaticAbilities {
         if (broken > 0 && !player.isCreative()) {
             stack.hurtAndBreak(broken, player, EquipmentSlot.MAINHAND);
         }
-        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MOLTEN_SCOOP_SPEED_TICKS, 1));
-        level.playSound(null, originPos, SoundEvents.SHOVEL_FLATTEN, SoundSource.PLAYERS, 1.0F, 1.15F);
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MAGMA_SIEVE_SPEED_TICKS, 1));
+        level.playSound(null, originPos, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.85F, 1.15F);
         return broken > 0;
     }
 
-    /** True when the block is a crop, sapling, stem, berry bush, or farmland eligible for Prismatic Harvest. */
-    public static boolean isPrismaticHarvestTarget(BlockState state) {
-        return SunsteelAbilities.isSunburstTarget(state) || state.is(Blocks.FARMLAND);
-    }
-
-    /** Prismatic Hoe active: 7x7 bonemeal + farmland hydration and 5x5 auto-harvest + replant for mature crops. */
-    public static boolean castPrismaticHarvest(
-            ServerLevel level, Player player, ItemStack stack, Item item, BlockPos clickedPos) {
-        BlockState clickedState = level.getBlockState(clickedPos);
-        if (!isPrismaticHarvestTarget(clickedState)) {
-            return false;
-        }
+    /**
+     * Prismatic Hoe active (Fire-Scythe Whirlwind): spins a 5-block fiery ember ring that slashes
+     * {@link KidSafeTargets} hostiles (8.0 dmg + 2s fire) with life-steal healing (1.0 HP per hit, max 6.0)
+     * and auto-harvests + replants mature crops within 3 blocks.
+     */
+    public static boolean castFireScythe(ServerLevel level, Player player, ItemStack stack, Item item) {
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!SunsteelAbilities.consumeAbilityMana(player, PRISMATIC_HARVEST_MANA)) {
+        if (!SunsteelAbilities.consumeAbilityMana(player, FIRE_SCYTHE_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, PRISMATIC_HARVEST_COOLDOWN);
+        player.getCooldowns().addCooldown(item, FIRE_SCYTHE_COOLDOWN);
 
-        BlockPos baseCropPos = clickedState.is(Blocks.FARMLAND) ? clickedPos.above() : clickedPos;
+        double maxDistSqr = FIRE_SCYTHE_RANGE * FIRE_SCYTHE_RANGE;
+        AABB box = player.getBoundingBox().inflate(FIRE_SCYTHE_RANGE);
+        List<LivingEntity> targets = level.getEntitiesOfClass(
+                LivingEntity.class,
+                box,
+                entity -> entity.distanceToSqr(player) <= maxDistSqr
+                        && KidSafeTargets.isValidOffensiveTarget(player, entity));
+
+        float totalHeal = 0.0F;
+        for (LivingEntity target : targets) {
+            target.hurt(level.damageSources().playerAttack(player), FIRE_SCYTHE_DAMAGE);
+            target.igniteForSeconds(2);
+            totalHeal = Math.min(6.0F, totalHeal + 1.0F);
+        }
+        if (totalHeal > 0.0F) {
+            player.heal(totalHeal);
+            level.sendParticles(ParticleTypes.HEART,
+                    player.getX(), player.getY(0.85), player.getZ(), 4, 0.25, 0.2, 0.25, 0.02);
+        }
+
+        BlockPos center = player.blockPosition();
         for (int dx = -3; dx <= 3; dx++) {
-            for (int dz = -3; dz <= 3; dz++) {
-                BlockPos farmPos = baseCropPos.offset(dx, -1, dz);
-                BlockState farmState = level.getBlockState(farmPos);
-                if (farmState.is(Blocks.FARMLAND) && farmState.getValue(FarmBlock.MOISTURE) < FarmBlock.MAX_MOISTURE) {
-                    level.setBlock(farmPos, farmState.setValue(FarmBlock.MOISTURE, FarmBlock.MAX_MOISTURE), 3);
-                    level.sendParticles(ParticleTypes.SPLASH,
-                            farmPos.getX() + 0.5, farmPos.getY() + 1.02, farmPos.getZ() + 0.5,
-                            3, 0.25, 0.05, 0.25, 0.02);
-                }
-
-                BlockPos cropPos = baseCropPos.offset(dx, 0, dz);
-                BlockState cropState = level.getBlockState(cropPos);
-                if (Math.abs(dx) <= 2 && Math.abs(dz) <= 2
-                        && cropState.getBlock() instanceof CropBlock crop
-                        && crop.isMaxAge(cropState)
-                        && level.getBlockEntity(cropPos) == null) {
-                    List<ItemStack> drops = Block.getDrops(cropState, level, cropPos, null, player, stack);
-                    level.setBlock(cropPos, crop.getStateForAge(0), 3);
-                    for (ItemStack drop : drops) {
-                        spawnAndPullDrop(level, player, cropPos, drop);
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dz = -3; dz <= 3; dz++) {
+                    BlockPos cropPos = center.offset(dx, dy, dz);
+                    BlockState cropState = level.getBlockState(cropPos);
+                    if (cropState.getBlock() instanceof CropBlock crop
+                            && crop.isMaxAge(cropState)
+                            && level.getBlockEntity(cropPos) == null) {
+                        List<ItemStack> drops = Block.getDrops(cropState, level, cropPos, null, player, stack);
+                        level.setBlock(cropPos, crop.getStateForAge(0), 3);
+                        for (ItemStack drop : drops) {
+                            spawnAndPullDrop(level, player, cropPos, drop);
+                        }
+                        level.sendParticles(ParticleTypes.FLAME,
+                                cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
+                                3, 0.2, 0.2, 0.2, 0.02);
                     }
-                    level.sendParticles(ParticleTypes.END_ROD,
-                            cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                            4, 0.2, 0.2, 0.2, 0.02);
-                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                            cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                            3, 0.2, 0.2, 0.2, 0.02);
-                } else if (SunsteelAbilities.isSunburstTarget(cropState)
-                        && cropState.getBlock() instanceof BonemealableBlock bonemealable
-                        && bonemealable.isValidBonemealTarget(level, cropPos, cropState)) {
-                    bonemealable.performBonemeal(level, level.random, cropPos, cropState);
-                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                            cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                            3, 0.2, 0.2, 0.2, 0.02);
-                    level.sendParticles(ParticleTypes.END_ROD,
-                            cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
-                            2, 0.2, 0.2, 0.2, 0.02);
                 }
             }
         }
 
-        level.playSound(null, baseCropPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 1.15F);
-        level.playSound(null, baseCropPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85F, 1.3F);
+        for (int i = 0; i < 16; i++) {
+            double angle = (Math.PI * 2.0 * i) / 16.0;
+            double px = player.getX() + Math.cos(angle) * 3.0;
+            double pz = player.getZ() + Math.sin(angle) * 3.0;
+            level.sendParticles(ParticleTypes.FLAME, px, player.getY(0.5), pz, 2, 0.1, 0.1, 0.1, 0.02);
+            level.sendParticles(ParticleTypes.SWEEP_ATTACK, px, player.getY(0.5), pz, 1, 0.0, 0.0, 0.0, 0.0);
+        }
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 1.1F);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.75F, 1.15F);
         return true;
     }
 
-    /** Processes queued Prism Smelt / Molten Scoop drop pulls and auto-smelting for {@code level}. */
+    /** Processes active Prism Boomerangs and queued drop pulls/auto-smelts for {@code level}. */
     public static void tickServerLevel(ServerLevel level) {
         ResourceKey<Level> dimension = level.dimension();
+
+        for (ActiveBoomerang boomerang : ACTIVE_BOOMERANGS) {
+            if (!boomerang.dimension.equals(dimension)) {
+                continue;
+            }
+            if (stepBoomerang(level, boomerang)) {
+                ACTIVE_BOOMERANGS.remove(boomerang);
+            }
+        }
+
         List<PendingDropAction> due = List.of();
         synchronized (PENDING_DROP_ACTIONS) {
             if (!PENDING_DROP_ACTIONS.isEmpty()) {

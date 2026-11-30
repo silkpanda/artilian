@@ -1,8 +1,10 @@
 package com.silkpanda.artilian.gear;
 
+import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.mana.ManaService;
 import com.silkpanda.artilian.safety.KidSafeTargets;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -13,6 +15,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -37,40 +41,48 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Server-side Solar / Paladin ability service for all five Phase 6 Stage 1A Sunsteel items.
+ * Server-side Solar / Paladin ability service for all five Sunsteel items.
  * Every offensive skill filters targets through {@link KidSafeTargets}, Mana costs go through
- * {@link ManaService}, and temporary Solar Flare motes only ever occupy air blocks.
+ * {@link ManaService}, and temporary Sun-Lantern motes &amp; Sun-Bridge tiles only ever occupy air blocks.
  */
 public final class SunsteelAbilities {
-    public static final int SOLAR_SLASH_MANA = 15;
-    public static final int SOLAR_SLASH_COOLDOWN = 60;
-    public static final double SOLAR_SLASH_RANGE = 5.0;
-    public static final float SOLAR_SLASH_DAMAGE = 6.0F;
+    public static final int SOLAR_GUARD_MANA = 15;
+    public static final int SOLAR_GUARD_COOLDOWN = 60;
+    public static final int SOLAR_GUARD_DURATION_TICKS = 60;
+    public static final float SOLAR_GUARD_COUNTER_DAMAGE = 6.0F;
 
-    public static final int SOLAR_FLARE_MANA = 10;
-    public static final int SOLAR_FLARE_COOLDOWN = 80;
-    public static final int SOLAR_FLARE_DURATION_TICKS = 300;
+    public static final int SUN_LANTERN_MANA = 10;
+    public static final int SUN_LANTERN_COOLDOWN = 80;
+    public static final double SUN_LANTERN_RANGE = 16.0;
+    public static final int SOLAR_FLARE_DURATION_TICKS = 600;
     public static final int SOLAR_FLARE_LIGHT_LEVEL = 15;
 
     public static final int SUNLIT_MINING_HASTE_TICKS = 60;
 
-    public static final int SUN_CLEAVE_MANA = 15;
-    public static final int SUN_CLEAVE_COOLDOWN = 80;
-    public static final double SUN_CLEAVE_RANGE = 3.5;
-    public static final float SUN_CLEAVE_DAMAGE = 6.0F;
-    public static final int SUN_CLEAVE_SLOW_TICKS = 40;
+    public static final int SPRINGBOARD_SLAM_MANA = 15;
+    public static final int SPRINGBOARD_SLAM_COOLDOWN = 80;
+    public static final double SPRINGBOARD_SLAM_RANGE = 4.0;
+    public static final float SPRINGBOARD_SLAM_DAMAGE = 6.0F;
+    public static final int SPRINGBOARD_SLAM_SLOW_TICKS = 60;
 
     public static final int WARM_SCOOP_SPEED_TICKS = 50;
     public static final double WARM_SCOOP_PULL_RADIUS = 3.0;
 
-    public static final int SUNBURST_GROWTH_MANA = 15;
-    public static final int SUNBURST_GROWTH_COOLDOWN = 80;
+    public static final int SUN_BRIDGE_MANA = 15;
+    public static final int SUN_BRIDGE_COOLDOWN = 90;
+    public static final int SUN_BRIDGE_LENGTH = 5;
+    public static final int SUN_BRIDGE_DURATION_TICKS = 120;
 
-    private record LightKey(ResourceKey<Level> dimension, BlockPos pos) {}
+    public static final int SUN_SPROUT_MANA = 15;
+    public static final int SUN_SPROUT_COOLDOWN = 80;
+
+    private record BlockKey(ResourceKey<Level> dimension, BlockPos pos) {}
 
     private record PendingDropPull(ResourceKey<Level> dimension, UUID minerId, BlockPos pos) {}
 
-    private static final Map<LightKey, Long> TEMPORARY_LIGHTS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> SOLAR_GUARD_UNTIL = new ConcurrentHashMap<>();
+    private static final Map<BlockKey, Long> TEMPORARY_LIGHTS = new ConcurrentHashMap<>();
+    private static final Map<BlockKey, Long> TEMPORARY_BRIDGES = new ConcurrentHashMap<>();
     private static final List<PendingDropPull> PENDING_DROP_PULLS = new ArrayList<>();
 
     private SunsteelAbilities() {}
@@ -83,69 +95,89 @@ public final class SunsteelAbilities {
         return ManaService.tryConsumeMana(player, cost);
     }
 
-    /** Sunsteel Sword active: 5-block golden arc dealing 6.0 dmg, Glowing, knockback, and Speed I. */
-    public static boolean castSolarSlash(ServerLevel level, Player player, Item item) {
+    /**
+     * Sunsteel Sword active: raises a 3s golden Solar Guard (Absorption II + Resistance I)
+     * that bounces back the next attacker with radiant sparks and counter damage.
+     */
+    public static boolean castSolarGuard(ServerLevel level, Player player, Item item) {
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!consumeAbilityMana(player, SOLAR_SLASH_MANA)) {
+        if (!consumeAbilityMana(player, SOLAR_GUARD_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, SOLAR_SLASH_COOLDOWN);
+        player.getCooldowns().addCooldown(item, SOLAR_GUARD_COOLDOWN);
 
-        Vec3 look = player.getLookAngle().normalize();
-        Vec3 origin = player.getEyePosition();
-        double maxDistSqr = SOLAR_SLASH_RANGE * SOLAR_SLASH_RANGE;
-        AABB searchBox = player.getBoundingBox().inflate(SOLAR_SLASH_RANGE);
+        SOLAR_GUARD_UNTIL.put(player.getUUID(), level.getGameTime() + SOLAR_GUARD_DURATION_TICKS);
+        player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, SOLAR_GUARD_DURATION_TICKS, 1));
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SOLAR_GUARD_DURATION_TICKS, 0));
 
-        List<LivingEntity> targets = level.getEntitiesOfClass(
-                LivingEntity.class,
-                searchBox,
-                entity -> entity.distanceToSqr(player) <= maxDistSqr
-                        && KidSafeTargets.isValidOffensiveTarget(player, entity)
-                        && isInFrontCone(origin, look, entity, 0.2));
-
-        for (LivingEntity target : targets) {
-            target.hurt(level.damageSources().playerAttack(player), SOLAR_SLASH_DAMAGE);
-            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
-
-            double rx = target.getX() - player.getX();
-            double rz = target.getZ() - player.getZ();
-            double horiz = Math.hypot(rx, rz);
-            double dirX = horiz > 1.0E-4 ? rx / horiz : look.x;
-            double dirZ = horiz > 1.0E-4 ? rz / horiz : look.z;
-            target.setDeltaMovement(dirX * 0.55, Math.max(target.getDeltaMovement().y, 0.25), dirZ * 0.55);
-            target.hurtMarked = true;
-            target.hasImpulse = true;
+        for (int i = 0; i < 14; i++) {
+            double angle = (Math.PI * 2.0 * i) / 14.0;
+            double px = player.getX() + Math.cos(angle) * 1.1;
+            double pz = player.getZ() + Math.sin(angle) * 1.1;
+            level.sendParticles(ParticleTypes.WAX_ON, px, player.getY(0.6), pz, 2, 0.08, 0.15, 0.08, 0.01);
+            level.sendParticles(ParticleTypes.FLAME, px, player.getY(0.45), pz, 1, 0.05, 0.08, 0.05, 0.01);
         }
-
-        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
-
-        for (int i = -3; i <= 3; i++) {
-            double yawOffset = Math.toRadians(i * 12.0);
-            double cos = Math.cos(yawOffset);
-            double sin = Math.sin(yawOffset);
-            double ax = look.x * cos - look.z * sin;
-            double az = look.x * sin + look.z * cos;
-            double px = player.getX() + ax * 2.4;
-            double py = player.getY(0.55);
-            double pz = player.getZ() + az * 2.4;
-            level.sendParticles(ParticleTypes.FLAME, px, py, pz, 2, 0.1, 0.1, 0.1, 0.02);
-            level.sendParticles(ParticleTypes.WAX_ON, px, py, pz, 2, 0.12, 0.12, 0.12, 0.02);
-        }
-        level.sendParticles(ParticleTypes.SWEEP_ATTACK,
-                player.getX() + look.x * 1.8, player.getY(0.6), player.getZ() + look.z * 1.8,
-                2, 0.2, 0.1, 0.2, 0.0);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 1.1F);
+                SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.9F, 1.2F);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.55F, 1.35F);
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.35F);
         return true;
     }
 
-    /** Sunsteel Pickaxe passive: mining any ore block grants Haste I (60t). */
+    /** True while {@code player} has an active Solar Guard barrier. */
+    public static boolean hasSolarGuard(ServerLevel level, Player player) {
+        Long until = SOLAR_GUARD_UNTIL.get(player.getUUID());
+        return until != null && level.getGameTime() <= until;
+    }
+
+    /**
+     * Reactive counter when a Solar Guarded player takes incoming damage: consumes the barrier
+     * and bounces back a {@link KidSafeTargets}-valid hostile attacker.
+     */
+    public static boolean handleSolarGuardHit(ServerLevel level, Player defender, Entity attacker) {
+        Long until = SOLAR_GUARD_UNTIL.get(defender.getUUID());
+        if (until == null) {
+            return false;
+        }
+        if (level.getGameTime() > until) {
+            SOLAR_GUARD_UNTIL.remove(defender.getUUID(), until);
+            return false;
+        }
+        SOLAR_GUARD_UNTIL.remove(defender.getUUID());
+
+        if (!(attacker instanceof LivingEntity hostile) || !KidSafeTargets.isValidOffensiveTarget(defender, hostile)) {
+            return false;
+        }
+
+        hostile.hurt(level.damageSources().playerAttack(defender), SOLAR_GUARD_COUNTER_DAMAGE);
+        hostile.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
+
+        double rx = hostile.getX() - defender.getX();
+        double rz = hostile.getZ() - defender.getZ();
+        double horiz = Math.hypot(rx, rz);
+        double dirX = horiz > 1.0E-4 ? rx / horiz : 1.0;
+        double dirZ = horiz > 1.0E-4 ? rz / horiz : 0.0;
+        hostile.setDeltaMovement(dirX * 0.85, Math.max(hostile.getDeltaMovement().y, 0.35), dirZ * 0.85);
+        hostile.hurtMarked = true;
+        hostile.hasImpulse = true;
+
+        level.sendParticles(ParticleTypes.WAX_ON,
+                hostile.getX(), hostile.getY(0.6), hostile.getZ(), 12, 0.3, 0.3, 0.3, 0.04);
+        level.sendParticles(ParticleTypes.FLAME,
+                hostile.getX(), hostile.getY(0.6), hostile.getZ(), 8, 0.25, 0.25, 0.25, 0.03);
+        level.playSound(null, defender.getX(), defender.getY(), defender.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.45F);
+        return true;
+    }
+
+    /** Sunsteel Pickaxe passive: mining ores or dark-cave pickaxe blocks (< light 8) grants Haste I (60t). */
     public static void onSunlitMining(ServerLevel level, LivingEntity miner, BlockState state, BlockPos pos) {
-        if (!state.is(Tags.Blocks.ORES)) {
+        boolean isOre = state.is(Tags.Blocks.ORES);
+        boolean isDarkMine = state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                && level.getMaxLocalRawBrightness(pos) < 8;
+        if (!isOre && !isDarkMine) {
             return;
         }
         miner.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, SUNLIT_MINING_HASTE_TICKS, 0));
@@ -155,9 +187,38 @@ public final class SunsteelAbilities {
     }
 
     /**
-     * Sunsteel Pickaxe active: places a temporary level-15 {@code minecraft:light} mote in air only
-     * (never overwriting non-air or BlockEntity blocks) and schedules removal after 300 ticks.
+     * Sunsteel Pickaxe active: shoots a floating golden light orb up to 16 blocks along the look ray
+     * (stopping before solid blocks), placing a temporary level-15 light mote in air only for 30s.
      */
+    public static boolean castSunLantern(ServerLevel level, Player player, Item item) {
+        if (player.getCooldowns().isOnCooldown(item)) {
+            return false;
+        }
+        Vec3 origin = player.getEyePosition();
+        Vec3 look = player.getLookAngle().normalize();
+        BlockPos bestAirPos = null;
+
+        for (double step = 1.0; step <= SUN_LANTERN_RANGE; step += 0.5) {
+            Vec3 point = origin.add(look.scale(step));
+            BlockPos pos = BlockPos.containing(point);
+            if (!level.isInWorldBounds(pos)) {
+                break;
+            }
+            BlockState state = level.getBlockState(pos);
+            if (!state.isAir() || level.getBlockEntity(pos) != null) {
+                break;
+            }
+            bestAirPos = pos.immutable();
+            level.sendParticles(ParticleTypes.WAX_ON, point.x, point.y, point.z, 1, 0.05, 0.05, 0.05, 0.01);
+        }
+
+        if (bestAirPos == null) {
+            return false;
+        }
+        return castSolarFlare(level, player, item, bestAirPos);
+    }
+
+    /** Places a temporary level-15 {@code minecraft:light} mote at {@code targetPos} in air only (30s). */
     public static boolean castSolarFlare(ServerLevel level, Player player, Item item, BlockPos targetPos) {
         if (!level.isInWorldBounds(targetPos)
                 || !level.getBlockState(targetPos).isAir()
@@ -167,16 +228,16 @@ public final class SunsteelAbilities {
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!consumeAbilityMana(player, SOLAR_FLARE_MANA)) {
+        if (!consumeAbilityMana(player, SUN_LANTERN_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, SOLAR_FLARE_COOLDOWN);
+        player.getCooldowns().addCooldown(item, SUN_LANTERN_COOLDOWN);
 
         BlockPos immutablePos = targetPos.immutable();
         level.setBlock(immutablePos,
                 Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, SOLAR_FLARE_LIGHT_LEVEL), 3);
         TEMPORARY_LIGHTS.put(
-                new LightKey(level.dimension(), immutablePos),
+                new BlockKey(level.dimension(), immutablePos),
                 level.getGameTime() + SOLAR_FLARE_DURATION_TICKS);
 
         level.sendParticles(ParticleTypes.WAX_ON,
@@ -189,44 +250,54 @@ public final class SunsteelAbilities {
         return true;
     }
 
-    /** Sunsteel Axe active: 3.5-block front sweep dealing 6.0 dmg + Slowness I (40t) to hostiles. */
-    public static boolean castSunCleave(ServerLevel level, Player player, Item item) {
+    /**
+     * Sunsteel Axe active: Springboard Slam launches the caster upward/forward with Slow Falling
+     * and stuns nearby KidSafeTargets hostiles within 4.0 blocks (6.0 dmg + Slowness II).
+     */
+    public static boolean castSpringboardSlam(ServerLevel level, Player player, Item item) {
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!consumeAbilityMana(player, SUN_CLEAVE_MANA)) {
+        if (!consumeAbilityMana(player, SPRINGBOARD_SLAM_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, SUN_CLEAVE_COOLDOWN);
+        player.getCooldowns().addCooldown(item, SPRINGBOARD_SLAM_COOLDOWN);
 
-        Vec3 look = player.getLookAngle().normalize();
-        Vec3 origin = player.getEyePosition();
-        double maxDistSqr = SUN_CLEAVE_RANGE * SUN_CLEAVE_RANGE;
-        AABB searchBox = player.getBoundingBox().inflate(SUN_CLEAVE_RANGE);
-
+        double maxDistSqr = SPRINGBOARD_SLAM_RANGE * SPRINGBOARD_SLAM_RANGE;
+        AABB searchBox = player.getBoundingBox().inflate(SPRINGBOARD_SLAM_RANGE);
         List<LivingEntity> targets = level.getEntitiesOfClass(
                 LivingEntity.class,
                 searchBox,
                 entity -> entity.distanceToSqr(player) <= maxDistSqr
-                        && KidSafeTargets.isValidOffensiveTarget(player, entity)
-                        && isInFrontCone(origin, look, entity, 0.15));
+                        && KidSafeTargets.isValidOffensiveTarget(player, entity));
 
         for (LivingEntity target : targets) {
-            target.hurt(level.damageSources().playerAttack(player), SUN_CLEAVE_DAMAGE);
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SUN_CLEAVE_SLOW_TICKS, 0));
+            target.hurt(level.damageSources().playerAttack(player), SPRINGBOARD_SLAM_DAMAGE);
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SPRINGBOARD_SLAM_SLOW_TICKS, 1));
         }
 
-        level.sendParticles(ParticleTypes.SWEEP_ATTACK,
-                player.getX() + look.x * 1.6, player.getY(0.6), player.getZ() + look.z * 1.6,
-                2, 0.2, 0.1, 0.2, 0.0);
-        level.sendParticles(ParticleTypes.FLAME,
-                player.getX() + look.x * 1.6, player.getY(0.6), player.getZ() + look.z * 1.6,
-                8, 0.4, 0.2, 0.4, 0.03);
-        level.sendParticles(ParticleTypes.WAX_ON,
-                player.getX() + look.x * 1.6, player.getY(0.6), player.getZ() + look.z * 1.6,
-                8, 0.4, 0.2, 0.4, 0.03);
+        Vec3 look = player.getLookAngle();
+        double horizLen = Math.hypot(look.x, look.z);
+        double hx = horizLen > 1.0E-4 ? look.x / horizLen : 0.0;
+        double hz = horizLen > 1.0E-4 ? look.z / horizLen : 0.0;
+
+        player.setDeltaMovement(hx * 0.55, 0.72, hz * 0.55);
+        player.hurtMarked = true;
+        player.hasImpulse = true;
+        player.fallDistance = 0.0F;
+        player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0));
+
+        for (int i = 0; i < 14; i++) {
+            double angle = (Math.PI * 2.0 * i) / 14.0;
+            double px = player.getX() + Math.cos(angle) * 2.4;
+            double pz = player.getZ() + Math.sin(angle) * 2.4;
+            level.sendParticles(ParticleTypes.WAX_ON, px, player.getY(0.25), pz, 2, 0.12, 0.1, 0.12, 0.03);
+            level.sendParticles(ParticleTypes.FLAME, px, player.getY(0.25), pz, 1, 0.1, 0.08, 0.1, 0.02);
+        }
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1.0F, 0.95F);
+                SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1.0F, 1.15F);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.85F, 1.35F);
         return true;
     }
 
@@ -245,40 +316,139 @@ public final class SunsteelAbilities {
                 5, 0.25, 0.2, 0.25, 0.02);
     }
 
-    /** Sunsteel Hoe active: applies a 3x3 bone-meal growth pulse around the targeted crop or sapling. */
-    public static boolean castSunburstGrowth(ServerLevel level, Player player, Item item, BlockPos centerPos) {
-        if (!isSunburstTarget(level.getBlockState(centerPos))) {
+    /**
+     * Sunsteel Shovel active: places up to 5 temporary glowing yellow stained-glass bridge blocks
+     * in air only ahead of the player's feet, lasting 6 seconds (120 ticks).
+     */
+    public static boolean castSunBridge(ServerLevel level, Player player, Item item) {
+        if (player.getCooldowns().isOnCooldown(item)) {
+            return false;
+        }
+
+        Direction facing = player.getDirection();
+        BlockPos feetBelow = player.blockPosition().below();
+        List<BlockPos> candidates = new ArrayList<>();
+        for (int i = 1; i <= SUN_BRIDGE_LENGTH; i++) {
+            BlockPos candidate = feetBelow.relative(facing, i).immutable();
+            if (level.isInWorldBounds(candidate)
+                    && level.getBlockState(candidate).isAir()
+                    && level.getBlockEntity(candidate) == null) {
+                candidates.add(candidate);
+            }
+        }
+        if (candidates.isEmpty()) {
+            return false;
+        }
+        if (!consumeAbilityMana(player, SUN_BRIDGE_MANA)) {
+            return false;
+        }
+        player.getCooldowns().addCooldown(item, SUN_BRIDGE_COOLDOWN);
+
+        long expiresAt = level.getGameTime() + SUN_BRIDGE_DURATION_TICKS;
+        for (BlockPos pos : candidates) {
+            level.setBlock(pos, Blocks.YELLOW_STAINED_GLASS.defaultBlockState(), 3);
+            TEMPORARY_BRIDGES.put(new BlockKey(level.dimension(), pos), expiresAt);
+            level.sendParticles(ParticleTypes.WAX_ON,
+                    pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
+                    4, 0.2, 0.1, 0.2, 0.02);
+        }
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.PLAYERS, 0.9F, 1.35F);
+        return true;
+    }
+
+    /** True when the block is a crop, sapling, stem, berry bush, grass block, or dirt eligible for Sun-Sprout. */
+    public static boolean isSunSproutTarget(BlockState state) {
+        return isSunburstTarget(state) || state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT);
+    }
+
+    /**
+     * Sunsteel Hoe active: on crops/saplings applies a 3x3 bone-meal growth pulse; on grass/dirt
+     * sprouts up to 4 golden dandelions in air and heals caster &amp; nearby friendly allies.
+     */
+    public static boolean castSunSprout(ServerLevel level, Player player, Item item, BlockPos centerPos) {
+        BlockState centerState = level.getBlockState(centerPos);
+        if (!isSunSproutTarget(centerState)) {
             return false;
         }
         if (player.getCooldowns().isOnCooldown(item)) {
             return false;
         }
-        if (!consumeAbilityMana(player, SUNBURST_GROWTH_MANA)) {
+        if (!consumeAbilityMana(player, SUN_SPROUT_MANA)) {
             return false;
         }
-        player.getCooldowns().addCooldown(item, SUNBURST_GROWTH_COOLDOWN);
+        player.getCooldowns().addCooldown(item, SUN_SPROUT_COOLDOWN);
 
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                BlockPos target = centerPos.offset(dx, 0, dz);
-                BlockState state = level.getBlockState(target);
-                if (isSunburstTarget(state) && state.getBlock() instanceof BonemealableBlock bonemealable
-                        && bonemealable.isValidBonemealTarget(level, target, state)) {
-                    bonemealable.performBonemeal(level, level.random, target, state);
-                    level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
-                            target.getX() + 0.5, target.getY() + 0.4, target.getZ() + 0.5,
-                            4, 0.25, 0.2, 0.25, 0.02);
+        if (isSunburstTarget(centerState)) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    BlockPos target = centerPos.offset(dx, 0, dz);
+                    BlockState state = level.getBlockState(target);
+                    if (isSunburstTarget(state) && state.getBlock() instanceof BonemealableBlock bonemealable
+                            && bonemealable.isValidBonemealTarget(level, target, state)) {
+                        bonemealable.performBonemeal(level, level.random, target, state);
+                        level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                                target.getX() + 0.5, target.getY() + 0.4, target.getZ() + 0.5,
+                                4, 0.25, 0.2, 0.25, 0.02);
+                        level.sendParticles(ParticleTypes.WAX_ON,
+                                target.getX() + 0.5, target.getY() + 0.4, target.getZ() + 0.5,
+                                2, 0.2, 0.2, 0.2, 0.02);
+                    }
+                }
+            }
+            level.playSound(null, centerPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 1.1F);
+            return true;
+        }
+
+        int flowersPlaced = 0;
+        for (int dx = -1; dx <= 1 && flowersPlaced < 4; dx++) {
+            for (int dz = -1; dz <= 1 && flowersPlaced < 4; dz++) {
+                BlockPos groundPos = centerPos.offset(dx, 0, dz);
+                BlockPos abovePos = groundPos.above();
+                BlockState groundState = level.getBlockState(groundPos);
+                if ((groundState.is(Blocks.GRASS_BLOCK) || groundState.is(Blocks.DIRT))
+                        && level.isInWorldBounds(abovePos)
+                        && level.getBlockState(abovePos).isAir()
+                        && level.getBlockEntity(abovePos) == null) {
+                    level.setBlock(abovePos, Blocks.DANDELION.defaultBlockState(), 3);
+                    flowersPlaced++;
                     level.sendParticles(ParticleTypes.WAX_ON,
-                            target.getX() + 0.5, target.getY() + 0.4, target.getZ() + 0.5,
-                            2, 0.2, 0.2, 0.2, 0.02);
+                            abovePos.getX() + 0.5, abovePos.getY() + 0.4, abovePos.getZ() + 0.5,
+                            4, 0.2, 0.2, 0.2, 0.02);
                 }
             }
         }
-        level.playSound(null, centerPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 1.1F);
+
+        AABB healBox = player.getBoundingBox().inflate(4.0);
+        List<LivingEntity> allies = level.getEntitiesOfClass(
+                LivingEntity.class,
+                healBox,
+                entity -> entity.isAlive()
+                        && entity.distanceToSqr(player) <= 16.0
+                        && isFriendlyAlly(entity));
+        for (LivingEntity ally : allies) {
+            ally.heal(2.0F);
+            ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0));
+            level.sendParticles(ParticleTypes.HEART,
+                    ally.getX(), ally.getY(0.85), ally.getZ(), 3, 0.2, 0.2, 0.2, 0.02);
+        }
+
+        level.playSound(null, centerPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 0.9F, 1.25F);
+        level.playSound(null, centerPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7F, 1.35F);
         return true;
     }
 
-    /** True when the block is a crop, sapling, stem, or berry bush eligible for Sunburst Growth. */
+    private static boolean isFriendlyAlly(LivingEntity entity) {
+        if (entity instanceof Player || entity instanceof ChesterEntity) {
+            return true;
+        }
+        if (entity instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) {
+            return true;
+        }
+        return entity instanceof TamableAnimal tamable && tamable.isTame();
+    }
+
+    /** True when the block is a crop, sapling, stem, or berry bush eligible for crop bonemeal. */
     public static boolean isSunburstTarget(BlockState state) {
         if (!(state.getBlock() instanceof BonemealableBlock)) {
             return false;
@@ -291,15 +461,15 @@ public final class SunsteelAbilities {
                 || state.getBlock() instanceof SweetBerryBushBlock;
     }
 
-    /** Expires temporary Solar Flare lights and processes queued Warm Scoop drop pulls for {@code level}. */
+    /** Expires temporary Sun-Lantern lights, Sun-Bridge tiles, and processes queued drop pulls. */
     public static void tickServerLevel(ServerLevel level) {
         long gameTime = level.getGameTime();
         ResourceKey<Level> dimension = level.dimension();
 
-        Iterator<Map.Entry<LightKey, Long>> lightIt = TEMPORARY_LIGHTS.entrySet().iterator();
+        Iterator<Map.Entry<BlockKey, Long>> lightIt = TEMPORARY_LIGHTS.entrySet().iterator();
         while (lightIt.hasNext()) {
-            Map.Entry<LightKey, Long> entry = lightIt.next();
-            LightKey key = entry.getKey();
+            Map.Entry<BlockKey, Long> entry = lightIt.next();
+            BlockKey key = entry.getKey();
             if (!key.dimension().equals(dimension)) {
                 continue;
             }
@@ -312,6 +482,21 @@ public final class SunsteelAbilities {
                 level.sendParticles(ParticleTypes.WAX_ON,
                         key.pos().getX() + 0.5, key.pos().getY() + 0.5, key.pos().getZ() + 0.5,
                         1, 0.1, 0.1, 0.1, 0.01);
+            }
+        }
+
+        Iterator<Map.Entry<BlockKey, Long>> bridgeIt = TEMPORARY_BRIDGES.entrySet().iterator();
+        while (bridgeIt.hasNext()) {
+            Map.Entry<BlockKey, Long> entry = bridgeIt.next();
+            BlockKey key = entry.getKey();
+            if (!key.dimension().equals(dimension)) {
+                continue;
+            }
+            if (gameTime >= entry.getValue()) {
+                bridgeIt.remove();
+                if (level.isLoaded(key.pos()) && level.getBlockState(key.pos()).is(Blocks.YELLOW_STAINED_GLASS)) {
+                    level.setBlock(key.pos(), Blocks.AIR.defaultBlockState(), 3);
+                }
             }
         }
 
@@ -360,14 +545,5 @@ public final class SunsteelAbilities {
                 drop.hasImpulse = true;
             }
         }
-    }
-
-    private static boolean isInFrontCone(Vec3 origin, Vec3 look, LivingEntity entity, double minDot) {
-        Vec3 toEntity = entity.getBoundingBox().getCenter().subtract(origin);
-        double distSqr = toEntity.lengthSqr();
-        if (distSqr <= 2.25) {
-            return true;
-        }
-        return look.dot(toEntity.normalize()) >= minDot;
     }
 }

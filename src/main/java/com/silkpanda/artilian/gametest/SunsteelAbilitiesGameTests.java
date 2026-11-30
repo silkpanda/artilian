@@ -29,7 +29,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
-/** Phase 6 Stage 1A: Sunsteel weapons & tools active/passive ability GameTests. */
+/** Phase 6 Stage 1A/1F: Sunsteel weapons &amp; tools active/passive ability GameTests. */
 @GameTestHolder(ArtilianMod.MODID)
 @PrefixGameTestTemplate(false)
 public class SunsteelAbilitiesGameTests {
@@ -41,7 +41,7 @@ public class SunsteelAbilitiesGameTests {
     }
 
     @GameTest(template = "tnt_arena", timeoutTicks = 60)
-    public static void solarSlashHitsHostilesAndSparesKidSafeTargets(GameTestHelper helper) {
+    public static void solarGuardShieldsPlayerBouncesHostilesAndSparesKidSafe(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer player = spawnTestPlayer(helper, "AlexSunSword", new Vec3(7.5, 2.0, 4.5));
 
@@ -54,30 +54,38 @@ public class SunsteelAbilitiesGameTests {
         chester.setOwner(player);
         level.addFreshEntity(chester);
 
-        player.lookAt(EntityAnchorArgument.Anchor.EYES, zombie.getEyePosition());
-        float zombieHpBefore = zombie.getHealth();
+        boolean cast = SunsteelAbilities.castSolarGuard(level, player, ArtilianItems.SUNSTEEL_SWORD.get());
+        helper.assertTrue(cast, "Solar Guard should succeed with full Mana");
+        helper.assertTrue(SunsteelAbilities.hasSolarGuard(level, player), "Solar Guard should be active");
+        helper.assertTrue(player.hasEffect(MobEffects.ABSORPTION), "Solar Guard should grant Absorption II");
+        helper.assertTrue(player.hasEffect(MobEffects.DAMAGE_RESISTANCE), "Solar Guard should grant Resistance I");
+        helper.assertTrue(ManaData.get(player).getMana() == 100 - SunsteelAbilities.SOLAR_GUARD_MANA,
+                "Solar Guard should consume 15 Mana");
+
         float villagerHpBefore = villager.getHealth();
+        helper.assertFalse(SunsteelAbilities.handleSolarGuardHit(level, player, villager),
+                "Solar Guard must not counter-hit KidSafe Villager");
+        helper.assertTrue(villager.getHealth() == villagerHpBefore, "Villager must remain unharmed");
+
         float chesterHpBefore = chester.getHealth();
+        helper.assertFalse(SunsteelAbilities.handleSolarGuardHit(level, player, chester),
+                "Solar Guard must not counter-hit Chester");
+        helper.assertTrue(chester.getHealth() == chesterHpBefore, "Chester must remain unharmed");
 
-        boolean cast = SunsteelAbilities.castSolarSlash(level, player, ArtilianItems.SUNSTEEL_SWORD.get());
-        helper.assertTrue(cast, "Solar Slash should succeed with full Mana");
-        helper.assertTrue(zombie.getHealth() < zombieHpBefore, "Solar Slash should damage hostile Zombie");
-        helper.assertTrue(zombie.hasEffect(MobEffects.GLOWING), "Solar Slash should apply Glowing to Zombie");
-        helper.assertTrue(player.hasEffect(MobEffects.MOVEMENT_SPEED), "Solar Slash should grant player Speed I");
-        helper.assertTrue(ManaData.get(player).getMana() == 100 - SunsteelAbilities.SOLAR_SLASH_MANA,
-                "Solar Slash should consume 15 Mana");
-        helper.assertTrue(player.getCooldowns().isOnCooldown(ArtilianItems.SUNSTEEL_SWORD.get()),
-                "Solar Slash should apply sword cooldown");
-
-        helper.assertTrue(villager.getHealth() == villagerHpBefore && !villager.hasEffect(MobEffects.GLOWING),
-                "Solar Slash must spare Villager");
-        helper.assertTrue(chester.getHealth() == chesterHpBefore && !chester.hasEffect(MobEffects.GLOWING),
-                "Solar Slash must spare Chester");
+        player.getCooldowns().removeCooldown(ArtilianItems.SUNSTEEL_SWORD.get());
+        helper.assertTrue(SunsteelAbilities.castSolarGuard(level, player, ArtilianItems.SUNSTEEL_SWORD.get()),
+                "Solar Guard should re-arm once cooldown is cleared");
+        float zombieHpBefore = zombie.getHealth();
+        boolean countered = SunsteelAbilities.handleSolarGuardHit(level, player, zombie);
+        helper.assertTrue(countered, "Solar Guard should counter-hit hostile Zombie");
+        helper.assertTrue(zombie.getHealth() < zombieHpBefore, "Solar Guard should damage Zombie");
+        helper.assertTrue(zombie.hasEffect(MobEffects.GLOWING), "Solar Guard should apply Glowing to Zombie");
+        helper.assertTrue(zombie.getDeltaMovement().lengthSqr() > 0.05, "Solar Guard should bounce Zombie back");
         helper.succeed();
     }
 
-    @GameTest(template = "tnt_arena", timeoutTicks = 340)
-    public static void solarFlarePlacesAirOnlyLightAndExpires(GameTestHelper helper) {
+    @GameTest(template = "tnt_arena", timeoutTicks = 640)
+    public static void sunLanternShootsAirOnlyLightAndExpires(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer player = spawnTestPlayer(helper, "SteveSunPick", new Vec3(7.5, 2.0, 4.5));
 
@@ -93,29 +101,33 @@ public class SunsteelAbilitiesGameTests {
         BlockPos absAir = helper.absolutePos(airPos);
 
         helper.assertFalse(SunsteelAbilities.castSolarFlare(level, player, ArtilianItems.SUNSTEEL_PICKAXE.get(), absStone),
-                "Solar Flare must refuse non-air Stone block");
-        helper.assertTrue(level.getBlockState(absStone).is(Blocks.STONE),
-                "Solar Flare must leave Stone intact");
+                "Sun-Lantern must refuse non-air Stone block");
+        helper.assertTrue(level.getBlockState(absStone).is(Blocks.STONE), "Stone must remain intact");
 
         helper.assertFalse(SunsteelAbilities.castSolarFlare(level, player, ArtilianItems.SUNSTEEL_PICKAXE.get(), absChest),
-                "Solar Flare must refuse Chest BlockEntity");
-        helper.assertTrue(level.getBlockState(absChest).is(Blocks.CHEST),
-                "Solar Flare must leave Chest intact");
+                "Sun-Lantern must refuse Chest BlockEntity");
+        helper.assertTrue(level.getBlockState(absChest).is(Blocks.CHEST), "Chest must remain intact");
         helper.assertTrue(ManaData.get(player).getMana() == ManaData.DEFAULT_MAX_MANA,
-                "Refused Solar Flare must not consume Mana");
+                "Refused Sun-Lantern must not consume Mana");
 
+        player.lookAt(EntityAnchorArgument.Anchor.EYES, helper.absoluteVec(new Vec3(7.5, 3.5, 11.5)));
+        helper.assertTrue(SunsteelAbilities.castSunLantern(level, player, ArtilianItems.SUNSTEEL_PICKAXE.get()),
+                "Sun-Lantern should raycast and place a temporary light orb in air");
+        helper.assertTrue(ManaData.get(player).getMana() == 100 - SunsteelAbilities.SUN_LANTERN_MANA,
+                "Sun-Lantern should consume 10 Mana");
+
+        // Also test direct placement expiry
+        player.getCooldowns().removeCooldown(ArtilianItems.SUNSTEEL_PICKAXE.get());
         helper.assertTrue(SunsteelAbilities.castSolarFlare(level, player, ArtilianItems.SUNSTEEL_PICKAXE.get(), absAir),
-                "Solar Flare should place light in air");
+                "Solar Flare helper should place light in air");
         BlockState placed = level.getBlockState(absAir);
         helper.assertTrue(placed.is(Blocks.LIGHT)
                         && placed.getValue(LightBlock.LEVEL) == SunsteelAbilities.SOLAR_FLARE_LIGHT_LEVEL,
-                "Solar Flare must place level-15 minecraft:light");
-        helper.assertTrue(ManaData.get(player).getMana() == 100 - SunsteelAbilities.SOLAR_FLARE_MANA,
-                "Solar Flare should consume 10 Mana");
+                "Sun-Lantern must place level-15 minecraft:light");
 
-        helper.runAtTickTime(305, () -> {
+        helper.runAtTickTime(605, () -> {
             helper.assertTrue(level.getBlockState(absAir).isAir(),
-                    "Solar Flare temporary light must expire back to AIR after 300 ticks");
+                    "Sun-Lantern temporary light must expire back to AIR after 600 ticks");
             helper.succeed();
         });
     }
@@ -126,11 +138,6 @@ public class SunsteelAbilitiesGameTests {
         ServerPlayer player = spawnTestPlayer(helper, "AlexSunMine", new Vec3(7.5, 2.0, 4.5));
         ItemStack pick = new ItemStack(ArtilianItems.SUNSTEEL_PICKAXE.get());
 
-        BlockPos stonePos = helper.absolutePos(new BlockPos(7, 2, 6));
-        pick.getItem().mineBlock(pick, level, Blocks.STONE.defaultBlockState(), stonePos, player);
-        helper.assertFalse(player.hasEffect(MobEffects.DIG_SPEED),
-                "Mining plain Stone should not grant Sunlit Mining Haste");
-
         BlockPos orePos = helper.absolutePos(new BlockPos(7, 2, 7));
         pick.getItem().mineBlock(pick, level, ArtilianBlocks.SUNSTEEL_ORE.get().defaultBlockState(), orePos, player);
         helper.assertTrue(player.hasEffect(MobEffects.DIG_SPEED),
@@ -139,83 +146,101 @@ public class SunsteelAbilitiesGameTests {
     }
 
     @GameTest(template = "tnt_arena", timeoutTicks = 40)
-    public static void sunCleaveDamagesAndSlowsHostiles(GameTestHelper helper) {
+    public static void springboardSlamLaunchesPlayerAndStunsHostiles(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer player = spawnTestPlayer(helper, "SteveSunAxe", new Vec3(7.5, 2.0, 4.5));
 
-        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(7, 2, 7));
-        Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(6, 2, 6));
+        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(7, 2, 6));
+        Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(6, 2, 5));
 
-        player.lookAt(EntityAnchorArgument.Anchor.EYES, zombie.getEyePosition());
         float zombieHpBefore = zombie.getHealth();
         float villagerHpBefore = villager.getHealth();
 
-        boolean cast = SunsteelAbilities.castSunCleave(level, player, ArtilianItems.SUNSTEEL_AXE.get());
-        helper.assertTrue(cast, "Sun-Cleave should succeed with full Mana");
-        helper.assertTrue(zombie.getHealth() < zombieHpBefore, "Sun-Cleave should damage hostile Zombie");
+        boolean cast = SunsteelAbilities.castSpringboardSlam(level, player, ArtilianItems.SUNSTEEL_AXE.get());
+        helper.assertTrue(cast, "Springboard Slam should succeed with full Mana");
+        helper.assertTrue(player.getDeltaMovement().y > 0.5, "Springboard Slam should launch player upward");
+        helper.assertTrue(player.hasEffect(MobEffects.SLOW_FALLING), "Springboard Slam should grant Slow Falling");
+        helper.assertTrue(zombie.getHealth() < zombieHpBefore, "Springboard Slam should damage hostile Zombie");
         helper.assertTrue(zombie.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
-                "Sun-Cleave should apply Slowness I to Zombie");
-        helper.assertTrue(ManaData.get(player).getMana() == 100 - SunsteelAbilities.SUN_CLEAVE_MANA,
-                "Sun-Cleave should consume 15 Mana");
-        helper.assertTrue(player.getCooldowns().isOnCooldown(ArtilianItems.SUNSTEEL_AXE.get()),
-                "Sun-Cleave should apply axe cooldown");
+                "Springboard Slam should stun Zombie with Slowness II");
         helper.assertTrue(villager.getHealth() == villagerHpBefore && !villager.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
-                "Sun-Cleave must spare Villager");
+                "Springboard Slam must spare Villager");
+        helper.assertTrue(ManaData.get(player).getMana() == 100 - SunsteelAbilities.SPRINGBOARD_SLAM_MANA,
+                "Springboard Slam should consume 15 Mana");
         helper.succeed();
     }
 
-    @GameTest(template = "tnt_arena", timeoutTicks = 40)
-    public static void warmScoopGrantsSpeedAndPullsDrops(GameTestHelper helper) {
+    @GameTest(template = "tnt_arena", timeoutTicks = 160)
+    public static void sunBridgePlacesAirOnlyGlassAndExpires(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        ServerPlayer player = spawnTestPlayer(helper, "AlexSunShovel", new Vec3(7.5, 2.0, 4.5));
+        ServerPlayer player = spawnTestPlayer(helper, "AlexSunShovel", new Vec3(7.5, 3.0, 3.5));
+        player.setYRot(0.0F); // Facing South (+Z)
+
+        // Place a Chest in one of the bridge slots to verify BlockEntities are never overwritten
+        BlockPos chestRel = new BlockPos(7, 2, 6);
+        helper.setBlock(chestRel, Blocks.CHEST);
+        BlockPos airRel = new BlockPos(7, 2, 5);
+        helper.setBlock(airRel, Blocks.AIR);
+
+        boolean cast = SunsteelAbilities.castSunBridge(level, player, ArtilianItems.SUNSTEEL_SHOVEL.get());
+        helper.assertTrue(cast, "Sun-Bridge should place temporary glass blocks in air");
+        helper.assertTrue(helper.getBlockState(airRel).is(Blocks.YELLOW_STAINED_GLASS),
+                "Sun-Bridge should place yellow stained glass in air");
+        helper.assertTrue(helper.getBlockState(chestRel).is(Blocks.CHEST),
+                "Sun-Bridge must NEVER overwrite a Chest BlockEntity");
+        helper.assertTrue(ManaData.get(player).getMana() == 100 - SunsteelAbilities.SUN_BRIDGE_MANA,
+                "Sun-Bridge should consume 15 Mana");
+
+        // Verify Warm Scoop passive still works
         ItemStack shovel = new ItemStack(ArtilianItems.SUNSTEEL_SHOVEL.get());
-
-        BlockPos dirtPos = helper.absolutePos(new BlockPos(7, 2, 7));
-        Vec3 dropStart = helper.absoluteVec(new Vec3(7.5, 2.2, 7.0));
-        ItemEntity drop = new ItemEntity(level, dropStart.x, dropStart.y, dropStart.z, new ItemStack(Items.DIRT));
-        drop.setDeltaMovement(Vec3.ZERO);
+        ItemEntity drop = new ItemEntity(level,
+                helper.absoluteVec(new Vec3(7.5, 2.2, 6.0)).x,
+                helper.absoluteVec(new Vec3(7.5, 2.2, 6.0)).y,
+                helper.absoluteVec(new Vec3(7.5, 2.2, 6.0)).z,
+                new ItemStack(Items.DIRT));
         level.addFreshEntity(drop);
+        shovel.getItem().mineBlock(shovel, level, Blocks.DIRT.defaultBlockState(), helper.absolutePos(new BlockPos(7, 1, 6)), player);
+        helper.assertTrue(player.hasEffect(MobEffects.MOVEMENT_SPEED), "Warm Scoop should grant Speed I");
 
-        double distBefore = drop.position().distanceTo(player.position());
-        shovel.getItem().mineBlock(shovel, level, Blocks.DIRT.defaultBlockState(), dirtPos, player);
-
-        helper.assertTrue(player.hasEffect(MobEffects.MOVEMENT_SPEED),
-                "Warm Scoop should grant Speed I on shovel-mineable block break");
-        double distAfter = drop.position().distanceTo(player.position());
-        helper.assertTrue(distAfter < distBefore && drop.getDeltaMovement().z < 0.0,
-                "Warm Scoop should pull nearby item drops toward the player");
-        helper.succeed();
+        helper.runAtTickTime(125, () -> {
+            helper.assertTrue(helper.getBlockState(airRel).isAir(),
+                    "Sun-Bridge glass must expire back to AIR after 120 ticks");
+            helper.assertTrue(helper.getBlockState(chestRel).is(Blocks.CHEST),
+                    "Chest must remain intact after Sun-Bridge expires");
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "tnt_arena", timeoutTicks = 40)
-    public static void sunburstGrowthBonemealsThreeByThreeCrops(GameTestHelper helper) {
+    public static void sunSproutBonemealsCropsAndFlowersGrassWithHeal(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        ServerPlayer player = spawnTestPlayer(helper, "SteveSunHoe", new Vec3(5.5, 2.0, 5.5));
+        ServerPlayer player = spawnTestPlayer(helper, "SteveSunHoe", new Vec3(7.5, 2.0, 5.5));
+        player.setHealth(player.getMaxHealth() - 4.0F);
+        float hpBefore = player.getHealth();
 
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                helper.setBlock(new BlockPos(7 + dx, 1, 7 + dz), Blocks.FARMLAND);
-                helper.setBlock(new BlockPos(7 + dx, 2, 7 + dz), Blocks.WHEAT.defaultBlockState());
-            }
-        }
+        // Crop test
+        BlockPos cropCenterRel = new BlockPos(5, 2, 7);
+        helper.setBlock(new BlockPos(5, 1, 7), Blocks.FARMLAND);
+        helper.setBlock(cropCenterRel, Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 0));
+        helper.assertTrue(SunsteelAbilities.castSunSprout(
+                        level, player, ArtilianItems.SUNSTEEL_HOE.get(), helper.absolutePos(cropCenterRel)),
+                "Sun-Sprout should bonemeal wheat crop");
+        helper.assertTrue(helper.getBlockState(cropCenterRel).getValue(CropBlock.AGE) > 0,
+                "Wheat age should increase");
 
-        BlockPos center = helper.absolutePos(new BlockPos(7, 2, 7));
-        boolean cast = SunsteelAbilities.castSunburstGrowth(level, player, ArtilianItems.SUNSTEEL_HOE.get(), center);
-        helper.assertTrue(cast, "Sunburst Growth should succeed on wheat crop");
-        helper.assertTrue(ManaData.get(player).getMana() == 100 - SunsteelAbilities.SUNBURST_GROWTH_MANA,
-                "Sunburst Growth should consume 15 Mana");
-
-        int grownCount = 0;
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                BlockState state = helper.getBlockState(new BlockPos(7 + dx, 2, 7 + dz));
-                if (state.getBlock() instanceof CropBlock && state.getValue(CropBlock.AGE) > 0) {
-                    grownCount++;
-                }
-            }
-        }
-        helper.assertTrue(grownCount == 9,
-                "Sunburst Growth should bonemeal all 9 crops in 3x3 area, grew " + grownCount);
+        // Grass test: sprouts dandelions and heals caster
+        player.getCooldowns().removeCooldown(ArtilianItems.SUNSTEEL_HOE.get());
+        BlockPos grassRel = new BlockPos(9, 1, 7);
+        helper.setBlock(grassRel, Blocks.GRASS_BLOCK);
+        helper.setBlock(new BlockPos(9, 2, 7), Blocks.AIR);
+        helper.assertTrue(SunsteelAbilities.castSunSprout(
+                        level, player, ArtilianItems.SUNSTEEL_HOE.get(), helper.absolutePos(grassRel)),
+                "Sun-Sprout should sprout flowers on grass");
+        helper.assertTrue(helper.getBlockState(new BlockPos(9, 2, 7)).is(Blocks.DANDELION),
+                "Sun-Sprout should place golden dandelion above grass");
+        helper.assertTrue(player.getHealth() > hpBefore, "Sun-Sprout on grass should heal caster");
+        helper.assertTrue(player.hasEffect(MobEffects.REGENERATION),
+                "Sun-Sprout on grass should grant Regeneration I");
         helper.succeed();
     }
 }

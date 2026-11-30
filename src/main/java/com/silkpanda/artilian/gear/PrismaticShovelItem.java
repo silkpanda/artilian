@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 
-/** Prismatic Shovel with Molten Scoop passive and Prism Excavation (Shift + Right-Click) active. */
+/** Prismatic Shovel with Magma-Sieve treasure passive and 3x3 Sand/Gravel smelt (Shift + Right-Click). */
 public final class PrismaticShovelItem extends ShovelItem {
     public PrismaticShovelItem(Tier tier, Properties properties) {
         super(tier, properties);
@@ -27,7 +27,7 @@ public final class PrismaticShovelItem extends ShovelItem {
     @Override
     public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miningEntity) {
         if (level instanceof ServerLevel serverLevel) {
-            PrismaticAbilities.onMoltenScoop(serverLevel, miningEntity, state, pos);
+            PrismaticAbilities.onMagmaSieve(serverLevel, miningEntity, state, pos);
         }
         return super.mineBlock(stack, level, state, pos, miningEntity);
     }
@@ -43,7 +43,7 @@ public final class PrismaticShovelItem extends ShovelItem {
             return InteractionResult.SUCCESS;
         }
         if (level instanceof ServerLevel serverLevel
-                && PrismaticAbilities.castPrismExcavation(
+                && PrismaticAbilities.castMagmaSieveSmelt(
                         serverLevel, player, context.getItemInHand(), this,
                         context.getClickedPos(), context.getClickedFace())) {
             player.awardStat(Stats.ITEM_USED.get(this));

@@ -5,7 +5,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -18,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 
-/** Twin-Star Shovel with Starlight Glide passive and Eclipse Excavate (Shift + Right-Click) 5x5 active. */
+/** Twin-Star Shovel with Starlight Glide passive and Star-Glide (Shift + Right-Click) 5s hover-glide. */
 public final class TwinStarShovelItem extends ShovelItem {
     public TwinStarShovelItem(Tier tier, Properties properties) {
         super(tier, properties);
@@ -42,14 +44,27 @@ public final class TwinStarShovelItem extends ShovelItem {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (level instanceof ServerLevel serverLevel
-                && TwinStarAbilities.castEclipseExcavate(
-                        serverLevel, player, context.getItemInHand(), this,
-                        context.getClickedPos(), context.getClickedFace())) {
+        if (level instanceof ServerLevel serverLevel && TwinStarAbilities.castStarGlide(serverLevel, player, this)) {
             player.awardStat(Stats.ITEM_USED.get(this));
             return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+        ItemStack stack = player.getItemInHand(usedHand);
+        if (!player.isShiftKeyDown()) {
+            return InteractionResultHolder.pass(stack);
+        }
+        if (level.isClientSide) {
+            return InteractionResultHolder.success(stack);
+        }
+        if (level instanceof ServerLevel serverLevel && TwinStarAbilities.castStarGlide(serverLevel, player, this)) {
+            player.awardStat(Stats.ITEM_USED.get(this));
+            return InteractionResultHolder.consume(stack);
+        }
+        return InteractionResultHolder.pass(stack);
     }
 
     @Override
