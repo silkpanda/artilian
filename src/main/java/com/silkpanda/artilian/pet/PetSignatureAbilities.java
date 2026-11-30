@@ -1,0 +1,396 @@
+package com.silkpanda.artilian.pet;
+
+import com.silkpanda.artilian.mana.ManaData;
+import com.silkpanda.artilian.mana.ManaService;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * Species-specific combat signature abilities for all 18 Artilian pets.
+ * Every AoE, chain, and knockback sub-target is strictly filtered through
+ * {@link PetService#isValidBattleTarget(Player, LivingEntity)} with zero terrain griefing.
+ */
+public final class PetSignatureAbilities {
+    private PetSignatureAbilities() {}
+
+    /**
+     * Executes the pet's species-specific signature ability when its cooldown is ready.
+     */
+    public static void triggerSignature(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        Player owner = pet.getOwnerInLevel();
+        if (pet instanceof CrystalFoxEntity) {
+            triggerPrismShardNova(pet, target, level, owner);
+        } else if (pet instanceof EmberDrakeEntity) {
+            triggerCinderBreathCone(pet, target, level, owner);
+        } else if (pet instanceof ZaphoxEntity) {
+            triggerChainArcDash(pet, target, level);
+        } else if (pet instanceof GalecornEntity) {
+            triggerTailwindGust(pet, target, level, owner);
+        } else if (pet instanceof PeepkinEntity) {
+            triggerStarlitBlinkHex(pet, target, level);
+        } else if (pet instanceof PrismlingEntity) {
+            triggerPrismaticAdaptation(pet, target, level, owner);
+        } else if (pet instanceof FlurrywingEntity) {
+            triggerFrostGaleRing(pet, target, level);
+        } else if (pet instanceof FrogduckEntity) {
+            triggerTidalSplashHop(pet, target, level, owner);
+        } else if (pet instanceof ZapkinEntity) {
+            triggerStaticOvercharge(pet, target, level, owner);
+        } else if (pet instanceof SunbeamEntity) {
+            triggerSolarHaloPulse(pet, target, level, owner);
+        } else if (pet instanceof ShadowWispEntity) {
+            triggerUmbralSiphon(pet, target, level);
+        } else if (pet instanceof CinderCragEntity) {
+            triggerMagmaQuake(pet, target, level);
+        } else if (pet instanceof BlinkyEntity) {
+            triggerOcularGazeBeam(pet, target, level, owner);
+        } else if (pet instanceof CanopyDragonlingEntity) {
+            triggerVerdantBreath(pet, target, level, owner);
+        } else if (pet instanceof AmberDragonlingEntity) {
+            triggerAmberFlameBurst(pet, target, level, owner);
+        } else if (pet instanceof StormDragonlingEntity) {
+            triggerTempestChain(pet, target, level, owner);
+        } else if (pet instanceof FangwingEntity) {
+            triggerNightfangLunge(pet, target, level);
+        } else if (pet instanceof VinerEntity) {
+            triggerTidalVineSnare(pet, target, level, owner);
+        } else {
+            pet.attackElementAgainst(target).applySignatureEffect(pet, target, level);
+        }
+    }
+
+    public static String getSignatureKey(ArtilianPetEntity pet) {
+        if (pet instanceof CrystalFoxEntity) return "signature.artilian.crystal_fox";
+        if (pet instanceof EmberDrakeEntity) return "signature.artilian.ember_drake";
+        if (pet instanceof ZaphoxEntity) return "signature.artilian.zaphox";
+        if (pet instanceof GalecornEntity) return "signature.artilian.galecorn";
+        if (pet instanceof PeepkinEntity) return "signature.artilian.peepkin";
+        if (pet instanceof PrismlingEntity) return "signature.artilian.prismling";
+        if (pet instanceof FlurrywingEntity) return "signature.artilian.flurrywing";
+        if (pet instanceof FrogduckEntity) return "signature.artilian.frogduck";
+        if (pet instanceof ZapkinEntity) return "signature.artilian.zapkin";
+        if (pet instanceof SunbeamEntity) return "signature.artilian.sunbeam";
+        if (pet instanceof ShadowWispEntity) return "signature.artilian.shadow_wisp";
+        if (pet instanceof CinderCragEntity) return "signature.artilian.cinder_crag";
+        if (pet instanceof BlinkyEntity) return "signature.artilian.blinky";
+        if (pet instanceof CanopyDragonlingEntity) return "signature.artilian.canopy_dragonling";
+        if (pet instanceof AmberDragonlingEntity) return "signature.artilian.amber_dragonling";
+        if (pet instanceof StormDragonlingEntity) return "signature.artilian.storm_dragonling";
+        if (pet instanceof FangwingEntity) return "signature.artilian.fangwing";
+        if (pet instanceof VinerEntity) return "signature.artilian.viner";
+        return "signature.artilian.default";
+    }
+
+    // ---- Species Signature Implementations ----
+
+    private static void triggerPrismShardNova(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.END_ROD, target.position().add(0, 0.7, 0), 2.5, 16);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.NEUTRAL, 0.85F, 1.4F);
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 3)) {
+            enemy.hurt(level.damageSources().magic(), 2.0F);
+            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 0));
+        }
+    }
+
+    private static void triggerCinderBreathCone(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.FLAME, target.position().add(0, 0.6, 0), 2.2, 18);
+        level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
+                SoundEvents.BLAZE_SHOOT, SoundSource.NEUTRAL, 0.7F, 1.3F);
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 3.5, 6)) {
+            enemy.igniteForSeconds(3.0F);
+            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
+        }
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
+            owner.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 80, 0));
+        }
+    }
+
+    private static void triggerChainArcDash(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY(0.7), target.getZ(),
+                14, 0.4, 0.4, 0.4, 0.08);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.TRIDENT_THUNDER.value(), SoundSource.NEUTRAL, 0.45F, 1.8F);
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 5.0, 2)) {
+            enemy.hurt(level.damageSources().magic(), 2.5F);
+            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, enemy.getX(), enemy.getY(0.7), enemy.getZ(),
+                    8, 0.25, 0.25, 0.25, 0.05);
+        }
+        pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1));
+    }
+
+    private static void triggerTailwindGust(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.CLOUD, pet.position().add(0, 0.5, 0), 2.6, 16);
+        level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
+                SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), SoundSource.NEUTRAL, 0.6F, 1.35F);
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 6)) {
+            enemy.setDeltaMovement(enemy.getDeltaMovement().add(0.0, 0.38, 0.0));
+            enemy.hasImpulse = true;
+            enemy.hurtMarked = true;
+        }
+        for (LivingEntity ally : findFriendlyAllies(pet, level, 6.0)) {
+            ally.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0));
+            ally.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 0));
+        }
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 36.0) {
+            owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0));
+            owner.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 0));
+        }
+    }
+
+    private static void triggerStarlitBlinkHex(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        level.sendParticles(ParticleTypes.PORTAL, target.getX(), target.getY(0.6), target.getZ(),
+                14, 0.35, 0.35, 0.35, 0.08);
+        level.sendParticles(ParticleTypes.GLOW, pet.getX(), pet.getY(0.7), pet.getZ(),
+                8, 0.25, 0.25, 0.25, 0.03);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.ENDERMAN_TELEPORT, SoundSource.NEUTRAL, 0.55F, 1.5F);
+        target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
+        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+        pet.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 30, 0));
+        pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
+    }
+
+    private static void triggerPrismaticAdaptation(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.END_ROD, target.position().add(0, 0.7, 0), 1.8, 12);
+        level.sendParticles(ParticleTypes.HEART, pet.getX(), pet.getY(0.9), pet.getZ(),
+                4, 0.2, 0.2, 0.2, 0.02);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.ALLAY_AMBIENT_WITH_ITEM, SoundSource.NEUTRAL, 0.8F, 1.4F);
+        target.hurt(level.damageSources().magic(), 2.5F);
+        pet.heal(2.0F);
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
+            owner.heal(2.0F);
+        }
+    }
+
+    private static void triggerFrostGaleRing(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        spawnRing(level, ParticleTypes.SNOWFLAKE, target.position().add(0, 0.6, 0), 2.8, 20);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.POWDER_SNOW_BREAK, SoundSource.NEUTRAL, 0.85F, 1.25F);
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 6)) {
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+            enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        }
+    }
+
+    private static void triggerTidalSplashHop(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.SPLASH, target.position().add(0, 0.5, 0), 2.6, 20);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.PLAYER_SPLASH, SoundSource.NEUTRAL, 0.8F, 1.2F);
+        pet.clearFire();
+        pet.heal(2.5F);
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
+            owner.clearFire();
+        }
+        Vec3 center = target.position();
+        for (LivingEntity enemy : findValidHostiles(pet, level, center, 4.0, 6)) {
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+            Vec3 away = enemy.position().subtract(pet.position());
+            Vec3 flat = new Vec3(away.x, 0.0, away.z);
+            Vec3 push = flat.lengthSqr() > 1.0E-4 ? flat.normalize().scale(0.45) : Vec3.ZERO;
+            enemy.setDeltaMovement(enemy.getDeltaMovement().add(push.x, 0.2, push.z));
+            enemy.hasImpulse = true;
+            enemy.hurtMarked = true;
+        }
+    }
+
+    private static void triggerStaticOvercharge(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY(0.7), target.getZ(),
+                14, 0.35, 0.35, 0.35, 0.07);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.85F, 1.65F);
+        target.hurt(level.damageSources().magic(), 2.5F);
+        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+        if (owner instanceof ServerPlayer serverPlayer && serverPlayer.isAlive() && pet.distanceToSqr(serverPlayer) <= 16.0 * 16.0) {
+            if (ManaData.get(serverPlayer).restore(8)) {
+                ManaService.sync(serverPlayer);
+            }
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, serverPlayer.getX(), serverPlayer.getY(1.0), serverPlayer.getZ(),
+                    6, 0.25, 0.25, 0.25, 0.03);
+        }
+    }
+
+    private static void triggerSolarHaloPulse(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.WAX_ON, pet.position().add(0, 0.8, 0), 2.8, 18);
+        level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.9F, 1.45F);
+        for (LivingEntity ally : findFriendlyAllies(pet, level, 5.0)) {
+            ally.heal(2.0F);
+        }
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 25.0) {
+            owner.heal(2.0F);
+            owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 80, 0));
+        }
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 6)) {
+            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
+            enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        }
+    }
+
+    private static void triggerUmbralSiphon(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        level.sendParticles(ParticleTypes.PORTAL, target.getX(), target.getY(0.7), target.getZ(),
+                12, 0.3, 0.3, 0.3, 0.06);
+        level.sendParticles(ParticleTypes.HEART, pet.getX(), pet.getY(0.85), pet.getZ(),
+                4, 0.2, 0.2, 0.2, 0.02);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.PHANTOM_BITE, SoundSource.NEUTRAL, 0.6F, 1.35F);
+        target.hurt(level.damageSources().magic(), 2.5F);
+        target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
+        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        pet.heal(2.5F);
+    }
+
+    private static void triggerMagmaQuake(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        spawnRing(level, ParticleTypes.FLAME, target.position().add(0, 0.3, 0), 3.0, 20);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.BASALT_BREAK, SoundSource.NEUTRAL, 0.9F, 0.75F);
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 6)) {
+            enemy.hurt(level.damageSources().mobAttack(pet), 2.5F);
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+            enemy.igniteForSeconds(2.0F);
+        }
+        pet.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 0));
+    }
+
+    private static void triggerOcularGazeBeam(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        level.sendParticles(ParticleTypes.GLOW, target.getX(), target.getY(0.8), target.getZ(),
+                14, 0.3, 0.3, 0.3, 0.04);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.GUARDIAN_ATTACK, SoundSource.NEUTRAL, 0.6F, 1.5F);
+        target.hurt(level.damageSources().magic(), 2.5F);
+        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0));
+        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 12.0 * 12.0) {
+            owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 120, 0));
+        }
+    }
+
+    private static void triggerVerdantBreath(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.HAPPY_VILLAGER, pet.position().add(0, 0.7, 0), 3.0, 18);
+        level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
+                SoundEvents.AZALEA_LEAVES_STEP, SoundSource.NEUTRAL, 0.85F, 1.2F);
+        for (LivingEntity ally : findFriendlyAllies(pet, level, 6.0)) {
+            ally.heal(2.5F);
+            ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
+        }
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 36.0) {
+            owner.heal(2.5F);
+            owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
+        }
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 6)) {
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0));
+        }
+    }
+
+    private static void triggerAmberFlameBurst(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.DRAGON_BREATH, target.position().add(0, 0.7, 0), 2.8, 20);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.ENDER_DRAGON_GROWL, SoundSource.NEUTRAL, 0.45F, 1.6F);
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 6)) {
+            enemy.hurt(level.damageSources().magic(), 3.0F);
+            enemy.igniteForSeconds(3.0F);
+        }
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
+            owner.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0));
+        }
+    }
+
+    private static void triggerTempestChain(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.ELECTRIC_SPARK, target.position().add(0, 0.7, 0), 2.5, 16);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.TRIDENT_THUNDER.value(), SoundSource.NEUTRAL, 0.5F, 1.65F);
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 6.0, 3)) {
+            enemy.hurt(level.damageSources().magic(), 3.0F);
+            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+        }
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 12.0 * 12.0) {
+            owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0));
+        }
+    }
+
+    private static void triggerNightfangLunge(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        level.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY(0.7), target.getZ(),
+                10, 0.25, 0.25, 0.25, 0.04);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.FOX_BITE, SoundSource.NEUTRAL, 0.85F, 1.15F);
+        target.igniteForSeconds(3.0F);
+        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        pet.heal(2.0F);
+        pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 50, 1));
+    }
+
+    private static void triggerTidalVineSnare(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.HAPPY_VILLAGER, target.position().add(0, 0.5, 0), 2.6, 16);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.VINE_BREAK, SoundSource.NEUTRAL, 0.85F, 1.1F);
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 3)) {
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+        }
+        pet.clearFire();
+        pet.heal(2.0F);
+        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
+            owner.clearFire();
+            owner.heal(2.0F);
+        }
+    }
+
+    // ---- Shared Safe Target / Ally Helpers ----
+
+    private static List<LivingEntity> findValidHostiles(
+            ArtilianPetEntity pet, ServerLevel level, Vec3 center, double radius, int maxCount) {
+        Player owner = pet.getOwnerInLevel();
+        AABB box = new AABB(center, center).inflate(radius);
+        return level.getEntitiesOfClass(LivingEntity.class, box,
+                        candidate -> PetService.isValidBattleTarget(owner, candidate))
+                .stream()
+                .sorted(Comparator.comparingDouble(e -> e.distanceToSqr(center)))
+                .limit(maxCount)
+                .toList();
+    }
+
+    private static List<LivingEntity> findFriendlyAllies(ArtilianPetEntity pet, ServerLevel level, double radius) {
+        AABB box = pet.getBoundingBox().inflate(radius);
+        return level.getEntitiesOfClass(LivingEntity.class, box,
+                candidate -> candidate.isAlive() && !candidate.isSpectator()
+                        && (candidate instanceof Player || (candidate instanceof ArtilianPetEntity other && other.isTamed())));
+    }
+
+    private static void spawnRing(
+            ServerLevel level, ParticleOptions particle, Vec3 center, double radius, int count) {
+        for (int i = 0; i < count; i++) {
+            double angle = (2.0 * Math.PI * i) / count;
+            double x = center.x + Math.cos(angle) * radius * 0.6;
+            double z = center.z + Math.sin(angle) * radius * 0.6;
+            level.sendParticles(particle, x, center.y, z, 1, 0.05, 0.05, 0.05, 0.01);
+        }
+    }
+}

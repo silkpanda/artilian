@@ -6,14 +6,14 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-11-29 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-11-30 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **Phase 6 Stage 2 (`1.0.7` Armor Set Bonuses & Visual/Passive Identity Pass)** on `phase-6-stage-2-armor-set-bonuses` (`272/272` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.0.7.jar` built). |
-| **Next** | Merge the Phase 6 Stage 1F and Stage 2 PRs to `main` once CI is green, playtest the `1.0.7` armor set visuals with Alex & Steve, and begin **Phase 6 Stage 3 (Pet Signature Abilities, Stances & Elemental Synergies Pass)**. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6` ability variety and `1.0.7` armor visuals (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | `phase-6-stage-1e-twin-star-abilities` → `main`, `phase-6-stage-1f-ability-diversity-overhaul`, `phase-6-stage-2-armor-set-bonuses`, `pets/fangwing`, `pets/viner`, `pets/solarwing`, `pets/starlight-star-bright`. |
+| **In progress** | **Phase 6 Stage 3 (`1.0.8` Pet Signature Abilities, Stances & Elemental Synergies Pass)** on `phase-6-stage-3-pet-abilities-stances-synergies` (`278/278` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.0.8.jar` built). |
+| **Next** | Merge PR #23 (Phase 6 Stage 2, `1.0.7`) and open/merge the Stage 3 (`1.0.8`) PR once CI is green, playtest `1.0.7`–`1.0.8` with Alex & Steve, and begin **Phase 6 Stage 4 (`1.1.0` Balance, `KidSafeTargets` Security Audit `P6-01` & `1.1.0` Checkpoint)**. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.0.8` abilities, armor visuals, and pet stances/synergies (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | PR #23 (`phase-6-stage-2-armor-set-bonuses` → `main` open), `phase-6-stage-3-pet-abilities-stances-synergies`, `pets/solarwing`, `pets/starlight-star-bright`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -890,7 +890,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 |---|---|---|---|---|
 | 1 | `1.0.1` | Weapons & Tools Active Abilities Pass | Distinct right-click/hit skills & harvest perks across Sunsteel, Starlight, Tier 3, Dragonscale, and Twin-Star gear (`KidSafeTargets`-filtered, Mana/cooldown-balanced). **Stage 1A–1E (`1.0.5`)** + **Stage 1F Ability Diversity Overhaul (`1.0.6`, `266/266` green)**. | ✅ 1A–1F Complete (`1.0.6`) |
 | 2 | `1.0.7` | Armor Set Bonuses & Visual/Passive Identity Pass | Distinct 2-piece & 4-piece big-visual passive/reactive perks across all 5 armor sets with HUD badge & particle cues (`272/272` green) | ✅ Complete (`1.0.7`) |
-| 3 | `1.0.3` | Pet Signature Abilities, Stances & Elemental Synergies Pass | Upgraded active signature skills for all 16 pets, elemental combo bonuses, pet stance/command whistle controls, battle telegraphs/VFX | ⏹ Planned |
+| 3 | `1.0.8` | Pet Signature Abilities, Stances & Elemental Synergies Pass | Upgraded active signature skills for all 18 pets, 6 elemental team synergies, 4 pet stances & Pet Command Whistle controls (`278/278` green) | ✅ Complete (`1.0.8`) |
 | 4 | `1.1.0` | Phase 6 Balance, `KidSafeTargets` Security Audit (`P6-01`) & `1.1.0` Checkpoint | Co-op balance pass, red-proven `P6-01` probe across all new abilities, and `1.1.0` CurseForge JAR | ⏹ Planned |
 
 #### Phase 6 — Stage 1A: Sunsteel Weapons & Tools Abilities (`1.0.1`)
@@ -1119,6 +1119,27 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
   - Red-proof #2: bypassed air-only / `BlockEntity` guard in `ArmorSetBonuses.updateWalkingSunLight` / `chooseAirLightPos` → `sunsteelwalkingsunplacesaironlylightandcleansup` failed (exit 1) → restored green.
 - **Security Gate:** Feeds into Phase 6 `P6-01` (`KidSafeTargets` across all reactive/auto-zap/shockwave armor triggers, zero fire blocks placed, zero block breaking, air-only & zero-`BlockEntity` `Walking Sun` light placement).
 - **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`272/272` green), `adventures-in-artilian-1.0.7.jar` built.
+
+#### Phase 6 — Stage 3: Pet Signature Abilities, Stances & Elemental Synergies Pass (`1.0.8`)
+- [x] **Complete (`278/278` GameTests Green, Red-Proofs Confirmed, `1.0.8` JAR Built)**
+- **Why & Decisions:** Give every pet species a distinct combat signature skill, give players direct tactical control with a `Pet Command Whistle` and 4 stances, and reward multi-pet / co-op teams with elemental synergies:
+  - **4 Pet Stances (`PetStance`, persisted in NBT `"Stance"`):** `GUARD` (default), `AGGRESSIVE` (wider `16`-block autonomous scan, still `isValidAutonomousBattleTarget`-filtered), `PASSIVE` (follows without attacking), and `HOLD` (holds position without attacking). Existing `toggleSitting` / `isSitting` behavior preserved.
+  - **Pet Command Whistle (`PetWhistleItem`):** Right-click an owned pet to cycle its stance; `Shift + Right-Click` in air to cycle all owned pets within `48` blocks in lockstep; normal `Right-Click` in air to rally owned pets (extinguish, heal `2.0F`, `Speed I`, teleport non-holding stragglers `> 10` blocks). Rejects non-owners cleanly.
+  - **18 Species Signature Abilities (`PetSignatureAbilities`):** Distinct combat signatures and particle/sound telegraphs for all 18 pet species (`Crystal Fox` *Prism Shard Nova*, `Ember Drake` *Cinder Breath Cone*, `Zaphox` *Chain Arc Dash*, `Galecorn` *Tailwind Gust*, `Peepkin` *Starlit Blink-Hex*, `Prismling` *Prismatic Adaptation*, `Flurrywing` *Frost Gale Ring*, `Frogduck` *Tidal Splash Hop*, `Zapkin` *Static Overcharge* restoring `8` Mana, `Sunbeam` *Solar Halo Pulse*, `Shadow Wisp` *Umbral Siphon*, `Cinder Crag` *Magma Quake*, `Blinky` *Ocular Gaze Beam*, `Canopy Dragonling` *Verdant Breath*, `Amber Dragonling` *Amber Flame Burst*, `Storm Dragonling` *Tempest Chain*, `Fangwing` *Nightfang Lunge*, `Viner` *Tidal Vine Snare*), all strictly filtered through `PetService.isValidBattleTarget` with zero fire blocks or terrain griefing.
+  - **6 Elemental Team Synergies (`PetElementalSynergies`):** `STEAM_SURGE` (`FIRE`+`WATER`, `1.15x` + `Fire Resistance`), `SUPERCONDUCTOR` (`ELECTRIC`+`ICE`, `1.20x` + bonus `Slowness I`), `BLOOM_TIDE` (`NATURE`+`WATER`, `Regeneration I`), `ECLIPSE_HARMONY` (`STARLIGHT`/`SUNSTEEL`+`SHADOW`, `1.15x` + `Night Vision` + `Glowing`), `PRISMATIC_STORM` (`DRAGON`+any / `CRYSTAL`+`ELECTRIC`/`AIR`, `1.15x` + `Speed I`), and `SOLAR_BASTION` (`SUNSTEEL`+`EARTH`/`FIRE`, `Resistance I`). Activates with `2+` tamed pets within `16` blocks (`Prismling` acts as a wildcard); damage multiplier capped at `1.25x`.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Stances, Pet Command Whistle & art/recipe | `phase-6-stage-3-pet-abilities-stances-synergies` | `PetStance`, `ArtilianPetEntity` (`STANCE`, `PetAutonomousTargetGoal`), `PetWhistleItem`, `ArtilianItems`, `ArtilianCreativeTabs`, `ArtilianItemModelProvider`, `ArtilianRecipeProvider`, `pet_whistle.png`. |
+  | 2 18 Species Signatures & Elemental Synergies | `phase-6-stage-3-pet-abilities-stances-synergies` | `PetSignatureAbilities`, `PetElementalSynergies`, `PetService#performElementalAttack`, `PetEvents#onPlayerTick`, `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, red-proofs & `1.0.8` build | `phase-6-stage-3-pet-abilities-stances-synergies` | `PetAbilitiesAndStancesGameTests` (`6` new tests, `278/278` green), `PetRosterGameTests` cleanup, `mod_version=1.0.8` (`adventures-in-artilian-1.0.8.jar`). |
+
+- **Tests & Red-proofs (`PetAbilitiesAndStancesGameTests`, `278/278` green):**
+  - Red-proof #1: bypassed `PetService.isValidBattleTarget` in `PetSignatureAbilities.findValidHostiles` → `speciessignatureabilitieshithostilesandsparekidsafe` failed (exit 1) → restored green.
+  - Red-proof #2: bypassed `pet.isOwner(player)` check in `PetWhistleItem.interactLivingEntity` → `whistlesparesotherplayerspets` failed (exit 1) → restored green.
+- **Security Gate:** Feeds into Phase 6 `P6-01` (`PetService.isValidBattleTarget` across all 18 species AoE/chain signatures, `pet.isOwner(player)` enforcement on `PetWhistleItem`, zero fire blocks placed, zero block breaking).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`278/278` green), `adventures-in-artilian-1.0.8.jar` built.
 
 ### Phase 7: In-Game Guidebook, Quests & Advancements (`1.1.1` → `1.2.0`)
 

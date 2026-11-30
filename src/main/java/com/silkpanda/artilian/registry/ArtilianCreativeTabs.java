@@ -22,6 +22,7 @@ public class ArtilianCreativeTabs {
                         output.accept(ArtilianItems.CHESTER_SPAWN_EGG.get());
                         output.accept(ArtilianItems.CAPTURE_CRYSTAL.get());
                         output.accept(ArtilianItems.BIOME_TREAT.get());
+                        output.accept(ArtilianItems.PET_WHISTLE.get());
                         output.accept(ArtilianItems.CRYSTAL_FOX_SPAWN_EGG.get());
                         output.accept(ArtilianItems.SHADOW_WISP_SPAWN_EGG.get());
                         output.accept(ArtilianItems.CINDER_CRAG_SPAWN_EGG.get());

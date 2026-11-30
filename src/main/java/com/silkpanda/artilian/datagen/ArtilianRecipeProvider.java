@@ -37,6 +37,15 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_gold_nugget", has(Items.GOLD_NUGGET))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.PET_WHISTLE.get())
+                .pattern(" C ")
+                .pattern("SAS")
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
         List<ItemLike> sunsteelSmeltables = List.of(
                 ArtilianBlocks.SUNSTEEL_ORE.get(),
                 ArtilianBlocks.DEEPSLATE_SUNSTEEL_ORE.get(),

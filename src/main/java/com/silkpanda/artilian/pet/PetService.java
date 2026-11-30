@@ -112,7 +112,8 @@ public final class PetService {
         PetElement attackElement = pet.attackElementAgainst(target);
         float baseDamage = (float) pet.getAttributeValue(Attributes.ATTACK_DAMAGE);
         float multiplier = attackElement.multiplierAgainst(target);
-        float finalDamage = Math.max(1.0F, baseDamage * multiplier);
+        float synergyMultiplier = PetElementalSynergies.damageMultiplierFor(pet, level);
+        float finalDamage = Math.max(1.0F, baseDamage * multiplier * synergyMultiplier);
 
         boolean hit = target.hurt(level.damageSources().mobAttack(pet), finalDamage);
         if (!hit) {
@@ -137,8 +138,9 @@ public final class PetService {
         }
 
         if (pet.tryConsumeSignatureCooldown()) {
-            attackElement.applySignatureEffect(pet, target, level);
+            PetSignatureAbilities.triggerSignature(pet, target, level);
         }
+        PetElementalSynergies.applyOnHitSynergies(pet, target, level);
         return true;
     }
 

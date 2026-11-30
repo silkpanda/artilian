@@ -2,20 +2,29 @@ package com.silkpanda.artilian.pet;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.registry.ArtilianEntities;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** Wires entity attributes and natural spawn placements for Artilian pets. */
+/** Wires entity attributes, spawn placements, and pet synergy ticks for Artilian pets. */
 public final class PetEvents {
     private PetEvents() {}
 
     @EventBusSubscriber(modid = ArtilianMod.MODID)
     public static final class Setup {
         private Setup() {}
+
+        @SubscribeEvent
+        public static void onPlayerTick(PlayerTickEvent.Post event) {
+            if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 40 == 0) {
+                PetElementalSynergies.tickPlayerSynergies(player);
+            }
+        }
 
         @SubscribeEvent
         public static void onAttributes(EntityAttributeCreationEvent event) {
