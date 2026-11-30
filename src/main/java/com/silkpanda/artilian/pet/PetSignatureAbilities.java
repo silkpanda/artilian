@@ -31,6 +31,9 @@ public final class PetSignatureAbilities {
      */
     public static void triggerSignature(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
         Player owner = pet.getOwnerInLevel();
+        if (target == null || !PetService.isValidBattleTarget(owner, target)) {
+            return;
+        }
         if (pet instanceof CrystalFoxEntity) {
             triggerPrismShardNova(pet, target, level, owner);
         } else if (pet instanceof EmberDrakeEntity) {

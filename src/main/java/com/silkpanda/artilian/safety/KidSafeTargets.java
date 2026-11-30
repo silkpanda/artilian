@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.safety;
 
 import com.silkpanda.artilian.chester.ChesterEntity;
+import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
@@ -37,6 +38,9 @@ public final class KidSafeTargets {
             return false;
         }
         if (entity instanceof AbstractGolem && !(entity instanceof Enemy)) {
+            return false;
+        }
+        if (entity instanceof ArtilianPetEntity pet && (pet.isTamed() || pet.isBefriended())) {
             return false;
         }
         if (entity instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) {
