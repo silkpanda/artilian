@@ -1,0 +1,33 @@
+{
+  "parent": "artilian:sunsteel_forger",
+  "criteria": {
+    "has_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:starlight_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.starlight_seeker.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "artilian:starlight_crystal"
+    },
+    "title": {
+      "translate": "advancement.artilian.starlight_seeker.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

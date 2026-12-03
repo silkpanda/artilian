@@ -586,5 +586,99 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("hud.artilian.locator.dim.the_end", "The End");
         this.add("hud.artilian.locator.dim.eye_realm", "Eye Realm");
         this.add("hud.artilian.locator.dim.dragon_jungle", "Dragon Jungle");
+
+        // Phase 7 Stage 3: Advancement Tree & Field Guide Progression Tracker
+        this.add("gui.artilian.field_guide.progress_tab", "Progress");
+        this.add("gui.artilian.field_guide.guide_tab", "Guide");
+        this.add("gui.artilian.progression.title", "Adventure Tracker");
+        this.add("gui.artilian.progression.next_adventure", "Next Adventure");
+        this.add("gui.artilian.progression.all_complete", "All 20 Milestones Complete! You are Twin-Star Legends!");
+        this.add("gui.artilian.progression.counter", "%s / %s");
+        this.add("progression.artilian.category.starter", "Starter");
+        this.add("progression.artilian.category.pets", "Pets");
+        this.add("progression.artilian.category.bosses", "Bosses");
+        this.add("progression.artilian.category.eye_realm", "Eye Realm");
+        this.add("progression.artilian.category.dragon_jungle", "Dragon Jungle");
+        this.add("progression.artilian.category.endgame", "Twin-Star");
+
+        this.add("advancement.artilian.root.title", "Adventures in Artilian");
+        this.add("advancement.artilian.root.description", "Open your Artilian Field Guide or summon Chester to begin!");
+        this.add("progression.artilian.hint.root", "Join the world or craft a Field Guide with a Book + Gold Nugget.");
+
+        this.add("advancement.artilian.sunsteel_forger.title", "Sunsteel Forger");
+        this.add("advancement.artilian.sunsteel_forger.description", "Smelt your first golden Sunsteel Ingot.");
+        this.add("progression.artilian.hint.sunsteel_forger", "Mine Sunsteel Ore underground and smelt it in a furnace.");
+
+        this.add("advancement.artilian.starlight_seeker.title", "Starlight Seeker");
+        this.add("advancement.artilian.starlight_seeker.description", "Mine a glowing Starlight Crystal from the deep caves.");
+        this.add("progression.artilian.hint.starlight_seeker", "Mine deep below Y=24 with an Iron or Sunsteel Pickaxe.");
+
+        this.add("advancement.artilian.first_wand.title", "First Wand");
+        this.add("advancement.artilian.first_wand.description", "Craft a Spark Wand, Heart Bloom Staff, or Zephyr Dash Wand.");
+        this.add("progression.artilian.hint.first_wand", "Craft a starter wand using Sunsteel or Starlight Crystals.");
+
+        this.add("advancement.artilian.armor_set_hero.title", "Armor Set Hero");
+        this.add("advancement.artilian.armor_set_hero.description", "Wear all 4 pieces of any Artilian armor set at once.");
+        this.add("progression.artilian.hint.armor_set_hero", "Equip Helmet, Chestplate, Leggings, and Boots from the same tier.");
+
+        this.add("advancement.artilian.artilian_explorer.title", "Artilian Explorer");
+        this.add("advancement.artilian.artilian_explorer.description", "Discover Crystal Canopy Woods, Emberbloom Meadows, or Starlight Highlands.");
+        this.add("progression.artilian.hint.artilian_explorer", "Explore the Overworld to find a glowing Artilian biome.");
+
+        this.add("advancement.artilian.first_pet.title", "First Companion");
+        this.add("advancement.artilian.first_pet.description", "Befriend and capture your first Artilian pet in a Capture Crystal.");
+        this.add("progression.artilian.hint.first_pet", "Feed a Biome Treat to a wild pet, then use a Capture Crystal.");
+
+        this.add("advancement.artilian.pet_commander.title", "Pet Commander");
+        this.add("advancement.artilian.pet_commander.description", "Craft a Pet Command Whistle to rally and command your team.");
+        this.add("progression.artilian.hint.pet_commander", "Craft a Pet Command Whistle and hold it in your inventory.");
+
+        this.add("advancement.artilian.soulbound_buddy.title", "Soulbound Buddy");
+        this.add("advancement.artilian.soulbound_buddy.description", "Raise a companion to Level 5 or 50 Friendship.");
+        this.add("progression.artilian.hint.soulbound_buddy", "Feed Biome Treats, pet your buddy, or battle monsters together.");
+
+        this.add("advancement.artilian.colossus_vanquisher.title", "Colossus Vanquisher");
+        this.add("advancement.artilian.colossus_vanquisher.description", "Defeat the Crystal Colossus and claim its Prism Core.");
+        this.add("progression.artilian.hint.colossus_vanquisher", "Use a Crystal Colossus Core at a Boss Altar in Crystal Canopy Woods.");
+
+        this.add("advancement.artilian.brimstone_breaker.title", "Brimstone Breaker");
+        this.add("advancement.artilian.brimstone_breaker.description", "Defeat Captain Brimstone and claim a Brimstone Doubloon.");
+        this.add("progression.artilian.hint.brimstone_breaker", "Use a Brimstone Compass at a Boss Altar in Emberbloom Meadows.");
+
+        this.add("advancement.artilian.prismatic_champion.title", "Prismatic Champion");
+        this.add("advancement.artilian.prismatic_champion.description", "Forge a piece of boss-tier Prismatic gear.");
+        this.add("progression.artilian.hint.prismatic_champion", "Craft Prismatic weapons, tools, or armor with Prism Cores.");
+
+        this.add("advancement.artilian.eye_realm_traveler.title", "Eye Realm Traveler");
+        this.add("advancement.artilian.eye_realm_traveler.description", "Step through a Gazing Portal into Alex's Eye Realm.");
+        this.add("progression.artilian.hint.eye_realm_traveler", "Light a Starlight Slate portal frame with a Gazing Eye.");
+
+        this.add("advancement.artilian.blinky_friend.title", "Blinky's Buddy");
+        this.add("advancement.artilian.blinky_friend.description", "Befriend and capture Blinky in the Eye Realm.");
+        this.add("progression.artilian.hint.blinky_friend", "Offer Biome Treats to a friendly Blinky in the Eye Realm.");
+
+        this.add("advancement.artilian.all_seer_defeated.title", "All-Seer Vanquished");
+        this.add("advancement.artilian.all_seer_defeated.description", "Defeat the Great All-Seer and claim the All-Seer's Lens.");
+        this.add("progression.artilian.hint.all_seer_defeated", "Bring an Ocular Key to the Gazing Sanctum in the Eye Realm.");
+
+        this.add("advancement.artilian.dragon_jungle_traveler.title", "Dragon Jungle Explorer");
+        this.add("advancement.artilian.dragon_jungle_traveler.description", "Step through a Primal Portal into Steve's Giant Dragon Jungle.");
+        this.add("progression.artilian.hint.dragon_jungle_traveler", "Light an Amber Moss / Dragonwood frame with Brimstone gear.");
+
+        this.add("advancement.artilian.dragon_hatcher.title", "Dragon Hatcher");
+        this.add("advancement.artilian.dragon_hatcher.description", "Hatch a baby dragonling from a Dragon Egg.");
+        this.add("progression.artilian.hint.dragon_hatcher", "Place a Canopy, Amber, or Storm Egg on warm moss or feed treats.");
+
+        this.add("advancement.artilian.dragonscale_smith.title", "Dragonscale Smith");
+        this.add("advancement.artilian.dragonscale_smith.description", "Craft a piece of Dragonscale gear.");
+        this.add("progression.artilian.hint.dragonscale_smith", "Forge Dragonscale weapons or armor using Dragon Scales.");
+
+        this.add("advancement.artilian.sovereign_slayer.title", "Sovereign Slayer");
+        this.add("advancement.artilian.sovereign_slayer.description", "Defeat the Embercrown Sovereign and claim its Ember Heart.");
+        this.add("progression.artilian.hint.sovereign_slayer", "Use a Primal Dragon Crest at the Dragon Sanctum.");
+
+        this.add("advancement.artilian.twin_star_legend.title", "Twin-Star Legend");
+        this.add("advancement.artilian.twin_star_legend.description", "Unite both realms by forging Twin-Star endgame gear!");
+        this.add("progression.artilian.hint.twin_star_legend", "Combine All-Seer's Lens + Sovereign's Ember Heart into Twin-Star Core.");
     }
 }

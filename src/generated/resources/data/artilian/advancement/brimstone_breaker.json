@@ -1,0 +1,52 @@
+{
+  "parent": "artilian:colossus_vanquisher",
+  "criteria": {
+    "has_doubloon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:brimstone_doubloon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kill_brimstone": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "artilian:captain_brimstone"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.brimstone_breaker.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "artilian:brimstone_doubloon"
+    },
+    "title": {
+      "translate": "advancement.artilian.brimstone_breaker.title"
+    }
+  },
+  "requirements": [
+    [
+      "kill_brimstone",
+      "has_doubloon"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

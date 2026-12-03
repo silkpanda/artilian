@@ -1,0 +1,27 @@
+{
+  "parent": "artilian:pet_commander",
+  "criteria": {
+    "bond_milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.soulbound_buddy.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "artilian:biome_treat"
+    },
+    "title": {
+      "translate": "advancement.artilian.soulbound_buddy.title"
+    }
+  },
+  "requirements": [
+    [
+      "bond_milestone"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

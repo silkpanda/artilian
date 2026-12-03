@@ -1,0 +1,26 @@
+{
+  "parent": "artilian:eye_realm_traveler",
+  "criteria": {
+    "capture_blinky": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.blinky_friend.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "artilian:blinky_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.artilian.blinky_friend.title"
+    }
+  },
+  "requirements": [
+    [
+      "capture_blinky"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

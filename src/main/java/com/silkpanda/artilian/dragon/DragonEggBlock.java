@@ -2,6 +2,7 @@ package com.silkpanda.artilian.dragon;
 
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.pet.PetDragonEntity;
+import com.silkpanda.artilian.progression.ProgressionService;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.ChatFormatting;
@@ -172,6 +173,7 @@ public class DragonEggBlock extends Block {
         dragonling.addAffinity(ArtilianPetEntity.MAX_AFFINITY);
         dragonling.setPersistenceRequired();
         level.addFreshEntity(dragonling);
+        ProgressionService.onDragonHatched(level, pos, hatcher);
 
         Player notifyTarget = hatcher != null
                 ? hatcher

@@ -39,5 +39,7 @@ public class ArtilianDataGen {
         generator.addProvider(event.includeServer(), worldGen);
         generator.addProvider(event.includeServer(),
                 new ArtilianBiomeTagsProvider(output, worldGen.getRegistryProvider(), existingFileHelper));
+        generator.addProvider(event.includeServer(),
+                new ArtilianAdvancementProvider(output, worldGen.getRegistryProvider(), existingFileHelper));
     }
 }

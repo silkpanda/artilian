@@ -1,0 +1,33 @@
+{
+  "parent": "artilian:first_pet",
+  "criteria": {
+    "has_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:pet_whistle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.pet_commander.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "artilian:pet_whistle"
+    },
+    "title": {
+      "translate": "advancement.artilian.pet_commander.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

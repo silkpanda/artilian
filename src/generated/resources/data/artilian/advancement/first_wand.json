@@ -1,0 +1,55 @@
+{
+  "parent": "artilian:root",
+  "criteria": {
+    "has_heart_bloom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:heart_bloom_staff"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spark_wand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:spark_wand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_zephyr_dash": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:zephyr_dash_wand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.first_wand.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "artilian:spark_wand"
+    },
+    "title": {
+      "translate": "advancement.artilian.first_wand.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_spark_wand",
+      "has_heart_bloom",
+      "has_zephyr_dash"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

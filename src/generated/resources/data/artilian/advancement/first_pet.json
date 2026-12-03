@@ -1,0 +1,26 @@
+{
+  "parent": "artilian:artilian_explorer",
+  "criteria": {
+    "capture_pet": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.first_pet.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "artilian:capture_crystal"
+    },
+    "title": {
+      "translate": "advancement.artilian.first_pet.title"
+    }
+  },
+  "requirements": [
+    [
+      "capture_pet"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
