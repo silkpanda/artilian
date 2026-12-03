@@ -1,0 +1,27 @@
+{
+  "parent": "artilian:dragon_jungle_traveler",
+  "criteria": {
+    "hatch_dragon": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.dragon_hatcher.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "artilian:canopy_wyvern_egg"
+    },
+    "title": {
+      "translate": "advancement.artilian.dragon_hatcher.title"
+    }
+  },
+  "requirements": [
+    [
+      "hatch_dragon"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

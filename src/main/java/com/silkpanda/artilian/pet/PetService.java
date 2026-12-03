@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.pet;
 
 import com.silkpanda.artilian.chester.ChesterEntity;
+import com.silkpanda.artilian.progression.ProgressionService;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import com.silkpanda.artilian.registry.ArtilianTags;
@@ -177,6 +178,9 @@ public final class PetService {
                     pet.getDisplayName(), result.level()).withStyle(ChatFormatting.GOLD), false);
         }
         syncPetSnapshotToOwner(owner, pet);
+        if (owner instanceof ServerPlayer serverOwner) {
+            ProgressionService.onPetProgressed(serverOwner, result.level(), updatedFriendship);
+        }
     }
 
     /** Pets a tamed companion: grants owner-only friendship on cooldown and displays level/bond status. */
@@ -322,6 +326,9 @@ public final class PetService {
                 SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8F, 1.25F);
         player.displayClientMessage(Component.translatable("message.artilian.crystal.captured",
                 pet.getDisplayName()).withStyle(ChatFormatting.AQUA), true);
+        if (player instanceof ServerPlayer serverPlayer) {
+            ProgressionService.onPetCaptured(serverPlayer, pet);
+        }
 
         pet.discard();
         return InteractionResult.CONSUME;

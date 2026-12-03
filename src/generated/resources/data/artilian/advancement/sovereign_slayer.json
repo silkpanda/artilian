@@ -1,0 +1,52 @@
+{
+  "parent": "artilian:dragon_jungle_traveler",
+  "criteria": {
+    "has_ember_heart": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:sovereigns_ember_heart"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kill_sovereign": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "artilian:embercrown_sovereign"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.sovereign_slayer.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "artilian:sovereigns_ember_heart"
+    },
+    "title": {
+      "translate": "advancement.artilian.sovereign_slayer.title"
+    }
+  },
+  "requirements": [
+    [
+      "kill_sovereign",
+      "has_ember_heart"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  },
+  "sends_telemetry_event": true
+}

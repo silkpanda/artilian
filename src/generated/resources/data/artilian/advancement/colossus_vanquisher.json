@@ -1,0 +1,52 @@
+{
+  "parent": "artilian:starlight_seeker",
+  "criteria": {
+    "has_prism_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:prism_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kill_colossus": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "artilian:crystal_colossus"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.colossus_vanquisher.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "artilian:prism_core"
+    },
+    "title": {
+      "translate": "advancement.artilian.colossus_vanquisher.title"
+    }
+  },
+  "requirements": [
+    [
+      "kill_colossus",
+      "has_prism_core"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

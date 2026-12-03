@@ -1,0 +1,55 @@
+{
+  "parent": "artilian:dragon_jungle_traveler",
+  "criteria": {
+    "has_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:dragonscale_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:dragonscale_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:dragonscale_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.dragonscale_smith.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "artilian:dragonscale_sword"
+    },
+    "title": {
+      "translate": "advancement.artilian.dragonscale_smith.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sword",
+      "has_pickaxe",
+      "has_chestplate"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

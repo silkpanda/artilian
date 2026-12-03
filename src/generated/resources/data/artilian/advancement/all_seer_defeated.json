@@ -1,0 +1,52 @@
+{
+  "parent": "artilian:eye_realm_traveler",
+  "criteria": {
+    "has_lens": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:all_seers_lens"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "kill_all_seer": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "artilian:great_all_seer"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.all_seer_defeated.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "artilian:all_seers_lens"
+    },
+    "title": {
+      "translate": "advancement.artilian.all_seer_defeated.title"
+    }
+  },
+  "requirements": [
+    [
+      "kill_all_seer",
+      "has_lens"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

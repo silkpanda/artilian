@@ -1,0 +1,30 @@
+{
+  "parent": "artilian:colossus_vanquisher",
+  "criteria": {
+    "enter_eye_realm": {
+      "conditions": {
+        "to": "artilian:eye_realm"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.eye_realm_traveler.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "artilian:gazing_eye"
+    },
+    "title": {
+      "translate": "advancement.artilian.eye_realm_traveler.title"
+    }
+  },
+  "requirements": [
+    [
+      "enter_eye_realm"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

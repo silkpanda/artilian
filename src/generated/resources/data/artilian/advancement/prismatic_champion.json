@@ -1,0 +1,88 @@
+{
+  "parent": "artilian:brimstone_breaker",
+  "criteria": {
+    "has_axe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:prismatic_axe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:prismatic_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_hoe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:prismatic_hoe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pickaxe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:prismatic_pickaxe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_shovel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:prismatic_shovel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:prismatic_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.prismatic_champion.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "artilian:prismatic_sword"
+    },
+    "title": {
+      "translate": "advancement.artilian.prismatic_champion.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sword",
+      "has_pickaxe",
+      "has_axe",
+      "has_shovel",
+      "has_hoe",
+      "has_chestplate"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

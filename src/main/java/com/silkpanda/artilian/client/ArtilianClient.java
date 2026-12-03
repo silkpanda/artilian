@@ -5,6 +5,7 @@ import com.silkpanda.artilian.dimension.EyeRealmDimension;
 import com.silkpanda.artilian.guide.FieldGuideItem;
 import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.pet.CaptureCrystalItem;
+import com.silkpanda.artilian.progression.ProgressionSyncPayload;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.client.renderer.entity.TntRenderer;
@@ -28,6 +29,7 @@ public final class ArtilianClient {
         event.enqueueWork(() -> {
             FieldGuideItem.setClientOpener(FieldGuideScreen::open);
             PlayerLocatorSyncPayload.setClientHandler(PlayerLocatorClientCache::update);
+            ProgressionSyncPayload.setClientHandler(ProgressionClientCache::update);
             ItemProperties.register(
                     ArtilianItems.CAPTURE_CRYSTAL.get(),
                     ArtilianMod.id("crystal_state"),

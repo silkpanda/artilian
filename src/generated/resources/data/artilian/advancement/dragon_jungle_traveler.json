@@ -1,0 +1,30 @@
+{
+  "parent": "artilian:brimstone_breaker",
+  "criteria": {
+    "enter_dragon_jungle": {
+      "conditions": {
+        "to": "artilian:dragon_jungle"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.dragon_jungle_traveler.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "artilian:dragon_scale"
+    },
+    "title": {
+      "translate": "advancement.artilian.dragon_jungle_traveler.title"
+    }
+  },
+  "requirements": [
+    [
+      "enter_dragon_jungle"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "artilian:root",
+  "criteria": {
+    "has_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:sunsteel_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.sunsteel_forger.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "artilian:sunsteel_ingot"
+    },
+    "title": {
+      "translate": "advancement.artilian.sunsteel_forger.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
