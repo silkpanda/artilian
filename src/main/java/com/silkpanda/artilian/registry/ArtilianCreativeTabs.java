@@ -18,6 +18,7 @@ public class ArtilianCreativeTabs {
                     .title(Component.translatable("itemGroup.artilian"))
                     .icon(() -> new ItemStack(ArtilianItems.SUNSTEEL_SWORD.get()))
                     .displayItems((parameters, output) -> {
+                        output.accept(ArtilianItems.FIELD_GUIDE.get());
                         output.accept(ArtilianItems.CHESTER_WHISTLE.get());
                         output.accept(ArtilianItems.CHESTER_SPAWN_EGG.get());
                         output.accept(ArtilianItems.CAPTURE_CRYSTAL.get());

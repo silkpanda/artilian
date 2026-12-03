@@ -28,6 +28,9 @@ public class PetRosterData implements INBTSerializable<CompoundTag> {
     private static final String KEY_HEALTH = "Health";
     private static final String KEY_MAX_HEALTH = "MaxHealth";
     private static final String KEY_CUSTOM_NAME = "CustomName";
+    private static final String KEY_LEVEL = "Level";
+    private static final String KEY_XP = "Xp";
+    private static final String KEY_FRIENDSHIP = "Friendship";
 
     public record PetRecord(
             @Nullable UUID activeEntityUuid,
@@ -35,7 +38,10 @@ public class PetRosterData implements INBTSerializable<CompoundTag> {
             long readyAtTick,
             float health,
             float maxHealth,
-            @Nullable String customName
+            @Nullable String customName,
+            int level,
+            int xp,
+            int friendship
     ) {
         public boolean isSummoned() {
             return this.activeEntityUuid != null;
@@ -79,6 +85,9 @@ public class PetRosterData implements INBTSerializable<CompoundTag> {
             if (record.customName() != null) {
                 tag.putString(KEY_CUSTOM_NAME, record.customName());
             }
+            tag.putInt(KEY_LEVEL, record.level());
+            tag.putInt(KEY_XP, record.xp());
+            tag.putInt(KEY_FRIENDSHIP, record.friendship());
             list.add(tag);
         }
         root.put(KEY_ENTRIES, list);
@@ -101,7 +110,13 @@ public class PetRosterData implements INBTSerializable<CompoundTag> {
             float health = tag.getFloat(KEY_HEALTH);
             float maxHealth = Math.max(1.0F, tag.getFloat(KEY_MAX_HEALTH));
             String customName = tag.contains(KEY_CUSTOM_NAME, Tag.TAG_STRING) ? tag.getString(KEY_CUSTOM_NAME) : null;
-            this.records.put(petId, new PetRecord(activeEntity, fainted, readyAtTick, health, maxHealth, customName));
+            int level = tag.contains(KEY_LEVEL, Tag.TAG_INT)
+                    ? Math.clamp(tag.getInt(KEY_LEVEL), PetProgression.MIN_LEVEL, PetProgression.MAX_LEVEL)
+                    : PetProgression.MIN_LEVEL;
+            int xp = Math.max(0, tag.getInt(KEY_XP));
+            int friendship = Math.clamp(tag.getInt(KEY_FRIENDSHIP), 0, PetProgression.MAX_FRIENDSHIP);
+            this.records.put(petId, new PetRecord(
+                    activeEntity, fainted, readyAtTick, health, maxHealth, customName, level, xp, friendship));
         }
     }
 }

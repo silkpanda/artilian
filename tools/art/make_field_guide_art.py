@@ -1,0 +1,58 @@
+"""Deterministic 16x16 pixel-art generator for the Artilian Field Guide item texture."""
+
+from pathlib import Path
+from PIL import Image
+
+OUT_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "src/main/resources/assets/artilian/textures/item/field_guide.png"
+)
+
+# Palette anchored to DESIGN.md
+T = (0, 0, 0, 0)
+OUTLINE = (24, 16, 36, 255)       # #181024 deep arcane outline
+SLATE_DARK = (43, 35, 56, 255)    # #2B2338 spine / deep cover
+SLATE_MID = (58, 47, 77, 255)     # #3A2F4D cover midtone
+SLATE_LIGHT = (106, 90, 140, 255) # #6A5A8C cover highlight
+GOLD_DARK = (180, 102, 24, 255)   # shaded Sunsteel gold
+GOLD = (255, 159, 56, 255)        # #FF9F38 Sunsteel gold
+GOLD_BRIGHT = (255, 224, 130, 255)
+TEAL_MID = (36, 170, 155, 255)    # Starlight teal outer
+TEAL = (56, 217, 192, 255)        # #38D9C0 Starlight teal
+TEAL_GLOW = (180, 255, 244, 255)  # bright star core
+CREAM = (255, 246, 214, 255)      # #FFF6D6 page edges
+CREAM_SHADE = (212, 198, 165, 255)
+
+GRID = [
+    [T, T, T, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, T, T, T],
+    [T, T, OUTLINE, GOLD, SLATE_LIGHT, SLATE_LIGHT, SLATE_LIGHT, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, GOLD, GOLD_DARK, OUTLINE, T, T],
+    [T, T, OUTLINE, SLATE_DARK, SLATE_LIGHT, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_DARK, CREAM_SHADE, OUTLINE, T, T],
+    [T, T, OUTLINE, GOLD_BRIGHT, SLATE_MID, SLATE_MID, SLATE_MID, TEAL_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_DARK, CREAM, OUTLINE, T, T],
+    [T, T, OUTLINE, GOLD, SLATE_DARK, SLATE_MID, SLATE_MID, TEAL, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_DARK, CREAM, OUTLINE, T, T],
+    [T, T, OUTLINE, SLATE_DARK, SLATE_MID, SLATE_MID, TEAL_MID, TEAL_GLOW, TEAL_MID, SLATE_MID, SLATE_MID, SLATE_DARK, CREAM_SHADE, OUTLINE, T, T],
+    [T, T, OUTLINE, SLATE_DARK, SLATE_MID, TEAL, TEAL_GLOW, CREAM, TEAL_GLOW, TEAL, SLATE_MID, SLATE_DARK, CREAM, OUTLINE, T, T],
+    [T, T, OUTLINE, SLATE_DARK, SLATE_MID, SLATE_MID, TEAL_MID, TEAL_GLOW, TEAL_MID, SLATE_MID, SLATE_MID, SLATE_DARK, CREAM, OUTLINE, T, T],
+    [T, T, OUTLINE, SLATE_DARK, SLATE_MID, SLATE_MID, SLATE_MID, TEAL, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_DARK, CREAM_SHADE, OUTLINE, T, T],
+    [T, T, OUTLINE, SLATE_DARK, SLATE_MID, SLATE_MID, SLATE_MID, TEAL_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_DARK, CREAM, OUTLINE, T, T],
+    [T, T, OUTLINE, GOLD_BRIGHT, SLATE_DARK, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_DARK, CREAM, OUTLINE, T, T],
+    [T, T, OUTLINE, GOLD, SLATE_DARK, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_MID, SLATE_DARK, CREAM_SHADE, OUTLINE, T, T],
+    [T, T, OUTLINE, SLATE_DARK, SLATE_DARK, SLATE_DARK, SLATE_DARK, SLATE_DARK, SLATE_DARK, SLATE_DARK, SLATE_DARK, GOLD, GOLD_DARK, OUTLINE, T, T],
+    [T, T, OUTLINE, GOLD, GOLD_DARK, CREAM, CREAM_SHADE, CREAM, CREAM_SHADE, CREAM, CREAM_SHADE, GOLD_DARK, OUTLINE, T, T, T],
+    [T, T, T, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, OUTLINE, T, T, T, T],
+    [T, T, T, T, T, T, T, T, T, T, T, T, T, T, T, T],
+]
+
+
+def main() -> None:
+    img = Image.new("RGBA", (16, 16), T)
+    pixels = img.load()
+    for y, row in enumerate(GRID):
+        for x, rgba in enumerate(row):
+            pixels[x, y] = rgba
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    img.save(OUT_PATH)
+    print(f"Wrote {OUT_PATH}")
+
+
+if __name__ == "__main__":
+    main()

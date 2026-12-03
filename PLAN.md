@@ -6,14 +6,14 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-11-30 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-03 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **Phase 6 Stage 3 (`1.0.8` Pet Signature Abilities, Stances & Elemental Synergies Pass)** on `phase-6-stage-3-pet-abilities-stances-synergies` (`278/278` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.0.8.jar` built). |
-| **Next** | Merge PR #23 (Phase 6 Stage 2, `1.0.7`) and open/merge the Stage 3 (`1.0.8`) PR once CI is green, playtest `1.0.7`–`1.0.8` with Alex & Steve, and begin **Phase 6 Stage 4 (`1.1.0` Balance, `KidSafeTargets` Security Audit `P6-01` & `1.1.0` Checkpoint)**. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.0.8` abilities, armor visuals, and pet stances/synergies (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | PR #23 (`phase-6-stage-2-armor-set-bonuses` → `main` open), `phase-6-stage-3-pet-abilities-stances-synergies`, `pets/solarwing`, `pets/starlight-star-bright`. |
+| **In progress** | **Phase 8 Stage 1 (`1.2.1` Pet Leveling, XP & Friendship Progression)** on `phase-8-stage-1-pet-leveling` (`293/293` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.2.1.jar` built). |
+| **Next** | Open PR for `phase-8-stage-1-pet-leveling` (stacked on `phase-7-stage-1-field-guide`), playtest `1.2.1` with Alex & Steve, and begin **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -30,9 +30,9 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 3 | Custom bosses, rematch altars, Tier 3 gear, advanced Staves/TNTs | 5 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 4 | Alex's Dimension: The Eye Realm | 7 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 5 | Steve's Dimension: Giant Dragon Jungle & Grand Finale | 10 | `1.0.0` | ✅ Shipped in `1.0.0` |
-| 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ⏹ Planned |
-| 7 | In-Game Guidebook, Quests & Advancements | 4 | `1.1.1` → `1.2.0` | ⏹ Planned |
-| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ⏹ Planned |
+| 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
+| Phase 7 | In-Game Guidebook, Quests & Advancements | 4 | `1.1.1` → `1.2.0` | 🔄 In progress (Stage 1: `1.1.1`) |
+| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | 🔄 In progress (Stage 1: `1.2.1`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
 | 10 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.4.1` → `2.0.0` | ⏹ Planned |
 
@@ -891,7 +891,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | 1 | `1.0.1` | Weapons & Tools Active Abilities Pass | Distinct right-click/hit skills & harvest perks across Sunsteel, Starlight, Tier 3, Dragonscale, and Twin-Star gear (`KidSafeTargets`-filtered, Mana/cooldown-balanced). **Stage 1A–1E (`1.0.5`)** + **Stage 1F Ability Diversity Overhaul (`1.0.6`, `266/266` green)**. | ✅ 1A–1F Complete (`1.0.6`) |
 | 2 | `1.0.7` | Armor Set Bonuses & Visual/Passive Identity Pass | Distinct 2-piece & 4-piece big-visual passive/reactive perks across all 5 armor sets with HUD badge & particle cues (`272/272` green) | ✅ Complete (`1.0.7`) |
 | 3 | `1.0.8` | Pet Signature Abilities, Stances & Elemental Synergies Pass | Upgraded active signature skills for all 18 pets, 6 elemental team synergies, 4 pet stances & Pet Command Whistle controls (`278/278` green) | ✅ Complete (`1.0.8`) |
-| 4 | `1.1.0` | Phase 6 Balance, `KidSafeTargets` Security Audit (`P6-01`) & `1.1.0` Checkpoint | Co-op balance pass, red-proven `P6-01` probe across all new abilities, and `1.1.0` CurseForge JAR | ⏹ Planned |
+| 4 | `1.1.0` | Phase 6 Balance, `KidSafeTargets` Security Audit (`P6-01`) & `1.1.0` Checkpoint | Co-op balance pass, red-proven `P6-01` probe across all new abilities, and `1.1.0` CurseForge JAR (`284/284` green) | ✅ Complete (`1.1.0`) |
 
 #### Phase 6 — Stage 1A: Sunsteel Weapons & Tools Abilities (`1.0.1`)
 - [ ] **In Progress (`235/235` GameTests Green & `1.0.1` JAR Built; Live Client Check Pending)**
@@ -1141,16 +1141,55 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Security Gate:** Feeds into Phase 6 `P6-01` (`PetService.isValidBattleTarget` across all 18 species AoE/chain signatures, `pet.isOwner(player)` enforcement on `PetWhistleItem`, zero fire blocks placed, zero block breaking).
 - **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`278/278` green), `adventures-in-artilian-1.0.8.jar` built.
 
+#### Phase 6 — Stage 4: Phase 6 Balance, `KidSafeTargets` Security Audit (`P6-01`) & `1.1.0` Checkpoint
+- [x] **Complete (`284/284` GameTests Green, `P6-01` Red-Proofs Confirmed, `1.1.0` JAR Built)**
+- **Why & Decisions:** Audit every Phase 6 ability (weapons, tools, armor set bonuses, pet signatures, and Pet Command Whistle) for kid-safety, co-op balance, and `BlockEntity` / terrain protection before shipping the `1.1.0` Phase 6 checkpoint:
+  1. **Befriended Uncaptured Pet Protection (`KidSafeTargets.isValidOffensiveTarget`):** Added `entity instanceof ArtilianPetEntity pet && (pet.isTamed() || pet.isBefriended())` exclusion so newly hatched or befriended uncaptured pets (without an `ownerUUID` yet) are never harmed by Phase 6 AoE skills.
+  2. **Primary-Target Guard (`PetSignatureAbilities.triggerSignature`):** Added `if (target == null || !PetService.isValidBattleTarget(owner, target)) return;` at the entry of `triggerSignature` so direct calls cannot apply damage or debuffs to kid-safe targets.
+  3. **Co-op Balance Tuning (`TwinStarAbilities.TWIN_REALM_ORBIT_ZAP_INTERVAL_TICKS`):** Tuned Twin-Star Axe's passive orbit zap interval from `10` ticks (`2` zaps/sec) to `20` ticks (`1` zap/sec) so it feels mythic without passively melting bosses.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Audit fixes & balance tuning | `phase-6-stage-4-balance-security-audit` | `KidSafeTargets#isValidOffensiveTarget`, `PetSignatureAbilities#triggerSignature`, `TwinStarAbilities.TWIN_REALM_ORBIT_ZAP_INTERVAL_TICKS = 20`. |
+  | 2 `Phase6SecurityProbes` (`P6-01`) & `Phase6SignOffGameTests` | `phase-6-stage-4-balance-security-audit` | `Phase6SecurityProbes` (`4` probes) + `Phase6SignOffGameTests` (`2` sign-off tests), `284/284` green. |
+  | 3 Red-proofs, `security/abilities/README.md`, `1.1.0` build & docs | `phase-6-stage-4-balance-security-audit` | `P6-01` red-proofs confirmed, `security/abilities/README.md`, `security/FINDINGS.md`, `mod_version=1.1.0` (`adventures-in-artilian-1.1.0.jar`). |
+
+- **Tests & Red-proofs (`Phase6SecurityProbes` + `Phase6SignOffGameTests`, `284/284` green):**
+  - Red-proof #1: commented out `ArtilianPetEntity` `isTamed() || isBefriended()` check in `KidSafeTargets.isValidOffensiveTarget` → `p6_01_weaponandtoolabilitiesspareallkidsafetargetsandbefriendedpets` & `p6_01_armorsetbonusesspareallkidsafetargetsandplaceaironlylight` failed (exit 2) → restored green.
+  - Red-proof #2: commented out `PetService.isValidBattleTarget` guard in `PetSignatureAbilities.triggerSignature` → `p6_01_petsignaturesandwhistleenforcekidsafeandowneronlycontrols` failed (exit 1) → restored green.
+- **Security Gate (`P6-01`, `security/abilities/README.md`, `security/FINDINGS.md`):** `HELD` across all 4 `Phase6SecurityProbes` (`284/284` green).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`284/284` green), `adventures-in-artilian-1.1.0.jar` built.
+
 ### Phase 7: In-Game Guidebook, Quests & Advancements (`1.1.1` → `1.2.0`)
 
 - **Goal:** Help Alex and Steve discover every biome, pet, recipe, boss, and dimension in-game without external docs.
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.1.1` | Artilian Field Guide | Illustrated kid-friendly in-game guidebook granted on first login + craftable | ⏹ Planned |
+| 1 | `1.1.1` | Artilian Field Guide | Illustrated kid-friendly in-game guidebook granted on first login + craftable | ✅ Complete (`1.1.1`) |
 | 2 | `1.1.2` | Advancement Tree & Progression Tracker | Full `artilian` Advancement tab covering Phases 1–5 + `2.0` milestones | ⏹ Planned |
 | 3 | `1.1.3` | Bestiary & Pet-Dex Discovery Log | Auto-unlocking entries for pets, mobs, dragons, and bosses with elemental matchups & treats | ⏹ Planned |
 | 4 | `1.2.0` | Co-op Quest Board & `1.2.0` Checkpoint | Repeatable co-op bounty quests with treat/cosmetic rewards and `1.2.0` CurseForge JAR | ⏹ Planned |
+
+#### Phase 7 — Stage 1: Artilian Field Guide (`1.1.1`)
+- [x] **Complete (`288/288` GameTests Green, Red-Proofs Confirmed, `1.1.1` JAR Built)**
+- **Why & Decisions:** Give Alex & Steve an illustrated, zero-dependency in-game guidebook granted once on first login and cheaply craftable (`Book + Gold Nugget`), covering Phases 1–6:
+  1. **Per-player starter grant (`FieldGuideData`, `ArtilianAttachments.FIELD_GUIDE`, `copyOnDeath()`):** `FieldGuideService.handleLogin` grants 1 `FieldGuideItem` on first join and sets `starterGuideGranted = true` so subsequent logins never duplicate it.
+  2. **Dist-safe content & screen (`FieldGuideContent`, `FieldGuideItem`, `FieldGuideScreen`):** 8 chapters / 18 pages with `Supplier<Item>` showcase icons, hover item tooltips, wrapped early-reader text, `DESIGN.md` arcane slate/gold/teal styling, keyboard navigation, and `isPauseScreen() == false` for LAN co-op.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Data, attachment, service & events | `phase-7-stage-1-field-guide` | `FieldGuideData`, `ArtilianAttachments.FIELD_GUIDE`, `FieldGuideService`, `FieldGuideEvents`. |
+  | 2 Content model, item, screen & art | `phase-7-stage-1-field-guide` | `FieldGuideContent` (8 chapters / 18 pages), `FieldGuideItem`, `FieldGuideScreen`, `ArtilianClient`, `make_field_guide_art.py`, `ArtilianItemModelProvider`, `ArtilianRecipeProvider`, `ArtilianLanguageProvider`. |
+  | 3 GameTests, red-proofs & `1.1.1` build | `phase-7-stage-1-field-guide` | `FieldGuideGameTests` (`4` new tests, `288/288` green), `mod_version=1.1.1` (`adventures-in-artilian-1.1.1.jar`). |
+
+- **Tests & Red-proofs (`FieldGuideGameTests`, `288/288` green):**
+  - Red-proof #1: bypassed `if (data.isStarterGuideGranted()) return false;` in `FieldGuideService.handleLogin` → `firstlogingrantsfieldguideonceandsecondlogindoesnotduplicate` failed (exit 1) → restored green.
+  - Red-proof #2: skipped `KEY_STARTER_GUIDE_GRANTED` in `FieldGuideData.serializeNBT` → `fieldguidedatasurvivessaveloadanddeathcopy` failed (exit 1) → restored green.
+- **Security Gate:** `n/a` (client-side read-only UI + per-player starter grant flag).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`288/288` green), `adventures-in-artilian-1.1.1.jar` built.
 
 ### Phase 8: Pet Evolution, Rideable Dragons & Battle Arenas (`1.2.1` → `1.3.0`)
 
@@ -1158,11 +1197,31 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.2.1` | Pet Leveling, XP & Friendship Progression | Stored on `PetRosterData` (`copyOnDeath()`), stat scaling & milestone perks | ⏹ Planned |
-| 2 | `1.2.2` | Pet Evolution System & Evolved Forms | Evolution Shards/Stones + bespoke Art-Gate GeckoLib evolved models & glowmasks | ⏹ Planned |
+| 1 | `1.2.1` | Pet Leveling, XP & Friendship Progression | Stored on `PetRosterData` (`copyOnDeath()`), stat scaling & milestone perks | ✅ Complete (`1.2.1`) |
+| 2 | `1.2.2` | Pet Evolution System & Evolved Forms | Evolution Shards/Stones + bespoke Art-Gate GeckoLib evolved models & glowmasks (Flagship batch first) | ⏹ Planned |
 | 3 | `1.2.3` | Rideable Adult Dragon Mounts | Grow hatched dragonlings into rideable `Canopy`/`Amber`/`Storm` dragons with kid-friendly flying controls & zero fall-death dismount | ⏹ Planned |
 | 4 | `1.2.4` | Pet Battle Arena & Friendly Sparring | Non-lethal co-op duels between Alex & Steve's teams (`P8-01` zero loss + auto-heal) | ⏹ Planned |
 | 5 | `1.3.0` | Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint | Art lint + co-op verification and `1.3.0` CurseForge JAR | ⏹ Planned |
+
+#### Phase 8 — Stage 1: Pet Leveling, XP & Friendship Progression (`1.2.1`)
+- [x] **Complete (`293/293` GameTests Green, Red-Proofs Confirmed, `1.2.1` JAR Built)**
+- **Why & Decisions:** Researched Cobblemon (player-scoped persistent storage + combat XP + friendship tiers) and Doggy Talents Next (treat-driven leveling + petting care loop so younger players can progress without grinding kills):
+  1. **Dual Progression Path (`PetProgression`):** Pets level `1 → 20` (`xpRequiredForNextLevel = 20 + (level - 1) * 15`) via combat hits/kills (`5` XP/hit, `15` XP/kill, `+2` Friendship/kill) **and** owner Biome Treats (`12` XP, `+15` Friendship) + owner petting (`+5` Friendship on `600`t cooldown).
+  2. **Authoritative Persistence (`PetRosterData` + `CapturedPetData`):** `level`, `xp`, and `friendship` are stored on `PetRosterData` (`copyOnDeath()`) and mirrored into `CapturedPetData` with backward-compatible optional codec defaults (`1`, `0`, `0`).
+  3. **Idempotent Attribute Scaling & Milestones:** Named `AttributeModifier`s (`pet_level_health` `+1.0/lv`, `pet_level_attack` `+0.35/lv`, `pet_level_speed` `+1%/lv`) prevent modifier stacking across recalls. Milestones: Lv 5 (`-20`t faint recovery), Lv 10 (`45`t signature cooldown), Lv 15 (owner `Speed I` on signature), Lv 20 (`1.10x` Apex Companion damage), plus Friendship tiers (`Buddy` → `Soulbound` at 100 for `1.15x` damage, `Regeneration I` on signature, and `-20`t faint recovery).
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Core progression, roster & crystal data | `phase-8-stage-1-pet-leveling` | `PetProgression`, `PetRosterData`, `CapturedPetData` (backward-compatible codec). |
+  | 2 Entity/service wiring, tooltip & lang | `phase-8-stage-1-pet-leveling` | `ArtilianPetEntity`, `PetService`, `CaptureCrystalItem`, `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, red-proofs & `1.2.1` build | `phase-8-stage-1-pet-leveling` | `PetLevelingGameTests` (`5` new tests, `293/293` green), `mod_version=1.2.1` (`adventures-in-artilian-1.2.1.jar`). |
+
+- **Tests & Red-proofs (`PetLevelingGameTests`, `293/293` green):**
+  - Red-proof #1: returned `false` in `PetProgression.isProgressionScalingEnabled()` → `combatandtreatawardxplevelupandscalestats` failed (exit 1) → restored green.
+  - Red-proof #2: commented out `tag.putInt(KEY_LEVEL, record.level())` in `PetRosterData.serializeNBT` → `progressionpersistsinrostersaveloadanddeathcopy` failed (exit 1) → restored green.
+- **Security Gate:** `n/a` (owner-only checks on `feedBiomeTreat` and `petCompanion` verified in `nonOwnerCannotFeedOrPetToModifyProgression`).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`293/293` green), `adventures-in-artilian-1.2.1.jar` built.
 
 ### Phase 9: Co-op Home, Chester Upgrades & Magic Expansion (`1.3.1` → `1.4.0`)
 
@@ -1189,9 +1248,9 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 ---
 
-## Security Gates Summary (`P1-01`–`P5-02`)
+## Security Gates Summary (`P1-01`–`P6-01`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`229/229`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`284/284`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
@@ -1202,6 +1261,7 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P3-01`–`P3-03` | Phase 3 Stages 1–3 | Boss Altar anti-spam & Crystal Colossus / Captain Brimstone non-griefing / Chester safety | `BossSecurityProbes` | `security/bosses/README.md` |
 | `P4-01` | Phase 4 Stage 1 | Gazing Portal safe arrival pad & obsidian frame ordering | `EyeRealmPortalGameTests` | `security/FINDINGS.md` |
 | `P5-01`–`P5-02` | Phase 5 Stages 1 & 7 | Primal Portal safe arrival pad & Dragonfire Mega TNT `allowDestructiveCustomTnt` gate | `DragonJunglePortalGameTests`, `TntSecurityProbes` | `security/FINDINGS.md` |
+| `P6-01` | Phase 6 Stage 4 | Phase 6 weapons/tools, armor sets, pet signatures & whistle `KidSafeTargets` / `BlockEntity` / owner audit | `Phase6SecurityProbes` | `security/abilities/README.md` |
 
 ---
 

@@ -34,6 +34,7 @@ import com.silkpanda.artilian.gear.TwinStarHoeItem;
 import com.silkpanda.artilian.gear.TwinStarPickaxeItem;
 import com.silkpanda.artilian.gear.TwinStarShovelItem;
 import com.silkpanda.artilian.gear.TwinStarStaffItem;
+import com.silkpanda.artilian.guide.FieldGuideItem;
 import com.silkpanda.artilian.mana.ArtilianWandItem;
 import com.silkpanda.artilian.mana.WandSpell;
 import com.silkpanda.artilian.pet.BiomeTreatItem;
@@ -62,6 +63,8 @@ public class ArtilianItems {
 
     public static final DeferredItem<ChesterWhistleItem> CHESTER_WHISTLE =
             ITEMS.register("chester_whistle", () -> new ChesterWhistleItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<FieldGuideItem> FIELD_GUIDE =
+            ITEMS.register("field_guide", () -> new FieldGuideItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     // Pet capture & treats (Phase 2 Stage 3)
     public static final DeferredItem<CaptureCrystalItem> CAPTURE_CRYSTAL =

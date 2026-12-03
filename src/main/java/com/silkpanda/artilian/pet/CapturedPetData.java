@@ -26,7 +26,10 @@ public record CapturedPetData(
         boolean fainted,
         long readyAtTick,
         boolean summoned,
-        Optional<UUID> activeEntityUuid
+        Optional<UUID> activeEntityUuid,
+        int level,
+        int xp,
+        int friendship
 ) {
     public static final Codec<CapturedPetData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             UUIDUtil.CODEC.fieldOf("pet_id").forGetter(CapturedPetData::petId),
@@ -41,7 +44,10 @@ public record CapturedPetData(
             Codec.BOOL.fieldOf("fainted").forGetter(CapturedPetData::fainted),
             Codec.LONG.fieldOf("ready_at_tick").forGetter(CapturedPetData::readyAtTick),
             Codec.BOOL.fieldOf("summoned").forGetter(CapturedPetData::summoned),
-            UUIDUtil.CODEC.optionalFieldOf("active_entity_uuid").forGetter(CapturedPetData::activeEntityUuid)
+            UUIDUtil.CODEC.optionalFieldOf("active_entity_uuid").forGetter(CapturedPetData::activeEntityUuid),
+            Codec.INT.optionalFieldOf("level", PetProgression.MIN_LEVEL).forGetter(CapturedPetData::level),
+            Codec.INT.optionalFieldOf("xp", 0).forGetter(CapturedPetData::xp),
+            Codec.INT.optionalFieldOf("friendship", 0).forGetter(CapturedPetData::friendship)
     ).apply(instance, CapturedPetData::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, CapturedPetData> STREAM_CODEC = StreamCodec.of(
@@ -59,6 +65,9 @@ public record CapturedPetData(
                 buf.writeVarLong(data.readyAtTick());
                 buf.writeBoolean(data.summoned());
                 buf.writeOptional(data.activeEntityUuid(), (b, id) -> b.writeUUID(id));
+                buf.writeVarInt(data.level());
+                buf.writeVarInt(data.xp());
+                buf.writeVarInt(data.friendship());
             },
             buf -> new CapturedPetData(
                     buf.readUUID(),
@@ -73,7 +82,10 @@ public record CapturedPetData(
                     buf.readBoolean(),
                     buf.readVarLong(),
                     buf.readBoolean(),
-                    buf.readOptional(b -> b.readUUID())
+                    buf.readOptional(b -> b.readUUID()),
+                    buf.readVarInt(),
+                    buf.readVarInt(),
+                    buf.readVarInt()
             )
     );
 
@@ -95,7 +107,38 @@ public record CapturedPetData(
                 false,
                 0L,
                 true,
-                Optional.of(entityUuid)
+                Optional.of(entityUuid),
+                this.level,
+                this.xp,
+                this.friendship
+        );
+    }
+
+    public CapturedPetData asSummoned(
+            UUID entityUuid,
+            float currentHealth,
+            float currentMaxHealth,
+            Optional<String> updatedName,
+            int updatedLevel,
+            int updatedXp,
+            int updatedFriendship) {
+        return new CapturedPetData(
+                this.petId,
+                this.entityType,
+                this.primaryElement,
+                this.secondaryElement,
+                this.ownerUuid,
+                this.ownerName,
+                updatedName,
+                currentHealth,
+                currentMaxHealth,
+                false,
+                0L,
+                true,
+                Optional.of(entityUuid),
+                updatedLevel,
+                updatedXp,
+                updatedFriendship
         );
     }
 
@@ -113,7 +156,37 @@ public record CapturedPetData(
                 false,
                 0L,
                 false,
-                Optional.empty()
+                Optional.empty(),
+                this.level,
+                this.xp,
+                this.friendship
+        );
+    }
+
+    public CapturedPetData asRecalled(
+            float currentHealth,
+            float currentMaxHealth,
+            Optional<String> updatedName,
+            int updatedLevel,
+            int updatedXp,
+            int updatedFriendship) {
+        return new CapturedPetData(
+                this.petId,
+                this.entityType,
+                this.primaryElement,
+                this.secondaryElement,
+                this.ownerUuid,
+                this.ownerName,
+                updatedName,
+                currentHealth,
+                currentMaxHealth,
+                false,
+                0L,
+                false,
+                Optional.empty(),
+                updatedLevel,
+                updatedXp,
+                updatedFriendship
         );
     }
 
@@ -131,7 +204,37 @@ public record CapturedPetData(
                 true,
                 readyAtTick,
                 false,
-                Optional.empty()
+                Optional.empty(),
+                this.level,
+                this.xp,
+                this.friendship
+        );
+    }
+
+    public CapturedPetData asFainted(
+            long readyAtTick,
+            float currentMaxHealth,
+            Optional<String> updatedName,
+            int updatedLevel,
+            int updatedXp,
+            int updatedFriendship) {
+        return new CapturedPetData(
+                this.petId,
+                this.entityType,
+                this.primaryElement,
+                this.secondaryElement,
+                this.ownerUuid,
+                this.ownerName,
+                updatedName,
+                currentMaxHealth,
+                currentMaxHealth,
+                true,
+                readyAtTick,
+                false,
+                Optional.empty(),
+                updatedLevel,
+                updatedXp,
+                updatedFriendship
         );
     }
 }
