@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 7 Stage 4 (`1.1.4` Bestiary & Pet-Dex Discovery Log)** on `phase-7-stage-4-bestiary` (`307/307` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.1.4.jar` built). |
-| **Next** | Open PRs for `phase-7-stage-1-field-guide`, `phase-7-stage-2-player-locator`, `phase-7-stage-3-advancements`, `phase-7-stage-4-bestiary`, and `phase-8-stage-1-pet-leveling`, playtest `1.1.1`–`1.2.1` with Alex & Steve, and continue **Phase 7 Stage 5 (`1.2.0` Co-op Quest Board & Checkpoint)** or **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
+| **In progress** | **Phase 7 Stage 5 (`1.2.0` Co-op Quest Board & Checkpoint)** on `phase-7-stage-5-quest-board` (`312/312` GameTests green, `P7-02` & persistence red-proofs confirmed, `adventures-in-artilian-1.2.0.jar` built). |
+| **Next** | Open PRs for `phase-7-stage-1-field-guide`, `phase-7-stage-2-player-locator`, `phase-7-stage-3-advancements`, `phase-7-stage-4-bestiary`, `phase-7-stage-5-quest-board`, and `phase-8-stage-1-pet-leveling`, playtest `1.1.1`–`1.2.1` with Alex & Steve, and continue **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -31,7 +31,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 4 | Alex's Dimension: The Eye Realm | 7 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 5 | Steve's Dimension: Giant Dragon Jungle & Grand Finale | 10 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
-| Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | 🔄 In progress (Stage 1: `1.1.1`) |
+| Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | ✅ Complete (`1.2.0`) |
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | 🔄 In progress (Stage 1: `1.2.1`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
 | 10 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.4.1` → `2.0.0` | ⏹ Planned |
@@ -1171,7 +1171,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | 2 | `1.1.2` | Co-op Player Locator Bar | Bedrock-style top-center player compass HUD with mini skin heads, distance, elevation arrows & cross-dimension badges | ✅ Complete (`1.1.2`) |
 | 3 | `1.1.3` | Advancement Tree & Progression Tracker | Full `artilian` Advancement tab covering Phases 1–5 + `2.0` milestones | ✅ Complete (`1.1.3`) |
 | 4 | `1.1.4` | Bestiary & Pet-Dex Discovery Log | Auto-unlocking entries for pets, mobs, dragons, and bosses with elemental matchups & treats | ✅ Complete (`1.1.4`) |
-| 5 | `1.2.0` | Co-op Quest Board & `1.2.0` Checkpoint | Repeatable co-op bounty quests with treat/cosmetic rewards and `1.2.0` CurseForge JAR | ⏹ Planned |
+| 5 | `1.2.0` | Co-op Quest Board & `1.2.0` Checkpoint | Repeatable co-op bounty quests with treat/cosmetic rewards and `1.2.0` CurseForge JAR | ✅ Complete (`1.2.0`) |
 
 #### Phase 7 — Stage 1: Artilian Field Guide (`1.1.1`)
 - [x] **Complete (`288/288` GameTests Green, Red-Proofs Confirmed, `1.1.1` JAR Built)**
@@ -1262,6 +1262,29 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Security Gate:** `n/a` (per-player `BestiaryData` attachment + read-only client cache/UI).
 - **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` green (`307/307`), `adventures-in-artilian-1.1.4.jar` built; live `./gradlew runClient` / LAN co-op check pending family playtest.
 
+#### Phase 7 — Stage 5: Co-op Quest Board & `1.2.0` Checkpoint
+- [x] **Complete (`312/312` GameTests Green, `P7-02` Red-Proofs Confirmed, `1.2.0` JAR Built)**
+- **Why & Decisions:** Give Alex & Steve a shared **Co-op Quest Board** block + Field Guide `Quests` tab where both siblings contribute to the same 3 active bounties and each player claims their own Biome Treats & fun/cosmetic rewards:
+  1. **Shared World Bounties (`QuestBoardSavedData`, `QuestCatalog`):** 12 repeatable kid-friendly quests across Gathering (`MINE_SUNSTEEL`, `MINE_STARLIGHT`, `CHOP_ARTILIAN_LOGS`), Pet Care (`FEED_PET_TREATS`, `BOND_WITH_PET`, `CAPTURE_PET`, `HATCH_OR_FEED_DRAGON`), Combat (`DEFEAT_HOSTILES`, `DEFEAT_ARTILIAN_ENEMIES`, `DEFEAT_ARTILIAN_BOSS`), and Exploration (`VISIT_EYE_REALM`, `VISIT_DRAGON_JUNGLE`). Stored on Overworld `DimensionDataStorage` (`artilian_quest_board`) with 3 active slots, per-slot `instanceId`, and `claimedBy` UUID set.
+  2. **Server-Authoritative Claim & Rotation (`QuestBoardService`, `QuestActionPayload`, `P7-02`):** Enforces `!player.isSpectator()`, valid `slotIndex`, matching `instanceId`, completed progress, and one claim per player per `instanceId`. Auto-rotates when all online non-spectators claim; manual swaps enforce a `200`-tick cooldown on incomplete slots while completed+claimed slots swap immediately.
+  3. **Block, Keepsake & UI (`QuestBoardBlock`, `AdventureBadgeItem`, `QuestBoardScreen`, `FieldGuideScreen`):** Placeable/craftable `Co-op Quest Board` block, celebratory `Adventure Badge` item (firework/sparkle burst + `Speed I` + `Glowing` on 40-tick cooldown), `DESIGN.md`-styled `QuestBoardScreen`, and `Quests (!)` header button in `FieldGuideScreen`.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Art, core quest catalog, saved data, service & payloads | `phase-7-stage-5-quest-board` | `make_quest_board_art.py`, `QuestCategory`, `QuestObjectiveType`, `QuestReward`, `QuestDefinition`, `QuestCatalog` (12 quests), `QuestBoardSavedData`, `QuestBoardSyncPayload`, `QuestActionPayload`, `QuestBoardService`, `QuestEvents`, `QuestBoardBlock`, `AdventureBadgeItem`, `PetService` & `DragonEggBlock` hooks. |
+  | 2 Client screen, Field Guide button & datagen | `phase-7-stage-5-quest-board` | `QuestBoardClientCache`, `QuestBoardScreen`, `FieldGuideScreen` (`Quests` header button), `ArtilianClient`, `ArtilianBlocks`, `ArtilianItems`, `ArtilianCreativeTabs`, `ArtilianMod`, datagen providers, `./gradlew runData`. |
+  | 3 GameTests, `P7-02` red-proofs & `1.2.0` build | `phase-7-stage-5-quest-board` | `QuestBoardGameTests` (`5` new tests, `312/312` green), `P7-02` & persistence red-proofs confirmed, `mod_version=1.2.0`, `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`adventures-in-artilian-1.2.0.jar`). |
+
+- **Tests & Red-proofs (`QuestBoardGameTests`, `312/312` green):**
+  - `allTwelveQuestsHaveValidIconsRewardsAndLangKeys`
+  - `coopProgressSharedAcrossPlayersAndCompletesQuest`
+  - `p7_02_claimValidationPreventsUncompletedDuplicateStaleAndSpectatorClaims` (red-proof #1: bypassed `slot.claimedBy().contains(player.getUUID())` in `QuestBoardService.tryClaimReward` → failed, exit 1)
+  - `questBoardSavedDataSurvivesSaveAndReload` (red-proof #2: omitted `KEY_SLOTS` in `QuestBoardSavedData.save` → failed, exit 1)
+  - `refreshRotatesToFreshNonDuplicateQuestAndRespectsCooldown`
+- **Security Gate:** `P7-02` (`HELD` in `security/FINDINGS.md`: server-authoritative claim validation preventing uncompleted, duplicate, stale-`instanceId`, and spectator claims).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` green (`312/312`), `adventures-in-artilian-1.2.0.jar` built; live `./gradlew runClient` / LAN co-op check pending family playtest.
+
 ### Phase 8: Pet Evolution, Rideable Dragons & Battle Arenas (`1.2.1` → `1.3.0`)
 
 - **Goal:** Deepen the pet bond with leveling, evolved forms, rideable dragon mounts, and safe friendly sparring.
@@ -1333,6 +1356,8 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P4-01` | Phase 4 Stage 1 | Gazing Portal safe arrival pad & obsidian frame ordering | `EyeRealmPortalGameTests` | `security/FINDINGS.md` |
 | `P5-01`–`P5-02` | Phase 5 Stages 1 & 7 | Primal Portal safe arrival pad & Dragonfire Mega TNT `allowDestructiveCustomTnt` gate | `DragonJunglePortalGameTests`, `TntSecurityProbes` | `security/FINDINGS.md` |
 | `P6-01` | Phase 6 Stage 4 | Phase 6 weapons/tools, armor sets, pet signatures & whistle `KidSafeTargets` / `BlockEntity` / owner audit | `Phase6SecurityProbes` | `security/abilities/README.md` |
+| `P7-01` | Phase 7 Stage 2 | Co-op Player Locator spectator privacy, config kill-switch & sneak-hide toggle | `PlayerLocatorGameTests` | `security/FINDINGS.md` |
+| `P7-02` | Phase 7 Stage 5 | Co-op Quest Board server-authoritative claim validation (uncompleted, duplicate, stale-instance, spectator) | `QuestBoardGameTests` | `security/FINDINGS.md` |
 
 ---
 

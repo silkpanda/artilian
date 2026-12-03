@@ -139,6 +139,15 @@ public class ArtilianBlockStateProvider extends BlockStateProvider {
         dragonEggBlock(ArtilianBlocks.CANOPY_WYVERN_EGG.get(), "canopy_wyvern_egg");
         dragonEggBlock(ArtilianBlocks.AMBER_WYVERN_EGG.get(), "amber_wyvern_egg");
         dragonEggBlock(ArtilianBlocks.STORM_GLIDEWING_EGG.get(), "storm_glidewing_egg");
+
+        var questBoardModel = models().orientable(
+                "quest_board",
+                modLoc("block/quest_board_side"),
+                modLoc("block/quest_board_front"),
+                modLoc("block/quest_board_top"))
+                .texture("bottom", modLoc("block/quest_board_bottom"));
+        horizontalBlock(ArtilianBlocks.QUEST_BOARD.get(), questBoardModel);
+        simpleBlockItem(ArtilianBlocks.QUEST_BOARD.get(), questBoardModel);
     }
 
     private void dragonEggBlock(Block block, String name) {

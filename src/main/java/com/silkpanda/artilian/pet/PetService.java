@@ -3,6 +3,7 @@ package com.silkpanda.artilian.pet;
 import com.silkpanda.artilian.bestiary.BestiaryService;
 import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.progression.ProgressionService;
+import com.silkpanda.artilian.quest.QuestBoardService;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import com.silkpanda.artilian.registry.ArtilianTags;
@@ -193,6 +194,9 @@ public final class PetService {
         if (gameTime - pet.getLastPettedTick() >= PetProgression.PET_INTERACT_FRIENDSHIP_COOLDOWN_TICKS) {
             pet.setLastPettedTick(gameTime);
             awardProgression(owner, pet, 0, PetProgression.FRIENDSHIP_PER_PET);
+            if (owner instanceof ServerPlayer serverOwner) {
+                QuestBoardService.onPetBonded(serverOwner, pet);
+            }
         }
         owner.displayClientMessage(Component.translatable("message.artilian.pet.status",
                 pet.getDisplayName(), pet.getPetLevel(), pet.getFriendship()).withStyle(ChatFormatting.AQUA), true);
@@ -214,6 +218,9 @@ public final class PetService {
             if (!player.getAbilities().instabuild) {
                 treatStack.shrink(1);
             }
+            if (player instanceof ServerPlayer serverPlayer) {
+                QuestBoardService.onPetFedTreat(serverPlayer, pet);
+            }
             pet.heal(TREAT_HEAL_AMOUNT + PetProgression.treatHealBonus(pet.getFriendship()));
             pet.clearFire();
             awardProgression(player, pet, PetProgression.XP_PER_TREAT, PetProgression.FRIENDSHIP_PER_TREAT);
@@ -232,6 +239,9 @@ public final class PetService {
 
         if (!player.getAbilities().instabuild) {
             treatStack.shrink(1);
+        }
+        if (player instanceof ServerPlayer serverPlayer) {
+            QuestBoardService.onPetFedTreat(serverPlayer, pet);
         }
         pet.addAffinity(TREAT_AFFINITY_GAIN);
         pet.heal(4.0F);
@@ -333,6 +343,7 @@ public final class PetService {
         if (player instanceof ServerPlayer serverPlayer) {
             ProgressionService.onPetCaptured(serverPlayer, pet);
             BestiaryService.onPetCaptured(serverPlayer, pet);
+            QuestBoardService.onPetCaptured(serverPlayer, pet);
         }
 
         pet.discard();

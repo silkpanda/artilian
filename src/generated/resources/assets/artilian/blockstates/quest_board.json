@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "artilian:block/quest_board",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "artilian:block/quest_board"
+    },
+    "facing=south": {
+      "model": "artilian:block/quest_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "artilian:block/quest_board",
+      "y": 270
+    }
+  }
+}

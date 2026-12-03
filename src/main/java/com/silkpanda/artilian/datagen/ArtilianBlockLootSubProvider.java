@@ -113,6 +113,9 @@ public class ArtilianBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(ArtilianBlocks.CANOPY_WYVERN_EGG.get());
         dropSelf(ArtilianBlocks.AMBER_WYVERN_EGG.get());
         dropSelf(ArtilianBlocks.STORM_GLIDEWING_EGG.get());
+
+        // Phase 7 Stage 5: Co-op Quest Board
+        dropSelf(ArtilianBlocks.QUEST_BOARD.get());
     }
 
     @Override

@@ -222,7 +222,8 @@ public class ArtilianBlockTagsProvider extends BlockTagsProvider {
                 ArtilianBlocks.DRAGONWOOD_LOG.get(),
                 ArtilianBlocks.DRAGONWOOD_PLANKS.get(),
                 ArtilianBlocks.DRAGONWOOD_STAIRS.get(),
-                ArtilianBlocks.DRAGONWOOD_SLAB.get()
+                ArtilianBlocks.DRAGONWOOD_SLAB.get(),
+                ArtilianBlocks.QUEST_BOARD.get()
         );
         tag(BlockTags.WOODEN_STAIRS).add(ArtilianBlocks.DRAGONWOOD_STAIRS.get());
         tag(BlockTags.WOODEN_SLABS).add(ArtilianBlocks.DRAGONWOOD_SLAB.get());

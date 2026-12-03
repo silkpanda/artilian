@@ -4,6 +4,7 @@ import com.silkpanda.artilian.bestiary.BestiaryService;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.pet.PetDragonEntity;
 import com.silkpanda.artilian.progression.ProgressionService;
+import com.silkpanda.artilian.quest.QuestBoardService;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.ChatFormatting;
@@ -12,6 +13,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -176,6 +178,7 @@ public class DragonEggBlock extends Block {
         level.addFreshEntity(dragonling);
         ProgressionService.onDragonHatched(level, pos, hatcher);
         BestiaryService.onDragonHatched(level, pos, hatcher, dragonling);
+        QuestBoardService.onDragonHatched(level, hatcher instanceof ServerPlayer sp ? sp : null);
 
         Player notifyTarget = hatcher != null
                 ? hatcher
