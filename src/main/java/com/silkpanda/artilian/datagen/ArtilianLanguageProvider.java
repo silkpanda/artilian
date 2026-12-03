@@ -680,5 +680,105 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("advancement.artilian.twin_star_legend.title", "Twin-Star Legend");
         this.add("advancement.artilian.twin_star_legend.description", "Unite both realms by forging Twin-Star endgame gear!");
         this.add("progression.artilian.hint.twin_star_legend", "Combine All-Seer's Lens + Sovereign's Ember Heart into Twin-Star Core.");
+
+        // Phase 7 Stage 4: Bestiary & Pet-Dex Discovery Log
+        this.add("gui.artilian.field_guide.bestiary_tab", "Bestiary");
+        this.add("gui.artilian.bestiary.title", "Bestiary & Pet-Dex");
+        this.add("gui.artilian.bestiary.all", "All");
+        this.add("gui.artilian.bestiary.counter", "%s/%s Seen • ★ %s");
+        this.add("gui.artilian.bestiary.unknown", "???");
+        this.add("gui.artilian.bestiary.undiscovered_hint", "Explore Artilian to spot this creature!");
+        this.add("gui.artilian.bestiary.elements", "Elements:");
+        this.add("gui.artilian.bestiary.all_types", "All Types (Adaptive)");
+        this.add("gui.artilian.bestiary.strong_vs", "Strong vs:");
+        this.add("gui.artilian.bestiary.weak_vs", "Weak vs:");
+        this.add("gui.artilian.bestiary.none", "None");
+        this.add("gui.artilian.bestiary.habitat", "Habitat:");
+        this.add("gui.artilian.bestiary.taming", "Care:");
+        this.add("gui.artilian.bestiary.taming_pet", "Feed Biome Treats to befriend, then catch with a Capture Crystal.");
+        this.add("gui.artilian.bestiary.taming_dragonling", "Hatches from a Dragon Egg; catch with a Capture Crystal!");
+        this.add("gui.artilian.bestiary.status.undiscovered", "Undiscovered");
+        this.add("gui.artilian.bestiary.status.seen", "Discovered");
+        this.add("gui.artilian.bestiary.status.mastered_pet", "★ Captured");
+        this.add("gui.artilian.bestiary.status.mastered_enemy", "★ Defeated");
+        this.add("gui.artilian.bestiary.back", "< Back");
+
+        this.add("message.artilian.bestiary.discovered", "Bestiary Updated: Discovered %s!");
+        this.add("message.artilian.bestiary.mastered", "Bestiary Mastered: %s ★");
+
+        this.add("bestiary.artilian.category.pets", "Pets");
+        this.add("bestiary.artilian.category.mobs", "Mobs");
+        this.add("bestiary.artilian.category.dragons", "Dragons");
+        this.add("bestiary.artilian.category.bosses", "Bosses");
+
+        // Pets (18)
+        this.add("bestiary.artilian.habitat.crystal_fox", "Crystal Canopy Woods");
+        this.add("bestiary.artilian.tip.crystal_fox", "Playful prism fox that bursts with Prism Shard Nova.");
+        this.add("bestiary.artilian.habitat.shadow_wisp", "Starlight Highlands (Night)");
+        this.add("bestiary.artilian.tip.shadow_wisp", "Gentle giant wisp whose Umbral Siphon drains foe strength.");
+        this.add("bestiary.artilian.habitat.cinder_crag", "Emberbloom Meadows near lava");
+        this.add("bestiary.artilian.tip.cinder_crag", "Fireproof rock buddy that stomps foes with Magma Quake.");
+        this.add("bestiary.artilian.habitat.zaphox", "Starlight Highlands");
+        this.add("bestiary.artilian.tip.zaphox", "Speedy flying storm-fox that dashes with Chain Arc.");
+        this.add("bestiary.artilian.habitat.galecorn", "Crystal Canopy Woods & Meadows");
+        this.add("bestiary.artilian.tip.galecorn", "Breezy unicorn-fox that pushes threats back with Tailwind Gust.");
+        this.add("bestiary.artilian.habitat.ember_drake", "Emberbloom Meadows");
+        this.add("bestiary.artilian.tip.ember_drake", "Fireproof mini-drake breathing safe Cinder Breath cones.");
+        this.add("bestiary.artilian.habitat.peepkin", "Starlight Highlands & Canopy");
+        this.add("bestiary.artilian.tip.peepkin", "Curious star-eyed buddy that casts Starlit Blink-Hex.");
+        this.add("bestiary.artilian.habitat.prismling", "Rare across all Artilian Overworld biomes");
+        this.add("bestiary.artilian.tip.prismling", "Legendary rainbow pet that adapts to hit every weakness!");
+        this.add("bestiary.artilian.habitat.flurrywing", "Starlight Highlands");
+        this.add("bestiary.artilian.tip.flurrywing", "Four-winged snow-fairy snowman chilling foes with Frost Gale.");
+        this.add("bestiary.artilian.habitat.sunbeam", "Rare in Emberbloom Meadows");
+        this.add("bestiary.artilian.tip.sunbeam", "Legendary Sunsteel giant whose Solar Halo lights up dark caves.");
+        this.add("bestiary.artilian.habitat.frogduck", "Crystal Canopy Woods near water");
+        this.add("bestiary.artilian.tip.frogduck", "Teal frog with an orange duck pal that hops with Tidal Splash.");
+        this.add("bestiary.artilian.habitat.zapkin", "Starlight Highlands");
+        this.add("bestiary.artilian.tip.zapkin", "Sparky electric buddy whose Static Overcharge restores your Mana!");
+        this.add("bestiary.artilian.habitat.fangwing", "Starlight Highlands & dark Overworld");
+        this.add("bestiary.artilian.tip.fangwing", "Swooping purple bat friend with a swift Nightfang Lunge.");
+        this.add("bestiary.artilian.habitat.viner", "Crystal Canopy Woods & rivers");
+        this.add("bestiary.artilian.tip.viner", "Blossoming vine friend that snares threats with Tidal Vine.");
+        this.add("bestiary.artilian.habitat.blinky", "Alex's Eye Realm");
+        this.add("bestiary.artilian.tip.blinky", "Friendly floating eye pal firing harmless-to-allies Ocular Beams.");
+        this.add("bestiary.artilian.habitat.canopy_dragonling", "Hatched from Canopy Dragon Eggs");
+        this.add("bestiary.artilian.tip.canopy_dragonling", "Breathes emerald Verdant Breath; keep feeding to grow strong!");
+        this.add("bestiary.artilian.habitat.amber_dragonling", "Hatched from Amber Dragon Eggs");
+        this.add("bestiary.artilian.tip.amber_dragonling", "Fireproof hatchling bursting with Amber Flame!");
+        this.add("bestiary.artilian.habitat.storm_dragonling", "Hatched from Storm Dragon Eggs");
+        this.add("bestiary.artilian.tip.storm_dragonling", "Crackling sky hatchling that chains Tempest lightning.");
+
+        // Mobs (6)
+        this.add("bestiary.artilian.habitat.prism_sentinel", "Crystal Grove Shrines");
+        this.add("bestiary.artilian.tip.prism_sentinel", "Armored shrine guardian; bring Earth or Fire pets!");
+        this.add("bestiary.artilian.habitat.cinder_raider", "Emberbloom Outposts");
+        this.add("bestiary.artilian.tip.cinder_raider", "Outpost brawler weak to Water and Nature attacks.");
+        this.add("bestiary.artilian.habitat.astral_stalker", "Starlight Watchtowers");
+        this.add("bestiary.artilian.tip.astral_stalker", "Swift tower guard weak to Crystal and Starlight pets.");
+        this.add("bestiary.artilian.habitat.peeper", "Alex's Eye Realm");
+        this.add("bestiary.artilian.tip.peeper", "Bouncy eyeball scout; Crystal pets deal super-effective hits.");
+        this.add("bestiary.artilian.habitat.oculus_slime", "Alex's Eye Realm");
+        this.add("bestiary.artilian.tip.oculus_slime", "Springy gel cube weak to Earth and Starlight.");
+        this.add("bestiary.artilian.habitat.lens_guardian", "Eye Realm Sanctums");
+        this.add("bestiary.artilian.tip.lens_guardian", "Tall sanctum sentinel weak to Crystal and Sunsteel.");
+
+        // Wild Dragons (3)
+        this.add("bestiary.artilian.habitat.canopy_wyvern", "Dragon Jungle Canopy");
+        this.add("bestiary.artilian.tip.canopy_wyvern", "Drops Canopy Dragon Eggs when defeated in the jungle!");
+        this.add("bestiary.artilian.habitat.amber_wyvern", "Amber Volcanic Grove");
+        this.add("bestiary.artilian.tip.amber_wyvern", "Volcanic wyvern weak to Ice, Starlight, and Dragon.");
+        this.add("bestiary.artilian.habitat.storm_glidewing", "Dragon Jungle Skies");
+        this.add("bestiary.artilian.tip.storm_glidewing", "Swift sky-strider weak to Ice and Dragon attacks.");
+
+        // Bosses (4)
+        this.add("bestiary.artilian.habitat.crystal_colossus", "Boss Altar (Crystal Canopy)");
+        this.add("bestiary.artilian.tip.crystal_colossus", "Watch its glowing ground rings and strike after its slam!");
+        this.add("bestiary.artilian.habitat.captain_brimstone", "Boss Altar (Emberbloom Meadows)");
+        this.add("bestiary.artilian.tip.captain_brimstone", "Water and Crystal pets shine against this magma pirate!");
+        this.add("bestiary.artilian.habitat.great_all_seer", "Gazing Sanctum (Eye Realm)");
+        this.add("bestiary.artilian.tip.great_all_seer", "Dodge its sweeping laser telegraphs and use Crystal/Sunsteel!");
+        this.add("bestiary.artilian.habitat.embercrown_sovereign", "Dragon Sanctum (Dragon Jungle)");
+        this.add("bestiary.artilian.tip.embercrown_sovereign", "Apex dragon ruler; bring Ice, Starlight, and co-op allies!");
     }
 }

@@ -1,6 +1,7 @@
 package com.silkpanda.artilian;
 
 import com.mojang.logging.LogUtils;
+import com.silkpanda.artilian.bestiary.BestiarySyncPayload;
 import com.silkpanda.artilian.config.ArtilianConfig;
 import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.mana.ManaSyncPayload;
@@ -70,6 +71,10 @@ public class ArtilianMod {
                 ProgressionSyncPayload.TYPE,
                 ProgressionSyncPayload.STREAM_CODEC,
                 ProgressionSyncPayload::handleOnClient);
+        registrar.playToClient(
+                BestiarySyncPayload.TYPE,
+                BestiarySyncPayload.STREAM_CODEC,
+                BestiarySyncPayload::handleOnClient);
     }
 
     public static ResourceLocation id(String path) {

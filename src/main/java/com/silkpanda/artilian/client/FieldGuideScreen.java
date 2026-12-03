@@ -1,21 +1,29 @@
 package com.silkpanda.artilian.client;
 
+import com.silkpanda.artilian.bestiary.BestiaryCatalog;
+import com.silkpanda.artilian.bestiary.BestiaryCategory;
+import com.silkpanda.artilian.bestiary.DiscoveryStatus;
 import com.silkpanda.artilian.guide.FieldGuideContent;
 import com.silkpanda.artilian.guide.FieldGuideContent.GuideChapter;
 import com.silkpanda.artilian.guide.FieldGuideContent.GuidePage;
+import com.silkpanda.artilian.pet.PetElement;
 import com.silkpanda.artilian.progression.ArtilianAdvancements;
 import com.silkpanda.artilian.progression.ArtilianAdvancements.Milestone;
 import com.silkpanda.artilian.progression.ProgressionSnapshot;
+import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
@@ -45,20 +53,36 @@ public class FieldGuideScreen extends Screen {
     private static final int COLOR_TEXT = 0xFFFFF6D6;
     private static final int COLOR_MUTED = 0xFFB4A9C8;
     private static final int COLOR_DONE = 0xFF4CD964;
+    private enum ViewMode {
+        GUIDE,
+        PROGRESS,
+        BESTIARY
+    }
+
     private static final int MILESTONES_PER_PAGE = 5;
+    private static final int BESTIARY_PER_PAGE = 5;
 
     private static int lastChapterIndex = 0;
     private static int lastPageIndex = 0;
-    private static boolean lastProgressionMode = false;
+    private static ViewMode lastViewMode = ViewMode.GUIDE;
     private static int lastProgressPageIndex = 0;
+    private static int lastBestiaryFilterIndex = 0;
+    private static int lastBestiaryPageIndex = 0;
+    @Nullable
+    private static ResourceLocation lastSelectedBestiaryId = null;
 
     private int chapterIndex;
     private int pageIndex;
-    private boolean progressionMode;
+    private ViewMode viewMode;
     private int progressPageIndex;
+    private int bestiaryFilterIndex;
+    private int bestiaryPageIndex;
+    @Nullable
+    private ResourceLocation selectedBestiaryId;
     private Button prevButton;
     private Button nextButton;
-    private Button modeToggleButton;
+    private Button progressToggleButton;
+    private Button bestiaryToggleButton;
 
     public FieldGuideScreen() {
         super(Component.translatable("gui.artilian.field_guide.title"));
@@ -66,9 +90,13 @@ public class FieldGuideScreen extends Screen {
         this.chapterIndex = Math.max(0, Math.min(lastChapterIndex, chapters.size() - 1));
         List<GuidePage> pages = chapters.get(this.chapterIndex).pages();
         this.pageIndex = Math.max(0, Math.min(lastPageIndex, pages.size() - 1));
-        this.progressionMode = lastProgressionMode;
+        this.viewMode = lastViewMode;
         int maxProgressPages = Math.max(1, (ArtilianAdvancements.all().size() + MILESTONES_PER_PAGE - 1) / MILESTONES_PER_PAGE);
         this.progressPageIndex = Math.max(0, Math.min(lastProgressPageIndex, maxProgressPages - 1));
+        this.bestiaryFilterIndex = Math.max(0, Math.min(lastBestiaryFilterIndex, BestiaryCategory.values().length));
+        int maxBestiaryPages = Math.max(1, (filteredBestiaryEntries().size() + BESTIARY_PER_PAGE - 1) / BESTIARY_PER_PAGE);
+        this.bestiaryPageIndex = Math.max(0, Math.min(lastBestiaryPageIndex, maxBestiaryPages - 1));
+        this.selectedBestiaryId = lastSelectedBestiaryId;
     }
 
     public static void open() {
@@ -100,17 +128,23 @@ public class FieldGuideScreen extends Screen {
                 .bounds(paneX + PANE_WIDTH - 56, buttonY, 52, 18)
                 .build());
 
-        this.modeToggleButton = this.addRenderableWidget(Button.builder(
-                modeToggleLabel(),
-                btn -> toggleProgressionMode())
-                .bounds(left + PANEL_WIDTH - 96, top + 2, 90, 16)
+        this.progressToggleButton = this.addRenderableWidget(Button.builder(
+                progressToggleLabel(),
+                btn -> toggleMode(ViewMode.PROGRESS))
+                .bounds(left + PANEL_WIDTH - 166, top + 2, 80, 16)
+                .build());
+
+        this.bestiaryToggleButton = this.addRenderableWidget(Button.builder(
+                bestiaryToggleLabel(),
+                btn -> toggleMode(ViewMode.BESTIARY))
+                .bounds(left + PANEL_WIDTH - 82, top + 2, 76, 16)
                 .build());
 
         updateButtonStates();
     }
 
-    private Component modeToggleLabel() {
-        if (this.progressionMode) {
+    private Component progressToggleLabel() {
+        if (this.viewMode == ViewMode.PROGRESS) {
             return Component.translatable("gui.artilian.field_guide.guide_tab");
         }
         ProgressionSnapshot snapshot = ProgressionClientCache.get();
@@ -118,8 +152,16 @@ public class FieldGuideScreen extends Screen {
                 .append(" (" + snapshot.completedCount() + "/" + snapshot.totalCount() + ")");
     }
 
-    private void toggleProgressionMode() {
-        this.progressionMode = !this.progressionMode;
+    private Component bestiaryToggleLabel() {
+        if (this.viewMode == ViewMode.BESTIARY) {
+            return Component.translatable("gui.artilian.field_guide.guide_tab");
+        }
+        return Component.translatable("gui.artilian.field_guide.bestiary_tab")
+                .append(" (" + BestiaryClientCache.discoveredCount() + "/" + BestiaryCatalog.all().size() + ")");
+    }
+
+    private void toggleMode(ViewMode target) {
+        this.viewMode = (this.viewMode == target) ? ViewMode.GUIDE : target;
         savePosition();
         updateButtonStates();
         playPageTurnSound();
@@ -129,16 +171,57 @@ public class FieldGuideScreen extends Screen {
         return Math.max(1, (ArtilianAdvancements.all().size() + MILESTONES_PER_PAGE - 1) / MILESTONES_PER_PAGE);
     }
 
-    private void updateButtonStates() {
-        if (this.modeToggleButton != null) {
-            this.modeToggleButton.setMessage(modeToggleLabel());
+    @Nullable
+    private BestiaryCategory currentBestiaryCategory() {
+        if (this.bestiaryFilterIndex <= 0) {
+            return null;
         }
-        if (this.progressionMode) {
+        BestiaryCategory[] cats = BestiaryCategory.values();
+        return this.bestiaryFilterIndex - 1 < cats.length ? cats[this.bestiaryFilterIndex - 1] : null;
+    }
+
+    private List<BestiaryCatalog.Entry> filteredBestiaryEntries() {
+        BestiaryCategory category = currentBestiaryCategory();
+        return category == null ? BestiaryCatalog.all() : BestiaryCatalog.byCategory(category);
+    }
+
+    private int bestiaryPageCount() {
+        return Math.max(1, (filteredBestiaryEntries().size() + BESTIARY_PER_PAGE - 1) / BESTIARY_PER_PAGE);
+    }
+
+    private void updateButtonStates() {
+        if (this.progressToggleButton != null) {
+            this.progressToggleButton.setMessage(progressToggleLabel());
+        }
+        if (this.bestiaryToggleButton != null) {
+            this.bestiaryToggleButton.setMessage(bestiaryToggleLabel());
+        }
+        if (this.viewMode == ViewMode.PROGRESS) {
             if (this.prevButton != null) {
                 this.prevButton.active = this.progressPageIndex > 0;
             }
             if (this.nextButton != null) {
                 this.nextButton.active = this.progressPageIndex < progressPageCount() - 1;
+            }
+            return;
+        }
+        if (this.viewMode == ViewMode.BESTIARY) {
+            if (this.selectedBestiaryId != null) {
+                List<BestiaryCatalog.Entry> entries = filteredBestiaryEntries();
+                int idx = indexOfBestiaryEntry(entries, this.selectedBestiaryId);
+                if (this.prevButton != null) {
+                    this.prevButton.active = true; // Acts as < Back or previous entry
+                }
+                if (this.nextButton != null) {
+                    this.nextButton.active = idx >= 0 && idx + 1 < entries.size();
+                }
+            } else {
+                if (this.prevButton != null) {
+                    this.prevButton.active = this.bestiaryPageIndex > 0;
+                }
+                if (this.nextButton != null) {
+                    this.nextButton.active = this.bestiaryPageIndex < bestiaryPageCount() - 1;
+                }
             }
             return;
         }
@@ -152,12 +235,24 @@ public class FieldGuideScreen extends Screen {
         }
     }
 
+    private static int indexOfBestiaryEntry(List<BestiaryCatalog.Entry> entries, @Nullable ResourceLocation id) {
+        if (id == null) {
+            return -1;
+        }
+        for (int i = 0; i < entries.size(); i++) {
+            if (entries.get(i).id().equals(id)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     private void selectChapter(int index) {
         List<GuideChapter> chapters = FieldGuideContent.getChapters();
         if (index < 0 || index >= chapters.size()) {
             return;
         }
-        this.progressionMode = false;
+        this.viewMode = ViewMode.GUIDE;
         this.chapterIndex = index;
         this.pageIndex = 0;
         savePosition();
@@ -165,11 +260,49 @@ public class FieldGuideScreen extends Screen {
         playPageTurnSound();
     }
 
+    private void selectBestiaryFilter(int filterIndex) {
+        int maxFilter = BestiaryCategory.values().length;
+        if (filterIndex < 0 || filterIndex > maxFilter) {
+            return;
+        }
+        this.bestiaryFilterIndex = filterIndex;
+        this.bestiaryPageIndex = 0;
+        this.selectedBestiaryId = null;
+        savePosition();
+        updateButtonStates();
+        playPageTurnSound();
+    }
+
     private void changePage(int delta) {
-        if (this.progressionMode) {
+        if (this.viewMode == ViewMode.PROGRESS) {
             int nextProgress = this.progressPageIndex + delta;
             if (nextProgress >= 0 && nextProgress < progressPageCount()) {
                 this.progressPageIndex = nextProgress;
+                savePosition();
+                updateButtonStates();
+                playPageTurnSound();
+            }
+            return;
+        }
+        if (this.viewMode == ViewMode.BESTIARY) {
+            if (this.selectedBestiaryId != null) {
+                List<BestiaryCatalog.Entry> entries = filteredBestiaryEntries();
+                int idx = indexOfBestiaryEntry(entries, this.selectedBestiaryId);
+                if (delta < 0 && idx <= 0) {
+                    this.selectedBestiaryId = null;
+                } else if (idx >= 0 && idx + delta >= 0 && idx + delta < entries.size()) {
+                    this.selectedBestiaryId = entries.get(idx + delta).id();
+                } else {
+                    return;
+                }
+                savePosition();
+                updateButtonStates();
+                playPageTurnSound();
+                return;
+            }
+            int nextBestiary = this.bestiaryPageIndex + delta;
+            if (nextBestiary >= 0 && nextBestiary < bestiaryPageCount()) {
+                this.bestiaryPageIndex = nextBestiary;
                 savePosition();
                 updateButtonStates();
                 playPageTurnSound();
@@ -198,8 +331,11 @@ public class FieldGuideScreen extends Screen {
     private void savePosition() {
         lastChapterIndex = this.chapterIndex;
         lastPageIndex = this.pageIndex;
-        lastProgressionMode = this.progressionMode;
+        lastViewMode = this.viewMode;
         lastProgressPageIndex = this.progressPageIndex;
+        lastBestiaryFilterIndex = this.bestiaryFilterIndex;
+        lastBestiaryPageIndex = this.bestiaryPageIndex;
+        lastSelectedBestiaryId = this.selectedBestiaryId;
     }
 
     private void playPageTurnSound() {
@@ -223,6 +359,46 @@ public class FieldGuideScreen extends Screen {
             int top = (this.height - PANEL_HEIGHT) / 2;
             int tabX = left + SIDEBAR_X_OFFSET;
             int tabStartY = top + 24;
+            if (this.viewMode == ViewMode.BESTIARY) {
+                int filterCount = 1 + BestiaryCategory.values().length;
+                for (int i = 0; i < filterCount; i++) {
+                    int tabY = tabStartY + i * (TAB_HEIGHT + TAB_GAP);
+                    if (mouseX >= tabX && mouseX < tabX + SIDEBAR_WIDTH && mouseY >= tabY && mouseY < tabY + TAB_HEIGHT) {
+                        selectBestiaryFilter(i);
+                        return true;
+                    }
+                }
+                int paneX = left + PANE_X_OFFSET;
+                int paneY = top + 24;
+                if (this.selectedBestiaryId != null) {
+                    if (mouseX >= paneX + 6 && mouseX < paneX + 54 && mouseY >= paneY + 2 && mouseY < paneY + 18) {
+                        this.selectedBestiaryId = null;
+                        savePosition();
+                        updateButtonStates();
+                        playPageTurnSound();
+                        return true;
+                    }
+                } else {
+                    List<BestiaryCatalog.Entry> entries = filteredBestiaryEntries();
+                    int start = this.bestiaryPageIndex * BESTIARY_PER_PAGE;
+                    int end = Math.min(entries.size(), start + BESTIARY_PER_PAGE);
+                    int cardX = paneX + 6;
+                    int cardW = PANE_WIDTH - 12;
+                    int listY = paneY + 32;
+                    int rowH = 24;
+                    for (int i = start; i < end; i++) {
+                        int rowY = listY + (i - start) * (rowH + 2);
+                        if (mouseX >= cardX && mouseX < cardX + cardW && mouseY >= rowY && mouseY < rowY + rowH) {
+                            this.selectedBestiaryId = entries.get(i).id();
+                            savePosition();
+                            updateButtonStates();
+                            playPageTurnSound();
+                            return true;
+                        }
+                    }
+                }
+                return super.mouseClicked(mouseX, mouseY, button);
+            }
             List<GuideChapter> chapters = FieldGuideContent.getChapters();
             for (int i = 0; i < chapters.size(); i++) {
                 int tabY = tabStartY + i * (TAB_HEIGHT + TAB_GAP);
@@ -246,11 +422,19 @@ public class FieldGuideScreen extends Screen {
             return true;
         }
         if (keyCode == GLFW.GLFW_KEY_DOWN) {
-            selectChapter(this.chapterIndex + 1);
+            if (this.viewMode == ViewMode.BESTIARY) {
+                selectBestiaryFilter(this.bestiaryFilterIndex + 1);
+            } else {
+                selectChapter(this.chapterIndex + 1);
+            }
             return true;
         }
         if (keyCode == GLFW.GLFW_KEY_UP) {
-            selectChapter(this.chapterIndex - 1);
+            if (this.viewMode == ViewMode.BESTIARY) {
+                selectBestiaryFilter(this.bestiaryFilterIndex - 1);
+            } else {
+                selectChapter(this.chapterIndex - 1);
+            }
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
@@ -273,33 +457,36 @@ public class FieldGuideScreen extends Screen {
         guiGraphics.fill(left + 1, top + 19, left + PANEL_WIDTH - 1, top + 20, COLOR_BORDER);
         guiGraphics.drawString(this.font, this.title, left + 10, top + 6, COLOR_RIVET, true);
 
-        // Sidebar chapter tabs
-        List<GuideChapter> chapters = FieldGuideContent.getChapters();
         int tabX = left + SIDEBAR_X_OFFSET;
         int tabStartY = top + 24;
-        for (int i = 0; i < chapters.size(); i++) {
-            GuideChapter chapter = chapters.get(i);
-            int tabY = tabStartY + i * (TAB_HEIGHT + TAB_GAP);
-            boolean selected = !this.progressionMode && i == this.chapterIndex;
-            boolean hovered = mouseX >= tabX && mouseX < tabX + SIDEBAR_WIDTH
-                    && mouseY >= tabY && mouseY < tabY + TAB_HEIGHT;
+        if (this.viewMode == ViewMode.BESTIARY) {
+            renderBestiarySidebar(guiGraphics, tabX, tabStartY, mouseX, mouseY);
+        } else {
+            List<GuideChapter> chapters = FieldGuideContent.getChapters();
+            for (int i = 0; i < chapters.size(); i++) {
+                GuideChapter chapter = chapters.get(i);
+                int tabY = tabStartY + i * (TAB_HEIGHT + TAB_GAP);
+                boolean selected = this.viewMode == ViewMode.GUIDE && i == this.chapterIndex;
+                boolean hovered = mouseX >= tabX && mouseX < tabX + SIDEBAR_WIDTH
+                        && mouseY >= tabY && mouseY < tabY + TAB_HEIGHT;
 
-            int bg = selected ? COLOR_TAB_HOVER : (hovered ? COLOR_CARD : 0xCC241C30);
-            int outline = selected ? chapter.accentColor() : COLOR_BORDER;
-            guiGraphics.fill(tabX, tabY, tabX + SIDEBAR_WIDTH, tabY + TAB_HEIGHT, bg);
-            guiGraphics.renderOutline(tabX, tabY, SIDEBAR_WIDTH, TAB_HEIGHT, outline);
-            if (selected) {
-                guiGraphics.fill(tabX + 1, tabY + 1, tabX + 4, tabY + TAB_HEIGHT - 1, chapter.accentColor());
+                int bg = selected ? COLOR_TAB_HOVER : (hovered ? COLOR_CARD : 0xCC241C30);
+                int outline = selected ? chapter.accentColor() : COLOR_BORDER;
+                guiGraphics.fill(tabX, tabY, tabX + SIDEBAR_WIDTH, tabY + TAB_HEIGHT, bg);
+                guiGraphics.renderOutline(tabX, tabY, SIDEBAR_WIDTH, TAB_HEIGHT, outline);
+                if (selected) {
+                    guiGraphics.fill(tabX + 1, tabY + 1, tabX + 4, tabY + TAB_HEIGHT - 1, chapter.accentColor());
+                }
+
+                ItemStack icon = new ItemStack(chapter.iconItem().get());
+                guiGraphics.renderItem(icon, tabX + 6, tabY + 2);
+                guiGraphics.drawString(this.font,
+                        Component.translatable(chapter.titleKey()),
+                        tabX + 25,
+                        tabY + 6,
+                        selected ? COLOR_TEXT : COLOR_MUTED,
+                        false);
             }
-
-            ItemStack icon = new ItemStack(chapter.iconItem().get());
-            guiGraphics.renderItem(icon, tabX + 6, tabY + 2);
-            guiGraphics.drawString(this.font,
-                    Component.translatable(chapter.titleKey()),
-                    tabX + 25,
-                    tabY + 6,
-                    selected ? COLOR_TEXT : COLOR_MUTED,
-                    false);
         }
 
         // Right content pane
@@ -310,11 +497,23 @@ public class FieldGuideScreen extends Screen {
         guiGraphics.fill(paneX, paneY, paneX + PANE_WIDTH, paneY + paneHeight, COLOR_CARD);
         guiGraphics.renderOutline(paneX, paneY, PANE_WIDTH, paneHeight, COLOR_BORDER);
 
-        if (this.progressionMode) {
-            if (this.modeToggleButton != null) {
-                this.modeToggleButton.setMessage(modeToggleLabel());
-            }
+        if (this.progressToggleButton != null) {
+            this.progressToggleButton.setMessage(progressToggleLabel());
+        }
+        if (this.bestiaryToggleButton != null) {
+            this.bestiaryToggleButton.setMessage(bestiaryToggleLabel());
+        }
+
+        if (this.viewMode == ViewMode.PROGRESS) {
             List<Component> hoveredTooltip = renderProgressionPane(guiGraphics, paneX, paneY, mouseX, mouseY);
+            super.render(guiGraphics, mouseX, mouseY, partialTick);
+            if (!hoveredTooltip.isEmpty()) {
+                guiGraphics.renderComponentTooltip(this.font, hoveredTooltip, mouseX, mouseY);
+            }
+            return;
+        }
+        if (this.viewMode == ViewMode.BESTIARY) {
+            List<Component> hoveredTooltip = renderBestiaryPane(guiGraphics, paneX, paneY, mouseX, mouseY);
             super.render(guiGraphics, mouseX, mouseY, partialTick);
             if (!hoveredTooltip.isEmpty()) {
                 guiGraphics.renderComponentTooltip(this.font, hoveredTooltip, mouseX, mouseY);
@@ -479,6 +678,241 @@ public class FieldGuideScreen extends Screen {
             }
         }
         return tooltip;
+    }
+
+    private void renderBestiarySidebar(GuiGraphics guiGraphics, int tabX, int tabStartY, int mouseX, int mouseY) {
+        BestiaryCategory[] cats = BestiaryCategory.values();
+        int totalFilters = 1 + cats.length;
+        for (int i = 0; i < totalFilters; i++) {
+            int tabY = tabStartY + i * (TAB_HEIGHT + TAB_GAP);
+            boolean selected = i == this.bestiaryFilterIndex;
+            boolean hovered = mouseX >= tabX && mouseX < tabX + SIDEBAR_WIDTH
+                    && mouseY >= tabY && mouseY < tabY + TAB_HEIGHT;
+            int accent = i == 0 ? COLOR_RIVET : cats[i - 1].accentColor();
+
+            int bg = selected ? COLOR_TAB_HOVER : (hovered ? COLOR_CARD : 0xCC241C30);
+            guiGraphics.fill(tabX, tabY, tabX + SIDEBAR_WIDTH, tabY + TAB_HEIGHT, bg);
+            guiGraphics.renderOutline(tabX, tabY, SIDEBAR_WIDTH, TAB_HEIGHT, selected ? accent : COLOR_BORDER);
+            if (selected) {
+                guiGraphics.fill(tabX + 1, tabY + 1, tabX + 4, tabY + TAB_HEIGHT - 1, accent);
+            }
+
+            Component label;
+            int seenCount;
+            int totalCount;
+            ItemStack icon;
+            if (i == 0) {
+                label = Component.translatable("gui.artilian.bestiary.all");
+                seenCount = BestiaryClientCache.discoveredCount();
+                totalCount = BestiaryCatalog.all().size();
+                icon = new ItemStack(ArtilianItems.CAPTURE_CRYSTAL.get());
+            } else {
+                BestiaryCategory cat = cats[i - 1];
+                label = Component.translatable(cat.langKey());
+                seenCount = BestiaryClientCache.discoveredCount(cat);
+                totalCount = BestiaryCatalog.byCategory(cat).size();
+                icon = new ItemStack(BestiaryCatalog.byCategory(cat).getFirst().iconItem().get());
+            }
+            guiGraphics.renderItem(icon, tabX + 5, tabY + 2);
+            guiGraphics.drawString(this.font, label, tabX + 23, tabY + 6, selected ? COLOR_TEXT : COLOR_MUTED, false);
+            String countStr = seenCount + "/" + totalCount;
+            int cw = this.font.width(countStr);
+            guiGraphics.drawString(this.font, countStr, tabX + SIDEBAR_WIDTH - cw - 4, tabY + 6,
+                    selected ? accent : COLOR_MUTED, false);
+        }
+    }
+
+    private List<Component> renderBestiaryPane(GuiGraphics guiGraphics, int paneX, int paneY, int mouseX, int mouseY) {
+        if (this.selectedBestiaryId != null) {
+            BestiaryCatalog.Entry selected = BestiaryCatalog.byId(this.selectedBestiaryId).orElse(null);
+            if (selected != null) {
+                renderBestiaryDetail(guiGraphics, paneX, paneY, selected, mouseX, mouseY);
+                return List.of();
+            }
+            this.selectedBestiaryId = null;
+        }
+
+        List<BestiaryCatalog.Entry> entries = filteredBestiaryEntries();
+        BestiaryCategory cat = currentBestiaryCategory();
+        int total = Math.max(1, entries.size());
+        int seen = cat == null ? BestiaryClientCache.discoveredCount() : BestiaryClientCache.discoveredCount(cat);
+        int mastered = cat == null ? BestiaryClientCache.masteredCount() : BestiaryClientCache.masteredCount(cat);
+
+        guiGraphics.fill(paneX + 1, paneY + 1, paneX + 4, paneY + 16, cat != null ? cat.accentColor() : COLOR_TIP_ACCENT);
+        guiGraphics.drawString(this.font,
+                Component.translatable("gui.artilian.bestiary.title"),
+                paneX + 8,
+                paneY + 5,
+                COLOR_TEXT,
+                true);
+
+        Component counter = Component.translatable("gui.artilian.bestiary.counter", seen, total, mastered);
+        int counterW = this.font.width(counter);
+        guiGraphics.drawString(this.font, counter, paneX + PANE_WIDTH - counterW - 6, paneY + 5, COLOR_RIVET, false);
+
+        int barX = paneX + 8;
+        int barY = paneY + 17;
+        int barW = PANE_WIDTH - 16;
+        int barH = 6;
+        guiGraphics.fill(barX, barY, barX + barW, barY + barH, 0xFF2B2338);
+        int fillW = Math.round(barW * (seen / (float) total));
+        if (fillW > 0) {
+            guiGraphics.fill(barX, barY, barX + fillW, barY + barH, seen >= total ? COLOR_RIVET : COLOR_TIP_ACCENT);
+        }
+        guiGraphics.renderOutline(barX, barY, barW, barH, COLOR_BORDER);
+
+        int start = this.bestiaryPageIndex * BESTIARY_PER_PAGE;
+        int end = Math.min(entries.size(), start + BESTIARY_PER_PAGE);
+        List<Component> tooltip = List.of();
+
+        int cardX = paneX + 6;
+        int cardW = PANE_WIDTH - 12;
+        int listY = paneY + 32;
+        int rowH = 24;
+        for (int i = start; i < end; i++) {
+            BestiaryCatalog.Entry entry = entries.get(i);
+            int rowY = listY + (i - start) * (rowH + 2);
+            DiscoveryStatus status = BestiaryClientCache.statusOf(entry.id());
+            boolean hovered = mouseX >= cardX && mouseX < cardX + cardW && mouseY >= rowY && mouseY < rowY + rowH;
+
+            guiGraphics.fill(cardX, rowY, cardX + cardW, rowY + rowH, hovered ? COLOR_TAB_HOVER : 0xCC241C30);
+            int outline = status.isMastered() ? COLOR_RIVET : (status.isDiscovered() ? COLOR_DONE : COLOR_BORDER);
+            guiGraphics.renderOutline(cardX, rowY, cardW, rowH, outline);
+            guiGraphics.fill(cardX + 1, rowY + 1, cardX + 4, rowY + rowH - 1, entry.primaryElement().colorRgb());
+
+            guiGraphics.renderItem(new ItemStack(entry.iconItem().get()), cardX + 6, rowY + 4);
+            Component name = status.isDiscovered()
+                    ? Component.translatable(entry.nameKey())
+                    : Component.translatable("gui.artilian.bestiary.unknown");
+            guiGraphics.drawString(this.font, name, cardX + 26, rowY + 4,
+                    status.isDiscovered() ? COLOR_TEXT : COLOR_MUTED, false);
+
+            Component subLine = status.isDiscovered()
+                    ? formatElementSummary(entry)
+                    : Component.translatable("gui.artilian.bestiary.undiscovered_hint");
+            guiGraphics.drawString(this.font, subLine, cardX + 26, rowY + 14, COLOR_MUTED, false);
+
+            String badge = status.isMastered() ? "★" : (status.isDiscovered() ? "◎" : "○");
+            int badgeColor = status.isMastered() ? COLOR_RIVET : (status.isDiscovered() ? COLOR_DONE : COLOR_MUTED);
+            int badgeW = this.font.width(badge);
+            guiGraphics.drawString(this.font, badge, cardX + cardW - badgeW - 6, rowY + 8, badgeColor, false);
+
+            if (hovered) {
+                tooltip = List.of(
+                        name.copy().withStyle(style -> style.withColor(entry.category().accentColor())),
+                        Component.translatable(entry.category().langKey()).withStyle(style -> style.withColor(COLOR_MUTED)),
+                        statusBadgeLabel(entry, status));
+            }
+        }
+        return tooltip;
+    }
+
+    private void renderBestiaryDetail(
+            GuiGraphics guiGraphics, int paneX, int paneY, BestiaryCatalog.Entry entry, int mouseX, int mouseY) {
+        DiscoveryStatus status = BestiaryClientCache.statusOf(entry.id());
+        boolean backHovered = mouseX >= paneX + 6 && mouseX < paneX + 54 && mouseY >= paneY + 2 && mouseY < paneY + 18;
+        guiGraphics.fill(paneX + 6, paneY + 3, paneX + 52, paneY + 17, backHovered ? COLOR_TAB_HOVER : 0xFF2B2338);
+        guiGraphics.renderOutline(paneX + 6, paneY + 3, 46, 14, backHovered ? COLOR_TIP_ACCENT : COLOR_BORDER);
+        guiGraphics.drawString(this.font, Component.translatable("gui.artilian.bestiary.back"),
+                paneX + 10, paneY + 6, COLOR_TEXT, false);
+
+        Component statusComp = statusBadgeLabel(entry, status);
+        int statusW = this.font.width(statusComp);
+        guiGraphics.drawString(this.font, statusComp, paneX + PANE_WIDTH - statusW - 8, paneY + 6,
+                status.isMastered() ? COLOR_RIVET : (status.isDiscovered() ? COLOR_DONE : COLOR_MUTED), false);
+
+        guiGraphics.renderItem(new ItemStack(entry.iconItem().get()), paneX + 8, paneY + 22);
+        Component titleComp = status.isDiscovered()
+                ? Component.translatable(entry.nameKey())
+                : Component.translatable("gui.artilian.bestiary.unknown");
+        guiGraphics.drawString(this.font, titleComp, paneX + 28, paneY + 23, COLOR_TEXT, true);
+        guiGraphics.drawString(this.font, Component.translatable(entry.category().langKey()),
+                paneX + 28, paneY + 33, entry.category().accentColor(), false);
+
+        int y = paneY + 46;
+        int maxW = PANE_WIDTH - 16;
+
+        if (!status.isDiscovered()) {
+            drawWrapped(guiGraphics, Component.translatable("gui.artilian.bestiary.undiscovered_hint"),
+                    paneX + 8, y + 6, maxW, COLOR_MUTED);
+            return;
+        }
+
+        // Elements
+        Component elemLine = Component.translatable("gui.artilian.bestiary.elements").append(" ")
+                .append(formatElementSummary(entry));
+        y = drawWrapped(guiGraphics, elemLine, paneX + 8, y, maxW, COLOR_TEXT);
+
+        // Strong vs & Weak vs
+        Component strongComp = Component.translatable("gui.artilian.bestiary.strong_vs").append(" ")
+                .append(formatElementList(BestiaryCatalog.strongAgainst(entry)));
+        y = drawWrapped(guiGraphics, strongComp, paneX + 8, y, maxW, COLOR_DONE);
+
+        Component weakComp = Component.translatable("gui.artilian.bestiary.weak_vs").append(" ")
+                .append(formatElementList(BestiaryCatalog.weakAgainst(entry)));
+        y = drawWrapped(guiGraphics, weakComp, paneX + 8, y, maxW, 0xFFFF7A7A);
+
+        // Habitat
+        Component habitatComp = Component.translatable("gui.artilian.bestiary.habitat").append(" ")
+                .append(Component.translatable(entry.habitatKey()));
+        y = drawWrapped(guiGraphics, habitatComp, paneX + 8, y + 2, maxW, COLOR_MUTED);
+
+        // Taming / Care line for pets
+        if (entry.isPet()) {
+            guiGraphics.renderItem(new ItemStack(ArtilianItems.BIOME_TREAT.get()), paneX + 8, y + 1);
+            String tamingKey = entry.hatchedDragonling()
+                    ? "gui.artilian.bestiary.taming_dragonling"
+                    : "gui.artilian.bestiary.taming_pet";
+            drawWrapped(guiGraphics,
+                    Component.translatable("gui.artilian.bestiary.taming").append(" ")
+                            .append(Component.translatable(tamingKey)),
+                    paneX + 26, y + 4, maxW - 18, COLOR_TIP_ACCENT);
+        }
+
+        // Tip box at bottom
+        int tipY = paneY + 132;
+        guiGraphics.fill(paneX + 6, tipY, paneX + PANE_WIDTH - 6, tipY + 26, 0xFF2B2338);
+        guiGraphics.renderOutline(paneX + 6, tipY, PANE_WIDTH - 12, 26, COLOR_TIP_ACCENT);
+        drawWrapped(guiGraphics, Component.translatable(entry.tipKey()), paneX + 10, tipY + 4, PANE_WIDTH - 20, COLOR_TIP_ACCENT);
+    }
+
+    private Component formatElementSummary(BestiaryCatalog.Entry entry) {
+        if (entry.allTypes()) {
+            return Component.translatable("gui.artilian.bestiary.all_types");
+        }
+        MutableComponent comp = entry.primaryElement().displayName();
+        if (entry.secondaryElement().isPresent()) {
+            comp = comp.append(Component.literal(" / ")).append(entry.secondaryElement().get().displayName());
+        }
+        return comp;
+    }
+
+    private Component formatElementList(List<PetElement> elements) {
+        if (elements.isEmpty()) {
+            return Component.translatable("gui.artilian.bestiary.none");
+        }
+        MutableComponent comp = Component.empty();
+        int limit = Math.min(4, elements.size());
+        for (int i = 0; i < limit; i++) {
+            if (i > 0) {
+                comp = comp.append(Component.literal(", "));
+            }
+            comp = comp.append(elements.get(i).displayName());
+        }
+        if (elements.size() > limit) {
+            comp = comp.append(Component.literal(" +"));
+        }
+        return comp;
+    }
+
+    private Component statusBadgeLabel(BestiaryCatalog.Entry entry, DiscoveryStatus status) {
+        return switch (status) {
+            case UNDISCOVERED -> Component.translatable("gui.artilian.bestiary.status.undiscovered");
+            case SEEN -> Component.translatable("gui.artilian.bestiary.status.seen");
+            case MASTERED -> Component.translatable(entry.isPet()
+                    ? "gui.artilian.bestiary.status.mastered_pet"
+                    : "gui.artilian.bestiary.status.mastered_enemy");
+        };
     }
 
     private int drawWrapped(GuiGraphics guiGraphics, Component text, int x, int y, int width, int color) {

@@ -1,5 +1,6 @@
 package com.silkpanda.artilian.dragon;
 
+import com.silkpanda.artilian.bestiary.BestiaryService;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.pet.PetDragonEntity;
 import com.silkpanda.artilian.progression.ProgressionService;
@@ -174,6 +175,7 @@ public class DragonEggBlock extends Block {
         dragonling.setPersistenceRequired();
         level.addFreshEntity(dragonling);
         ProgressionService.onDragonHatched(level, pos, hatcher);
+        BestiaryService.onDragonHatched(level, pos, hatcher, dragonling);
 
         Player notifyTarget = hatcher != null
                 ? hatcher
