@@ -11,16 +11,35 @@
             0
           ]
         },
+        "halo": {
+          "position": [
+            0,
+            "math.sin(query.anim_time*180)*0.6",
+            0
+          ],
+          "rotation": [
+            0,
+            "query.anim_time*30",
+            0
+          ]
+        },
         "tail_left": {
           "rotation": [
-            "math.sin(query.anim_time*160)*6",
+            "math.sin(query.anim_time*150)*6",
             "math.cos(query.anim_time*120)*5",
+            0
+          ]
+        },
+        "tail_center": {
+          "rotation": [
+            "math.cos(query.anim_time*150)*7",
+            0,
             0
           ]
         },
         "tail_right": {
           "rotation": [
-            "math.cos(query.anim_time*160)*6",
+            "math.sin(query.anim_time*150)*6",
             "-math.cos(query.anim_time*120)*5",
             0
           ]
@@ -58,16 +77,9 @@
             0
           ]
         },
-        "tail_left": {
+        "tail_center": {
           "rotation": [
-            "10 + math.sin(query.anim_time*360)*8",
-            0,
-            0
-          ]
-        },
-        "tail_right": {
-          "rotation": [
-            "10 - math.sin(query.anim_time*360)*8",
+            "8 + math.sin(query.anim_time*360)*10",
             0,
             0
           ]
@@ -80,7 +92,7 @@
         "body": {
           "position": [
             0,
-            -3,
+            -4,
             0
           ],
           "rotation": [
@@ -102,27 +114,13 @@
             0,
             0
           ]
-        },
-        "tail_left": {
-          "rotation": [
-            5,
-            -18,
-            0
-          ]
-        },
-        "tail_right": {
-          "rotation": [
-            5,
-            18,
-            0
-          ]
         }
       }
     },
     "animation.crystal_fox.attack": {
       "animation_length": 0.45,
       "bones": {
-        "body": {
+        "neck": {
           "rotation": {
             "0.0": [
               0,
@@ -130,26 +128,7 @@
               0
             ],
             "0.18": [
-              -14,
-              0,
-              0
-            ],
-            "0.45": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "head": {
-          "rotation": {
-            "0.0": [
-              0,
-              0,
-              0
-            ],
-            "0.18": [
-              20,
+              18,
               0,
               0
             ],
@@ -168,8 +147,8 @@
               0
             ],
             "0.2": [
-              25,
-              -25,
+              24,
+              -22,
               0
             ],
             "0.45": [
@@ -187,8 +166,8 @@
               0
             ],
             "0.2": [
-              25,
-              25,
+              24,
+              22,
               0
             ],
             "0.45": [

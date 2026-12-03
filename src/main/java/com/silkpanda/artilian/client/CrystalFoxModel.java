@@ -2,6 +2,7 @@ package com.silkpanda.artilian.client;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.pet.CrystalFoxEntity;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
@@ -26,5 +27,10 @@ public class CrystalFoxModel extends GeoModel<CrystalFoxEntity> {
     @Override
     public ResourceLocation getAnimationResource(CrystalFoxEntity entity) {
         return entity.isEvolved() ? EVOLVED_ANIMATIONS : ANIMATIONS;
+    }
+
+    @Override
+    public RenderType getRenderType(CrystalFoxEntity animatable, ResourceLocation texture) {
+        return RenderType.entityCutoutNoCull(texture);
     }
 }
