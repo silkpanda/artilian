@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 8 Stage 1 (`1.2.1` Pet Leveling, XP & Friendship Progression)** on `phase-8-stage-1-pet-leveling` (`293/293` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.2.1.jar` built). |
-| **Next** | Open PR for `phase-8-stage-1-pet-leveling` (stacked on `phase-7-stage-1-field-guide`), playtest `1.2.1` with Alex & Steve, and begin **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
+| **In progress** | **Phase 7 Stage 2 (`1.1.2` Co-op Player Locator Bar)** on `phase-7-stage-2-player-locator` (`298/298` GameTests green, `P7-01` red-proofs confirmed, `adventures-in-artilian-1.1.2.jar` built). |
+| **Next** | Open PRs for `phase-7-stage-1-field-guide`, `phase-7-stage-2-player-locator`, and `phase-8-stage-1-pet-leveling`, playtest `1.1.1`–`1.2.1` with Alex & Steve, and continue **Phase 7 Stage 3 (`1.1.3` Advancement Tree & Progression Tracker)** or **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, Co-op Player Locator Bar, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -31,7 +31,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 4 | Alex's Dimension: The Eye Realm | 7 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 5 | Steve's Dimension: Giant Dragon Jungle & Grand Finale | 10 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
-| Phase 7 | In-Game Guidebook, Quests & Advancements | 4 | `1.1.1` → `1.2.0` | 🔄 In progress (Stage 1: `1.1.1`) |
+| Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | 🔄 In progress (Stage 1: `1.1.1`) |
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | 🔄 In progress (Stage 1: `1.2.1`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
 | 10 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.4.1` → `2.0.0` | ⏹ Planned |
@@ -1168,9 +1168,10 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
 | 1 | `1.1.1` | Artilian Field Guide | Illustrated kid-friendly in-game guidebook granted on first login + craftable | ✅ Complete (`1.1.1`) |
-| 2 | `1.1.2` | Advancement Tree & Progression Tracker | Full `artilian` Advancement tab covering Phases 1–5 + `2.0` milestones | ⏹ Planned |
-| 3 | `1.1.3` | Bestiary & Pet-Dex Discovery Log | Auto-unlocking entries for pets, mobs, dragons, and bosses with elemental matchups & treats | ⏹ Planned |
-| 4 | `1.2.0` | Co-op Quest Board & `1.2.0` Checkpoint | Repeatable co-op bounty quests with treat/cosmetic rewards and `1.2.0` CurseForge JAR | ⏹ Planned |
+| 2 | `1.1.2` | Co-op Player Locator Bar | Bedrock-style top-center player compass HUD with mini skin heads, distance, elevation arrows & cross-dimension badges | ✅ Complete (`1.1.2`) |
+| 3 | `1.1.3` | Advancement Tree & Progression Tracker | Full `artilian` Advancement tab covering Phases 1–5 + `2.0` milestones | ⏹ Planned |
+| 4 | `1.1.4` | Bestiary & Pet-Dex Discovery Log | Auto-unlocking entries for pets, mobs, dragons, and bosses with elemental matchups & treats | ⏹ Planned |
+| 5 | `1.2.0` | Co-op Quest Board & `1.2.0` Checkpoint | Repeatable co-op bounty quests with treat/cosmetic rewards and `1.2.0` CurseForge JAR | ⏹ Planned |
 
 #### Phase 7 — Stage 1: Artilian Field Guide (`1.1.1`)
 - [x] **Complete (`288/288` GameTests Green, Red-Proofs Confirmed, `1.1.1` JAR Built)**
@@ -1190,6 +1191,31 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
   - Red-proof #2: skipped `KEY_STARTER_GUIDE_GRANTED` in `FieldGuideData.serializeNBT` → `fieldguidedatasurvivessaveloadanddeathcopy` failed (exit 1) → restored green.
 - **Security Gate:** `n/a` (client-side read-only UI + per-player starter grant flag).
 - **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`288/288` green), `adventures-in-artilian-1.1.1.jar` built.
+
+#### Phase 7 — Stage 2: Co-op Player Locator Bar (`1.1.2`)
+- [x] **Complete (`298/298` GameTests Green, `P7-01` Red-Proofs Confirmed, `1.1.2` JAR Built)**
+- **Why & Decisions:** Let Alex & Steve spot each other at a glance anywhere in co-op without typing coordinates or opening F3:
+  1. **HUD Layout (Ages 5 & 7, `DESIGN.md` compliant):** Slim `182×14` top-center compass strip styled in Artilian's slate/gold/teal palette (`#2B2338` / `#3A2F4D` / `#6A5A8C` / `#FF9F38`), auto-shifting down when vanilla Boss Bars are visible (`CustomizeGuiOverlayEvent.BossEventProgress`) so it never overlaps Boss Bars, XP, `ManaHudOverlay`, or `ArmorSetHudOverlay`. Auto-hides in singleplayer (when no other players are online).
+  2. **Markers, Distance & Elevation:** Renders each other same-dimension player's `8×8` skin face (with crisp colored frame) sliding horizontally across a `±75°` view arc (`PlayerLocatorMath`); players behind the viewer clamp to the left/right bar edge with `<` / `>` chevrons. Shows compact distance (`42m` / `1.2km`) and a small `▲` / `▼` elevation indicator when `|ΔY| >= 12` blocks.
+  3. **Cross-Dimension Badges:** Players in another dimension (Overworld, Nether, End, Eye Realm, Dragon Jungle) display as a compact dimension-tinted badge below the bar so siblings never wonder where the other player went.
+  4. **Server-Authoritative Sync (`PlayerLocatorSyncPayload`):** Lightweight server-to-client NeoForge `CustomPacketPayload` (zero `net.minecraft.client.*` imports) broadcast every `10` ticks and on login/logout/respawn/dimension-change so tracking works across unlimited distance.
+  5. **Kid-Safe Config (`ArtilianConfig`):** `enablePlayerLocator` (default `true`) and `hideSneakingPlayersOnLocator` (default `false` so younger kids don't accidentally vanish when crouching; toggleable for hide-and-seek). Spectators are always excluded from non-spectators' snapshots (`P7-01`).
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Config, server snapshot service & payload | Pending commit | `ArtilianConfig` (`enablePlayerLocator`, `hideSneakingPlayersOnLocator`), `PlayerLocatorEntry`, `PlayerLocatorMath`, `PlayerLocatorService`, `PlayerLocatorSyncPayload`, `PlayerLocatorEvents`, `ArtilianMod`. |
+  | 2 Client cache, HUD overlay & lang | Pending commit | `PlayerLocatorClientCache`, `PlayerLocatorHudOverlay`, `ArtilianClient` GUI layer + handler wiring, `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, red-proofs & `1.1.2` build | Pending commit | `PlayerLocatorGameTests` (`5` new tests, `298/298` green), `P7-01` red-proofs (bypassed spectator, kill-switch, and sneak-hide guards → all `3` tests failed, exit `3`; restored green), `mod_version=1.1.2`, `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`adventures-in-artilian-1.1.2.jar`). |
+
+- **Tests & Red-proofs (`PlayerLocatorGameTests`):**
+  - `sameDimensionPlayersIncludedWithAccurateRelativeCoordinates`
+  - `crossDimensionPlayersReportedWithDimensionKey`
+  - `spectatorsHiddenFromSurvivalPlayers` (red-proof: bypass spectator filter → red)
+  - `configKillSwitchDisablesLocatorSnapshots` (red-proof: ignore `enablePlayerLocator` → red)
+  - `optionalSneakHidingRespectsConfigToggle` (red-proof: ignore `hideSneakingPlayersOnLocator` → red)
+- **Security Gate:** `P7-01` (`HELD` in `security/FINDINGS.md`: spectator privacy enforcement, `enablePlayerLocator` kill-switch, sneak-hide toggle, and strictly read-only client HUD).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` green (`298/298`), `adventures-in-artilian-1.1.2.jar` built; live `./gradlew runClient` / LAN co-op check pending family playtest.
 
 ### Phase 8: Pet Evolution, Rideable Dragons & Battle Arenas (`1.2.1` → `1.3.0`)
 

@@ -2,6 +2,7 @@ package com.silkpanda.artilian;
 
 import com.mojang.logging.LogUtils;
 import com.silkpanda.artilian.config.ArtilianConfig;
+import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.mana.ManaSyncPayload;
 import com.silkpanda.artilian.registry.ArtilianArmorMaterials;
 import com.silkpanda.artilian.registry.ArtilianAttachments;
@@ -60,6 +61,10 @@ public class ArtilianMod {
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(ManaSyncPayload.TYPE, ManaSyncPayload.STREAM_CODEC, ManaSyncPayload::handleOnClient);
+        registrar.playToClient(
+                PlayerLocatorSyncPayload.TYPE,
+                PlayerLocatorSyncPayload.STREAM_CODEC,
+                PlayerLocatorSyncPayload::handleOnClient);
     }
 
     public static ResourceLocation id(String path) {
