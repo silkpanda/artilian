@@ -5,6 +5,7 @@ import com.silkpanda.artilian.boss.BossAltarBlock;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
 import com.silkpanda.artilian.dragon.DragonEggBlock;
+import com.silkpanda.artilian.quest.QuestBoardBlock;
 import com.silkpanda.artilian.tnt.ArtilianTntBlock;
 import com.silkpanda.artilian.tnt.TntVariant;
 import com.silkpanda.artilian.worldgen.ArtilianTreeGrowers;
@@ -415,6 +416,13 @@ public class ArtilianBlocks {
                             .lightLevel(state -> state.getValue(DragonEggBlock.HATCH) * 2 + 3),
                     ArtilianEntities.STORM_DRAGONLING,
                     ParticleTypes.ELECTRIC_SPARK));
+
+    public static final DeferredBlock<QuestBoardBlock> QUEST_BOARD = BLOCKS.register("quest_board",
+            () -> new QuestBoardBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)));
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);

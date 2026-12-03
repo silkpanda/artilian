@@ -14,6 +14,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
@@ -41,6 +42,16 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .requires(Items.BOOK)
                 .requires(Items.GOLD_NUGGET)
                 .unlockedBy("has_book", has(Items.BOOK))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.QUEST_BOARD_ITEM.get())
+                .pattern("PPP")
+                .pattern("PWP")
+                .pattern("PGP")
+                .define('P', ItemTags.PLANKS)
+                .define('W', Items.PAPER)
+                .define('G', Items.GOLD_NUGGET)
+                .unlockedBy("has_paper", has(Items.PAPER))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.PET_WHISTLE.get())

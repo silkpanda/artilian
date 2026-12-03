@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "bottom": "artilian:block/quest_board_bottom",
+    "front": "artilian:block/quest_board_front",
+    "side": "artilian:block/quest_board_side",
+    "top": "artilian:block/quest_board_top"
+  }
+}

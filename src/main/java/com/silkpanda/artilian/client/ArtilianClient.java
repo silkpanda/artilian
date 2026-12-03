@@ -7,6 +7,8 @@ import com.silkpanda.artilian.guide.FieldGuideItem;
 import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.pet.CaptureCrystalItem;
 import com.silkpanda.artilian.progression.ProgressionSyncPayload;
+import com.silkpanda.artilian.quest.QuestBoardBlock;
+import com.silkpanda.artilian.quest.QuestBoardSyncPayload;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.client.renderer.entity.TntRenderer;
@@ -32,6 +34,8 @@ public final class ArtilianClient {
             PlayerLocatorSyncPayload.setClientHandler(PlayerLocatorClientCache::update);
             ProgressionSyncPayload.setClientHandler(ProgressionClientCache::update);
             BestiarySyncPayload.setClientHandler(BestiaryClientCache::update);
+            QuestBoardBlock.setClientOpener(QuestBoardScreen::open);
+            QuestBoardSyncPayload.setClientHandler(QuestBoardClientCache::update);
             ItemProperties.register(
                     ArtilianItems.CAPTURE_CRYSTAL.get(),
                     ArtilianMod.id("crystal_state"),

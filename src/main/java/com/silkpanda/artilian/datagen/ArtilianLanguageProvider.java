@@ -780,5 +780,52 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("bestiary.artilian.tip.great_all_seer", "Dodge its sweeping laser telegraphs and use Crystal/Sunsteel!");
         this.add("bestiary.artilian.habitat.embercrown_sovereign", "Dragon Sanctum (Dragon Jungle)");
         this.add("bestiary.artilian.tip.embercrown_sovereign", "Apex dragon ruler; bring Ice, Starlight, and co-op allies!");
+
+        // Phase 7 Stage 5: Co-op Quest Board & Adventure Badge
+        this.addBlock(ArtilianBlocks.QUEST_BOARD, "Co-op Quest Board");
+        this.addItem(ArtilianItems.ADVENTURE_BADGE, "Adventure Badge");
+        this.add("item.artilian.adventure_badge.tooltip", "Right-click for celebratory sparkles and a cheerful boost!");
+
+        this.add("gui.artilian.field_guide.quests_tab", "Quests");
+        this.add("gui.artilian.quest_board.title", "Co-op Quest Board");
+        this.add("gui.artilian.quest_board.completed_count", "Completed: %s");
+        this.add("gui.artilian.quest_board.claim", "Claim!");
+        this.add("gui.artilian.quest_board.next", "Next");
+        this.add("gui.artilian.quest_board.swap", "Swap");
+        this.add("gui.artilian.quest_board.field_guide", "Field Guide");
+        this.add("gui.artilian.quest_board.loading", "Loading co-op bounties...");
+        this.add("gui.artilian.quest_board.category.gathering", "Gathering");
+        this.add("gui.artilian.quest_board.category.pet_care", "Pet Care");
+        this.add("gui.artilian.quest_board.category.combat", "Combat");
+        this.add("gui.artilian.quest_board.category.exploration", "Explore");
+
+        this.add("message.artilian.quest_board.completed", "Co-op Quest Complete: %s! Open the Quest Board to claim!");
+        this.add("message.artilian.quest_board.claimed", "Claimed rewards for %s!");
+        this.add("message.artilian.quest_board.refresh_cooldown", "Wait %ss before swapping another bounty!");
+
+        this.add("quest.artilian.sunsteel_miner.title", "Sunsteel Diggers");
+        this.add("quest.artilian.sunsteel_miner.desc", "Mine 6 Sunsteel Ore together");
+        this.add("quest.artilian.starlight_seeker.title", "Starlight Seekers");
+        this.add("quest.artilian.starlight_seeker.desc", "Mine 4 Starlight Crystal Ore together");
+        this.add("quest.artilian.artilian_lumberjack.title", "Artilian Woodcutters");
+        this.add("quest.artilian.artilian_lumberjack.desc", "Chop 12 Artilian biome logs together");
+        this.add("quest.artilian.treat_time.title", "Treat Time!");
+        this.add("quest.artilian.treat_time.desc", "Feed 4 Biome Treats to Artilian pets");
+        this.add("quest.artilian.best_buddies.title", "Best Buddies");
+        this.add("quest.artilian.best_buddies.desc", "Pet your tamed companions 3 times");
+        this.add("quest.artilian.pet_rescue.title", "New Friend");
+        this.add("quest.artilian.pet_rescue.desc", "Capture 1 Artilian pet in a Crystal");
+        this.add("quest.artilian.night_watch.title", "Night Watch");
+        this.add("quest.artilian.night_watch.desc", "Defeat 8 hostile monsters together");
+        this.add("quest.artilian.realm_defender.title", "Realm Defenders");
+        this.add("quest.artilian.realm_defender.desc", "Defeat 5 Artilian realm enemies");
+        this.add("quest.artilian.boss_bounty.title", "Boss Busters");
+        this.add("quest.artilian.boss_bounty.desc", "Defeat any Artilian Boss together");
+        this.add("quest.artilian.eye_realm_scouts.title", "Eye Realm Scouts");
+        this.add("quest.artilian.eye_realm_scouts.desc", "Visit Alex's Eye Realm dimension");
+        this.add("quest.artilian.jungle_explorers.title", "Jungle Explorers");
+        this.add("quest.artilian.jungle_explorers.desc", "Visit Steve's Dragon Jungle dimension");
+        this.add("quest.artilian.dragon_caretaker.title", "Dragon Caretaker");
+        this.add("quest.artilian.dragon_caretaker.desc", "Hatch a Dragon Egg or feed a Dragonling");
     }
 }

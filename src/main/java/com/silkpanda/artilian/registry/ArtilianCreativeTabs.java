@@ -19,6 +19,8 @@ public class ArtilianCreativeTabs {
                     .icon(() -> new ItemStack(ArtilianItems.SUNSTEEL_SWORD.get()))
                     .displayItems((parameters, output) -> {
                         output.accept(ArtilianItems.FIELD_GUIDE.get());
+                        output.accept(ArtilianItems.QUEST_BOARD_ITEM.get());
+                        output.accept(ArtilianItems.ADVENTURE_BADGE.get());
                         output.accept(ArtilianItems.CHESTER_WHISTLE.get());
                         output.accept(ArtilianItems.CHESTER_SPAWN_EGG.get());
                         output.accept(ArtilianItems.CAPTURE_CRYSTAL.get());

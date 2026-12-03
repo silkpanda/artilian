@@ -140,6 +140,12 @@ public class FieldGuideScreen extends Screen {
                 .bounds(left + PANEL_WIDTH - 82, top + 2, 76, 16)
                 .build());
 
+        this.addRenderableWidget(Button.builder(
+                questsButtonLabel(),
+                btn -> QuestBoardScreen.open())
+                .bounds(left + PANEL_WIDTH - 224, top + 2, 54, 16)
+                .build());
+
         updateButtonStates();
     }
 
@@ -158,6 +164,12 @@ public class FieldGuideScreen extends Screen {
         }
         return Component.translatable("gui.artilian.field_guide.bestiary_tab")
                 .append(" (" + BestiaryClientCache.discoveredCount() + "/" + BestiaryCatalog.all().size() + ")");
+    }
+
+    private Component questsButtonLabel() {
+        Component base = Component.translatable("gui.artilian.field_guide.quests_tab");
+        int claimable = QuestBoardClientCache.claimableCount();
+        return claimable > 0 ? base.copy().append(" (!)") : base;
     }
 
     private void toggleMode(ViewMode target) {

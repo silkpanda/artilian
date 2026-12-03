@@ -40,6 +40,7 @@ import com.silkpanda.artilian.mana.WandSpell;
 import com.silkpanda.artilian.pet.BiomeTreatItem;
 import com.silkpanda.artilian.pet.CaptureCrystalItem;
 import com.silkpanda.artilian.pet.PetWhistleItem;
+import com.silkpanda.artilian.quest.AdventureBadgeItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ArmorItem;
@@ -65,6 +66,10 @@ public class ArtilianItems {
             ITEMS.register("chester_whistle", () -> new ChesterWhistleItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<FieldGuideItem> FIELD_GUIDE =
             ITEMS.register("field_guide", () -> new FieldGuideItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<BlockItem> QUEST_BOARD_ITEM =
+            ITEMS.registerSimpleBlockItem("quest_board", ArtilianBlocks.QUEST_BOARD);
+    public static final DeferredItem<AdventureBadgeItem> ADVENTURE_BADGE =
+            ITEMS.register("adventure_badge", () -> new AdventureBadgeItem(new Item.Properties().stacksTo(64).rarity(Rarity.RARE)));
 
     // Pet capture & treats (Phase 2 Stage 3)
     public static final DeferredItem<CaptureCrystalItem> CAPTURE_CRYSTAL =

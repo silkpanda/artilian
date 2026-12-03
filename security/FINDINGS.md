@@ -260,3 +260,13 @@ Template for an entry:
 - **Impact:** Without server-side filtering in `PlayerLocatorService#buildSnapshotFor`, spectators would be revealed to survival players and the config kill-switch or hide-and-seek sneak toggle would be ignored.
 - **Fix:** `PlayerLocatorService#buildSnapshotFor` enforces `ArtilianConfig.isPlayerLocatorEnabled()`, excludes `other.isSpectator() && !viewer.isSpectator()`, and excludes `other.isShiftKeyDown()` when `ArtilianConfig.isHideSneakingPlayersOnLocator()` is `true`; the client HUD (`PlayerLocatorHudOverlay`) is strictly read-only. Phase 7 Stage 2 (`phase-7-stage-2-player-locator`).
 - **Proof:** GameTests in `PlayerLocatorGameTests` (`spectatorsHiddenFromSurvivalPlayers`, `configKillSwitchDisablesLocatorSnapshots`, `optionalSneakHidingRespectsConfigToggle`). Red-proof: bypassed all 3 guards in `PlayerLocatorService#buildSnapshotFor` → all 3 tests failed (`runGameTestServer` exit 3); HELD with all controls restored (`298/298` tests passing).
+
+---
+
+### P7-02 — Co-op Quest Board allows duplicate, uncompleted, stale-instance, or spectator reward claims — FIXED
+- **Severity:** Medium
+- **Where:** `quest/QuestBoardService.java` (`tryClaimReward`), `quest/QuestActionPayload.java` (`handleOnServer`), `quest/QuestBoardSavedData.java` (`ActiveQuestSlot#claimedBy`)
+- **Attack:** A player sends a `QuestActionPayload` (or triggers `tryClaimReward`) for an uncompleted quest, with a stale/forged `instanceId`, while in Spectator mode, or twice for the same completed `instanceId`.
+- **Impact:** Without server-side `instanceId`, progress, spectator, and `claimedBy` UUID checks, players could duplicate Biome Treats, Capture Crystals, Adventure Badges, or custom TNTs.
+- **Fix:** `QuestBoardService#tryClaimReward` enforces `!player.isSpectator()`, valid `slotIndex`, `slot.instanceId() == expectedInstanceId`, `slot.progress() >= def.targetCount()`, and `!slot.claimedBy().contains(player.getUUID())` before granting rewards. Phase 7 Stage 5 (`phase-7-stage-5-quest-board`).
+- **Proof:** GameTest `QuestBoardGameTests.p7_02_claimValidationPreventsUncompletedDuplicateStaleAndSpectatorClaims`. Red-proof: bypassed `slot.claimedBy().contains(player.getUUID())` in `QuestBoardService#tryClaimReward` → `p7_02_claimvalidationpreventsuncompletedduplicatestaleandspectatorclaims` failed (`runGameTestServer` exit 1); HELD with all controls restored (`312/312` tests passing).

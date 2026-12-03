@@ -6,6 +6,8 @@ import com.silkpanda.artilian.config.ArtilianConfig;
 import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.mana.ManaSyncPayload;
 import com.silkpanda.artilian.progression.ProgressionSyncPayload;
+import com.silkpanda.artilian.quest.QuestActionPayload;
+import com.silkpanda.artilian.quest.QuestBoardSyncPayload;
 import com.silkpanda.artilian.registry.ArtilianArmorMaterials;
 import com.silkpanda.artilian.registry.ArtilianAttachments;
 import com.silkpanda.artilian.registry.ArtilianBlockEntities;
@@ -75,6 +77,14 @@ public class ArtilianMod {
                 BestiarySyncPayload.TYPE,
                 BestiarySyncPayload.STREAM_CODEC,
                 BestiarySyncPayload::handleOnClient);
+        registrar.playToClient(
+                QuestBoardSyncPayload.TYPE,
+                QuestBoardSyncPayload.STREAM_CODEC,
+                QuestBoardSyncPayload::handleOnClient);
+        registrar.playToServer(
+                QuestActionPayload.TYPE,
+                QuestActionPayload.STREAM_CODEC,
+                QuestActionPayload::handleOnServer);
     }
 
     public static ResourceLocation id(String path) {
