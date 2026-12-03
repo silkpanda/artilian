@@ -9,19 +9,22 @@ public class CrystalFoxModel extends GeoModel<CrystalFoxEntity> {
     private static final ResourceLocation MODEL = ArtilianMod.id("geo/entity/crystal_fox.geo.json");
     private static final ResourceLocation TEXTURE = ArtilianMod.id("textures/entity/crystal_fox.png");
     private static final ResourceLocation ANIMATIONS = ArtilianMod.id("animations/entity/crystal_fox.animation.json");
+    private static final ResourceLocation EVOLVED_MODEL = ArtilianMod.id("geo/entity/crystal_fox_evolved.geo.json");
+    private static final ResourceLocation EVOLVED_TEXTURE = ArtilianMod.id("textures/entity/crystal_fox_evolved.png");
+    private static final ResourceLocation EVOLVED_ANIMATIONS = ArtilianMod.id("animations/entity/crystal_fox_evolved.animation.json");
 
     @Override
     public ResourceLocation getModelResource(CrystalFoxEntity entity) {
-        return MODEL;
+        return entity.isEvolved() ? EVOLVED_MODEL : MODEL;
     }
 
     @Override
     public ResourceLocation getTextureResource(CrystalFoxEntity entity) {
-        return TEXTURE;
+        return entity.isEvolved() ? EVOLVED_TEXTURE : TEXTURE;
     }
 
     @Override
     public ResourceLocation getAnimationResource(CrystalFoxEntity entity) {
-        return ANIMATIONS;
+        return entity.isEvolved() ? EVOLVED_ANIMATIONS : ANIMATIONS;
     }
 }

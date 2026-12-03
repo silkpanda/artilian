@@ -10,20 +10,23 @@ public class CinderCragModel extends GeoModel<CinderCragEntity> {
     private static final ResourceLocation MODEL = ArtilianMod.id("geo/entity/cinder_crag.geo.json");
     private static final ResourceLocation TEXTURE = ArtilianMod.id("textures/entity/cinder_crag.png");
     private static final ResourceLocation ANIMATIONS = ArtilianMod.id("animations/entity/cinder_crag.animation.json");
+    private static final ResourceLocation EVOLVED_MODEL = ArtilianMod.id("geo/entity/cinder_crag_evolved.geo.json");
+    private static final ResourceLocation EVOLVED_TEXTURE = ArtilianMod.id("textures/entity/cinder_crag_evolved.png");
+    private static final ResourceLocation EVOLVED_ANIMATIONS = ArtilianMod.id("animations/entity/cinder_crag_evolved.animation.json");
 
     @Override
     public ResourceLocation getModelResource(CinderCragEntity entity) {
-        return MODEL;
+        return entity.isEvolved() ? EVOLVED_MODEL : MODEL;
     }
 
     @Override
     public ResourceLocation getTextureResource(CinderCragEntity entity) {
-        return TEXTURE;
+        return entity.isEvolved() ? EVOLVED_TEXTURE : TEXTURE;
     }
 
     @Override
     public ResourceLocation getAnimationResource(CinderCragEntity entity) {
-        return ANIMATIONS;
+        return entity.isEvolved() ? EVOLVED_ANIMATIONS : ANIMATIONS;
     }
 
     @Override

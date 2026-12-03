@@ -117,7 +117,8 @@ public final class PetService {
         float multiplier = attackElement.multiplierAgainst(target);
         float synergyMultiplier = PetElementalSynergies.damageMultiplierFor(pet, level);
         float bondMultiplier = PetProgression.combatDamageMultiplier(pet.getPetLevel(), pet.getFriendship());
-        float finalDamage = Math.max(1.0F, baseDamage * multiplier * synergyMultiplier * bondMultiplier);
+        float evolvedMultiplier = pet.isEvolved() ? PetEvolution.EVOLVED_DAMAGE_MULTIPLIER : 1.0F;
+        float finalDamage = Math.max(1.0F, baseDamage * multiplier * synergyMultiplier * bondMultiplier * evolvedMultiplier);
 
         boolean hit = target.hurt(level.damageSources().mobAttack(pet), finalDamage);
         if (!hit) {
@@ -201,6 +202,67 @@ public final class PetService {
         owner.displayClientMessage(Component.translatable("message.artilian.pet.status",
                 pet.getDisplayName(), pet.getPetLevel(), pet.getFriendship()).withStyle(ChatFormatting.AQUA), true);
         return true;
+    }
+
+    /** Evolves an eligible Level 10+ Devoted tamed pet using an Evolution Stone. */
+    public static InteractionResult tryEvolvePet(Player player, ArtilianPetEntity pet, ItemStack stoneStack) {
+        if (!(pet.level() instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!PetEvolution.isEvolutionEnabled()) {
+            player.displayClientMessage(Component.translatable("message.artilian.evolution.disabled")
+                    .withStyle(ChatFormatting.RED), true);
+            return InteractionResult.CONSUME;
+        }
+        if (!pet.isTamed()) {
+            player.displayClientMessage(Component.translatable("message.artilian.evolution.must_be_tamed",
+                    pet.getDisplayName()).withStyle(ChatFormatting.YELLOW), true);
+            return InteractionResult.CONSUME;
+        }
+        if (!pet.isOwner(player)) {
+            notifyNotOwner(player, pet);
+            return InteractionResult.CONSUME;
+        }
+        if (!PetEvolution.canSpeciesEvolve(pet.getType())) {
+            player.displayClientMessage(Component.translatable("message.artilian.evolution.not_supported",
+                    pet.getDisplayName()).withStyle(ChatFormatting.GOLD), true);
+            return InteractionResult.CONSUME;
+        }
+        if (pet.isEvolved()) {
+            player.displayClientMessage(Component.translatable("message.artilian.evolution.already_evolved",
+                    pet.getDisplayName()).withStyle(ChatFormatting.AQUA), true);
+            return InteractionResult.CONSUME;
+        }
+        if (!PetEvolution.meetsRequirements(pet)) {
+            player.displayClientMessage(Component.translatable("message.artilian.evolution.requirements",
+                    pet.getDisplayName(), PetEvolution.MIN_EVOLUTION_LEVEL, PetEvolution.MIN_EVOLUTION_FRIENDSHIP)
+                    .withStyle(ChatFormatting.YELLOW), true);
+            serverLevel.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
+                    SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.7F, 0.75F);
+            return InteractionResult.CONSUME;
+        }
+
+        if (!player.getAbilities().instabuild) {
+            stoneStack.shrink(1);
+        }
+        Component oldName = pet.getDisplayName();
+        pet.setEvolved(true);
+        pet.setHealth(pet.getMaxHealth());
+        syncPetSnapshotToOwner(player, pet);
+
+        serverLevel.sendParticles(ParticleTypes.END_ROD, pet.getX(), pet.getY(0.7), pet.getZ(),
+                24, 0.45, 0.5, 0.45, 0.08);
+        serverLevel.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, pet.getX(), pet.getY(0.8), pet.getZ(),
+                18, 0.4, 0.45, 0.4, 0.12);
+        serverLevel.sendParticles(pet.getPrimaryElement().particle(), pet.getX(), pet.getY(0.6), pet.getZ(),
+                20, 0.4, 0.4, 0.4, 0.06);
+        serverLevel.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
+                SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.85F, 1.15F);
+        serverLevel.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
+                SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0F, 1.25F);
+        player.displayClientMessage(Component.translatable("message.artilian.evolution.success",
+                oldName, pet.getDisplayName()).withStyle(ChatFormatting.GOLD), false);
+        return InteractionResult.CONSUME;
     }
 
     public static InteractionResult feedBiomeTreat(Player player, ArtilianPetEntity pet, ItemStack treatStack) {
@@ -321,12 +383,13 @@ public final class PetService {
                 Optional.empty(),
                 pet.getPetLevel(),
                 pet.getPetXp(),
-                pet.getFriendship()
+                pet.getFriendship(),
+                pet.isEvolved()
         );
 
         PetRosterData.get(player).putRecord(petId, new PetRosterData.PetRecord(
                 null, false, 0L, pet.getHealth(), pet.getMaxHealth(), customName.orElse(null),
-                pet.getPetLevel(), pet.getPetXp(), pet.getFriendship()));
+                pet.getPetLevel(), pet.getPetXp(), pet.getFriendship(), pet.isEvolved()));
 
         giveFilledCrystal(player, crystalStack, capturedData);
 
@@ -391,7 +454,7 @@ public final class PetService {
                 crystalStack.set(ArtilianDataComponents.CAPTURED_PET.get(), woken);
                 roster.putRecord(woken.petId(), new PetRosterData.PetRecord(
                         null, false, 0L, woken.maxHealth(), woken.maxHealth(), woken.customName().orElse(null),
-                        woken.level(), woken.xp(), woken.friendship()));
+                        woken.level(), woken.xp(), woken.friendship(), woken.evolved()));
                 summonPet(level, player, crystalStack, woken);
                 return InteractionResultHolder.consume(crystalStack);
             }
@@ -437,7 +500,7 @@ public final class PetService {
         if (owner != null) {
             PetRosterData.get(owner).putRecord(petId, new PetRosterData.PetRecord(
                     null, true, readyAtTick, pet.getMaxHealth(), pet.getMaxHealth(), customName.orElse(null),
-                    pet.getPetLevel(), pet.getPetXp(), pet.getFriendship()));
+                    pet.getPetLevel(), pet.getPetXp(), pet.getFriendship(), pet.isEvolved()));
             updateOwnersCrystals(owner, petId, existing -> existing.asFainted(
                     readyAtTick, pet.getMaxHealth(), customName,
                     pet.getPetLevel(), pet.getPetXp(), pet.getFriendship()));
@@ -471,7 +534,7 @@ public final class PetService {
         pet.setOwner(player);
         pet.setPetId(data.petId());
         pet.addAffinity(ArtilianPetEntity.MAX_AFFINITY);
-        pet.setProgression(data.level(), data.xp(), data.friendship());
+        pet.setProgression(data.level(), data.xp(), data.friendship(), data.evolved());
         data.customName().ifPresent(name -> pet.setCustomName(Component.literal(name)));
         float restoreHealth = data.health() > 0.0F ? Math.min(data.health(), pet.getMaxHealth()) : pet.getMaxHealth();
         pet.setHealth(restoreHealth);
@@ -486,7 +549,7 @@ public final class PetService {
         crystalStack.set(ArtilianDataComponents.CAPTURED_PET.get(), summonedData);
         PetRosterData.get(player).putRecord(data.petId(), new PetRosterData.PetRecord(
                 pet.getUUID(), false, 0L, pet.getHealth(), pet.getMaxHealth(), data.customName().orElse(null),
-                pet.getPetLevel(), pet.getPetXp(), pet.getFriendship()));
+                pet.getPetLevel(), pet.getPetXp(), pet.getFriendship(), pet.isEvolved()));
 
         level.sendParticles(pet.getPrimaryElement().particle(), pet.getX(), pet.getY(0.6), pet.getZ(),
                 14, 0.35, 0.35, 0.35, 0.04);
@@ -510,7 +573,7 @@ public final class PetService {
         crystalStack.set(ArtilianDataComponents.CAPTURED_PET.get(), recalled);
         PetRosterData.get(player).putRecord(data.petId(), new PetRosterData.PetRecord(
                 null, false, 0L, currentHealth, pet.getMaxHealth(), updatedName.orElse(null),
-                pet.getPetLevel(), pet.getPetXp(), pet.getFriendship()));
+                pet.getPetLevel(), pet.getPetXp(), pet.getFriendship(), pet.isEvolved()));
 
         level.sendParticles(pet.getPrimaryElement().particle(), pet.getX(), pet.getY(0.6), pet.getZ(),
                 12, 0.3, 0.3, 0.3, 0.04);
@@ -534,7 +597,8 @@ public final class PetService {
                     data.customName().orElse(null),
                     data.level(),
                     data.xp(),
-                    data.friendship()
+                    data.friendship(),
+                    data.evolved()
             ));
             return data;
         }
@@ -555,7 +619,8 @@ public final class PetService {
                 Optional.ofNullable(record.activeEntityUuid()),
                 record.level(),
                 record.xp(),
-                record.friendship()
+                record.friendship(),
+                record.evolved()
         );
         if (!synced.equals(data)) {
             crystalStack.set(ArtilianDataComponents.CAPTURED_PET.get(), synced);
@@ -573,10 +638,16 @@ public final class PetService {
                 : Optional.empty();
         PetRosterData.get(owner).putRecord(petId, new PetRosterData.PetRecord(
                 pet.getUUID(), false, 0L, pet.getHealth(), pet.getMaxHealth(), updatedName.orElse(null),
-                pet.getPetLevel(), pet.getPetXp(), pet.getFriendship()));
-        updateOwnersCrystals(owner, petId, existing -> existing.asSummoned(
-                pet.getUUID(), pet.getHealth(), pet.getMaxHealth(), updatedName,
-                pet.getPetLevel(), pet.getPetXp(), pet.getFriendship()));
+                pet.getPetLevel(), pet.getPetXp(), pet.getFriendship(), pet.isEvolved()));
+        updateOwnersCrystals(owner, petId, existing -> {
+            CapturedPetData updated = existing.asSummoned(
+                    pet.getUUID(), pet.getHealth(), pet.getMaxHealth(), updatedName,
+                    pet.getPetLevel(), pet.getPetXp(), pet.getFriendship());
+            return pet.isEvolved()
+                    ? updated.asEvolved(pet.getHealth(), pet.getMaxHealth(), updatedName,
+                            pet.getPetLevel(), pet.getPetXp(), pet.getFriendship())
+                    : updated;
+        });
     }
 
     private static void updateOwnersCrystals(

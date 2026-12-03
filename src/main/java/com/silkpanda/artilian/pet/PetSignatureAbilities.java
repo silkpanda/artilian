@@ -101,11 +101,14 @@ public final class PetSignatureAbilities {
 
     private static void triggerPrismShardNova(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        boolean evolved = pet.isEvolved();
         spawnRing(level, ParticleTypes.END_ROD, target.position().add(0, 0.7, 0), 2.5, 16);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.NEUTRAL, 0.85F, 1.4F);
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 3)) {
-            enemy.hurt(level.damageSources().magic(), 2.0F);
+        int maxTargets = evolved ? 4 : 3;
+        float damage = evolved ? 3.5F : 2.0F;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, maxTargets)) {
+            enemy.hurt(level.damageSources().magic(), damage);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
             enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 0));
         }
@@ -113,10 +116,15 @@ public final class PetSignatureAbilities {
 
     private static void triggerCinderBreathCone(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        boolean evolved = pet.isEvolved();
         spawnRing(level, ParticleTypes.FLAME, target.position().add(0, 0.6, 0), 2.2, 18);
         level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
                 SoundEvents.BLAZE_SHOOT, SoundSource.NEUTRAL, 0.7F, 1.3F);
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 3.5, 6)) {
+        int maxTargets = evolved ? 7 : 6;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 3.5, maxTargets)) {
+            if (evolved) {
+                enemy.hurt(level.damageSources().mobAttack(pet), 1.5F);
+            }
             enemy.igniteForSeconds(3.0F);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
         }
@@ -141,10 +149,15 @@ public final class PetSignatureAbilities {
 
     private static void triggerTailwindGust(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        boolean evolved = pet.isEvolved();
         spawnRing(level, ParticleTypes.CLOUD, pet.position().add(0, 0.5, 0), 2.6, 16);
         level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
                 SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), SoundSource.NEUTRAL, 0.6F, 1.35F);
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 6)) {
+        int maxTargets = evolved ? 7 : 6;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, maxTargets)) {
+            if (evolved) {
+                enemy.hurt(level.damageSources().mobAttack(pet), 1.5F);
+            }
             enemy.setDeltaMovement(enemy.getDeltaMovement().add(0.0, 0.38, 0.0));
             enemy.hasImpulse = true;
             enemy.hurtMarked = true;
@@ -267,11 +280,14 @@ public final class PetSignatureAbilities {
     }
 
     private static void triggerMagmaQuake(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        boolean evolved = pet.isEvolved();
         spawnRing(level, ParticleTypes.FLAME, target.position().add(0, 0.3, 0), 3.0, 20);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.BASALT_BREAK, SoundSource.NEUTRAL, 0.9F, 0.75F);
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 6)) {
-            enemy.hurt(level.damageSources().mobAttack(pet), 2.5F);
+        int maxTargets = evolved ? 7 : 6;
+        float damage = evolved ? 4.0F : 2.5F;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, maxTargets)) {
+            enemy.hurt(level.damageSources().mobAttack(pet), damage);
             enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
             enemy.igniteForSeconds(2.0F);
         }

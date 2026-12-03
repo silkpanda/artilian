@@ -63,6 +63,22 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
                 .save(output);
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ArtilianItems.EVOLUTION_SHARD.get(), 2)
+                .requires(ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .requires(ArtilianItems.SUNSTEEL_INGOT.get())
+                .requires(Items.AMETHYST_SHARD)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.EVOLUTION_STONE.get())
+                .pattern(" S ")
+                .pattern("SCS")
+                .pattern(" S ")
+                .define('S', ArtilianItems.EVOLUTION_SHARD.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .unlockedBy("has_evolution_shard", has(ArtilianItems.EVOLUTION_SHARD.get()))
+                .save(output);
+
         List<ItemLike> sunsteelSmeltables = List.of(
                 ArtilianBlocks.SUNSTEEL_ORE.get(),
                 ArtilianBlocks.DEEPSLATE_SUNSTEEL_ORE.get(),

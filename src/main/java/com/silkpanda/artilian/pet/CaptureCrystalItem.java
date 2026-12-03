@@ -83,7 +83,9 @@ public class CaptureCrystalItem extends Item {
         Component petName = data.customName()
                 .filter(name -> !name.isBlank())
                 .<Component>map(Component::literal)
-                .orElseGet(() -> BuiltInRegistries.ENTITY_TYPE.get(data.entityType()).getDescription());
+                .orElseGet(() -> data.evolved() && PetEvolution.canSpeciesEvolve(data.entityType())
+                        ? PetEvolution.evolvedSpeciesName(data.entityType())
+                        : BuiltInRegistries.ENTITY_TYPE.get(data.entityType()).getDescription());
         return Component.translatable("item.artilian.capture_crystal.filled", petName);
     }
 
@@ -107,6 +109,15 @@ public class CaptureCrystalItem extends Item {
             int nextXp = PetProgression.xpRequiredForNextLevel(data.level());
             tooltip.add(Component.translatable("tooltip.artilian.crystal.progression",
                     data.level(), data.xp(), nextXp, data.friendship(), bondTier).withStyle(ChatFormatting.YELLOW));
+        }
+        if (data.evolved()) {
+            tooltip.add(Component.translatable("tooltip.artilian.crystal.evolved")
+                    .withStyle(ChatFormatting.GOLD));
+        } else if (PetEvolution.canSpeciesEvolve(data.entityType())
+                && data.level() >= PetEvolution.MIN_EVOLUTION_LEVEL
+                && data.friendship() >= PetEvolution.MIN_EVOLUTION_FRIENDSHIP) {
+            tooltip.add(Component.translatable("tooltip.artilian.crystal.ready_to_evolve")
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
         }
         if (data.fainted()) {
             tooltip.add(Component.translatable("tooltip.artilian.crystal.fainted", data.ownerName())

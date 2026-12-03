@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.pet;
 
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -75,6 +76,8 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
             SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FRIENDSHIP =
             SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> EVOLVED =
+            SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.BOOLEAN);
 
     private static final String KEY_OWNER = "Owner";
     private static final String KEY_OWNER_NAME = "OwnerName";
@@ -86,6 +89,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     private static final String KEY_PET_LEVEL = "PetLevel";
     private static final String KEY_PET_XP = "PetXp";
     private static final String KEY_FRIENDSHIP = "Friendship";
+    private static final String KEY_EVOLVED = "Evolved";
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private String ownerName = "";
@@ -116,7 +120,13 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         if (this.signatureCooldownTicks > 0) {
             return false;
         }
-        this.signatureCooldownTicks = PetProgression.signatureCooldownForLevel(this.getPetLevel());
+        int cooldown = PetProgression.signatureCooldownForLevel(this.getPetLevel());
+        if (this.isEvolved()) {
+            cooldown = Math.max(
+                    PetEvolution.MIN_EVOLVED_SIGNATURE_COOLDOWN,
+                    cooldown - PetEvolution.EVOLVED_SIGNATURE_COOLDOWN_REDUCTION);
+        }
+        this.signatureCooldownTicks = cooldown;
         return true;
     }
 
@@ -134,6 +144,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         builder.define(PET_LEVEL, PetProgression.MIN_LEVEL);
         builder.define(PET_XP, 0);
         builder.define(FRIENDSHIP, 0);
+        builder.define(EVOLVED, false);
     }
 
     @Override
@@ -248,11 +259,34 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         this.entityData.set(FRIENDSHIP, Math.clamp(friendship, 0, PetProgression.MAX_FRIENDSHIP));
     }
 
+    public boolean isEvolved() {
+        return this.entityData.get(EVOLVED);
+    }
+
+    public void setEvolved(boolean evolved) {
+        this.entityData.set(EVOLVED, evolved);
+        PetEvolution.applyEvolutionModifiers(this);
+    }
+
     public void setProgression(int level, int xp, int friendship) {
+        this.setProgression(level, xp, friendship, this.isEvolved());
+    }
+
+    public void setProgression(int level, int xp, int friendship, boolean evolved) {
         this.setPetLevel(level);
         this.setPetXp(xp);
         this.setFriendship(friendship);
+        this.entityData.set(EVOLVED, evolved);
         PetProgression.applyLevelModifiers(this);
+        PetEvolution.applyEvolutionModifiers(this);
+    }
+
+    @Override
+    protected Component getTypeName() {
+        if (this.isEvolved() && PetEvolution.canSpeciesEvolve(this.getType())) {
+            return PetEvolution.evolvedSpeciesName(BuiltInRegistries.ENTITY_TYPE.getKey(this.getType()));
+        }
+        return super.getTypeName();
     }
 
     public long getLastPettedTick() {
@@ -363,8 +397,10 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        if (held.getItem() instanceof CaptureCrystalItem || held.getItem() instanceof BiomeTreatItem) {
-            // Let Item#interactLivingEntity handle capture and feeding cleanly.
+        if (held.getItem() instanceof CaptureCrystalItem
+                || held.getItem() instanceof BiomeTreatItem
+                || held.getItem() instanceof EvolutionStoneItem) {
+            // Let Item#interactLivingEntity handle capture, feeding, and evolution cleanly.
             return InteractionResult.PASS;
         }
         if (this.level().isClientSide) {
@@ -478,6 +514,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         tag.putInt(KEY_PET_LEVEL, this.getPetLevel());
         tag.putInt(KEY_PET_XP, this.getPetXp());
         tag.putInt(KEY_FRIENDSHIP, this.getFriendship());
+        tag.putBoolean(KEY_EVOLVED, this.isEvolved());
     }
 
     @Override
@@ -493,7 +530,8 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         int level = tag.contains(KEY_PET_LEVEL) ? tag.getInt(KEY_PET_LEVEL) : PetProgression.MIN_LEVEL;
         int xp = tag.contains(KEY_PET_XP) ? tag.getInt(KEY_PET_XP) : 0;
         int friendship = tag.contains(KEY_FRIENDSHIP) ? tag.getInt(KEY_FRIENDSHIP) : 0;
-        this.setProgression(level, xp, friendship);
+        boolean evolved = tag.getBoolean(KEY_EVOLVED);
+        this.setProgression(level, xp, friendship, evolved);
         if (this.isTamed() || this.isBefriended()) {
             this.setPersistenceRequired();
         }

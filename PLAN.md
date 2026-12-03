@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 7 Stage 5 (`1.2.0` Co-op Quest Board & Checkpoint)** on `phase-7-stage-5-quest-board` (`312/312` GameTests green, `P7-02` & persistence red-proofs confirmed, `adventures-in-artilian-1.2.0.jar` built). |
-| **Next** | Open PRs for `phase-7-stage-1-field-guide`, `phase-7-stage-2-player-locator`, `phase-7-stage-3-advancements`, `phase-7-stage-4-bestiary`, `phase-7-stage-5-quest-board`, and `phase-8-stage-1-pet-leveling`, playtest `1.1.1`–`1.2.1` with Alex & Steve, and continue **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
+| **In progress** | **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** on `phase-8-stage-2-pet-evolution` (`317/317` GameTests green, `lint_art.py --strict` clean, Red-proofs #1 & #2 confirmed, `adventures-in-artilian-1.2.2.jar` built). |
+| **Next** | Open PRs for `phase-7-stage-1-field-guide` through `phase-7-stage-5-quest-board`, `phase-8-stage-1-pet-leveling`, and `phase-8-stage-2-pet-evolution`, playtest `1.1.1`–`1.2.2` with Alex & Steve, and start **Phase 8 Stage 3 (`1.2.3` Rideable Adult Dragon Mounts)**. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.2` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, Pet Leveling/Bond progression, and Flagship Pet Evolution (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `pets/solarwing`, `pets/starlight-star-bright`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -32,7 +32,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 5 | Steve's Dimension: Giant Dragon Jungle & Grand Finale | 10 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
 | Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | ✅ Complete (`1.2.0`) |
-| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | 🔄 In progress (Stage 1: `1.2.1`) |
+| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | 🔄 In progress (Stages 1–2: `1.2.2`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
 | 10 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.4.1` → `2.0.0` | ⏹ Planned |
 
@@ -1292,7 +1292,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
 | 1 | `1.2.1` | Pet Leveling, XP & Friendship Progression | Stored on `PetRosterData` (`copyOnDeath()`), stat scaling & milestone perks | ✅ Complete (`1.2.1`) |
-| 2 | `1.2.2` | Pet Evolution System & Evolved Forms | Evolution Shards/Stones + bespoke Art-Gate GeckoLib evolved models & glowmasks (Flagship batch first) | ⏹ Planned |
+| 2 | `1.2.2` | Pet Evolution System & Evolved Forms | Evolution Shards/Stones + bespoke Art-Gate GeckoLib evolved models & glowmasks (Flagship batch first) | ✅ Complete (`1.2.2`) |
 | 3 | `1.2.3` | Rideable Adult Dragon Mounts | Grow hatched dragonlings into rideable `Canopy`/`Amber`/`Storm` dragons with kid-friendly flying controls & zero fall-death dismount | ⏹ Planned |
 | 4 | `1.2.4` | Pet Battle Arena & Friendly Sparring | Non-lethal co-op duels between Alex & Steve's teams (`P8-01` zero loss + auto-heal) | ⏹ Planned |
 | 5 | `1.3.0` | Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint | Art lint + co-op verification and `1.3.0` CurseForge JAR | ⏹ Planned |
@@ -1316,6 +1316,31 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
   - Red-proof #2: commented out `tag.putInt(KEY_LEVEL, record.level())` in `PetRosterData.serializeNBT` → `progressionpersistsinrostersaveloadanddeathcopy` failed (exit 1) → restored green.
 - **Security Gate:** `n/a` (owner-only checks on `feedBiomeTreat` and `petCompanion` verified in `nonOwnerCannotFeedOrPetToModifyProgression`).
 - **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`293/293` green), `adventures-in-artilian-1.2.1.jar` built.
+
+#### Phase 8 — Stage 2: Pet Evolution System & Evolved Forms — Flagship Batch (`1.2.2`)
+- [x] **Complete (`317/317` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `1.2.2` JAR Built)**
+- **Art Brief (Pass-1 Evolved Forms, `256×128` + `_glowmask.png`):**
+  1. **Prismtail Fox (`crystal_fox_evolved`):** `~1.05`b tall armored crystalline fox; dark twilight-slate undercoat + frost-white coat + starlight-cyan & prism-amethyst facets; sculpted shoulder pauldrons, recessed 3D eye sockets, floating angled prismatic crown shard, and twin fanned crystal-tipped tails; `_glowmask.png` on eyes, chest crystal, spine ridge, crown shard, and tail tips.
+  2. **Solarwing Drake (`ember_drake_evolved`):** `~1.2`b tall mature drake; volcanic-obsidian + canopy-emerald scales + sunsteel-gold horns/chest plate + ember-flame wings; broad 2-segment swept wings and forked blazing-tip tail; `_glowmask.png` on eyes, chest core, wing membranes, and tail forks.
+  3. **Tempestcorn (`galecorn_evolved`):** `~1.2`b tall storm-alicorn fox; storm-navy barding + cloud-ivory coat + sky-cyan horn/hooves; tall angled spiral storm horn, shoulder wind-crest winglets, and layered cyclone-plume tail; `_glowmask.png` on eyes, horn, winglets, hooves, and tail crest.
+  4. **Magma Titan (`cinder_crag_evolved`):** `~1.5`b tall volcanic colossus; charred basalt + crimson stone strata + blazing magma core; broad beveled shoulder pauldrons, 5-spire angled lava crown, recessed 3D furnace visor, and heavy gauntlet fists; `_glowmask.png` on visor, furnace core, crown spires, and gauntlets.
+- **Why & Decisions:**
+  1. **Evolution Requirements (`PetEvolution`):** Tamed flagship pets at **Level `10+`** and **Friendship `50+` (`Devoted`)** can evolve via right-click with an **Evolution Stone** (crafted from **Evolution Shards** + Starlight Crystal).
+  2. **Stat & Combat Scaling:** Evolved pets gain idempotent named modifiers (`pet_evolved_health` `+8.0`, `pet_evolved_attack` `+2.5`, `pet_evolved_speed` `+8%`), `1.20x` combat damage multiplier, `-10`t signature cooldown (min `30`t), and `+1` max target / `+1.5F` bonus damage on flagship signature abilities.
+  3. **Authoritative Persistence & Client Model Swapping:** `evolved` persists in `PetRosterData` (`copyOnDeath()`), `CapturedPetData` (using a `MapCodec` for progression fields to keep flat JSON/NBT keys under DFU's 16-field `group()` limit), `ArtilianPetEntity` synched data + NBT, and `CrystalFoxModel`/`EmberDrakeModel`/`GalecornModel`/`CinderCragModel` (`AutoGlowingGeoLayer` automatically renders `*_evolved_glowmask.png`).
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Art Brief & Evolved GeckoLib Assets | `phase-8-stage-2-pet-evolution` | `tools/art/make_evolved_pets_art.py` (`4` evolved `.geo.json`, `.png`, `_glowmask.png`, `.animation.json` + `evolution_shard.png`, `evolution_stone.png`), `lint_art.py --strict` clean. |
+  | 2 Evolution System, Items, Persistence & Models | `phase-8-stage-2-pet-evolution` | `PetEvolution`, `EvolutionStoneItem`, `ArtilianItems`, `ArtilianCreativeTabs`, `ArtilianItemModelProvider`, `ArtilianRecipeProvider`, `ArtilianLanguageProvider`, `PetRosterData`, `CapturedPetData`, `ArtilianPetEntity`, `PetService`, `PetSignatureAbilities`, `CaptureCrystalItem`, 4 client `GeoModel`s. |
+  | 3 GameTests, Red-Proofs & `1.2.2` Build | `phase-8-stage-2-pet-evolution` | `PetEvolutionGameTests` (`5` new tests, `317/317` green), `mod_version=1.2.2` (`adventures-in-artilian-1.2.2.jar`). |
+
+- **Tests & Red-proofs (`PetEvolutionGameTests`, `317/317` green):**
+  - Red-proof #1: returned `false` in `PetEvolution.isEvolutionEnabled()` → `evolutionrequiresleveltenanddevotedfriendship` failed (exit 5) → restored green.
+  - Red-proof #2: commented out `tag.putBoolean(KEY_EVOLVED, record.evolved())` in `PetRosterData.serializeNBT` → `evolvedstatepersistsacrossrecallfaintsaveloadanddeathcopy` failed (exit 1) → restored green.
+- **Security Gate:** `n/a` (owner-only, tamed-only, and species/requirement checks verified in `nonOwnerWildAndAlreadyEvolvedPetsAreBlocked`).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`317/317` green), `adventures-in-artilian-1.2.2.jar` built; live `./gradlew runClient` check pending family playtest.
 
 ### Phase 9: Co-op Home, Chester Upgrades & Magic Expansion (`1.3.1` → `1.4.0`)
 

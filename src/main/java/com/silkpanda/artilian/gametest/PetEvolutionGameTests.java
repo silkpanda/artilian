@@ -1,0 +1,235 @@
+package com.silkpanda.artilian.gametest;
+
+import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.pet.ArtilianPetEntity;
+import com.silkpanda.artilian.pet.CapturedPetData;
+import com.silkpanda.artilian.pet.CinderCragEntity;
+import com.silkpanda.artilian.pet.CrystalFoxEntity;
+import com.silkpanda.artilian.pet.EmberDrakeEntity;
+import com.silkpanda.artilian.pet.GalecornEntity;
+import com.silkpanda.artilian.pet.PetEvolution;
+import com.silkpanda.artilian.pet.PetRosterData;
+import com.silkpanda.artilian.pet.PetService;
+import com.silkpanda.artilian.pet.ZaphoxEntity;
+import com.silkpanda.artilian.registry.ArtilianDataComponents;
+import com.silkpanda.artilian.registry.ArtilianEntities;
+import com.silkpanda.artilian.registry.ArtilianItems;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
+
+import java.util.UUID;
+
+/** Phase 8 Stage 2: Pet Evolution System & Evolved Forms (Flagship Batch) GameTests. */
+@GameTestHolder(ArtilianMod.MODID)
+@PrefixGameTestTemplate(false)
+public class PetEvolutionGameTests {
+
+    private static ServerPlayer spawnTestPlayer(GameTestHelper helper, String name, Vec3 relPos) {
+        ServerPlayer player = CustomTntGameTests.spawnSurvivalPlayer(helper, name, relPos);
+        NetworkRegistry.configureMockConnection(player.connection.getConnection());
+        return player;
+    }
+
+    private static <T extends ArtilianPetEntity> T spawnTamedPet(
+            GameTestHelper helper, EntityType<T> type, ServerPlayer owner, Vec3 relPos) {
+        ServerLevel level = helper.getLevel();
+        T pet = type.create(level);
+        Vec3 abs = helper.absoluteVec(relPos);
+        pet.moveTo(abs.x, abs.y, abs.z, 0.0F, 0.0F);
+        pet.setOwner(owner);
+        pet.setPetId(UUID.randomUUID());
+        level.addFreshEntity(pet);
+        return pet;
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void evolutionRequiresLevelTenAndDevotedFriendship(GameTestHelper helper) {
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexEvoReq", new Vec3(7.5, 2.0, 6.5));
+        CrystalFoxEntity fox = spawnTamedPet(helper, ArtilianEntities.CRYSTAL_FOX.get(), alex, new Vec3(8.5, 2.0, 6.5));
+
+        ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 3);
+
+        // Lv 9, Friendship 50 -> blocked
+        fox.setProgression(9, 0, 50);
+        PetService.tryEvolvePet(alex, fox, stones);
+        helper.assertTrue(!fox.isEvolved(), "Expected Level 9 pet not to evolve");
+        helper.assertTrue(stones.getCount() == 3, "Expected stone not to be consumed on failed evolution");
+
+        // Lv 10, Friendship 49 -> blocked
+        fox.setProgression(10, 0, 49);
+        PetService.tryEvolvePet(alex, fox, stones);
+        helper.assertTrue(!fox.isEvolved(), "Expected Friendship 49 pet not to evolve");
+        helper.assertTrue(stones.getCount() == 3, "Expected stone not to be consumed on failed evolution");
+
+        // Lv 10, Friendship 50 -> succeeds
+        double preEvoHealth = fox.getAttributeValue(Attributes.MAX_HEALTH);
+        double preEvoAttack = fox.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        fox.setProgression(10, 0, 50);
+        PetService.tryEvolvePet(alex, fox, stones);
+
+        helper.assertTrue(fox.isEvolved(), "Expected Level 10 Devoted pet to evolve");
+        helper.assertTrue(stones.getCount() == 2, "Expected 1 Evolution Stone to be consumed");
+        helper.assertTrue(fox.getAttributeValue(Attributes.MAX_HEALTH) > preEvoHealth,
+                "Expected evolved max health bonus");
+        helper.assertTrue(fox.getAttributeValue(Attributes.ATTACK_DAMAGE) > preEvoAttack,
+                "Expected evolved attack damage bonus");
+        helper.assertTrue(fox.getDisplayName().getString().contains("Prismtail Fox"),
+                "Expected evolved display name to be Prismtail Fox, got: " + fox.getDisplayName().getString());
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void evolvedStatePersistsAcrossRecallFaintSaveLoadAndDeathCopy(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexEvoPersist", new Vec3(7.5, 2.0, 6.5));
+
+        // Capture a wild Crystal Fox so we have a real crystal + roster entry
+        CrystalFoxEntity wildFox = ArtilianEntities.CRYSTAL_FOX.get().create(level);
+        Vec3 foxPos = helper.absoluteVec(new Vec3(8.5, 2.0, 6.5));
+        wildFox.moveTo(foxPos.x, foxPos.y, foxPos.z, 0.0F, 0.0F);
+        wildFox.addAffinity(100);
+        level.addFreshEntity(wildFox);
+
+        ItemStack crystal = new ItemStack(ArtilianItems.CAPTURE_CRYSTAL.get());
+        PetService.tryCapturePet(alex, wildFox, crystal);
+        alex.setItemInHand(InteractionHand.MAIN_HAND, crystal);
+        PetService.useCaptureCrystal(level, alex, InteractionHand.MAIN_HAND, crystal);
+
+        CapturedPetData summonedData = crystal.get(ArtilianDataComponents.CAPTURED_PET.get());
+        CrystalFoxEntity fox = (CrystalFoxEntity) level.getEntity(summonedData.activeEntityUuid().get());
+        UUID petId = fox.getPetId().orElseThrow();
+
+        fox.setProgression(10, 0, 50);
+        ItemStack stone = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 1);
+        PetService.tryEvolvePet(alex, fox, stone);
+        helper.assertTrue(fox.isEvolved(), "Expected fox to evolve");
+
+        double evolvedHealth = fox.getAttributeValue(Attributes.MAX_HEALTH);
+
+        // Recall & re-summon -> evolved persists and modifiers do not double-stack
+        PetService.useCaptureCrystal(level, alex, InteractionHand.MAIN_HAND, crystal);
+        CapturedPetData recalledData = crystal.get(ArtilianDataComponents.CAPTURED_PET.get());
+        helper.assertTrue(recalledData.evolved(), "Expected recalled crystal snapshot to retain evolved=true");
+
+        PetService.useCaptureCrystal(level, alex, InteractionHand.MAIN_HAND, crystal);
+        CapturedPetData resummonedData = crystal.get(ArtilianDataComponents.CAPTURED_PET.get());
+        CrystalFoxEntity resummoned = (CrystalFoxEntity) level.getEntity(resummonedData.activeEntityUuid().get());
+        helper.assertTrue(resummoned != null && resummoned.isEvolved(), "Expected re-summoned pet to be evolved");
+        helper.assertTrue(Math.abs(resummoned.getAttributeValue(Attributes.MAX_HEALTH) - evolvedHealth) < 0.01,
+                "Expected evolved health modifier not to double-stack");
+
+        // Faint -> evolved persists
+        PetService.faintPet(resummoned);
+        PetRosterData rosterAfterFaint = PetRosterData.get(alex);
+        helper.assertTrue(rosterAfterFaint.getRecord(petId).map(PetRosterData.PetRecord::evolved).orElse(false),
+                "Expected roster to preserve evolved=true after faint");
+
+        // Roster NBT serialize/deserialize & death copy
+        CompoundTag savedTag = rosterAfterFaint.serializeNBT(level.registryAccess());
+        PetRosterData reloaded = new PetRosterData();
+        reloaded.deserializeNBT(level.registryAccess(), savedTag);
+        helper.assertTrue(reloaded.getRecord(petId).map(PetRosterData.PetRecord::evolved).orElse(false),
+                "Expected evolved=true to persist through PetRosterData NBT save/load");
+
+        ServerPlayer respawned = spawnTestPlayer(helper, "AlexEvoRespawn", new Vec3(6.5, 2.0, 6.5));
+        PetRosterData.get(respawned).deserializeNBT(level.registryAccess(), savedTag);
+        helper.assertTrue(PetRosterData.get(respawned).getRecord(petId).map(PetRosterData.PetRecord::evolved).orElse(false),
+                "Expected evolved=true to persist on respawned roster copy");
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void nonOwnerWildAndAlreadyEvolvedPetsAreBlocked(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexEvoOwner", new Vec3(7.5, 2.0, 6.5));
+        ServerPlayer steve = spawnTestPlayer(helper, "SteveEvoOther", new Vec3(6.5, 2.0, 6.5));
+
+        CrystalFoxEntity fox = spawnTamedPet(helper, ArtilianEntities.CRYSTAL_FOX.get(), alex, new Vec3(8.5, 2.0, 6.5));
+        fox.setProgression(12, 0, 75);
+
+        ItemStack steveStone = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 1);
+        PetService.tryEvolvePet(steve, fox, steveStone);
+        helper.assertTrue(!fox.isEvolved(), "Expected non-owner not to evolve Alex's pet");
+        helper.assertTrue(steveStone.getCount() == 1, "Expected non-owner stone not to be consumed");
+
+        // Wild untamed fox
+        CrystalFoxEntity wildFox = ArtilianEntities.CRYSTAL_FOX.get().create(level);
+        Vec3 wildPos = helper.absoluteVec(new Vec3(9.5, 2.0, 6.5));
+        wildFox.moveTo(wildPos.x, wildPos.y, wildPos.z, 0.0F, 0.0F);
+        level.addFreshEntity(wildFox);
+
+        ItemStack alexStones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 3);
+        PetService.tryEvolvePet(alex, wildFox, alexStones);
+        helper.assertTrue(!wildFox.isEvolved(), "Expected wild pet not to evolve");
+        helper.assertTrue(alexStones.getCount() == 3, "Expected stone not to be consumed on wild pet");
+
+        // Unsupported species (Zaphox)
+        ZaphoxEntity zaphox = spawnTamedPet(helper, ArtilianEntities.ZAPHOX.get(), alex, new Vec3(10.5, 2.0, 6.5));
+        zaphox.setProgression(12, 0, 75);
+        PetService.tryEvolvePet(alex, zaphox, alexStones);
+        helper.assertTrue(!zaphox.isEvolved(), "Expected non-flagship species not to evolve yet");
+        helper.assertTrue(alexStones.getCount() == 3, "Expected stone not to be consumed on unsupported species");
+
+        // Evolve Alex's fox once, then try evolving again -> blocked
+        PetService.tryEvolvePet(alex, fox, alexStones);
+        helper.assertTrue(fox.isEvolved() && alexStones.getCount() == 2, "Expected first evolution to succeed");
+        PetService.tryEvolvePet(alex, fox, alexStones);
+        helper.assertTrue(alexStones.getCount() == 2, "Expected already-evolved pet not to consume another stone");
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void flagshipBatchSupportsAllFourSpeciesAndBoostsCombat(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexFlagship", new Vec3(7.5, 2.0, 6.5));
+
+        CrystalFoxEntity fox = spawnTamedPet(helper, ArtilianEntities.CRYSTAL_FOX.get(), alex, new Vec3(8.0, 2.0, 6.5));
+        EmberDrakeEntity drake = spawnTamedPet(helper, ArtilianEntities.EMBER_DRAKE.get(), alex, new Vec3(8.5, 2.0, 6.5));
+        GalecornEntity galecorn = spawnTamedPet(helper, ArtilianEntities.GALECORN.get(), alex, new Vec3(9.0, 2.0, 6.5));
+        CinderCragEntity crag = spawnTamedPet(helper, ArtilianEntities.CINDER_CRAG.get(), alex, new Vec3(9.5, 2.0, 6.5));
+
+        ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 4);
+        for (ArtilianPetEntity pet : new ArtilianPetEntity[]{fox, drake, galecorn, crag}) {
+            pet.setProgression(10, 0, 50);
+            PetService.tryEvolvePet(alex, pet, stones);
+            helper.assertTrue(pet.isEvolved(), "Expected flagship species to evolve: " + pet.getType());
+        }
+        helper.assertTrue(stones.isEmpty(), "Expected all 4 stones to be consumed");
+        helper.assertTrue(drake.getDisplayName().getString().contains("Solarwing Drake"), "Expected Solarwing Drake name");
+        helper.assertTrue(galecorn.getDisplayName().getString().contains("Tempestcorn"), "Expected Tempestcorn name");
+        helper.assertTrue(crag.getDisplayName().getString().contains("Magma Titan"), "Expected Magma Titan name");
+
+        // Verify evolved combat strike damages a sun-immune Husk
+        Husk husk = EntityType.HUSK.create(level);
+        Vec3 huskPos = helper.absoluteVec(new Vec3(10.5, 2.0, 6.5));
+        husk.moveTo(huskPos.x, huskPos.y, huskPos.z, 0.0F, 0.0F);
+        level.addFreshEntity(husk);
+        float beforeHp = husk.getHealth();
+        PetService.performElementalAttack(fox, husk, level);
+        helper.assertTrue(husk.getHealth() < beforeHp, "Expected evolved pet attack to damage hostile Husk");
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 20)
+    public static void evolutionShardAndStoneRecipesRegistered(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var recipes = level.getRecipeManager();
+        helper.assertTrue(recipes.byKey(ArtilianMod.id("evolution_shard")).isPresent(),
+                "Expected evolution_shard recipe to be registered");
+        helper.assertTrue(recipes.byKey(ArtilianMod.id("evolution_stone")).isPresent(),
+                "Expected evolution_stone recipe to be registered");
+        helper.succeed();
+    }
+}
