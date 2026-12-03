@@ -3,6 +3,7 @@ package com.silkpanda.artilian.client;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.dimension.EyeRealmDimension;
 import com.silkpanda.artilian.guide.FieldGuideItem;
+import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.pet.CaptureCrystalItem;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
@@ -26,6 +27,7 @@ public final class ArtilianClient {
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             FieldGuideItem.setClientOpener(FieldGuideScreen::open);
+            PlayerLocatorSyncPayload.setClientHandler(PlayerLocatorClientCache::update);
             ItemProperties.register(
                     ArtilianItems.CAPTURE_CRYSTAL.get(),
                     ArtilianMod.id("crystal_state"),
@@ -88,6 +90,10 @@ public final class ArtilianClient {
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, ArtilianMod.id("mana_bar"), ManaHudOverlay::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ArtilianMod.id("armor_set_badge"), ArmorSetHudOverlay::render);
+        event.registerAbove(
+                VanillaGuiLayers.BOSS_OVERLAY,
+                ArtilianMod.id("player_locator_bar"),
+                PlayerLocatorHudOverlay::render);
     }
 
     @SubscribeEvent

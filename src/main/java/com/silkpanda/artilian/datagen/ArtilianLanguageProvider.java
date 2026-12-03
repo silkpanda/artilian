@@ -577,5 +577,14 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.embercrown_twin_star.b2", "Combine Sovereign's Ember Heart + All-Seer's Lens into Twin-Star Core.");
         this.add("guide.artilian.page.embercrown_twin_star.b3", "Craft Twin-Star Blade, Staff, Tools, and Armor for co-op mastery!");
         this.add("guide.artilian.page.embercrown_twin_star.tip", "Twin-Star Harmony links Alex & Steve's teams for the grand finale!");
+
+        // Phase 7 Stage 2: Co-op Player Locator Bar
+        this.add("hud.artilian.locator.distance_m", "%sm");
+        this.add("hud.artilian.locator.distance_km", "%skm");
+        this.add("hud.artilian.locator.dim.overworld", "Overworld");
+        this.add("hud.artilian.locator.dim.the_nether", "Nether");
+        this.add("hud.artilian.locator.dim.the_end", "The End");
+        this.add("hud.artilian.locator.dim.eye_realm", "Eye Realm");
+        this.add("hud.artilian.locator.dim.dragon_jungle", "Dragon Jungle");
     }
 }
