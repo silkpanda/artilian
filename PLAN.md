@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 7 Stage 3 (`1.1.3` Advancement Tree & Progression Tracker)** on `phase-7-stage-3-advancements` (`302/302` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.1.3.jar` built). |
-| **Next** | Open PRs for `phase-7-stage-1-field-guide`, `phase-7-stage-2-player-locator`, `phase-7-stage-3-advancements`, and `phase-8-stage-1-pet-leveling`, playtest `1.1.1`–`1.2.1` with Alex & Steve, and continue **Phase 7 Stage 4 (`1.1.4` Bestiary & Pet-Dex Discovery Log)** or **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
+| **In progress** | **Phase 7 Stage 4 (`1.1.4` Bestiary & Pet-Dex Discovery Log)** on `phase-7-stage-4-bestiary` (`307/307` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.1.4.jar` built). |
+| **Next** | Open PRs for `phase-7-stage-1-field-guide`, `phase-7-stage-2-player-locator`, `phase-7-stage-3-advancements`, `phase-7-stage-4-bestiary`, and `phase-8-stage-1-pet-leveling`, playtest `1.1.1`–`1.2.1` with Alex & Steve, and continue **Phase 7 Stage 5 (`1.2.0` Co-op Quest Board & Checkpoint)** or **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -1170,7 +1170,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | 1 | `1.1.1` | Artilian Field Guide | Illustrated kid-friendly in-game guidebook granted on first login + craftable | ✅ Complete (`1.1.1`) |
 | 2 | `1.1.2` | Co-op Player Locator Bar | Bedrock-style top-center player compass HUD with mini skin heads, distance, elevation arrows & cross-dimension badges | ✅ Complete (`1.1.2`) |
 | 3 | `1.1.3` | Advancement Tree & Progression Tracker | Full `artilian` Advancement tab covering Phases 1–5 + `2.0` milestones | ✅ Complete (`1.1.3`) |
-| 4 | `1.1.4` | Bestiary & Pet-Dex Discovery Log | Auto-unlocking entries for pets, mobs, dragons, and bosses with elemental matchups & treats | ⏹ Planned |
+| 4 | `1.1.4` | Bestiary & Pet-Dex Discovery Log | Auto-unlocking entries for pets, mobs, dragons, and bosses with elemental matchups & treats | ✅ Complete (`1.1.4`) |
 | 5 | `1.2.0` | Co-op Quest Board & `1.2.0` Checkpoint | Repeatable co-op bounty quests with treat/cosmetic rewards and `1.2.0` CurseForge JAR | ⏹ Planned |
 
 #### Phase 7 — Stage 1: Artilian Field Guide (`1.1.1`)
@@ -1237,6 +1237,30 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
   - `progressionSnapshotTracksCountsAndSuggestsNextMilestone` (red-proof #1: `isAdvancementGrantingEnabled() = false` → failed; red-proof #2: `collectSnapshot` returning `EMPTY` → failed, exit 1)
 - **Security Gate:** `n/a` (server-authoritative `PlayerAdvancements` + read-only client HUD/tracker).
 - **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` green (`302/302`), `adventures-in-artilian-1.1.3.jar` built; live `./gradlew runClient` / LAN co-op check pending family playtest.
+
+#### Phase 7 — Stage 4: Bestiary & Pet-Dex Discovery Log (`1.1.4`)
+- [x] **Complete (`307/307` GameTests Green, Red-Proofs Confirmed, `1.1.4` JAR Built)**
+- **Why & Decisions:** Give Alex & Steve an automatic, kid-friendly Bestiary & Pet-Dex inside the Artilian Field Guide covering all **31** Artilian creatures (`18` Pets, `6` Mobs, `3` Wild Dragons, `4` Bosses):
+  1. **Authoritative Catalog & Matchups (`BestiaryCatalog`, `BestiaryCategory`, `DiscoveryStatus`):** Monotonic per-creature progression (`UNDISCOVERED` → `SEEN` → `MASTERED`) with element summaries, `Strong vs` / `Weak vs` computed from `PetElement`, habitats, pet care hints, and Field Tips (`All-Types` support for `Prismling`).
+  2. **Automatic Discovery & Co-op Boss Credit (`BestiaryData` with `copyOnDeath()`, `BestiaryService`, `BestiaryEvents`, `BestiarySyncPayload`):** `24`-block periodic proximity scan records `SEEN`; feeding/befriending pets or hatching Dragon Eggs (`16`-block co-op radius) records `SEEN`; capturing a pet (`PetService`) or defeating a mob/dragon records `MASTERED`; defeating any Boss credits `MASTERED` to the killer and all co-op players within `48` blocks.
+  3. **Field Guide Bestiary UI (`BestiaryClientCache`, `FieldGuideScreen`):** Adds `Bestiary (X/31)` header toggle, category filter sidebar (`All`, `Pets`, `Mobs`, `Dragons`, `Bosses`), paginated discovery list, and clickable Detail Card view with `< Back` navigation, status badges, and `BiomeTreat` care hints.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Catalog, data, service, events & payload | `phase-7-stage-4-bestiary` | `BestiaryCategory`, `DiscoveryStatus`, `BestiaryCatalog` (31 entries), `BestiaryData` (`copyOnDeath()`), `BestiarySyncPayload`, `BestiaryService`, `BestiaryEvents`, `ArtilianAttachments`, `ArtilianMod`, `PetService` & `DragonEggBlock` hooks. |
+  | 2 Client cache, Field Guide Bestiary UI & lang | `phase-7-stage-4-bestiary` | `BestiaryClientCache`, `ArtilianClient`, `FieldGuideScreen` (`ViewMode.BESTIARY` list + detail card), `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, red-proofs & `1.1.4` build | `phase-7-stage-4-bestiary` | `BestiaryGameTests` (`5` new tests, `307/307` green), red-proofs confirmed, `mod_version=1.1.4`, `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`adventures-in-artilian-1.1.4.jar`). |
+
+- **Tests & Red-proofs (`BestiaryGameTests`, `307/307` green):**
+  - `allThirtyOneEntriesHaveValidEntitiesIconsElementsAndLangKeys`
+  - `nearbyScanDiscoversCreaturesAndCaptureOrDefeatUpgradesToMastered`
+  - `bossDefeatCreditsNearbyCoopPlayersAndDragonHatchRecordsSeen`
+  - `bestiaryDataSurvivesSaveLoadAndDeathCopy` (red-proof #2: omitted `"Entries"` in `BestiaryData.serializeNBT` → failed, exit 1)
+  - `elementalMatchupsReflectPetElementTable`
+  - Red-proof #1: `BestiaryService.isAutoDiscoveryEnabled() = false` → `bossdefeatcreditsnearbycoopplayersanddragonhatchrecordsseen` & `nearbyscandiscoverscreaturesandcaptureordefeatupgradestomastered` failed (exit 2) → restored green.
+- **Security Gate:** `n/a` (per-player `BestiaryData` attachment + read-only client cache/UI).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` green (`307/307`), `adventures-in-artilian-1.1.4.jar` built; live `./gradlew runClient` / LAN co-op check pending family playtest.
 
 ### Phase 8: Pet Evolution, Rideable Dragons & Battle Arenas (`1.2.1` → `1.3.0`)
 

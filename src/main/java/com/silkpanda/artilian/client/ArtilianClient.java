@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.client;
 
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.bestiary.BestiarySyncPayload;
 import com.silkpanda.artilian.dimension.EyeRealmDimension;
 import com.silkpanda.artilian.guide.FieldGuideItem;
 import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
@@ -30,6 +31,7 @@ public final class ArtilianClient {
             FieldGuideItem.setClientOpener(FieldGuideScreen::open);
             PlayerLocatorSyncPayload.setClientHandler(PlayerLocatorClientCache::update);
             ProgressionSyncPayload.setClientHandler(ProgressionClientCache::update);
+            BestiarySyncPayload.setClientHandler(BestiaryClientCache::update);
             ItemProperties.register(
                     ArtilianItems.CAPTURE_CRYSTAL.get(),
                     ArtilianMod.id("crystal_state"),

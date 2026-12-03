@@ -1,5 +1,6 @@
 package com.silkpanda.artilian.pet;
 
+import com.silkpanda.artilian.bestiary.BestiaryService;
 import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.progression.ProgressionService;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
@@ -202,6 +203,9 @@ public final class PetService {
         if (!(pet.level() instanceof ServerLevel serverLevel)) {
             return InteractionResult.SUCCESS;
         }
+        if (player instanceof ServerPlayer serverPlayer) {
+            BestiaryService.onPetBefriendedOrFed(serverPlayer, pet);
+        }
         if (pet.isTamed()) {
             if (!pet.isOwner(player)) {
                 notifyNotOwner(player, pet);
@@ -328,6 +332,7 @@ public final class PetService {
                 pet.getDisplayName()).withStyle(ChatFormatting.AQUA), true);
         if (player instanceof ServerPlayer serverPlayer) {
             ProgressionService.onPetCaptured(serverPlayer, pet);
+            BestiaryService.onPetCaptured(serverPlayer, pet);
         }
 
         pet.discard();

@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.registry;
 
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.bestiary.BestiaryData;
 import com.silkpanda.artilian.chester.ChesterData;
 import com.silkpanda.artilian.guide.FieldGuideData;
 import com.silkpanda.artilian.mana.ManaData;
@@ -39,6 +40,12 @@ public class ArtilianAttachments {
     /** Per-player Field Guide starter-grant flag, preserved across death. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<FieldGuideData>> FIELD_GUIDE =
             ATTACHMENT_TYPES.register("field_guide", () -> AttachmentType.serializable(FieldGuideData::new)
+                    .copyOnDeath()
+                    .build());
+
+    /** Per-player Bestiary & Pet-Dex discovery progress, preserved across death. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<BestiaryData>> BESTIARY =
+            ATTACHMENT_TYPES.register("bestiary", () -> AttachmentType.serializable(BestiaryData::new)
                     .copyOnDeath()
                     .build());
 
