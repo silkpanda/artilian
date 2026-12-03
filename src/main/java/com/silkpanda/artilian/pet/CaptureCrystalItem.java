@@ -99,6 +99,15 @@ public class CaptureCrystalItem extends Item {
                 ? Component.translatable("element.artilian.all_types").withStyle(style -> style.withColor(0xF472B6))
                 : PetElement.formatBadge(data.primaryElement(), data.secondaryElement());
         tooltip.add(Component.translatable("tooltip.artilian.pet.elements", badge));
+        Component bondTier = Component.translatable(PetProgression.friendshipTierKey(data.friendship()));
+        if (data.level() >= PetProgression.MAX_LEVEL) {
+            tooltip.add(Component.translatable("tooltip.artilian.crystal.progression_max",
+                    data.level(), data.friendship(), bondTier).withStyle(ChatFormatting.YELLOW));
+        } else {
+            int nextXp = PetProgression.xpRequiredForNextLevel(data.level());
+            tooltip.add(Component.translatable("tooltip.artilian.crystal.progression",
+                    data.level(), data.xp(), nextXp, data.friendship(), bondTier).withStyle(ChatFormatting.YELLOW));
+        }
         if (data.fainted()) {
             tooltip.add(Component.translatable("tooltip.artilian.crystal.fainted", data.ownerName())
                     .withStyle(ChatFormatting.GOLD));

@@ -6,14 +6,14 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-11-30 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-03 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **Phase 7 Stage 1 (`1.1.1` Artilian Field Guide)** on `phase-7-stage-1-field-guide` (`288/288` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.1.1.jar` built). |
-| **Next** | Merge PR #23 (`1.0.7`), Stage 3 (`1.0.8`), Stage 4 (`1.1.0`), and Phase 7 Stage 1 (`1.1.1`) PRs once CI is green, playtest `1.1.1` with Alex & Steve, and begin **Phase 7 Stage 2 (`1.1.2` Advancement Tree & Progression Tracker)**. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.1.1` abilities, armor visuals, pet stances/synergies, and the Artilian Field Guide (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | PR #23 (`phase-6-stage-2-armor-set-bonuses` → `main` open), `phase-6-stage-3-pet-abilities-stances-synergies`, `phase-6-stage-4-balance-security-audit`, `phase-7-stage-1-field-guide`, `pets/solarwing`, `pets/starlight-star-bright`. |
+| **In progress** | **Phase 8 Stage 1 (`1.2.1` Pet Leveling, XP & Friendship Progression)** on `phase-8-stage-1-pet-leveling` (`293/293` GameTests green, red-proofs confirmed, `adventures-in-artilian-1.2.1.jar` built). |
+| **Next** | Open PR for `phase-8-stage-1-pet-leveling` (stacked on `phase-7-stage-1-field-guide`), playtest `1.2.1` with Alex & Steve, and begin **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -31,8 +31,8 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 4 | Alex's Dimension: The Eye Realm | 7 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 5 | Steve's Dimension: Giant Dragon Jungle & Grand Finale | 10 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
-| 7 | In-Game Guidebook, Quests & Advancements | 4 | `1.1.1` → `1.2.0` | 🔄 In progress (Stage 1: `1.1.1`) |
-| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ⏹ Planned |
+| Phase 7 | In-Game Guidebook, Quests & Advancements | 4 | `1.1.1` → `1.2.0` | 🔄 In progress (Stage 1: `1.1.1`) |
+| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | 🔄 In progress (Stage 1: `1.2.1`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
 | 10 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.4.1` → `2.0.0` | ⏹ Planned |
 
@@ -1197,11 +1197,31 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.2.1` | Pet Leveling, XP & Friendship Progression | Stored on `PetRosterData` (`copyOnDeath()`), stat scaling & milestone perks | ⏹ Planned |
-| 2 | `1.2.2` | Pet Evolution System & Evolved Forms | Evolution Shards/Stones + bespoke Art-Gate GeckoLib evolved models & glowmasks | ⏹ Planned |
+| 1 | `1.2.1` | Pet Leveling, XP & Friendship Progression | Stored on `PetRosterData` (`copyOnDeath()`), stat scaling & milestone perks | ✅ Complete (`1.2.1`) |
+| 2 | `1.2.2` | Pet Evolution System & Evolved Forms | Evolution Shards/Stones + bespoke Art-Gate GeckoLib evolved models & glowmasks (Flagship batch first) | ⏹ Planned |
 | 3 | `1.2.3` | Rideable Adult Dragon Mounts | Grow hatched dragonlings into rideable `Canopy`/`Amber`/`Storm` dragons with kid-friendly flying controls & zero fall-death dismount | ⏹ Planned |
 | 4 | `1.2.4` | Pet Battle Arena & Friendly Sparring | Non-lethal co-op duels between Alex & Steve's teams (`P8-01` zero loss + auto-heal) | ⏹ Planned |
 | 5 | `1.3.0` | Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint | Art lint + co-op verification and `1.3.0` CurseForge JAR | ⏹ Planned |
+
+#### Phase 8 — Stage 1: Pet Leveling, XP & Friendship Progression (`1.2.1`)
+- [x] **Complete (`293/293` GameTests Green, Red-Proofs Confirmed, `1.2.1` JAR Built)**
+- **Why & Decisions:** Researched Cobblemon (player-scoped persistent storage + combat XP + friendship tiers) and Doggy Talents Next (treat-driven leveling + petting care loop so younger players can progress without grinding kills):
+  1. **Dual Progression Path (`PetProgression`):** Pets level `1 → 20` (`xpRequiredForNextLevel = 20 + (level - 1) * 15`) via combat hits/kills (`5` XP/hit, `15` XP/kill, `+2` Friendship/kill) **and** owner Biome Treats (`12` XP, `+15` Friendship) + owner petting (`+5` Friendship on `600`t cooldown).
+  2. **Authoritative Persistence (`PetRosterData` + `CapturedPetData`):** `level`, `xp`, and `friendship` are stored on `PetRosterData` (`copyOnDeath()`) and mirrored into `CapturedPetData` with backward-compatible optional codec defaults (`1`, `0`, `0`).
+  3. **Idempotent Attribute Scaling & Milestones:** Named `AttributeModifier`s (`pet_level_health` `+1.0/lv`, `pet_level_attack` `+0.35/lv`, `pet_level_speed` `+1%/lv`) prevent modifier stacking across recalls. Milestones: Lv 5 (`-20`t faint recovery), Lv 10 (`45`t signature cooldown), Lv 15 (owner `Speed I` on signature), Lv 20 (`1.10x` Apex Companion damage), plus Friendship tiers (`Buddy` → `Soulbound` at 100 for `1.15x` damage, `Regeneration I` on signature, and `-20`t faint recovery).
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Core progression, roster & crystal data | `phase-8-stage-1-pet-leveling` | `PetProgression`, `PetRosterData`, `CapturedPetData` (backward-compatible codec). |
+  | 2 Entity/service wiring, tooltip & lang | `phase-8-stage-1-pet-leveling` | `ArtilianPetEntity`, `PetService`, `CaptureCrystalItem`, `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, red-proofs & `1.2.1` build | `phase-8-stage-1-pet-leveling` | `PetLevelingGameTests` (`5` new tests, `293/293` green), `mod_version=1.2.1` (`adventures-in-artilian-1.2.1.jar`). |
+
+- **Tests & Red-proofs (`PetLevelingGameTests`, `293/293` green):**
+  - Red-proof #1: returned `false` in `PetProgression.isProgressionScalingEnabled()` → `combatandtreatawardxplevelupandscalestats` failed (exit 1) → restored green.
+  - Red-proof #2: commented out `tag.putInt(KEY_LEVEL, record.level())` in `PetRosterData.serializeNBT` → `progressionpersistsinrostersaveloadanddeathcopy` failed (exit 1) → restored green.
+- **Security Gate:** `n/a` (owner-only checks on `feedBiomeTreat` and `petCompanion` verified in `nonOwnerCannotFeedOrPetToModifyProgression`).
+- **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`293/293` green), `adventures-in-artilian-1.2.1.jar` built.
 
 ### Phase 9: Co-op Home, Chester Upgrades & Magic Expansion (`1.3.1` → `1.4.0`)
 

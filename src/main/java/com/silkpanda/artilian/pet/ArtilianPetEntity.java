@@ -69,6 +69,12 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
             SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> STANCE =
             SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> PET_LEVEL =
+            SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> PET_XP =
+            SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> FRIENDSHIP =
+            SynchedEntityData.defineId(ArtilianPetEntity.class, EntityDataSerializers.INT);
 
     private static final String KEY_OWNER = "Owner";
     private static final String KEY_OWNER_NAME = "OwnerName";
@@ -77,11 +83,15 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     private static final String KEY_BEFRIENDED = "Befriended";
     private static final String KEY_SITTING = "Sitting";
     private static final String KEY_STANCE = "Stance";
+    private static final String KEY_PET_LEVEL = "PetLevel";
+    private static final String KEY_PET_XP = "PetXp";
+    private static final String KEY_FRIENDSHIP = "Friendship";
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private String ownerName = "";
     private WeakReference<Player> cachedOwner = new WeakReference<>(null);
     private int signatureCooldownTicks = 0;
+    private long lastPettedTick = -1000L;
 
     protected ArtilianPetEntity(EntityType<? extends ArtilianPetEntity> type, Level level) {
         super(type, level);
@@ -106,7 +116,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         if (this.signatureCooldownTicks > 0) {
             return false;
         }
-        this.signatureCooldownTicks = SIGNATURE_COOLDOWN_TICKS;
+        this.signatureCooldownTicks = PetProgression.signatureCooldownForLevel(this.getPetLevel());
         return true;
     }
 
@@ -121,6 +131,9 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         builder.define(BEFRIENDED, false);
         builder.define(SITTING, false);
         builder.define(STANCE, PetStance.GUARD.ordinal());
+        builder.define(PET_LEVEL, PetProgression.MIN_LEVEL);
+        builder.define(PET_XP, 0);
+        builder.define(FRIENDSHIP, 0);
     }
 
     @Override
@@ -207,6 +220,47 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
     public void setPetId(UUID petId) {
         this.entityData.set(PET_ID, Optional.of(petId));
+    }
+
+    // ---- Level, XP & Friendship ----
+
+    public int getPetLevel() {
+        return this.entityData.get(PET_LEVEL);
+    }
+
+    public void setPetLevel(int level) {
+        this.entityData.set(PET_LEVEL, Math.clamp(level, PetProgression.MIN_LEVEL, PetProgression.MAX_LEVEL));
+    }
+
+    public int getPetXp() {
+        return this.entityData.get(PET_XP);
+    }
+
+    public void setPetXp(int xp) {
+        this.entityData.set(PET_XP, Math.max(0, xp));
+    }
+
+    public int getFriendship() {
+        return this.entityData.get(FRIENDSHIP);
+    }
+
+    public void setFriendship(int friendship) {
+        this.entityData.set(FRIENDSHIP, Math.clamp(friendship, 0, PetProgression.MAX_FRIENDSHIP));
+    }
+
+    public void setProgression(int level, int xp, int friendship) {
+        this.setPetLevel(level);
+        this.setPetXp(xp);
+        this.setFriendship(friendship);
+        PetProgression.applyLevelModifiers(this);
+    }
+
+    public long getLastPettedTick() {
+        return this.lastPettedTick;
+    }
+
+    public void setLastPettedTick(long tick) {
+        this.lastPettedTick = tick;
     }
 
     // ---- Affinity & Sitting ----
@@ -326,6 +380,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
                 return InteractionResult.CONSUME;
             }
             if (this.level() instanceof ServerLevel serverLevel) {
+                PetService.petCompanion(player, this);
                 serverLevel.sendParticles(ParticleTypes.HEART, this.getX(), this.getY(0.9), this.getZ(),
                         3, 0.2, 0.2, 0.2, 0.02);
                 this.playSound(this.getHappySound(), 0.7F, 1.2F);
@@ -420,6 +475,9 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         tag.putBoolean(KEY_BEFRIENDED, this.isBefriended());
         tag.putBoolean(KEY_SITTING, this.isSitting());
         tag.putInt(KEY_STANCE, this.getStance().ordinal());
+        tag.putInt(KEY_PET_LEVEL, this.getPetLevel());
+        tag.putInt(KEY_PET_XP, this.getPetXp());
+        tag.putInt(KEY_FRIENDSHIP, this.getFriendship());
     }
 
     @Override
@@ -432,6 +490,10 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         this.entityData.set(BEFRIENDED, tag.getBoolean(KEY_BEFRIENDED));
         this.entityData.set(SITTING, tag.getBoolean(KEY_SITTING));
         this.entityData.set(STANCE, tag.contains(KEY_STANCE) ? PetStance.byId(tag.getInt(KEY_STANCE)).ordinal() : PetStance.GUARD.ordinal());
+        int level = tag.contains(KEY_PET_LEVEL) ? tag.getInt(KEY_PET_LEVEL) : PetProgression.MIN_LEVEL;
+        int xp = tag.contains(KEY_PET_XP) ? tag.getInt(KEY_PET_XP) : 0;
+        int friendship = tag.contains(KEY_FRIENDSHIP) ? tag.getInt(KEY_FRIENDSHIP) : 0;
+        this.setProgression(level, xp, friendship);
         if (this.isTamed() || this.isBefriended()) {
             this.setPersistenceRequired();
         }

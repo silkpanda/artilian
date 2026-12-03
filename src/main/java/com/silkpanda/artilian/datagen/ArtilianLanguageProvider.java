@@ -274,6 +274,13 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("tooltip.artilian.crystal.ready", "Ready (%s/%s HP) — Owner: %s");
         this.add("tooltip.artilian.crystal.summoned", "Summoned — Right-click to recall (%s)");
         this.add("tooltip.artilian.crystal.fainted", "Resting safely — Hold Biome Treat to wake (%s)");
+        this.add("tooltip.artilian.crystal.progression", "Lv. %s (%s/%s XP) • Bond: %s/100 (%s)");
+        this.add("tooltip.artilian.crystal.progression_max", "Lv. %s (MAX) • Bond: %s/100 (%s)");
+        this.add("tooltip.artilian.pet.bond.buddy", "Buddy");
+        this.add("tooltip.artilian.pet.bond.trusted", "Trusted");
+        this.add("tooltip.artilian.pet.bond.devoted", "Devoted");
+        this.add("tooltip.artilian.pet.bond.best_friend", "Best Friend");
+        this.add("tooltip.artilian.pet.bond.soulbound", "Soulbound");
 
         this.add("element.artilian.fire", "Fire");
         this.add("element.artilian.water", "Water");
@@ -296,6 +303,8 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("message.artilian.pet.following", "%s is following you!");
         this.add("message.artilian.pet.not_yours", "This %s belongs to %s");
         this.add("message.artilian.pet.fainted", "Your %s fainted and returned safely to its Capture Crystal!");
+        this.add("message.artilian.pet.level_up", "%s reached Level %s!");
+        this.add("message.artilian.pet.status", "%s — Lv. %s | Bond: %s/100");
 
         this.add("message.artilian.crystal.empty_hint", "Right-click a wild Biome Pet to capture it!");
         this.add("message.artilian.crystal.already_full", "This Capture Crystal already holds a pet!");
