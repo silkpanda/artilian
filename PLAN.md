@@ -12,8 +12,8 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 |---|---|
 | **In progress** | **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** on `phase-8-stage-2-pet-evolution` (`317/317` GameTests green, `lint_art.py --strict` clean, Red-proofs #1 & #2 confirmed, `adventures-in-artilian-1.2.2.jar` built). |
 | **Next** | Open PRs for `phase-7-stage-1-field-guide` through `phase-7-stage-5-quest-board`, `phase-8-stage-1-pet-leveling`, and `phase-8-stage-2-pet-evolution`, playtest `1.1.1`–`1.2.2` with Alex & Steve, and start **Phase 8 Stage 3 (`1.2.3` Rideable Adult Dragon Mounts)**. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.2` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, Pet Leveling/Bond progression, and Flagship Pet Evolution (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `pets/solarwing`, `pets/starlight-star-bright`. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.2` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, Pet Leveling/Bond progression, and Flagship Pet Evolution (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -34,7 +34,8 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | ✅ Complete (`1.2.0`) |
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | 🔄 In progress (Stages 1–2: `1.2.2`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
-| 10 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.4.1` → `2.0.0` | ⏹ Planned |
+| 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | ⏹ Planned |
+| 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | ⏹ Planned |
 
 ---
 
@@ -42,8 +43,8 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 
 - **`1.0.0` (Baseline Release):** Phases 0–5 + Full v3 Art Pass (`229/229` GameTests green, strict art lint clean).
 - **`1.<minor>.<patch>` (Stage Checkpoint):** Every merged stage bumps `<patch>` (`1.0.1`, `1.0.2`, `1.0.3`, …) and produces a playable CurseForge `.jar`.
-- **`1.<minor>.0` (Phase Checkpoint):** Completing the final stage of a Phase bumps `<minor>` and resets `<patch>` to `0` (`1.1.0` for Phase 6, `1.2.0` for Phase 7, `1.3.0` for Phase 8, `1.4.0` for Phase 9).
-- **`2.0.0` (Major Milestone):** Completing the final stage of Phase 10 ships `adventures-in-artilian-2.0.0.jar`.
+- **`1.<minor>.0` (Phase Checkpoint):** Completing the final stage of a Phase bumps `<minor>` and resets `<patch>` to `0` (`1.1.0` for Phase 6, `1.2.0` for Phase 7, `1.3.0` for Phase 8, `1.4.0` for Phase 9, `1.5.0` for Phase 10).
+- **`2.0.0` (Major Milestone):** Completing the final stage of Phase 11 ships `adventures-in-artilian-2.0.0.jar`.
 - **Hotfixes:** Bugfixes or kid-name/balance patches between stages increment `<patch>` and are logged in `qa/FINDINGS.md`.
 
 ---
@@ -1353,16 +1354,33 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | 3 | `1.3.3` | Co-op Base Decor & Trophy Displays | Boss trophy pedestals, pet beds/perches, biome lanterns, weapon/armor racks | ⏹ Planned |
 | 4 | `1.4.0` | Custom Soundscape, VFX Pass & `1.4.0` Checkpoint | Custom spell/pet/boss sound & particle polish and `1.4.0` CurseForge JAR | ⏹ Planned |
 
-### Phase 10: Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale (`1.4.1` → `2.0.0`)
+### Phase 10: Pilotable Buildable Mech Suits (`1.4.1` → `1.5.0`)
+
+- **Goal:** Let Alex & Steve design, assemble, customize, and pilot modular GeckoLib mech suits—with kid-safe non-lethal shutdown, player-bound persistence, and a pet co-pilot perch—ready to bring into the `2.0` dimension.
+
+| Stage | Checkpoint | Name | Scope | Status |
+|---|---|---|---|---|
+| 1 | `1.4.1` | Mech Assembly Bay & Modular Frame Core | Placeable `MechBayBlock` + assembly UI, modular slots (Chassis, Left Arm, Right Arm, Legs/Thrusters, Power Core, Paint), player-bound `MechHangarData` (`copyOnDeath()`), `Mech Recall Beacon`, Pass-1 Art-Gate GeckoLib mech (`256×128` + `_glowmask.png`), owner-only & anti-dupe security (`P10-01`) | ⏹ Planned |
+| 2 | `1.4.2` | Kid-Friendly Piloting, Safe Eject & Mobility Modules | Forgiving `1.5`-block step height, cockpit HUD (Integrity/Energy bar non-overlapping with Boss/Locator/Mana HUD), non-lethal shutdown & safe eject (`Slow Falling`, returns to Recall Beacon with zero lost parts, `P10-02`), plus swappable `Stomp Striders`, `Hover Jets`, and `Aqua Treads` | ⏹ Planned |
+| 3 | `1.4.3` | Swappable Arm Modules — Combat, Mining & Co-op Utility | Visually rendered left/right arms (`Sunsteel Shield Arm`, `Starlight Plasma Cannon`, `Prismatic Drill Arm`, `Grapple/Magnet Claw`, `Dragonfire/Frost Blaster`) with strict `KidSafeTargets` filtering, `BlockEntity` protection, and configurable terrain-mining safety (`P10-03`) | ⏹ Planned |
+| 4 | `1.4.4` | Material Chassis Tiers, Liveries & Pet Co-Pilot Perch | Upgrade tiers (`Sunsteel Mk.I` → `Starlight Mk.II` → `Prismatic Mk.III` → `Dragonscale Mk.IV` → `Twin-Star Mk.V`), Eye Realm & Dragon Jungle paint liveries, shoulder Pet Co-Pilot perch (active pet rides and triggers signature abilities), plus Field Guide, Advancement & Quest Board integration | ⏹ Planned |
+| 5 | `1.5.0` | Phase 10 Art Pass, Co-op Mech Playtest & `1.5.0` Checkpoint | `lint_art.py --strict` across all modular chassis/arms/legs & glowmasks, custom stomp/jet/latch SFX & VFX, dual-mech LAN co-op playtest, and `adventures-in-artilian-1.5.0.jar` | ⏹ Planned |
+
+- **Key Invariants & Security Gates (`P10-01`–`P10-03`):**
+  - `P10-01`: Owner-only piloting/docking/customization by default (optional explicit co-op share toggle), zero part/mech duplication on recall/dock, hopper/capability immunity on the Mech Assembly Bay.
+  - `P10-02`: Non-lethal mech shutdown (ejects pilot with `Slow Falling` + brief `Resistance`, folds mech into Recall Beacon with all modules intact—never destroyed or lost on death).
+  - `P10-03`: All offensive arms filter through `KidSafeTargets`; Drill Arm strictly skips `BlockEntity` blocks and respects kid-safe mining config.
+
+### Phase 11: Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale (`1.5.1` → `2.0.0`)
 
 - **Goal:** Deliver a third signature dimension chosen with Alex & Steve, culminating in the `2.0.0` Grand Finale.
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.4.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P10-01`) | ⏹ Planned |
-| 2 | `1.4.2` | `2.0` Dimension Biomes, Worldgen & Structures | Custom terrain, glowing flora, hand-built 3D landmarks & loot | ⏹ Planned |
-| 3 | `1.4.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
-| 4 | `1.4.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
+| 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | ⏹ Planned |
+| 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Custom terrain, glowing flora, hand-built 3D landmarks & loot | ⏹ Planned |
+| 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
+| 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
 | 5 | `2.0.0` | `2.0.0` Final Art Pass, Full Security & Co-op Sign-Off | `lint_art.py --strict`, full GameTests, and `adventures-in-artilian-2.0.0.jar` | ⏹ Planned |
 
 ---
