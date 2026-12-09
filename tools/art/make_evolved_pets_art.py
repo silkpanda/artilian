@@ -680,83 +680,111 @@ def build_ember_drake_evolved() -> None:
 
 
 # =====================================================================
-# 3. Tempestcorn (galecorn_evolved - Temtem + Ni no Kuni + Spectrobes)
+# 3. Tempestcorn (galecorn_evolved - Wingless Storm-Alicorn Kirin)
 # =====================================================================
 
 def build_galecorn_evolved() -> None:
-    mb = ModelBuilder("geometry.galecorn_evolved", 3.0, 2.5, 0.9)
+    mb = ModelBuilder("geometry.galecorn_evolved", 3.2, 3.0, 1.1, sheet_w=256, sheet_h=256)
     gold_coat = lambda img, u, v, w, h, d, s: paint_organic_shaded(img, u, v, w, h, d, SUNSET_GOLD_COAT_RAMP, belly_color=SUNSET_GOLD_COAT_RAMP[5], seed=s)
     teal_armor = lambda img, u, v, w, h, d, s: paint_forged_metal(img, u, v, w, h, d, STORM_TEAL_RAMP, rivet_color=SKY_CYAN_RAMP[4], seed=s)
     cyan = lambda img, u, v, w, h, d, s: paint_faceted_crystal(img, u, v, w, h, d, SKY_CYAN_RAMP, vein_color=CLOUD_IVORY_RAMP[5], seed=s)
     cloud = lambda img, u, v, w, h, d, s: paint_organic_shaded(img, u, v, w, h, d, CLOUD_IVORY_RAMP, belly_color=SKY_CYAN_RAMP[4], seed=s)
 
-    mb.bone("root", None, [0, 0, 0])
-    mb.bone("body", "root", [0, 8, 0])
-
-    # Golden-amber fox-alicorn torso + storm-teal royal chestplate
-    mb.add_cube("body", [-3.5, 6.5, -5.5], [7, 6, 11], gold_coat)
-    mb.add_cube("body", [-4.0, 8.0, -6.0], [8, 4, 5], teal_armor)
-    mb.add_cube("body", [-1.5, 6.5, -6.5], [3, 3, 2], cyan, glow_faces={"front": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5])})
-
-    # Swept feathered gale-wings (alpha-cutout feather silhouettes)
-    wing_pal = {
+    wind_pal = {
         "t": STORM_TEAL_RAMP[2],
         "c": SKY_CYAN_RAMP[3],
         "C": SKY_CYAN_RAMP[4],
         "w": CLOUD_IVORY_RAMP[5],
         "g": SUNSET_GOLD_COAT_RAMP[4],
+        "G": SUNSET_GOLD_COAT_RAMP[5],
     }
-    feather_wing = [
-        "ttCCwwww",
-        ".tCCwwww",
-        "..cCCww.",
-        "...cCw..",
-        "....c...",
+
+    mb.bone("root", None, [0, 0, 0])
+    mb.bone("body", "root", [0, 10, 0])
+
+    # Sleek, slender tapered golden-amber kirin torso + storm-teal royal chest collar
+    mb.add_cube("body", [-3.0, 8.5, -6.0], [6, 5, 12], gold_coat)
+    mb.add_cube("body", [-3.5, 9.5, -6.5], [7, 4, 4], teal_armor, rotation=[-8, 0, 0], pivot=[0, 11.5, -4.5])
+    mb.add_cube("body", [-1.5, 8.2, -7.0], [3, 3, 2], cyan, glow_faces={"front": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5])})
+
+    # Tall, proud 2-segment upright neck + flowing alpha-cutout wind-mane
+    mb.bone("neck_lower", "body", [0, 12.5, -5.0])
+    mb.add_cube("neck_lower", [-2.0, 12.0, -7.5], [4, 6, 4], gold_coat, rotation=[14, 0, 0], pivot=[0, 12.5, -5.5])
+
+    mb.bone("neck_upper", "neck_lower", [0, 17.5, -6.5])
+    mb.add_cube("neck_upper", [-2.0, 17.0, -8.5], [4, 5, 4], gold_coat, rotation=[-6, 0, 0], pivot=[0, 17.5, -6.5])
+
+    mane_cut = [
+        "..wC..",
+        ".wCCc.",
+        "wCCct.",
+        ".wCCc.",
+        "..wCCc",
+        ".wCCc.",
+        "..wCc.",
+        "...wc.",
+        "....c.",
     ]
-    mb.bone("wing_left", "body", [-4.0, 11.0, -2.5])
-    mb.add_cutout("wing_left", [-12.0, 8.5, -2.5], [8, 5, 0], feather_wing, wing_pal, glow_chars="cC", rotation=[-12, -24, 18], pivot=[-4.0, 11.0, -2.5])
-    mb.bone("wing_right", "body", [4.0, 11.0, -2.5])
-    mb.add_cutout("wing_right", [4.0, 8.5, -2.5], [8, 5, 0], [r[::-1] for r in feather_wing], wing_pal, glow_chars="cC", rotation=[-12, 24, -18], pivot=[4.0, 11.0, -2.5])
+    mb.add_cutout("neck_lower", [0.0, 12.5, -5.0], [0, 9, 6], mane_cut, wind_pal, glow_chars="cC", rotation=[10, 0, 0], pivot=[0, 13.0, -4.5])
 
-    # Proud neck + golden fox-unicorn head + expressive sky-blue eyes
-    mb.bone("neck", "body", [0, 11.5, -4.5])
-    mb.add_cube("neck", [-2.5, 10.5, -7.5], [5, 5, 4], gold_coat, rotation=[18, 0, 0], pivot=[0, 11.5, -5.0])
-
-    mb.bone("head", "neck", [0, 14.5, -7.0])
-    hu, hv, hw, hh, hd = mb.add_cube("head", [-3.5, 13.5, -11.5], [7, 6, 6], gold_coat)
+    # Expressive golden fox-unicorn head (cleanly separated sky-blue eyes + dark nose)
+    mb.bone("head", "neck_upper", [0, 21.5, -7.5])
+    hu, hv, hw, hh, hd = mb.add_cube("head", [-3.0, 20.5, -12.0], [6, 5, 6], gold_coat)
     _paint_expressive_eyes(
         mb.sheet, mb.glow, box_faces(hu, hv, hw, hh, hd)["front"],
         iris_color=SKY_CYAN_RAMP[3],
         pupil_color=(16, 32, 64, 255),
         brow_color=STORM_TEAL_RAMP[2],
-        eye_y_offset=2,
+        eye_y_offset=1,
         forehead_gem=SKY_CYAN_RAMP[4],
     )
-    su, sv, sw, sh, sd = mb.add_cube("head", [-2.0, 13.5, -14.0], [4, 3, 3], gold_coat)
+    su, sv, sw, sh, sd = mb.add_cube("head", [-2.0, 20.5, -15.0], [4, 3, 3], gold_coat)
     _paint_snout_nose(mb.sheet, box_faces(su, sv, sw, sh, sd)["front"], STORM_TEAL_RAMP[0])
 
-    # Iconic tall tufted fox-unicorn ears + tall spiraled storm-crystal horn
+    # Fluffy golden cheek whiskers + tall tufted fox-unicorn ears
+    whisker_cut = ["GG.", ".GC", "..C"]
+    mb.add_cutout("head", [-5.5, 20.5, -10.0], [3, 3, 0], whisker_cut, wind_pal, glow_chars="C", rotation=[0, -25, 0], pivot=[-3.0, 22.0, -10.0])
+    mb.add_cutout("head", [2.5, 20.5, -10.0], [3, 3, 0], [r[::-1] for r in whisker_cut], wind_pal, glow_chars="C", rotation=[0, 25, 0], pivot=[3.0, 22.0, -10.0])
+
     ear_cut = [
         "..w..",
         ".tCt.",
         ".tgt.",
-        "tgggt",
+        "tgGgt",
     ]
-    mb.add_cutout("head", [-5.0, 18.5, -8.5], [5, 4, 0], ear_cut, wing_pal, glow_chars="C", rotation=[0, 0, -14], pivot=[-2.5, 18.5, -8.5])
-    mb.add_cutout("head", [0.0, 18.5, -8.5], [5, 4, 0], ear_cut, wing_pal, glow_chars="C", rotation=[0, 0, 14], pivot=[2.5, 18.5, -8.5])
-    mb.add_cube("head", [-1.0, 19.0, -11.0], [2, 6, 2], cyan, rotation=[22, 0, 0], pivot=[0, 19.0, -10.0], glow_faces={"front": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5]), "top": (SKY_CYAN_RAMP[4], SKY_CYAN_RAMP[5])})
+    mb.add_cutout("head", [-4.8, 25.0, -9.0], [5, 4, 0], ear_cut, wind_pal, glow_chars="C", rotation=[0, 0, -14], pivot=[-2.3, 25.0, -9.0])
+    mb.add_cutout("head", [-0.2, 25.0, -9.0], [5, 4, 0], ear_cut, wind_pal, glow_chars="C", rotation=[0, 0, 14], pivot=[2.3, 25.0, -9.0])
 
-    # 4 tall legs with storm-teal greaves & glowing hooves
-    for lname, lx, lz in [("leg_fl", -3.2, -4.2), ("leg_fr", 1.2, -4.2), ("leg_bl", -3.2, 2.8), ("leg_br", 1.2, 2.8)]:
-        mb.bone(lname, "body", [lx + 1, 7, lz + 1])
-        mb.add_cube(lname, [lx, 0, lz], [2, 7, 2], teal_armor)
+    # Tall 2-segment spiraled crystal alicorn horn
+    mb.add_cube("head", [-1.0, 25.0, -11.5], [2, 4, 2], cyan, rotation=[20, 0, 0], pivot=[0, 25.0, -10.5], glow_faces={"front": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5])})
+    mb.add_cube("head", [-0.5, 28.5, -12.3], [1, 4, 1], cyan, rotation=[20, 45, 0], pivot=[0, 28.5, -11.8], glow_faces={"front": (SKY_CYAN_RAMP[4], SKY_CYAN_RAMP[5]), "top": (SKY_CYAN_RAMP[4], SKY_CYAN_RAMP[5])})
+
+    # 4 tall, slender Kirin legs (9px tall) with storm-teal greaves, glowing hooves & wind-fetlocks
+    fetlock_cut = ["..w", ".Cc", "c.."]
+    for lname, lx, lz in [("leg_fl", -2.8, -5.0), ("leg_fr", 0.8, -5.0), ("leg_bl", -2.8, 3.5), ("leg_br", 0.8, 3.5)]:
+        mb.bone(lname, "body", [lx + 1, 9, lz + 1])
+        mb.add_cube(lname, [lx, 0, lz], [2, 9, 2], teal_armor)
         mb.add_cube(lname, [lx - 0.2, 0, lz - 0.2], [2, 2, 2], cyan, glow_faces={"front": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5])})
+        mb.add_cutout(lname, [lx + 1.0, 1.5, lz + 2.0], [0, 3, 3], fetlock_cut, wind_pal, glow_chars="Cc")
 
-    # Enormous multi-layered cloud-cyclone tail
-    mb.bone("tail", "body", [0, 9.5, 5.5])
-    mb.add_cube("tail", [-3.0, 7.5, 5.5], [6, 5, 5], cloud, rotation=[12, 0, 0], pivot=[0, 9.5, 5.5])
-    mb.add_cube("tail", [-4.0, 9.5, 9.5], [8, 6, 5], cloud, rotation=[22, 0, 0], pivot=[0, 9.5, 5.5])
-    mb.add_cube("tail", [-2.5, 13.0, 12.5], [5, 5, 4], cyan, rotation=[30, 0, 0], pivot=[0, 9.5, 5.5], glow_faces={"top": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5]), "back": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5])})
+    # Gigantic 3-tier swirling Cloud-Cyclone Tail (no wings needed!)
+    mb.bone("tail_base", "body", [0, 11.0, 6.0])
+    mb.add_cube("tail_base", [-2.5, 9.0, 6.0], [5, 4, 5], cloud, rotation=[14, 0, 0], pivot=[0, 11.0, 6.0])
+
+    mb.bone("tail_mid", "tail_base", [0, 12.0, 10.5])
+    mb.add_cube("tail_mid", [-3.5, 11.5, 10.0], [7, 5, 5], cloud, rotation=[24, 0, 0], pivot=[0, 12.0, 10.5])
+
+    mb.bone("tail_top", "tail_mid", [0, 16.0, 13.5])
+    mb.add_cube("tail_top", [-2.5, 15.5, 13.0], [5, 5, 4], cyan, rotation=[32, 0, 0], pivot=[0, 16.0, 13.5], glow_faces={"top": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5]), "back": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5])})
+
+    swirl_cut = [
+        "..CCww",
+        ".CCwww",
+        "cCww..",
+        ".cc...",
+    ]
+    mb.add_cutout("tail_mid", [-7.5, 12.0, 12.0], [6, 4, 0], swirl_cut, wind_pal, glow_chars="cC", rotation=[18, -22, 12], pivot=[-3.5, 14.0, 12.0])
+    mb.add_cutout("tail_mid", [1.5, 12.0, 12.0], [6, 4, 0], [r[::-1] for r in swirl_cut], wind_pal, glow_chars="cC", rotation=[18, 22, -12], pivot=[3.5, 14.0, 12.0])
 
     mb.build_and_save("galecorn_evolved")
 
@@ -764,27 +792,27 @@ def build_galecorn_evolved() -> None:
         "format_version": "1.8.0",
         "animations": {
             "animation.galecorn.idle": _loop_anim({
+                "neck_lower": {"rotation": ["math.sin(query.anim_time*120)*2.5", 0, 0]},
                 "head": {"rotation": ["math.sin(query.anim_time*120)*3", 0, 0]},
-                "wing_left": {"rotation": [0, 0, "math.sin(query.anim_time*160)*8"]},
-                "wing_right": {"rotation": [0, 0, "-math.sin(query.anim_time*160)*8"]},
-                "tail": {"rotation": ["math.sin(query.anim_time*170)*7", "math.cos(query.anim_time*130)*8", 0]},
+                "tail_base": {"rotation": ["math.sin(query.anim_time*170)*6", "math.cos(query.anim_time*130)*7", 0]},
+                "tail_mid": {"rotation": ["math.cos(query.anim_time*170)*7", "math.sin(query.anim_time*130)*9", 0]},
+                "tail_top": {"rotation": [0, "query.anim_time*45", 0]},
             }),
             "animation.galecorn.walk": _loop_anim({
                 "leg_fl": {"rotation": ["math.sin(query.anim_time*360)*32", 0, 0]},
                 "leg_br": {"rotation": ["math.sin(query.anim_time*360)*32", 0, 0]},
                 "leg_fr": {"rotation": ["-math.sin(query.anim_time*360)*32", 0, 0]},
                 "leg_bl": {"rotation": ["-math.sin(query.anim_time*360)*32", 0, 0]},
-                "wing_left": {"rotation": [0, 0, "8 + math.sin(query.anim_time*360)*14"]},
-                "wing_right": {"rotation": [0, 0, "-8 - math.sin(query.anim_time*360)*14"]},
+                "tail_base": {"rotation": ["10", "math.sin(query.anim_time*360)*12", 0]},
             }),
             "animation.galecorn.sit": _loop_anim({
-                "body": {"position": [0, -4, 0], "rotation": [-12, 0, 0]},
+                "body": {"position": [0, -5, 0], "rotation": [-12, 0, 0]},
                 "leg_bl": {"rotation": [-75, 0, 0]},
                 "leg_br": {"rotation": [-75, 0, 0]},
             }),
             "animation.galecorn.attack": _once_anim(0.5, {
                 "body": {"rotation": {"0.0": [0, 0, 0], "0.25": [0, 180, 0], "0.5": [0, 360, 0]}},
-                "tail": {"rotation": {"0.0": [0, 0, 0], "0.25": [20, 0, 0], "0.5": [0, 0, 0]}},
+                "tail_base": {"rotation": {"0.0": [0, 0, 0], "0.25": [20, 0, 0], "0.5": [0, 0, 0]}},
             }),
         },
     }

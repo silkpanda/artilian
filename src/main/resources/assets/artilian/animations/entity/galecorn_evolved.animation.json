@@ -4,6 +4,13 @@
     "animation.galecorn.idle": {
       "loop": true,
       "bones": {
+        "neck_lower": {
+          "rotation": [
+            "math.sin(query.anim_time*120)*2.5",
+            0,
+            0
+          ]
+        },
         "head": {
           "rotation": [
             "math.sin(query.anim_time*120)*3",
@@ -11,24 +18,24 @@
             0
           ]
         },
-        "wing_left": {
+        "tail_base": {
           "rotation": [
-            0,
-            0,
-            "math.sin(query.anim_time*160)*8"
+            "math.sin(query.anim_time*170)*6",
+            "math.cos(query.anim_time*130)*7",
+            0
           ]
         },
-        "wing_right": {
+        "tail_mid": {
           "rotation": [
-            0,
-            0,
-            "-math.sin(query.anim_time*160)*8"
+            "math.cos(query.anim_time*170)*7",
+            "math.sin(query.anim_time*130)*9",
+            0
           ]
         },
-        "tail": {
+        "tail_top": {
           "rotation": [
-            "math.sin(query.anim_time*170)*7",
-            "math.cos(query.anim_time*130)*8",
+            0,
+            "query.anim_time*45",
             0
           ]
         }
@@ -65,18 +72,11 @@
             0
           ]
         },
-        "wing_left": {
+        "tail_base": {
           "rotation": [
-            0,
-            0,
-            "8 + math.sin(query.anim_time*360)*14"
-          ]
-        },
-        "wing_right": {
-          "rotation": [
-            0,
-            0,
-            "-8 - math.sin(query.anim_time*360)*14"
+            "10",
+            "math.sin(query.anim_time*360)*12",
+            0
           ]
         }
       }
@@ -87,7 +87,7 @@
         "body": {
           "position": [
             0,
-            -4,
+            -5,
             0
           ],
           "rotation": [
@@ -134,7 +134,7 @@
             ]
           }
         },
-        "tail": {
+        "tail_base": {
           "rotation": {
             "0.0": [
               0,
