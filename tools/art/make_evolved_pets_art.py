@@ -222,8 +222,8 @@ def _paint_expressive_eyes(
     fx, fy, fw, fh = front_rect
     white: Color = (255, 255, 255, 255)
     ey = fy + eye_y_offset
-    lx = fx + 1
-    rx = fx + fw - 3
+    lx = fx if fw <= 6 else fx + 1
+    rx = fx + fw - 2 if fw <= 6 else fx + fw - 3
 
     for ex, is_left in ((lx, True), (rx, False)):
         # Upper lash/brow
@@ -262,16 +262,27 @@ def _paint_snout_nose(
 
 
 class ModelBuilder:
-    """Builds a Bedrock .geo.json and matching base + glowmask 256x128 textures."""
+    """Builds a Bedrock .geo.json and matching base + glowmask textures."""
 
-    def __init__(self, identifier: str, bounds_w: float, bounds_h: float, bounds_offset_y: float) -> None:
+    def __init__(
+        self,
+        identifier: str,
+        bounds_w: float,
+        bounds_h: float,
+        bounds_offset_y: float,
+        *,
+        sheet_w: int = SHEET_W,
+        sheet_h: int = SHEET_H,
+    ) -> None:
         self.identifier = identifier
         self.bounds_w = bounds_w
         self.bounds_h = bounds_h
         self.bounds_offset_y = bounds_offset_y
-        self.packer = UVPacker(SHEET_W, SHEET_H)
-        self.sheet = Image.new("RGBA", (SHEET_W, SHEET_H), (0, 0, 0, 0))
-        self.glow = Image.new("RGBA", (SHEET_W, SHEET_H), (0, 0, 0, 0))
+        self.sheet_w = sheet_w
+        self.sheet_h = sheet_h
+        self.packer = UVPacker(sheet_w, sheet_h)
+        self.sheet = Image.new("RGBA", (sheet_w, sheet_h), (0, 0, 0, 0))
+        self.glow = Image.new("RGBA", (sheet_w, sheet_h), (0, 0, 0, 0))
         self.bones: dict[str, dict] = {}
         self.bone_order: list[str] = []
         self.seed_counter = 1
@@ -360,8 +371,8 @@ class ModelBuilder:
                 {
                     "description": {
                         "identifier": self.identifier,
-                        "texture_width": SHEET_W,
-                        "texture_height": SHEET_H,
+                        "texture_width": self.sheet_w,
+                        "texture_height": self.sheet_h,
                         "visible_bounds_width": self.bounds_w,
                         "visible_bounds_height": self.bounds_h,
                         "visible_bounds_offset": [0, self.bounds_offset_y, 0],
@@ -370,7 +381,7 @@ class ModelBuilder:
                 }
             ],
         }
-        assert_uv_layout_clean(geo, (SHEET_W, SHEET_H))
+        assert_uv_layout_clean(geo, (self.sheet_w, self.sheet_h))
         GEO_DIR.mkdir(parents=True, exist_ok=True)
         TEX_DIR.mkdir(parents=True, exist_ok=True)
         _save_json(GEO_DIR / f"{name}.geo.json", geo)
@@ -506,87 +517,130 @@ def build_crystal_fox_evolved() -> None:
 
 
 # =====================================================================
-# 2. Solarwing Drake (ember_drake_evolved - DragonVale + Bakugan)
+# 2. Solarwing Drake (ember_drake_evolved - Bipedal Wyvern Blueprint)
 # =====================================================================
 
 def build_ember_drake_evolved() -> None:
-    mb = ModelBuilder("geometry.ember_drake_evolved", 3.4, 2.6, 0.95)
+    mb = ModelBuilder("geometry.ember_drake_evolved", 4.0, 2.8, 1.0, sheet_w=256, sheet_h=256)
     obsidian = lambda img, u, v, w, h, d, s: paint_weathered_stone(img, u, v, w, h, d, VOLCANIC_OBSIDIAN_RAMP, crack_color=EMBER_FLAME_RAMP[2], seed=s)
     emerald = lambda img, u, v, w, h, d, s: paint_organic_shaded(img, u, v, w, h, d, CANOPY_EMERALD_RAMP, belly_color=SUNSTEEL_GOLD_RAMP[4], seed=s)
     gold = lambda img, u, v, w, h, d, s: paint_forged_metal(img, u, v, w, h, d, SUNSTEEL_GOLD_RAMP, rivet_color=EMBER_FLAME_RAMP[4], seed=s)
-    flame = lambda img, u, v, w, h, d, s: paint_faceted_crystal(img, u, v, w, h, d, EMBER_FLAME_RAMP, vein_color=SUNSTEEL_GOLD_RAMP[5], seed=s)
 
-    mb.bone("root", None, [0, 0, 0])
-    mb.bone("body", "root", [0, 8, 0])
-
-    # Elevated muscular dragon torso + golden chest armor + obsidian shoulder carapace
-    mb.add_cube("body", [-4.0, 6.5, -5.5], [8, 7, 11], emerald, rotation=[-10, 0, 0], pivot=[0, 9.0, 0])
-    mb.add_cube("body", [-3.0, 6.5, -6.5], [6, 6, 2], gold, rotation=[-10, 0, 0], pivot=[0, 9.0, 0], glow_faces={"front": (EMBER_FLAME_RAMP[2], EMBER_FLAME_RAMP[4])})
-    mb.add_cube("body", [-4.5, 11.0, -5.0], [9, 3, 5], obsidian, rotation=[-10, 0, 0], pivot=[0, 9.0, 0])
-    # Dorsal flame spine
-    mb.add_cube("body", [-1.0, 13.5, -1.0], [2, 3, 5], flame, rotation=[-12, 0, 0], pivot=[0, 13.5, 1.0], glow_faces={"top": (EMBER_FLAME_RAMP[3], EMBER_FLAME_RAMP[5])})
-
-    # Elongated arched dragon neck + sculpted horned head
-    mb.bone("neck", "body", [0, 12.0, -4.5])
-    mb.add_cube("neck", [-2.5, 11.5, -7.5], [5, 6, 4], emerald, rotation=[22, 0, 0], pivot=[0, 12.5, -5.0])
-
-    mb.bone("head", "neck", [0, 16.5, -7.0])
-    hu, hv, hw, hh, hd = mb.add_cube("head", [-3.5, 15.5, -12.0], [7, 6, 6], emerald)
-    _paint_expressive_eyes(
-        mb.sheet, mb.glow, box_faces(hu, hv, hw, hh, hd)["front"],
-        iris_color=EMBER_FLAME_RAMP[4],
-        pupil_color=(24, 12, 12, 255),
-        brow_color=VOLCANIC_OBSIDIAN_RAMP[1],
-        eye_y_offset=2,
-    )
-    su, sv, sw, sh, sd = mb.add_cube("head", [-2.5, 15.5, -15.5], [5, 3, 4], emerald)
-    _paint_snout_nose(mb.sheet, box_faces(su, sv, sw, sh, sd)["front"], VOLCANIC_OBSIDIAN_RAMP[0], (255, 250, 235, 255))
-
-    # Swept 2-segment sunsteel dragon horns
-    mb.add_cube("head", [-3.2, 20.5, -9.5], [2, 5, 2], gold, rotation=[-26, 0, -14], pivot=[-2.2, 20.5, -8.5])
-    mb.add_cube("head", [1.2, 20.5, -9.5], [2, 5, 2], gold, rotation=[-26, 0, 14], pivot=[2.2, 20.5, -8.5])
-
-    # Huge 3-segment swept Solarwings with alpha-cutout flame membranes
     wing_pal = {
         "o": VOLCANIC_OBSIDIAN_RAMP[1],
+        "O": VOLCANIC_OBSIDIAN_RAMP[3],
         "r": EMBER_FLAME_RAMP[1],
         "f": EMBER_FLAME_RAMP[3],
         "y": EMBER_FLAME_RAMP[4],
         "g": SUNSTEEL_GOLD_RAMP[5],
     }
-    wing_cut_l = [
-        "oooooooooo",
-        "ofrryyyyyy",
-        ".offryyygy",
-        "..ofrryyy.",
-        "...ofrrf..",
-        "....off...",
-        ".....o....",
+
+    mb.bone("root", None, [0, 0, 0])
+    mb.bone("body", "root", [0, 9, 0])
+
+    # Diagonal forward-leaning wyvern torso + golden breastplate + obsidian shoulder carapace
+    mb.add_cube("body", [-3.5, 7.5, -5.0], [7, 6, 11], emerald, rotation=[-22, 0, 0], pivot=[0, 10.0, 0])
+    mb.add_cube("body", [-2.5, 8.0, -6.2], [5, 6, 2], gold, rotation=[-22, 0, 0], pivot=[0, 10.0, 0], glow_faces={"front": (EMBER_FLAME_RAMP[2], EMBER_FLAME_RAMP[4])})
+    mb.add_cube("body", [-4.0, 11.5, -4.5], [8, 3, 5], obsidian, rotation=[-22, 0, 0], pivot=[0, 10.0, 0])
+
+    # Jagged alpha-cutout dorsal flame spine along the back
+    spine_cut = [
+        "..g..y..",
+        ".yfyfyg.",
+        "rfoyfoyr",
+        "oooooooo",
     ]
-    wing_cut_r = [r[::-1] for r in wing_cut_l]
+    mb.add_cutout("body", [0.0, 13.0, -3.5], [0, 4, 8], spine_cut, wing_pal, glow_chars="fyg", rotation=[-22, 0, 0], pivot=[0, 10.0, 0])
 
-    mb.bone("wing_left", "body", [-4.0, 12.5, -2.5])
-    mb.add_cube("wing_left", [-12.0, 12.0, -3.0], [8, 2, 2], obsidian, rotation=[0, -16, 20], pivot=[-4.0, 12.5, -2.0])
-    mb.add_cube("wing_left", [-12.5, 13.5, -3.2], [2, 2, 2], gold, rotation=[0, -16, 20], pivot=[-4.0, 12.5, -2.0])
-    mb.add_cutout("wing_left", [-14.0, 5.5, -2.0], [10, 7, 0], wing_cut_l, wing_pal, glow_chars="fyg", rotation=[0, -16, 16], pivot=[-4.0, 12.5, -2.0])
+    # 2 muscular digitigrade hind legs (zero front stick legs!)
+    for lname, side in [("leg_left", -1), ("leg_right", 1)]:
+        hx = -4.8 if side < 0 else 1.8
+        sx = -4.5 if side < 0 else 2.5
+        fx = -5.0 if side < 0 else 2.0
+        mb.bone(lname, "body", [hx + 1.5, 8.5, 1.5])
+        mb.add_cube(lname, [hx, 4.5, 0.0], [3, 5, 4], emerald, rotation=[-18, 0, 0], pivot=[hx + 1.5, 8.5, 1.5])
+        mb.add_cube(lname, [sx, 1.5, 1.5], [2, 4, 2], obsidian, rotation=[20, 0, 0], pivot=[sx + 1.0, 4.5, 2.0])
+        mb.add_cube(lname, [fx, 0.0, -1.0], [3, 2, 4], gold)
 
-    mb.bone("wing_right", "body", [4.0, 12.5, -2.5])
-    mb.add_cube("wing_right", [4.0, 12.0, -3.0], [8, 2, 2], obsidian, rotation=[0, 16, -20], pivot=[4.0, 12.5, -2.0])
-    mb.add_cube("wing_right", [10.5, 13.5, -3.2], [2, 2, 2], gold, rotation=[0, 16, -20], pivot=[4.0, 12.5, -2.0])
-    mb.add_cutout("wing_right", [4.0, 5.5, -2.0], [10, 7, 0], wing_cut_r, wing_pal, glow_chars="fyg", rotation=[0, 16, -16], pivot=[4.0, 12.5, -2.0])
+    # Long S-curved dragon neck -> triangular draconic head
+    mb.bone("neck_lower", "body", [0, 12.5, -4.5])
+    mb.add_cube("neck_lower", [-2.0, 12.0, -8.0], [4, 6, 4], emerald, rotation=[28, 0, 0], pivot=[0, 12.5, -5.0])
 
-    # 4 muscular clawed legs
-    for lname, lx, lz in [("leg_fl", -3.8, -4.5), ("leg_fr", 1.8, -4.5), ("leg_bl", -3.8, 3.0), ("leg_br", 1.8, 3.0)]:
-        mb.bone(lname, "body", [lx + 1, 7, lz + 1])
-        mb.add_cube(lname, [lx, 0, lz], [2, 7, 2], obsidian)
-        mb.add_cube(lname, [lx - 0.2, 0, lz - 0.5], [2, 2, 3], gold)
+    mb.bone("neck_upper", "neck_lower", [0, 17.0, -7.5])
+    mb.add_cube("neck_upper", [-2.0, 16.5, -10.0], [4, 5, 4], emerald, rotation=[-12, 0, 0], pivot=[0, 17.0, -7.5])
 
-    # Long 2-segment curving tail + blazing solar-flare plume
-    mb.bone("tail", "body", [0, 8.5, 5.5])
-    mb.add_cube("tail", [-2.0, 7.0, 5.5], [4, 3, 6], emerald, rotation=[8, 0, 0], pivot=[0, 8.5, 5.5])
-    mb.add_cube("tail", [-1.5, 8.0, 11.0], [3, 2, 5], obsidian, rotation=[20, 0, 0], pivot=[0, 8.5, 11.0])
+    mb.bone("head", "neck_upper", [0, 20.5, -9.0])
+    hu, hv, hw, hh, hd = mb.add_cube("head", [-3.0, 19.0, -13.5], [6, 5, 6], emerald)
+    _paint_expressive_eyes(
+        mb.sheet, mb.glow, box_faces(hu, hv, hw, hh, hd)["front"],
+        iris_color=EMBER_FLAME_RAMP[4],
+        pupil_color=(24, 12, 12, 255),
+        brow_color=VOLCANIC_OBSIDIAN_RAMP[1],
+        eye_y_offset=1,
+    )
+    # Elongated reptilian snout + 3D fangs
+    su, sv, sw, sh, sd = mb.add_cube("head", [-2.0, 19.0, -17.5], [4, 3, 4], emerald)
+    _paint_snout_nose(mb.sheet, box_faces(su, sv, sw, sh, sd)["front"], VOLCANIC_OBSIDIAN_RAMP[0], (255, 250, 235, 255))
+
+    # Fiery cheek frills
+    frill_cut = ["yg.", "rfy", "ofr"]
+    mb.add_cutout("head", [-5.5, 19.5, -10.5], [3, 3, 0], frill_cut, wing_pal, glow_chars="fyg", rotation=[0, -28, 0], pivot=[-3.0, 21.0, -10.5])
+    mb.add_cutout("head", [2.5, 19.5, -10.5], [3, 3, 0], [r[::-1] for r in frill_cut], wing_pal, glow_chars="fyg", rotation=[0, 28, 0], pivot=[3.0, 21.0, -10.5])
+
+    # Twin swept 2-segment sunsteel horns
+    mb.add_cube("head", [-2.8, 23.5, -11.0], [2, 4, 2], gold, rotation=[-24, 0, -14], pivot=[-1.8, 23.5, -10.0])
+    mb.add_cube("head", [-3.4, 26.5, -9.2], [1, 4, 2], gold, rotation=[-42, 0, -18], pivot=[-2.8, 26.5, -8.5])
+    mb.add_cube("head", [0.8, 23.5, -11.0], [2, 4, 2], gold, rotation=[-24, 0, 14], pivot=[1.8, 23.5, -10.0])
+    mb.add_cube("head", [2.4, 26.5, -9.2], [1, 4, 2], gold, rotation=[-42, 0, 18], pivot=[2.8, 26.5, -8.5])
+
+    # Massive sweeping Wyvern wings (14px span each side + scalloped flame membranes)
+    inner_wing_l = [
+        "oooooooo",
+        "ofrryyyy",
+        "oofrrygy",
+        ".ooffryy",
+        "..ooffr.",
+        "...oof..",
+        "....o...",
+    ]
+    outer_wing_l = [
+        "ooooooooo",
+        "yyyyyfrro",
+        "gyyyrffoo",
+        ".yyyyfro.",
+        "..ryfro..",
+        "...ryo...",
+        "....o....",
+    ]
+    inner_wing_r = [r[::-1] for r in inner_wing_l]
+    outer_wing_r = [r[::-1] for r in outer_wing_l]
+
+    mb.bone("wing_left", "body", [-4.0, 13.0, -3.5])
+    mb.add_cube("wing_left", [-11.0, 12.5, -4.0], [7, 2, 2], obsidian, rotation=[0, -18, 24], pivot=[-4.0, 13.0, -3.5])
+    mb.add_cube("wing_left", [-18.0, 15.0, -2.0], [8, 2, 2], obsidian, rotation=[0, -8, -12], pivot=[-10.5, 15.5, -2.0])
+    mb.add_cube("wing_left", [-11.0, 14.0, -4.0], [2, 2, 2], gold, rotation=[0, -18, 24], pivot=[-4.0, 13.0, -3.5])
+    mb.add_cutout("wing_left", [-11.5, 6.0, -3.0], [8, 7, 0], inner_wing_l, wing_pal, glow_chars="fyg", rotation=[0, -18, 20], pivot=[-4.0, 13.0, -3.5])
+    mb.add_cutout("wing_left", [-19.5, 8.0, -2.0], [9, 7, 0], outer_wing_l, wing_pal, glow_chars="fyg", rotation=[0, -8, -12], pivot=[-10.5, 15.5, -2.0])
+
+    mb.bone("wing_right", "body", [4.0, 13.0, -3.5])
+    mb.add_cube("wing_right", [4.0, 12.5, -4.0], [7, 2, 2], obsidian, rotation=[0, 18, -24], pivot=[4.0, 13.0, -3.5])
+    mb.add_cube("wing_right", [10.0, 15.0, -2.0], [8, 2, 2], obsidian, rotation=[0, 8, 12], pivot=[10.5, 15.5, -2.0])
+    mb.add_cube("wing_right", [9.0, 14.0, -4.0], [2, 2, 2], gold, rotation=[0, 18, -24], pivot=[4.0, 13.0, -3.5])
+    mb.add_cutout("wing_right", [3.5, 6.0, -3.0], [8, 7, 0], inner_wing_r, wing_pal, glow_chars="fyg", rotation=[0, 18, -20], pivot=[4.0, 13.0, -3.5])
+    mb.add_cutout("wing_right", [10.5, 8.0, -2.0], [9, 7, 0], outer_wing_r, wing_pal, glow_chars="fyg", rotation=[0, 8, 12], pivot=[10.5, 15.5, -2.0])
+
+    # Long counterbalancing 3-segment whip-tail + crossed solar-flare plume
+    mb.bone("tail_base", "body", [0, 8.0, 5.5])
+    mb.add_cube("tail_base", [-2.0, 6.5, 5.5], [4, 3, 6], emerald, rotation=[-8, 0, 0], pivot=[0, 8.0, 5.5])
+
+    mb.bone("tail_mid", "tail_base", [0, 7.5, 11.0])
+    mb.add_cube("tail_mid", [-1.5, 6.5, 11.0], [3, 2, 6], obsidian, rotation=[12, 0, 0], pivot=[0, 7.5, 11.0])
+
+    mb.bone("tail_tip", "tail_mid", [0, 8.5, 16.5])
+    mb.add_cube("tail_tip", [-1.0, 8.0, 16.5], [2, 2, 5], emerald, rotation=[22, 0, 0], pivot=[0, 8.5, 16.5])
     plume_cut = ["..g..", ".ygy.", "yfofy", ".rfr.", "..r.."]
-    mb.add_cutout("tail", [-2.5, 9.5, 15.5], [5, 5, 0], plume_cut, wing_pal, glow_chars="ygf", rotation=[24, 0, 0], pivot=[0, 10.0, 15.5])
+    mb.add_cutout("tail_tip", [-2.5, 9.5, 20.5], [5, 5, 0], plume_cut, wing_pal, glow_chars="ygf", rotation=[22, 0, 0], pivot=[0, 10.0, 20.5])
+    mb.add_cutout("tail_tip", [0.0, 9.5, 18.5], [0, 5, 5], plume_cut, wing_pal, glow_chars="ygf", rotation=[22, 0, 0], pivot=[0, 10.0, 20.5])
 
     mb.build_and_save("ember_drake_evolved")
 
@@ -596,23 +650,27 @@ def build_ember_drake_evolved() -> None:
             "animation.ember_drake.idle": _loop_anim({
                 "wing_left": {"rotation": [0, 0, "math.sin(query.anim_time*180)*12"]},
                 "wing_right": {"rotation": [0, 0, "-math.sin(query.anim_time*180)*12"]},
-                "tail": {"rotation": ["math.sin(query.anim_time*140)*5", "math.cos(query.anim_time*110)*6", 0]},
+                "neck_lower": {"rotation": ["math.sin(query.anim_time*120)*3", 0, 0]},
+                "tail_base": {"rotation": ["math.sin(query.anim_time*140)*5", "math.cos(query.anim_time*110)*6", 0]},
+                "tail_mid": {"rotation": ["math.cos(query.anim_time*140)*6", "math.sin(query.anim_time*110)*8", 0]},
             }),
             "animation.ember_drake.walk": _loop_anim({
-                "leg_fl": {"rotation": ["math.sin(query.anim_time*340)*30", 0, 0]},
-                "leg_br": {"rotation": ["math.sin(query.anim_time*340)*30", 0, 0]},
-                "leg_fr": {"rotation": ["-math.sin(query.anim_time*340)*30", 0, 0]},
-                "leg_bl": {"rotation": ["-math.sin(query.anim_time*340)*30", 0, 0]},
-                "wing_left": {"rotation": [0, 0, "10 + math.sin(query.anim_time*340)*18"]},
-                "wing_right": {"rotation": [0, 0, "-10 - math.sin(query.anim_time*340)*18"]},
+                "leg_left": {"rotation": ["math.sin(query.anim_time*320)*28", 0, 0]},
+                "leg_right": {"rotation": ["-math.sin(query.anim_time*320)*28", 0, 0]},
+                "wing_left": {"rotation": [0, 0, "10 + math.sin(query.anim_time*320)*18"]},
+                "wing_right": {"rotation": [0, 0, "-10 - math.sin(query.anim_time*320)*18"]},
+                "tail_base": {"rotation": [0, "math.sin(query.anim_time*320)*10", 0]},
             }),
             "animation.ember_drake.sit": _loop_anim({
-                "body": {"position": [0, -4, 0], "rotation": [-10, 0, 0]},
-                "wing_left": {"rotation": [0, 20, 26]},
-                "wing_right": {"rotation": [0, -20, -26]},
+                "body": {"position": [0, -4, 0], "rotation": [12, 0, 0]},
+                "leg_left": {"rotation": [-55, 0, 0]},
+                "leg_right": {"rotation": [-55, 0, 0]},
+                "wing_left": {"rotation": [0, 20, 28]},
+                "wing_right": {"rotation": [0, -20, -28]},
             }),
             "animation.ember_drake.attack": _once_anim(0.45, {
-                "neck": {"rotation": {"0.0": [0, 0, 0], "0.18": [20, 0, 0], "0.45": [0, 0, 0]}},
+                "neck_lower": {"rotation": {"0.0": [0, 0, 0], "0.18": [24, 0, 0], "0.45": [0, 0, 0]}},
+                "head": {"rotation": {"0.0": [0, 0, 0], "0.18": [-18, 0, 0], "0.45": [0, 0, 0]}},
                 "wing_left": {"rotation": {"0.0": [0, 0, 0], "0.2": [0, 0, -28], "0.45": [0, 0, 0]}},
                 "wing_right": {"rotation": {"0.0": [0, 0, 0], "0.2": [0, 0, 28], "0.45": [0, 0, 0]}},
             }),

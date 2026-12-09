@@ -18,10 +18,24 @@
             "-math.sin(query.anim_time*180)*12"
           ]
         },
-        "tail": {
+        "neck_lower": {
+          "rotation": [
+            "math.sin(query.anim_time*120)*3",
+            0,
+            0
+          ]
+        },
+        "tail_base": {
           "rotation": [
             "math.sin(query.anim_time*140)*5",
             "math.cos(query.anim_time*110)*6",
+            0
+          ]
+        },
+        "tail_mid": {
+          "rotation": [
+            "math.cos(query.anim_time*140)*6",
+            "math.sin(query.anim_time*110)*8",
             0
           ]
         }
@@ -30,30 +44,16 @@
     "animation.ember_drake.walk": {
       "loop": true,
       "bones": {
-        "leg_fl": {
+        "leg_left": {
           "rotation": [
-            "math.sin(query.anim_time*340)*30",
+            "math.sin(query.anim_time*320)*28",
             0,
             0
           ]
         },
-        "leg_br": {
+        "leg_right": {
           "rotation": [
-            "math.sin(query.anim_time*340)*30",
-            0,
-            0
-          ]
-        },
-        "leg_fr": {
-          "rotation": [
-            "-math.sin(query.anim_time*340)*30",
-            0,
-            0
-          ]
-        },
-        "leg_bl": {
-          "rotation": [
-            "-math.sin(query.anim_time*340)*30",
+            "-math.sin(query.anim_time*320)*28",
             0,
             0
           ]
@@ -62,14 +62,21 @@
           "rotation": [
             0,
             0,
-            "10 + math.sin(query.anim_time*340)*18"
+            "10 + math.sin(query.anim_time*320)*18"
           ]
         },
         "wing_right": {
           "rotation": [
             0,
             0,
-            "-10 - math.sin(query.anim_time*340)*18"
+            "-10 - math.sin(query.anim_time*320)*18"
+          ]
+        },
+        "tail_base": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time*320)*10",
+            0
           ]
         }
       }
@@ -84,7 +91,21 @@
             0
           ],
           "rotation": [
-            -10,
+            12,
+            0,
+            0
+          ]
+        },
+        "leg_left": {
+          "rotation": [
+            -55,
+            0,
+            0
+          ]
+        },
+        "leg_right": {
+          "rotation": [
+            -55,
             0,
             0
           ]
@@ -93,14 +114,14 @@
           "rotation": [
             0,
             20,
-            26
+            28
           ]
         },
         "wing_right": {
           "rotation": [
             0,
             -20,
-            -26
+            -28
           ]
         }
       }
@@ -108,7 +129,7 @@
     "animation.ember_drake.attack": {
       "animation_length": 0.45,
       "bones": {
-        "neck": {
+        "neck_lower": {
           "rotation": {
             "0.0": [
               0,
@@ -116,7 +137,26 @@
               0
             ],
             "0.18": [
-              20,
+              24,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              -18,
               0,
               0
             ],
