@@ -319,15 +319,28 @@ public final class PetSignatureAbilities {
 
     private static void triggerOcularGazeBeam(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        boolean evolved = pet.isEvolved();
         level.sendParticles(ParticleTypes.GLOW, target.getX(), target.getY(0.8), target.getZ(),
                 14, 0.3, 0.3, 0.3, 0.04);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.GUARDIAN_ATTACK, SoundSource.NEUTRAL, 0.6F, 1.5F);
-        target.hurt(level.damageSources().magic(), 2.5F);
-        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0));
-        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
-        if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 12.0 * 12.0) {
-            owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 120, 0));
+        if (evolved) {
+            for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 5.0, 2)) {
+                enemy.hurt(level.damageSources().magic(), 4.0F);
+                enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
+                enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
+            }
+            if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 12.0 * 12.0) {
+                owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 200, 0));
+                owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0));
+            }
+        } else {
+            target.hurt(level.damageSources().magic(), 2.5F);
+            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0));
+            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
+            if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 12.0 * 12.0) {
+                owner.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 120, 0));
+            }
         }
     }
 
@@ -390,18 +403,29 @@ public final class PetSignatureAbilities {
 
     private static void triggerTidalVineSnare(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        boolean evolved = pet.isEvolved();
         spawnRing(level, ParticleTypes.HAPPY_VILLAGER, target.position().add(0, 0.5, 0), 2.6, 16);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.VINE_BREAK, SoundSource.NEUTRAL, 0.85F, 1.1F);
-        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 3)) {
-            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+        int slowTicks = evolved ? 80 : 60;
+        int maxTargets = evolved ? 5 : 3;
+        double radius = evolved ? 5.0 : 4.5;
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, 2));
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), radius, maxTargets)) {
+            if (evolved) {
+                enemy.hurt(level.damageSources().magic(), 2.5F);
+            }
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, 2));
         }
+        float healAmount = evolved ? 3.5F : 2.0F;
         pet.clearFire();
-        pet.heal(2.0F);
+        pet.heal(healAmount);
         if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
             owner.clearFire();
-            owner.heal(2.0F);
+            owner.heal(healAmount);
+            if (evolved) {
+                owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
+            }
         }
     }
 

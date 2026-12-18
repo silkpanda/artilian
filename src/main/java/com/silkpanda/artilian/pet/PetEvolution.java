@@ -83,7 +83,19 @@ public final class PetEvolution {
                     "entity.artilian.sunbeam.evolved",
                     ArtilianMod.id("geo/entity/sunbeam_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/sunbeam_evolved.png"),
-                    ArtilianMod.id("animations/entity/sunbeam_evolved.animation.json"))
+                    ArtilianMod.id("animations/entity/sunbeam_evolved.animation.json")),
+            ArtilianMod.id("blinky"), new Spec(
+                    ArtilianMod.id("blinky"),
+                    "entity.artilian.blinky.evolved",
+                    ArtilianMod.id("geo/entity/blinky_evolved.geo.json"),
+                    ArtilianMod.id("textures/entity/blinky_evolved.png"),
+                    ArtilianMod.id("animations/entity/blinky_evolved.animation.json")),
+            ArtilianMod.id("viner"), new Spec(
+                    ArtilianMod.id("viner"),
+                    "entity.artilian.viner.evolved",
+                    ArtilianMod.id("geo/entity/viner_evolved.geo.json"),
+                    ArtilianMod.id("textures/entity/viner_evolved.png"),
+                    ArtilianMod.id("animations/entity/viner_evolved.animation.json"))
     );
 
     private PetEvolution() {}

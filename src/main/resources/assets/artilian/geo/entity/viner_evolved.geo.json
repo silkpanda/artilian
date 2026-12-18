@@ -1,0 +1,479 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.viner_evolved",
+        "texture_width": 256,
+        "texture_height": 128,
+        "visible_bounds_width": 2.8,
+        "visible_bounds_height": 2.3,
+        "visible_bounds_offset": [
+          0,
+          0.9,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "root_base",
+          "pivot": [
+            0,
+            1.0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                0.0,
+                -2.5
+              ],
+              "size": [
+                5,
+                2,
+                5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "root_fl",
+          "pivot": [
+            2.2,
+            1.0,
+            -1.8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1.5,
+                0.0,
+                -5.0
+              ],
+              "size": [
+                2,
+                2,
+                4
+              ],
+              "uv": [
+                21,
+                0
+              ]
+            }
+          ],
+          "parent": "root_base",
+          "rotation": [
+            0,
+            -30,
+            0
+          ]
+        },
+        {
+          "name": "root_fr",
+          "pivot": [
+            -2.2,
+            1.0,
+            -1.8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                0.0,
+                -5.0
+              ],
+              "size": [
+                2,
+                2,
+                4
+              ],
+              "uv": [
+                34,
+                0
+              ]
+            }
+          ],
+          "parent": "root_base",
+          "rotation": [
+            0,
+            30,
+            0
+          ]
+        },
+        {
+          "name": "root_bl",
+          "pivot": [
+            2.2,
+            1.0,
+            1.8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1.5,
+                0.0,
+                1.0
+              ],
+              "size": [
+                2,
+                2,
+                4
+              ],
+              "uv": [
+                47,
+                0
+              ]
+            }
+          ],
+          "parent": "root_base",
+          "rotation": [
+            0,
+            30,
+            0
+          ]
+        },
+        {
+          "name": "root_br",
+          "pivot": [
+            -2.2,
+            1.0,
+            1.8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                0.0,
+                1.0
+              ],
+              "size": [
+                2,
+                2,
+                4
+              ],
+              "uv": [
+                60,
+                0
+              ]
+            }
+          ],
+          "parent": "root_base",
+          "rotation": [
+            0,
+            -30,
+            0
+          ]
+        },
+        {
+          "name": "stem",
+          "pivot": [
+            0,
+            2.0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.0,
+                2.0,
+                -2.0
+              ],
+              "size": [
+                4,
+                7,
+                4
+              ],
+              "uv": [
+                73,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -3.0,
+                8.5,
+                -3.0
+              ],
+              "size": [
+                6,
+                3,
+                6
+              ],
+              "uv": [
+                90,
+                0
+              ]
+            }
+          ],
+          "parent": "root_base"
+        },
+        {
+          "name": "arm_left",
+          "pivot": [
+            2.5,
+            8.5,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2.5,
+                7.5,
+                -1.0
+              ],
+              "size": [
+                5,
+                2,
+                2
+              ],
+              "uv": [
+                115,
+                0
+              ]
+            }
+          ],
+          "parent": "stem",
+          "rotation": [
+            0,
+            0,
+            -10
+          ]
+        },
+        {
+          "name": "arm_left_hook",
+          "pivot": [
+            7.5,
+            8.5,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                7.5,
+                7.5,
+                -1.0
+              ],
+              "size": [
+                4,
+                2,
+                2
+              ],
+              "uv": [
+                130,
+                0
+              ]
+            },
+            {
+              "origin": [
+                10.5,
+                7.0,
+                0.0
+              ],
+              "size": [
+                5,
+                5,
+                0
+              ],
+              "uv": [
+                143,
+                0
+              ]
+            }
+          ],
+          "parent": "arm_left",
+          "rotation": [
+            0,
+            24,
+            14
+          ]
+        },
+        {
+          "name": "arm_right",
+          "pivot": [
+            -2.5,
+            8.5,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.5,
+                7.5,
+                -1.0
+              ],
+              "size": [
+                5,
+                2,
+                2
+              ],
+              "uv": [
+                154,
+                0
+              ]
+            }
+          ],
+          "parent": "stem",
+          "rotation": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "name": "arm_right_hook",
+          "pivot": [
+            -7.5,
+            8.5,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -11.5,
+                7.5,
+                -1.0
+              ],
+              "size": [
+                4,
+                2,
+                2
+              ],
+              "uv": [
+                169,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -15.5,
+                7.0,
+                0.0
+              ],
+              "size": [
+                5,
+                5,
+                0
+              ],
+              "uv": [
+                182,
+                0
+              ]
+            }
+          ],
+          "parent": "arm_right",
+          "rotation": [
+            0,
+            -24,
+            -14
+          ]
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            11.5,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                11.5,
+                -3.5
+              ],
+              "size": [
+                7,
+                7,
+                7
+              ],
+              "uv": [
+                193,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                18.0,
+                -2.5
+              ],
+              "size": [
+                9,
+                2,
+                5
+              ],
+              "uv": [
+                222,
+                0
+              ]
+            },
+            {
+              "origin": [
+                3.2,
+                12.5,
+                -2.5
+              ],
+              "size": [
+                2,
+                5,
+                5
+              ],
+              "uv": [
+                0,
+                15
+              ]
+            },
+            {
+              "origin": [
+                -5.2,
+                12.5,
+                -2.5
+              ],
+              "size": [
+                2,
+                5,
+                5
+              ],
+              "uv": [
+                15,
+                15
+              ]
+            },
+            {
+              "origin": [
+                -7.5,
+                7.5,
+                0.5
+              ],
+              "size": [
+                15,
+                15,
+                0
+              ],
+              "uv": [
+                30,
+                15
+              ]
+            }
+          ],
+          "parent": "stem"
+        }
+      ]
+    }
+  ]
+}

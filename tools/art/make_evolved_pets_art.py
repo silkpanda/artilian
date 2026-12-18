@@ -1693,7 +1693,333 @@ def build_sunbeam_evolved() -> None:
 
 
 # =====================================================================
-# 8. Item Icons (16x16): evolution_shard.png & evolution_stone.png
+# 8. Stargazer (blinky_evolved) - Hovering Eye Realm Astral Orb Guardian
+# =====================================================================
+
+def _paint_stargazer_eye(
+    sheet: Image.Image,
+    glow: Image.Image,
+    front_rect: tuple[int, int, int, int],
+) -> None:
+    """Paint a 5x5 cosmic Eye-Realm iris, vertical slit pupil, and specular glint."""
+    fx, fy, fw, fh = front_rect
+    cx = fx + fw // 2
+    cy = fy + fh // 2
+    outer = PRISM_AMETHYST_RAMP[3]
+    mid = PRISM_AMETHYST_RAMP[4]
+    inner = STARLIGHT_CRYSTAL_RAMP[4]
+    pupil = (14, 8, 28, 255)
+    spec = (255, 255, 255, 255)
+
+    for dy in range(fh):
+        for dx in range(fw):
+            dist = abs(dx - fw // 2) + abs(dy - fh // 2)
+            col = outer if dist >= 3 else (mid if dist == 2 else inner)
+            put_px(sheet, fx + dx, fy + dy, col)
+            put_px(glow, fx + dx, fy + dy, col)
+
+    for dy in (-1, 0, 1):
+        put_px(sheet, cx, cy + dy, pupil)
+        put_px(glow, cx, cy + dy, (0, 0, 0, 0))
+    put_px(sheet, cx - 1, cy - 1, spec)
+    put_px(glow, cx - 1, cy - 1, spec)
+
+
+def build_blinky_evolved() -> None:
+    mb = ModelBuilder("geometry.blinky_evolved", 2.8, 2.4, 0.95)
+    obsidian_shell = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, VOLCANIC_OBSIDIAN_RAMP, rivet_color=PRISM_AMETHYST_RAMP[4], seed=s
+    )
+    slate_armor = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, TWILIGHT_SLATE_RAMP, rivet_color=STARLIGHT_CRYSTAL_RAMP[4], seed=s
+    )
+    gold_trim = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, SUNSTEEL_GOLD_RAMP, rivet_color=STARLIGHT_CRYSTAL_RAMP[5], seed=s
+    )
+    amethyst = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, PRISM_AMETHYST_RAMP, vein_color=STARLIGHT_CRYSTAL_RAMP[4], seed=s
+    )
+    cyan = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, STARLIGHT_CRYSTAL_RAMP, vein_color=PRISM_AMETHYST_RAMP[5], seed=s
+    )
+
+    astral_pal = {
+        "o": VOLCANIC_OBSIDIAN_RAMP[0],
+        "s": TWILIGHT_SLATE_RAMP[2],
+        "g": SUNSTEEL_GOLD_RAMP[3],
+        "G": SUNSTEEL_GOLD_RAMP[5],
+        "p": PRISM_AMETHYST_RAMP[3],
+        "P": PRISM_AMETHYST_RAMP[5],
+        "c": STARLIGHT_CRYSTAL_RAMP[4],
+        "C": STARLIGHT_CRYSTAL_RAMP[5],
+    }
+
+    mb.bone("root", None, [0, 0, 0])
+    mb.bone("body", "root", [0, 12.0, 0])
+
+    # Sculpted layered orb shell
+    mb.add_cube("body", [-4.0, 8.0, -4.0], [8, 8, 8], obsidian_shell)
+    mb.add_cube("body", [-5.0, 14.5, -5.0], [10, 2, 10], slate_armor)
+    mb.add_cube("body", [-5.0, 6.5, -5.0], [10, 2, 10], slate_armor)
+    mb.add_cube("body", [3.8, 9.0, -4.0], [2, 6, 8], slate_armor)
+    mb.add_cube("body", [-5.8, 9.0, -4.0], [2, 6, 8], slate_armor)
+
+    # Recessed 3D ocular frame + glowing cosmic eye
+    mb.add_cube("body", [-3.5, 9.0, -4.6], [7, 6, 1], gold_trim)
+    eu, ev, ew, eh, ed = mb.add_cube("body", [-2.5, 9.5, -4.9], [5, 5, 1], amethyst)
+    _paint_stargazer_eye(mb.sheet, mb.glow, box_faces(eu, ev, ew, eh, ed)["front"])
+
+    # Armored eyelids with gold brow trim
+    mb.bone("eyelid_top", "body", [0, 15.0, -4.8])
+    mb.add_cube("eyelid_top", [-3.5, 14.5, -5.1], [7, 1, 1], gold_trim)
+    mb.bone("eyelid_bottom", "body", [0, 9.0, -4.8])
+    mb.add_cube("eyelid_bottom", [-3.5, 8.5, -5.1], [7, 1, 1], gold_trim)
+
+    # Angled 4-sided 3D astrolabe halo ring framing the orb
+    mb.bone("halo_ring", "body", [0, 12.0, 0], rotation=[18, 0, -14])
+    mb.add_cube(
+        "halo_ring", [-6.5, 17.5, -0.5], [13, 1, 1], gold_trim,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube(
+        "halo_ring", [-6.5, 5.5, -0.5], [13, 1, 1], gold_trim,
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube("halo_ring", [6.0, 6.0, -0.5], [1, 12, 1], gold_trim)
+    mb.add_cube("halo_ring", [-7.0, 6.0, -0.5], [1, 12, 1], gold_trim)
+    halo_node_cut = [
+        ".C.",
+        "gPg",
+        ".C.",
+    ]
+    mb.add_cutout("halo_ring", [-1.5, 18.0, -0.5], [3, 3, 0], halo_node_cut, astral_pal, glow_chars="CP")
+
+    # Flanking faceted amethyst/cyan crystal prisms
+    mb.bone("prism_left", "body", [7.5, 13.0, 0])
+    mb.add_cube(
+        "prism_left", [7.0, 10.5, -1.0], [2, 5, 2], amethyst,
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[3], STARLIGHT_CRYSTAL_RAMP[4]), "top": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.bone("prism_right", "body", [-7.5, 13.0, 0])
+    mb.add_cube(
+        "prism_right", [-9.0, 10.5, -1.0], [2, 5, 2], cyan,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[3], STARLIGHT_CRYSTAL_RAMP[5]), "top": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    # 3 trailing tapered arcane energy tendrils beneath the orb
+    mb.bone("tendril_center", "body", [0, 6.5, 0])
+    mb.add_cube(
+        "tendril_center", [-1.0, 2.0, -1.0], [2, 5, 2], amethyst,
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[3], STARLIGHT_CRYSTAL_RAMP[4]), "bottom": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.bone("tendril_left", "body", [3.0, 6.5, 1.0], rotation=[8, 0, -10])
+    mb.add_cube(
+        "tendril_left", [2.5, 2.5, 0.5], [1, 4, 1], cyan,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.bone("tendril_right", "body", [-3.0, 6.5, 1.0], rotation=[8, 0, 10])
+    mb.add_cube(
+        "tendril_right", [-3.5, 2.5, 0.5], [1, 4, 1], cyan,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    mb.build_and_save("blinky_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.blinky.idle": _loop_anim({
+                "body": {"position": [0, "1.2 + math.sin(query.anim_time*140)*0.8", 0]},
+                "halo_ring": {"rotation": ["18 + math.sin(query.anim_time*120)*4", "query.anim_time*36", -14]},
+                "prism_left": {"position": [0, "math.sin(query.anim_time*180)*0.7", 0], "rotation": [0, "query.anim_time*45", 0]},
+                "prism_right": {"position": [0, "-math.sin(query.anim_time*180)*0.7", 0], "rotation": [0, "-query.anim_time*45", 0]},
+                "tendril_center": {"rotation": ["math.sin(query.anim_time*140)*10", 0, 0]},
+                "tendril_left": {"rotation": ["8 + math.cos(query.anim_time*140)*10", 0, -10]},
+                "tendril_right": {"rotation": ["8 - math.cos(query.anim_time*140)*10", 0, 10]},
+            }),
+            "animation.blinky.walk": _loop_anim({
+                "body": {"position": [0, "1.5 + math.abs(math.sin(query.anim_time*360))*0.9", 0], "rotation": [10, 0, 0]},
+                "halo_ring": {"rotation": [24, "query.anim_time*72", -14]},
+                "prism_left": {"position": [0, "math.sin(query.anim_time*360)*0.8", 0]},
+                "prism_right": {"position": [0, "-math.sin(query.anim_time*360)*0.8", 0]},
+                "tendril_center": {"rotation": [22, 0, 0]},
+            }),
+            "animation.blinky.sit": _loop_anim({
+                "body": {"position": [0, -3.5, 0]},
+                "halo_ring": {"rotation": [6, 0, 0]},
+                "prism_left": {"position": [0, -1.5, 0]},
+                "prism_right": {"position": [0, -1.5, 0]},
+            }),
+            "animation.blinky.attack": _once_anim(0.55, {
+                "body": {"rotation": {"0.0": [0, 0, 0], "0.18": [-14, 0, 0], "0.35": [16, 0, 0], "0.55": [0, 0, 0]}},
+                "halo_ring": {"rotation": {"0.0": [18, 0, -14], "0.25": [30, 90, 0], "0.55": [18, 180, -14]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "blinky_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 9. Tidebloom (viner_evolved) - Botanical-Tidal Lotus Sentinel
+# =====================================================================
+
+def _paint_tidebloom_face(
+    sheet: Image.Image,
+    glow: Image.Image,
+    front_rect: tuple[int, int, int, int],
+) -> None:
+    """Paint Viner's water-core blossom face with bright cyan eyes and cheerful sprout smile."""
+    fx, fy, fw, fh = front_rect
+    _paint_expressive_eyes(
+        sheet, glow, front_rect,
+        iris_color=STARLIGHT_CRYSTAL_RAMP[4],
+        pupil_color=(10, 24, 38, 255),
+        brow_color=CANOPY_EMERALD_RAMP[0],
+        eye_y_offset=2,
+        forehead_gem=STARLIGHT_CRYSTAL_RAMP[5],
+    )
+    smile_y = fy + fh - 2
+    smile_col = (12, 42, 44, 255)
+    cx = fx + fw // 2
+    for dx in (-1, 0, 1):
+        put_px(sheet, cx + dx, smile_y, smile_col)
+
+
+def build_viner_evolved() -> None:
+    mb = ModelBuilder("geometry.viner_evolved", 2.8, 2.3, 0.9)
+    emerald_vine = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, CANOPY_EMERALD_RAMP, belly_color=STARLIGHT_CRYSTAL_RAMP[2], seed=s
+    )
+    slate_bark = lambda img, u, v, w, h, d, s: paint_weathered_stone(
+        img, u, v, w, h, d, TWILIGHT_SLATE_RAMP, crack_color=CANOPY_EMERALD_RAMP[2], seed=s
+    )
+    water_core = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, STARLIGHT_CRYSTAL_RAMP, vein_color=FROST_COAT_RAMP[5], seed=s
+    )
+    gold_petal = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, SUNSTEEL_GOLD_RAMP, belly_color=SUNSTEEL_GOLD_RAMP[5], seed=s
+    )
+
+    bloom_pal = {
+        "d": CANOPY_EMERALD_RAMP[0],
+        "e": CANOPY_EMERALD_RAMP[2],
+        "E": CANOPY_EMERALD_RAMP[4],
+        "c": STARLIGHT_CRYSTAL_RAMP[3],
+        "C": STARLIGHT_CRYSTAL_RAMP[5],
+        "g": SUNSTEEL_GOLD_RAMP[3],
+        "G": SUNSTEEL_GOLD_RAMP[4],
+        "y": SUNSTEEL_GOLD_RAMP[5],
+    }
+
+    mb.bone("root", None, [0, 0, 0])
+
+    # Grounded root hub + 4 splayed articulated root-feet
+    mb.bone("root_base", "root", [0, 1.0, 0])
+    mb.add_cube("root_base", [-2.5, 0.0, -2.5], [5, 2, 5], slate_bark)
+
+    for rname, orig, piv, rot in [
+        ("root_fl", [1.5, 0.0, -5.0], [2.2, 1.0, -1.8], [0, -30, 0]),
+        ("root_fr", [-3.5, 0.0, -5.0], [-2.2, 1.0, -1.8], [0, 30, 0]),
+        ("root_bl", [1.5, 0.0, 1.0], [2.2, 1.0, 1.8], [0, 30, 0]),
+        ("root_br", [-3.5, 0.0, 1.0], [-2.2, 1.0, 1.8], [0, -30, 0]),
+    ]:
+        mb.bone(rname, "root_base", piv, rotation=rot)
+        mb.add_cube(rname, orig, [2, 2, 4], emerald_vine)
+
+    # Tapered 2-segment vine stalk + upper calyx + leafy sepal collar
+    mb.bone("stem", "root_base", [0, 2.0, 0])
+    mb.add_cube("stem", [-2.0, 2.0, -2.0], [4, 7, 4], emerald_vine)
+    mb.add_cube("stem", [-3.0, 8.5, -3.0], [6, 3, 6], slate_bark)
+
+    # Articulated long hooked teal vine arms
+    hook_cut = [
+        "..CC.",
+        ".cCC.",
+        "deCc.",
+        "dEe..",
+        "d....",
+    ]
+    mb.bone("arm_left", "stem", [2.5, 8.5, 0], rotation=[0, 0, -10])
+    mb.add_cube("arm_left", [2.5, 7.5, -1.0], [5, 2, 2], emerald_vine)
+    mb.bone("arm_left_hook", "arm_left", [7.5, 8.5, 0], rotation=[0, 24, 14])
+    mb.add_cube("arm_left_hook", [7.5, 7.5, -1.0], [4, 2, 2], emerald_vine)
+    mb.add_cutout("arm_left_hook", [10.5, 7.0, 0.0], [5, 5, 0], hook_cut, bloom_pal, glow_chars="cC")
+
+    mb.bone("arm_right", "stem", [-2.5, 8.5, 0], rotation=[0, 0, 10])
+    mb.add_cube("arm_right", [-7.5, 7.5, -1.0], [5, 2, 2], emerald_vine)
+    mb.bone("arm_right_hook", "arm_right", [-7.5, 8.5, 0], rotation=[0, -24, -14])
+    mb.add_cube("arm_right_hook", [-11.5, 7.5, -1.0], [4, 2, 2], emerald_vine)
+    mb.add_cutout("arm_right_hook", [-15.5, 7.0, 0.0], [5, 5, 0], [r[::-1] for r in hook_cut], bloom_pal, glow_chars="cC")
+
+    # Water-core blossom head ringed with yellow-and-teal flower petals
+    mb.bone("head", "stem", [0, 11.5, 0])
+    hu, hv, hw, hh, hd = mb.add_cube("head", [-3.5, 11.5, -3.5], [7, 7, 7], water_core)
+    _paint_tidebloom_face(mb.sheet, mb.glow, box_faces(hu, hv, hw, hh, hd)["front"])
+
+    # Side & top golden petal sepals
+    mb.add_cube("head", [-4.5, 18.0, -2.5], [9, 2, 5], gold_petal)
+    mb.add_cube("head", [3.2, 12.5, -2.5], [2, 5, 5], gold_petal)
+    mb.add_cube("head", [-5.2, 12.5, -2.5], [2, 5, 5], gold_petal)
+
+    # Lush 15x15 sunburst lotus-petal halo behind face
+    petal_halo_cut = [
+        ".....yyGyy.....",
+        "....yGGcGGy....",
+        "..yGdcCCCcdGy..",
+        ".yGc.......cGy.",
+        ".GG.........GG.",
+        "yGc.........cGy",
+        "Gdc.........cdG",
+        "CCc.........cCC",
+        "Gdc.........cdG",
+        "yGc.........cGy",
+        ".GG.........GG.",
+        ".yGc.......cGy.",
+        "..yGdcCCCcdGy..",
+        "....yGGcGGy....",
+        ".....ddEdd.....",
+    ]
+    mb.add_cutout("head", [-7.5, 7.5, 0.5], [15, 15, 0], petal_halo_cut, bloom_pal, glow_chars="cC")
+
+    mb.build_and_save("viner_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.viner.idle": _loop_anim({
+                "stem": {"rotation": ["math.sin(query.anim_time*140)*3", 0, "math.cos(query.anim_time*120)*2.5"]},
+                "head": {"rotation": ["math.sin(query.anim_time*140)*4", 0, 0]},
+                "arm_left": {"rotation": [0, "math.sin(query.anim_time*140)*8", "-10 + math.sin(query.anim_time*160)*6"]},
+                "arm_right": {"rotation": [0, "-math.sin(query.anim_time*140)*8", "10 - math.sin(query.anim_time*160)*6"]},
+            }),
+            "animation.viner.walk": _loop_anim({
+                "root_base": {"position": [0, "math.abs(math.sin(query.anim_time*360))*0.7", 0]},
+                "root_fl": {"rotation": ["math.sin(query.anim_time*360)*18", -30, 0]},
+                "root_br": {"rotation": ["math.sin(query.anim_time*360)*18", -30, 0]},
+                "root_fr": {"rotation": ["-math.sin(query.anim_time*360)*18", 30, 0]},
+                "root_bl": {"rotation": ["-math.sin(query.anim_time*360)*18", 30, 0]},
+                "stem": {"rotation": [8, 0, "math.sin(query.anim_time*360)*4"]},
+                "arm_left": {"rotation": [0, 14, "-6 + math.sin(query.anim_time*360)*12"]},
+                "arm_right": {"rotation": [0, -14, "6 - math.sin(query.anim_time*360)*12"]},
+            }),
+            "animation.viner.sit": _loop_anim({
+                "root_base": {"position": [0, -1.5, 0]},
+                "stem": {"rotation": [-8, 0, 0]},
+                "arm_left": {"rotation": [0, 16, 20]},
+                "arm_right": {"rotation": [0, -16, -20]},
+            }),
+            "animation.viner.attack": _once_anim(0.55, {
+                "stem": {"rotation": {"0.0": [0, 0, 0], "0.18": [-16, 0, 0], "0.35": [22, 0, 0], "0.55": [0, 0, 0]}},
+                "arm_left": {"rotation": {"0.0": [0, 0, -10], "0.22": [0, -35, 10], "0.55": [0, 0, -10]}},
+                "arm_right": {"rotation": {"0.0": [0, 0, 10], "0.22": [0, 35, -10], "0.55": [0, 0, 10]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "viner_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 10. Item Icons (16x16): evolution_shard.png & evolution_stone.png
 # =====================================================================
 
 def _draw_grid(path: Path, rows: list[str], palette: dict[str, Color]) -> None:
@@ -1773,6 +2099,14 @@ def main() -> None:
         build_sunbeam_evolved()
         print("Generated sunbeam_evolved (Solarchon) model/texture/glowmask/animation.")
         return
+    if "--blinky" in sys.argv:
+        build_blinky_evolved()
+        print("Generated blinky_evolved (Stargazer) model/texture/glowmask/animation.")
+        return
+    if "--viner" in sys.argv:
+        build_viner_evolved()
+        print("Generated viner_evolved (Tidebloom) model/texture/glowmask/animation.")
+        return
     build_crystal_fox_evolved()
     build_ember_drake_evolved()
     build_galecorn_evolved()
@@ -1780,8 +2114,10 @@ def main() -> None:
     build_zaphox_evolved()
     build_peepkin_evolved()
     build_sunbeam_evolved()
+    build_blinky_evolved()
+    build_viner_evolved()
     build_item_icons()
-    print("Generated redesigned flagship + Starweaver & Solarchon evolved pet models/textures/glowmasks/animations and 2 item icons.")
+    print("Generated redesigned flagship + Starweaver, Solarchon, Stargazer & Tidebloom evolved pet assets and 2 item icons.")
 
 
 if __name__ == "__main__":

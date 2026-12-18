@@ -2,6 +2,7 @@ package com.silkpanda.artilian.gametest;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
+import com.silkpanda.artilian.pet.BlinkyEntity;
 import com.silkpanda.artilian.pet.CapturedPetData;
 import com.silkpanda.artilian.pet.CinderCragEntity;
 import com.silkpanda.artilian.pet.CrystalFoxEntity;
@@ -14,6 +15,7 @@ import com.silkpanda.artilian.pet.PetService;
 import com.silkpanda.artilian.pet.PetSignatureAbilities;
 import com.silkpanda.artilian.pet.PrismlingEntity;
 import com.silkpanda.artilian.pet.SunbeamEntity;
+import com.silkpanda.artilian.pet.VinerEntity;
 import com.silkpanda.artilian.pet.ZaphoxEntity;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
 import com.silkpanda.artilian.registry.ArtilianEntities;
@@ -24,6 +26,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Husk;
@@ -284,6 +287,64 @@ public class PetEvolutionGameTests {
                 "Expected Solarchon attack + Solar Halo Pulse to damage hostile Husk");
         helper.assertTrue(alex.getHealth() > 10.0F,
                 "Expected Solarchon Solar Halo Pulse to heal damaged owner");
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void standardBatchSupportsBlinkyAndVinerEvolutions(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexStdBatch2", new Vec3(7.5, 2.0, 6.5));
+
+        BlinkyEntity blinky = spawnTamedPet(helper, ArtilianEntities.BLINKY.get(), alex, new Vec3(8.5, 2.0, 6.5));
+        VinerEntity viner = spawnTamedPet(helper, ArtilianEntities.VINER.get(), alex, new Vec3(9.5, 2.0, 6.5));
+
+        double preBlinkyHp = blinky.getAttributeValue(Attributes.MAX_HEALTH);
+        double preVinerHp = viner.getAttributeValue(Attributes.MAX_HEALTH);
+
+        ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 2);
+        for (ArtilianPetEntity pet : new ArtilianPetEntity[]{blinky, viner}) {
+            pet.setProgression(10, 0, 50);
+            PetService.tryEvolvePet(alex, pet, stones);
+            helper.assertTrue(pet.isEvolved(), "Expected species to evolve: " + pet.getType());
+        }
+        helper.assertTrue(stones.isEmpty(), "Expected both Evolution Stones to be consumed");
+        helper.assertTrue(blinky.getDisplayName().getString().contains("Stargazer"),
+                "Expected Stargazer display name, got: " + blinky.getDisplayName().getString());
+        helper.assertTrue(viner.getDisplayName().getString().contains("Tidebloom"),
+                "Expected Tidebloom display name, got: " + viner.getDisplayName().getString());
+        helper.assertTrue(blinky.getAttributeValue(Attributes.MAX_HEALTH) > preBlinkyHp,
+                "Expected Stargazer max health bonus");
+        helper.assertTrue(viner.getAttributeValue(Attributes.MAX_HEALTH) > preVinerHp,
+                "Expected Tidebloom max health bonus");
+
+        Husk husk1 = EntityType.HUSK.create(level);
+        Vec3 husk1Pos = helper.absoluteVec(new Vec3(10.5, 2.0, 6.5));
+        husk1.moveTo(husk1Pos.x, husk1Pos.y, husk1Pos.z, 0.0F, 0.0F);
+        husk1.setHealth(husk1.getMaxHealth());
+        level.addFreshEntity(husk1);
+
+        float beforeStargazer = husk1.getHealth();
+        PetSignatureAbilities.triggerSignature(blinky, husk1, level);
+        PetService.performElementalAttack(blinky, husk1, level);
+        helper.assertTrue(husk1.getHealth() < beforeStargazer,
+                "Expected Stargazer attack + Ocular Gaze Beam to damage hostile Husk");
+        helper.assertTrue(alex.hasEffect(MobEffects.NIGHT_VISION),
+                "Expected Stargazer Ocular Gaze Beam to grant owner Night Vision");
+
+        Husk husk2 = EntityType.HUSK.create(level);
+        Vec3 husk2Pos = helper.absoluteVec(new Vec3(11.5, 2.0, 6.5));
+        husk2.moveTo(husk2Pos.x, husk2Pos.y, husk2Pos.z, 0.0F, 0.0F);
+        husk2.setHealth(husk2.getMaxHealth());
+        level.addFreshEntity(husk2);
+
+        alex.setHealth(10.0F);
+        float beforeTidebloom = husk2.getHealth();
+        PetSignatureAbilities.triggerSignature(viner, husk2, level);
+        PetService.performElementalAttack(viner, husk2, level);
+        helper.assertTrue(husk2.getHealth() < beforeTidebloom,
+                "Expected Tidebloom attack + Tidal Vine Snare to damage hostile Husk");
+        helper.assertTrue(alex.getHealth() > 10.0F,
+                "Expected Tidebloom Tidal Vine Snare to heal damaged owner");
         helper.succeed();
     }
 
