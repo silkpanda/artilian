@@ -134,12 +134,15 @@ public final class PetSignatureAbilities {
     }
 
     private static void triggerChainArcDash(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        boolean evolved = pet.isEvolved();
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY(0.7), target.getZ(),
                 14, 0.4, 0.4, 0.4, 0.08);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.TRIDENT_THUNDER.value(), SoundSource.NEUTRAL, 0.45F, 1.8F);
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 5.0, 2)) {
-            enemy.hurt(level.damageSources().magic(), 2.5F);
+        int maxTargets = evolved ? 3 : 2;
+        float damage = evolved ? 4.0F : 2.5F;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 5.0, maxTargets)) {
+            enemy.hurt(level.damageSources().magic(), damage);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, enemy.getX(), enemy.getY(0.7), enemy.getZ(),
                     8, 0.25, 0.25, 0.25, 0.05);

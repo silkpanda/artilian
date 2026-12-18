@@ -7,6 +7,7 @@ import com.silkpanda.artilian.pet.CinderCragEntity;
 import com.silkpanda.artilian.pet.CrystalFoxEntity;
 import com.silkpanda.artilian.pet.EmberDrakeEntity;
 import com.silkpanda.artilian.pet.GalecornEntity;
+import com.silkpanda.artilian.pet.PeepkinEntity;
 import com.silkpanda.artilian.pet.PetEvolution;
 import com.silkpanda.artilian.pet.PetRosterData;
 import com.silkpanda.artilian.pet.PetService;
@@ -175,11 +176,11 @@ public class PetEvolutionGameTests {
         helper.assertTrue(!wildFox.isEvolved(), "Expected wild pet not to evolve");
         helper.assertTrue(alexStones.getCount() == 3, "Expected stone not to be consumed on wild pet");
 
-        // Unsupported species (Zaphox)
-        ZaphoxEntity zaphox = spawnTamedPet(helper, ArtilianEntities.ZAPHOX.get(), alex, new Vec3(10.5, 2.0, 6.5));
-        zaphox.setProgression(12, 0, 75);
-        PetService.tryEvolvePet(alex, zaphox, alexStones);
-        helper.assertTrue(!zaphox.isEvolved(), "Expected non-flagship species not to evolve yet");
+        // Unsupported species (Peepkin)
+        PeepkinEntity peepkin = spawnTamedPet(helper, ArtilianEntities.PEEPKIN.get(), alex, new Vec3(10.5, 2.0, 6.5));
+        peepkin.setProgression(12, 0, 75);
+        PetService.tryEvolvePet(alex, peepkin, alexStones);
+        helper.assertTrue(!peepkin.isEvolved(), "Expected non-flagship species not to evolve yet");
         helper.assertTrue(alexStones.getCount() == 3, "Expected stone not to be consumed on unsupported species");
 
         // Evolve Alex's fox once, then try evolving again -> blocked
@@ -199,17 +200,19 @@ public class PetEvolutionGameTests {
         EmberDrakeEntity drake = spawnTamedPet(helper, ArtilianEntities.EMBER_DRAKE.get(), alex, new Vec3(8.5, 2.0, 6.5));
         GalecornEntity galecorn = spawnTamedPet(helper, ArtilianEntities.GALECORN.get(), alex, new Vec3(9.0, 2.0, 6.5));
         CinderCragEntity crag = spawnTamedPet(helper, ArtilianEntities.CINDER_CRAG.get(), alex, new Vec3(9.5, 2.0, 6.5));
+        ZaphoxEntity zaphox = spawnTamedPet(helper, ArtilianEntities.ZAPHOX.get(), alex, new Vec3(10.0, 2.0, 6.5));
 
-        ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 4);
-        for (ArtilianPetEntity pet : new ArtilianPetEntity[]{fox, drake, galecorn, crag}) {
+        ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 5);
+        for (ArtilianPetEntity pet : new ArtilianPetEntity[]{fox, drake, galecorn, crag, zaphox}) {
             pet.setProgression(10, 0, 50);
             PetService.tryEvolvePet(alex, pet, stones);
             helper.assertTrue(pet.isEvolved(), "Expected flagship species to evolve: " + pet.getType());
         }
-        helper.assertTrue(stones.isEmpty(), "Expected all 4 stones to be consumed");
+        helper.assertTrue(stones.isEmpty(), "Expected all 5 stones to be consumed");
         helper.assertTrue(drake.getDisplayName().getString().contains("Solarwing Drake"), "Expected Solarwing Drake name");
         helper.assertTrue(galecorn.getDisplayName().getString().contains("Tempestcorn"), "Expected Tempestcorn name");
         helper.assertTrue(crag.getDisplayName().getString().contains("Magma Titan"), "Expected Magma Titan name");
+        helper.assertTrue(zaphox.getDisplayName().getString().contains("Voltphox"), "Expected Voltphox name");
 
         // Verify evolved combat strike damages a sun-immune Husk
         Husk husk = EntityType.HUSK.create(level);
@@ -219,6 +222,9 @@ public class PetEvolutionGameTests {
         float beforeHp = husk.getHealth();
         PetService.performElementalAttack(fox, husk, level);
         helper.assertTrue(husk.getHealth() < beforeHp, "Expected evolved pet attack to damage hostile Husk");
+        float beforeZaphoxHp = husk.getHealth();
+        PetService.performElementalAttack(zaphox, husk, level);
+        helper.assertTrue(husk.getHealth() < beforeZaphoxHp, "Expected evolved Zaphox attack to damage hostile Husk");
         helper.succeed();
     }
 

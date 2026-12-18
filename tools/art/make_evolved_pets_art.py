@@ -15,6 +15,7 @@ Run from the project root:
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Callable
 
@@ -166,6 +167,24 @@ CRIMSON_STONE_RAMP: list[Color] = [
     (172, 62, 54, 255),
     (210, 92, 74, 255),
     (240, 134, 108, 255),
+]
+
+STORM_INDIGO_RAMP: list[Color] = [
+    (20, 18, 42, 255),
+    (32, 30, 66, 255),
+    (46, 44, 94, 255),
+    (64, 62, 124, 255),
+    (86, 84, 152, 255),
+    (112, 108, 178, 255),
+]
+
+VOLT_YELLOW_RAMP: list[Color] = [
+    (168, 114, 12, 255),
+    (212, 152, 20, 255),
+    (246, 192, 34, 255),
+    (255, 224, 76, 255),
+    (255, 242, 144, 255),
+    (255, 252, 210, 255),
 ]
 
 
@@ -886,7 +905,352 @@ def build_cinder_crag_evolved() -> None:
 
 
 # =====================================================================
-# 5. Item Icons (16x16): evolution_shard.png & evolution_stone.png
+# 5. Voltphox (zaphox_evolved - sleek crouched winged lightning-cheetah)
+# =====================================================================
+
+def _paint_cheetah_spots(
+    sheet: Image.Image,
+    u: int,
+    v: int,
+    w: int,
+    h: int,
+    d: int,
+    spot_color: Color,
+    seed: int = 1,
+) -> None:
+    """Paint organic, staggered cheetah spots onto flanks and back."""
+    faces = box_faces(u, v, w, h, d)
+    for fname in ("east", "west", "top"):
+        rx, ry, rw, rh = faces[fname]
+        for ly in range(1, max(1, rh - 1)):
+            for lx in range(1, max(1, rw - 1)):
+                if ((lx * 7 + ly * 13 + seed) % 11) in (0, 3):
+                    put_px(sheet, rx + lx, ry + ly, spot_color)
+
+
+def _paint_paw_stripe(sheet: Image.Image, glow: Image.Image, u: int, v: int, w: int, h: int, d: int, stripe: Color) -> None:
+    faces = box_faces(u, v, w, h, d)
+    for fname in ("front", "east", "west"):
+        rx, ry, rw, rh = faces[fname]
+        if rw >= 2:
+            put_px(sheet, rx + rw // 2, ry, stripe)
+            put_px(glow, rx + rw // 2, ry, stripe)
+
+
+def build_zaphox_evolved() -> None:
+    mb = ModelBuilder("geometry.zaphox_evolved", 3.8, 2.8, 0.85)
+    gold_coat = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, SUNSET_GOLD_COAT_RAMP, belly_color=SUNSET_GOLD_COAT_RAMP[5], seed=s
+    )
+    indigo_armor = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, STORM_INDIGO_RAMP, rivet_color=SKY_CYAN_RAMP[4], seed=s
+    )
+    cyan = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, SKY_CYAN_RAMP, vein_color=VOLT_YELLOW_RAMP[4], seed=s
+    )
+    volt = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, VOLT_YELLOW_RAMP, vein_color=SKY_CYAN_RAMP[5], seed=s
+    )
+    ivory = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, CLOUD_IVORY_RAMP, belly_color=CLOUD_IVORY_RAMP[5], seed=s
+    )
+
+    elec_pal = {
+        "d": STORM_INDIGO_RAMP[0],
+        "i": STORM_INDIGO_RAMP[2],
+        "I": STORM_INDIGO_RAMP[4],
+        "g": SUNSET_GOLD_COAT_RAMP[3],
+        "G": SUNSET_GOLD_COAT_RAMP[5],
+        "p": (244, 198, 178, 255),  # warm soft inner elephant ear
+        "y": VOLT_YELLOW_RAMP[3],
+        "Y": VOLT_YELLOW_RAMP[5],
+        "c": SKY_CYAN_RAMP[3],
+        "C": SKY_CYAN_RAMP[5],
+        "w": (245, 254, 255, 255),
+    }
+
+    mb.bone("root", None, [0, 0, 0])
+    mb.bone("body", "root", [0, 9.0, -2.5])
+
+    # 2-segment tapered feline torso: deep forward-pitched ribcage + storm-indigo collar
+    bu, bv, bw, bh, bd = mb.add_cube(
+        "body", [-2.5, 7.0, -5.5], [5, 5, 6], gold_coat,
+        rotation=[8, 0, 0], pivot=[0, 9.5, -2.5],
+    )
+    _paint_cheetah_spots(mb.sheet, bu, bv, bw, bh, bd, STORM_INDIGO_RAMP[0], seed=3)
+    mb.add_cube(
+        "body", [-3.0, 8.8, -5.8], [6, 3, 4], indigo_armor,
+        rotation=[10, 0, 0], pivot=[0, 10.0, -3.8],
+    )
+
+    # Slender tucked cheetah waist / hindquarters
+    mb.bone("waist", "body", [0, 9.5, 0.2])
+    wu, wv, ww, wh, wd = mb.add_cube(
+        "waist", [-2.0, 7.8, 0.0], [4, 4, 6], gold_coat,
+        rotation=[-6, 0, 0], pivot=[0, 9.8, 0.5],
+    )
+    _paint_cheetah_spots(mb.sheet, wu, wv, ww, wh, wd, STORM_INDIGO_RAMP[0], seed=11)
+
+    # Forward-reaching cheetah neck + expressive Zaphox head
+    mb.bone("neck", "body", [0, 10.5, -4.8])
+    mb.add_cube(
+        "neck", [-1.5, 9.8, -8.2], [3, 3, 4], gold_coat,
+        rotation=[28, 0, 0], pivot=[0, 10.5, -5.2],
+    )
+
+    mb.bone("head", "neck", [0, 12.2, -7.8])
+    hu, hv, hw, hh, hd = mb.add_cube("head", [-3.0, 11.2, -12.5], [6, 5, 5], gold_coat)
+    hfront = box_faces(hu, hv, hw, hh, hd)["front"]
+    _paint_expressive_eyes(
+        mb.sheet, mb.glow, hfront,
+        iris_color=SKY_CYAN_RAMP[4],
+        pupil_color=(16, 16, 40, 255),
+        brow_color=STORM_INDIGO_RAMP[0],
+        eye_y_offset=1,
+        forehead_gem=SKY_CYAN_RAMP[5],
+    )
+    # Iconic cheetah tear-marks running down from eyes to muzzle
+    fx, fy, fw, _fh = hfront
+    put_px(mb.sheet, fx + 1, fy + 3, STORM_INDIGO_RAMP[0])
+    put_px(mb.sheet, fx + 1, fy + 4, STORM_INDIGO_RAMP[0])
+    put_px(mb.sheet, fx + fw - 2, fy + 3, STORM_INDIGO_RAMP[0])
+    put_px(mb.sheet, fx + fw - 2, fy + 4, STORM_INDIGO_RAMP[0])
+
+    # Compact low snout so eyes stay 100% uncovered
+    su, sv, sw, sh, sd = mb.add_cube("head", [-1.5, 11.0, -14.3], [3, 2, 2], gold_coat)
+    _paint_snout_nose(mb.sheet, box_faces(su, sv, sw, sh, sd)["front"], STORM_INDIGO_RAMP[0])
+
+    # Longer S-curving trumpeting elephant trunk with subtle crease lines + plasma tip
+    mb.bone("trunk_base", "head", [0, 11.8, -14.2], rotation=[22, 0, 0])
+    tb_u, tb_v, tb_w, tb_h, tb_d = mb.add_cube("trunk_base", [-1.0, 10.6, -17.0], [2, 2, 3], gold_coat)
+    tb_top = box_faces(tb_u, tb_v, tb_w, tb_h, tb_d)["top"]
+    put_px(mb.sheet, tb_top[0], tb_top[1] + 1, SUNSET_GOLD_COAT_RAMP[1])
+    put_px(mb.sheet, tb_top[0] + 1, tb_top[1] + 1, SUNSET_GOLD_COAT_RAMP[1])
+
+    mb.bone("trunk_mid", "trunk_base", [0, 11.2, -16.8], rotation=[-36, 0, 0])
+    tm_u, tm_v, tm_w, tm_h, tm_d = mb.add_cube("trunk_mid", [-1.0, 10.2, -19.5], [2, 2, 3], gold_coat)
+    tm_top = box_faces(tm_u, tm_v, tm_w, tm_h, tm_d)["top"]
+    put_px(mb.sheet, tm_top[0], tm_top[1] + 1, SUNSET_GOLD_COAT_RAMP[1])
+    put_px(mb.sheet, tm_top[0] + 1, tm_top[1] + 1, SUNSET_GOLD_COAT_RAMP[1])
+
+    mb.bone("trunk_tip", "trunk_mid", [0, 10.8, -19.2], rotation=[-48, 0, 0])
+    mb.add_cube(
+        "trunk_tip", [-1.0, 9.8, -22.0], [2, 2, 3], gold_coat,
+        glow_faces={
+            "front": (SKY_CYAN_RAMP[4], SKY_CYAN_RAMP[5]),
+            "top": (VOLT_YELLOW_RAMP[4], SKY_CYAN_RAMP[5]),
+            "east": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5]),
+            "west": (SKY_CYAN_RAMP[3], SKY_CYAN_RAMP[5]),
+        },
+    )
+
+    # Prominent 2-segment sweeping curved ivory tusks framing the trunk
+    mb.bone("tusk_left", "head", [1.6, 11.2, -12.6], rotation=[-12, -18, 0])
+    mb.add_cube("tusk_left", [1.3, 10.6, -15.4], [1, 1, 3], ivory)
+    mb.add_cube(
+        "tusk_left", [1.6, 10.8, -18.0], [1, 1, 3], ivory,
+        rotation=[-34, -20, 0], pivot=[1.8, 11.0, -15.2],
+    )
+    mb.bone("tusk_right", "head", [-1.6, 11.2, -12.6], rotation=[-12, 18, 0])
+    mb.add_cube("tusk_right", [-2.3, 10.6, -15.4], [1, 1, 3], ivory)
+    mb.add_cube(
+        "tusk_right", [-2.6, 10.8, -18.0], [1, 1, 3], ivory,
+        rotation=[-34, 20, 0], pivot=[-1.8, 11.0, -15.2],
+    )
+
+    # Sleek swept-back lightning crown crest (clears ears cleanly)
+    mb.bone("crest_base", "head", [0, 16.0, -10.2], rotation=[-36, 0, 0])
+    mb.add_cube(
+        "crest_base", [-0.5, 15.8, -11.0], [1, 3, 2], volt,
+        glow_faces={"front": (VOLT_YELLOW_RAMP[3], VOLT_YELLOW_RAMP[5]), "top": (VOLT_YELLOW_RAMP[4], VOLT_YELLOW_RAMP[5])},
+    )
+    mb.bone("crest_tip", "crest_base", [0, 18.5, -10.0])
+    crest_cut = [
+        "Y...Y",
+        "yC.Cy",
+        ".yCy.",
+        "..Y..",
+    ]
+    mb.add_cutout("crest_tip", [-2.5, 18.0, -10.0], [5, 4, 0], crest_cut, elec_pal, glow_chars="yYcC")
+
+    # Hybrid Elephant-Fox Ears: tall pointed fox tips + wide swept-out elephant side pinnae
+    ear_cut = [
+        "..Y..",
+        ".iCy.",
+        ".gCg.",
+        "dgGgd",
+        "diGid",
+        "ddddd",
+    ]
+    elephant_flap_cut = [
+        ".gggg.",
+        "gpppCg",
+        "gpcppg",
+        "gpppGg",
+        ".gppg.",
+        "..gg..",
+    ]
+    mb.bone("ear_left", "head", [2.2, 15.8, -9.2], rotation=[-12, 14, 20])
+    mb.add_cutout("ear_left", [0.6, 15.5, -9.2], [5, 6, 0], ear_cut, elec_pal, glow_chars="yYC")
+    mb.add_cutout(
+        "ear_left", [2.8, 10.8, -9.4], [6, 6, 0], elephant_flap_cut, elec_pal,
+        glow_chars="cC", rotation=[0, -24, -8], pivot=[3.0, 13.5, -9.4],
+    )
+    mb.bone("ear_right", "head", [-2.2, 15.8, -9.2], rotation=[-12, -14, -20])
+    mb.add_cutout("ear_right", [-5.6, 15.5, -9.2], [5, 6, 0], ear_cut, elec_pal, glow_chars="yYC")
+    mb.add_cutout(
+        "ear_right", [-8.8, 10.8, -9.4], [6, 6, 0], [r[::-1] for r in elephant_flap_cut], elec_pal,
+        glow_chars="cC", rotation=[0, 24, 8], pivot=[-3.0, 13.5, -9.4],
+    )
+
+    # Iconic swept-back jagged Z-bolt lightning wings (zero fire colors: indigo anchor -> cyan/volt/white-hot forks)
+    wing_primary_cut = [
+        "...........YY.",
+        ".........wwCC.",
+        "........yYcc..",
+        "......yyYw....",
+        ".....cCCy.....",
+        "...ddiCc..YY..",
+        "..dIIi..wwCC..",
+        ".dIi...yYcc...",
+        "dIi..yyYw.....",
+        "di..cCCy......",
+        "d..iCc........",
+        "d.............",
+    ]
+    wing_secondary_cut = [
+        "........YY.",
+        "......wwCC.",
+        ".....yYcc..",
+        "...yyYw....",
+        "..cCCy..YY.",
+        ".iCc..wwCC.",
+        "dI...yYcc..",
+        "d...cCC....",
+        "d..........",
+    ]
+    mb.bone("wing_left", "body", [2.2, 11.2, -3.5], rotation=[8, -22, 26])
+    mb.add_cutout("wing_left", [2.2, 10.2, -4.5], [0, 12, 14], wing_primary_cut, elec_pal, glow_chars="yYcCw")
+    mb.add_cutout(
+        "wing_left", [2.6, 9.8, -3.2], [0, 9, 11], wing_secondary_cut, elec_pal,
+        glow_chars="yYcCw", rotation=[0, -18, 16], pivot=[2.2, 11.2, -3.5],
+    )
+
+    mb.bone("wing_right", "body", [-2.2, 11.2, -3.5], rotation=[8, 22, -26])
+    mb.add_cutout("wing_right", [-2.2, 10.2, -4.5], [0, 12, 14], wing_primary_cut, elec_pal, glow_chars="yYcCw")
+    mb.add_cutout(
+        "wing_right", [-2.6, 9.8, -3.2], [0, 9, 11], wing_secondary_cut, elec_pal,
+        glow_chars="yYcCw", rotation=[0, 18, -16], pivot=[-2.2, 11.2, -3.5],
+    )
+
+    # Digitigrade 2-segment cheetah legs (angled shoulders/thighs + swept hocks + sleek paws)
+    for lname, lx in [("leg_fl", -2.8), ("leg_fr", 0.8)]:
+        mb.bone(lname, "body", [lx + 1.0, 8.0, -4.0])
+        u1, v1, w1, h1, d1 = mb.add_cube(
+            lname, [lx, 4.2, -5.0], [2, 4, 2], gold_coat,
+            rotation=[10, 0, 0], pivot=[lx + 1.0, 8.0, -4.0],
+        )
+        _paint_cheetah_spots(mb.sheet, u1, v1, w1, h1, d1, STORM_INDIGO_RAMP[0], seed=19)
+        mb.add_cube(
+            lname, [lx, 0.8, -5.2], [2, 4, 2], indigo_armor,
+            rotation=[-8, 0, 0], pivot=[lx + 1.0, 4.5, -4.2],
+        )
+        pu, pv, pw, ph, pd = mb.add_cube(lname, [lx, 0.0, -6.2], [2, 1, 3], indigo_armor)
+        _paint_paw_stripe(mb.sheet, mb.glow, pu, pv, pw, ph, pd, SKY_CYAN_RAMP[4])
+
+    for lname, lx in [("leg_bl", -2.3), ("leg_br", 0.3)]:
+        mb.bone(lname, "waist", [lx + 1.0, 8.5, 4.2])
+        u1, v1, w1, h1, d1 = mb.add_cube(
+            lname, [lx, 4.2, 2.8], [2, 5, 3], gold_coat,
+            rotation=[-18, 0, 0], pivot=[lx + 1.0, 8.5, 4.2],
+        )
+        _paint_cheetah_spots(mb.sheet, u1, v1, w1, h1, d1, STORM_INDIGO_RAMP[0], seed=29)
+        mb.add_cube(
+            lname, [lx, 0.8, 3.8], [2, 4, 2], indigo_armor,
+            rotation=[20, 0, 0], pivot=[lx + 1.0, 4.5, 4.5],
+        )
+        pu, pv, pw, ph, pd = mb.add_cube(lname, [lx, 0.0, 2.4], [2, 1, 3], indigo_armor)
+        _paint_paw_stripe(mb.sheet, mb.glow, pu, pv, pw, ph, pd, SKY_CYAN_RAMP[4])
+
+    # Long whip-like Z-kink lightning tail
+    mb.bone("tail_base", "waist", [0, 9.5, 5.8], rotation=[-22, 0, 0])
+    mb.add_cube("tail_base", [-1.0, 8.5, 5.5], [2, 2, 5], gold_coat)
+    mb.bone("tail_mid", "tail_base", [0, 9.5, 10.2], rotation=[28, 0, 0])
+    mb.add_cube("tail_mid", [-1.0, 8.5, 10.0], [2, 2, 5], indigo_armor)
+    mb.bone("tail_bolt", "tail_mid", [0, 9.5, 14.5], rotation=[14, 0, 0])
+    mb.add_cube(
+        "tail_bolt", [-0.5, 9.0, 14.2], [1, 1, 3], volt,
+        glow_faces={"top": (VOLT_YELLOW_RAMP[4], VOLT_YELLOW_RAMP[5]), "front": (SKY_CYAN_RAMP[4], SKY_CYAN_RAMP[5])},
+    )
+    tail_fin_cut = [
+        ".....YY..",
+        "....wCCy.",
+        "...yCCy..",
+        "..wCCy...",
+        ".yCCy....",
+        "..YY.....",
+    ]
+    mb.add_cutout("tail_bolt", [0.0, 7.0, 14.0], [0, 6, 9], tail_fin_cut, elec_pal, glow_chars="yYCw")
+
+    mb.build_and_save("zaphox_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.zaphox.idle": _loop_anim({
+                "body": {"position": [0, "math.sin(query.anim_time*120)*0.25", 0]},
+                "head": {"rotation": ["math.sin(query.anim_time*120)*2.5", "math.cos(query.anim_time*90)*3", 0]},
+                "trunk_mid": {"rotation": ["math.sin(query.anim_time*120)*6", 0, 0]},
+                "trunk_tip": {"rotation": ["math.sin(query.anim_time*120)*10", 0, 0]},
+                "wing_left": {"rotation": [0, 0, "math.sin(query.anim_time*120)*5"]},
+                "wing_right": {"rotation": [0, 0, "-math.sin(query.anim_time*120)*5"]},
+                "tail_base": {"rotation": [0, "math.sin(query.anim_time*160)*12", 0]},
+                "tail_mid": {"rotation": [0, "math.cos(query.anim_time*160)*10", 0]},
+                "tail_bolt": {"rotation": [0, "math.sin(query.anim_time*200)*12", 0]},
+            }),
+            "animation.zaphox.walk": _loop_anim({
+                "body": {"position": [0, "math.abs(math.sin(query.anim_time*360))*0.9", 0]},
+                "waist": {"rotation": ["math.sin(query.anim_time*360)*4", 0, 0]},
+                "leg_fl": {"rotation": ["math.sin(query.anim_time*360)*38", 0, 0]},
+                "leg_br": {"rotation": ["math.sin(query.anim_time*360)*38", 0, 0]},
+                "leg_fr": {"rotation": ["-math.sin(query.anim_time*360)*38", 0, 0]},
+                "leg_bl": {"rotation": ["-math.sin(query.anim_time*360)*38", 0, 0]},
+                "wing_left": {"rotation": [0, 0, "8 + math.sin(query.anim_time*360)*6"]},
+                "wing_right": {"rotation": [0, 0, "-8 - math.sin(query.anim_time*360)*6"]},
+                "tail_base": {"rotation": [6, "math.sin(query.anim_time*360)*14", 0]},
+            }),
+            "animation.zaphox.fly": _loop_anim({
+                "body": {"position": [0, "math.sin(query.anim_time*320)*1.0", 0], "rotation": [10, 0, 0]},
+                "wing_left": {"rotation": [0, 0, "math.sin(query.anim_time*480)*24"]},
+                "wing_right": {"rotation": [0, 0, "-math.sin(query.anim_time*480)*24"]},
+                "leg_fl": {"rotation": [28, 0, 0]},
+                "leg_fr": {"rotation": [28, 0, 0]},
+                "leg_bl": {"rotation": [36, 0, 0]},
+                "leg_br": {"rotation": [36, 0, 0]},
+                "tail_base": {"rotation": [12, "math.sin(query.anim_time*320)*10", 0]},
+            }),
+            "animation.zaphox.sit": _loop_anim({
+                "body": {"position": [0, -4.0, 0], "rotation": [-12, 0, 0]},
+                "waist": {"rotation": [-18, 0, 0]},
+                "leg_bl": {"rotation": [-68, 0, 0]},
+                "leg_br": {"rotation": [-68, 0, 0]},
+                "wing_left": {"rotation": [0, 0, -10]},
+                "wing_right": {"rotation": [0, 0, 10]},
+            }),
+            "animation.zaphox.attack": _once_anim(0.5, {
+                "body": {"rotation": {"0.0": [0, 0, 0], "0.18": [-16, 0, 0], "0.34": [18, 0, 0], "0.5": [0, 0, 0]}},
+                "trunk_mid": {"rotation": {"0.0": [0, 0, 0], "0.22": [26, 0, 0], "0.5": [0, 0, 0]}},
+                "trunk_tip": {"rotation": {"0.0": [0, 0, 0], "0.22": [30, 0, 0], "0.5": [0, 0, 0]}},
+                "wing_left": {"rotation": {"0.0": [0, 0, 0], "0.2": [0, 0, 26], "0.5": [0, 0, 0]}},
+                "wing_right": {"rotation": {"0.0": [0, 0, 0], "0.2": [0, 0, -26], "0.5": [0, 0, 0]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "zaphox_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 6. Item Icons (16x16): evolution_shard.png & evolution_stone.png
 # =====================================================================
 
 def _draw_grid(path: Path, rows: list[str], palette: dict[str, Color]) -> None:
@@ -954,10 +1318,15 @@ def build_item_icons() -> None:
 
 
 def main() -> None:
+    if "--zaphox" in sys.argv:
+        build_zaphox_evolved()
+        print("Generated zaphox_evolved (Voltphox) model/texture/glowmask/animation.")
+        return
     build_crystal_fox_evolved()
     build_ember_drake_evolved()
     build_galecorn_evolved()
     build_cinder_crag_evolved()
+    build_zaphox_evolved()
     build_item_icons()
     print("Generated redesigned flagship evolved pet models/textures/glowmasks/animations and 2 item icons.")
 

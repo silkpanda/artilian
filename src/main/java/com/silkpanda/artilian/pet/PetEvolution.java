@@ -65,7 +65,13 @@ public final class PetEvolution {
                     "entity.artilian.cinder_crag.evolved",
                     ArtilianMod.id("geo/entity/cinder_crag_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/cinder_crag_evolved.png"),
-                    ArtilianMod.id("animations/entity/cinder_crag_evolved.animation.json"))
+                    ArtilianMod.id("animations/entity/cinder_crag_evolved.animation.json")),
+            ArtilianMod.id("zaphox"), new Spec(
+                    ArtilianMod.id("zaphox"),
+                    "entity.artilian.zaphox.evolved",
+                    ArtilianMod.id("geo/entity/zaphox_evolved.geo.json"),
+                    ArtilianMod.id("textures/entity/zaphox_evolved.png"),
+                    ArtilianMod.id("animations/entity/zaphox_evolved.animation.json"))
     );
 
     private PetEvolution() {}
