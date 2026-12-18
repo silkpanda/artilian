@@ -1250,7 +1250,450 @@ def build_zaphox_evolved() -> None:
 
 
 # =====================================================================
-# 6. Item Icons (16x16): evolution_shard.png & evolution_stone.png
+# 6. Starweaver (peepkin_evolved) - Celestial Hovering Star-Oracle
+# =====================================================================
+
+def _paint_starweaver_eye_core(
+    sheet: Image.Image,
+    glow: Image.Image,
+    front_rect: tuple[int, int, int, int],
+) -> None:
+    """Paint a detailed 5x4 celestial iris/pupil/specular eye onto main_eye front face."""
+    fx, fy, fw, fh = front_rect
+    cx = fx + fw // 2
+    cy = fy + fh // 2
+    iris_outer = PRISM_AMETHYST_RAMP[3]
+    iris_inner = STARLIGHT_CRYSTAL_RAMP[4]
+    pupil = (14, 10, 28, 255)
+    spec = (255, 255, 255, 255)
+
+    for dy in range(fh):
+        for dx in range(fw):
+            col = iris_outer if (dx == 0 or dx == fw - 1 or dy == 0 or dy == fh - 1) else iris_inner
+            put_px(sheet, fx + dx, fy + dy, col)
+            put_px(glow, fx + dx, fy + dy, col)
+
+    # Vertical slit-star pupil in center
+    put_px(sheet, cx, cy - 1, pupil)
+    put_px(sheet, cx, cy, pupil)
+    put_px(glow, cx, cy - 1, (0, 0, 0, 0))
+    put_px(glow, cx, cy, (0, 0, 0, 0))
+    # Specular starlight glint
+    put_px(sheet, cx - 1, max(fy, cy - 1), spec)
+    put_px(glow, cx - 1, max(fy, cy - 1), spec)
+
+
+def _paint_eyebud_face(
+    sheet: Image.Image,
+    glow: Image.Image,
+    front_rect: tuple[int, int, int, int],
+) -> None:
+    """Paint a 3x3 orbital star-eye onto an eyebud front face."""
+    fx, fy, fw, fh = front_rect
+    if fw < 3 or fh < 3:
+        return
+    iris = STARLIGHT_CRYSTAL_RAMP[4]
+    pupil = (16, 12, 32, 255)
+    spec = (255, 255, 255, 255)
+    for dy in range(fh):
+        for dx in range(fw):
+            put_px(sheet, fx + dx, fy + dy, iris)
+            put_px(glow, fx + dx, fy + dy, iris)
+    put_px(sheet, fx + 1, fy + 1, pupil)
+    put_px(glow, fx + 1, fy + 1, (0, 0, 0, 0))
+    put_px(sheet, fx, fy, spec)
+    put_px(glow, fx, fy, spec)
+
+
+def build_peepkin_evolved() -> None:
+    mb = ModelBuilder("geometry.peepkin_evolved", 2.8, 2.3, 0.8)
+    slate_mantle = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, TWILIGHT_SLATE_RAMP, rivet_color=STARLIGHT_CRYSTAL_RAMP[4], seed=s
+    )
+    frost_body = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, FROST_COAT_RAMP, belly_color=FROST_COAT_RAMP[5], seed=s
+    )
+    amethyst = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, PRISM_AMETHYST_RAMP, vein_color=STARLIGHT_CRYSTAL_RAMP[4], seed=s
+    )
+    starlight = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, STARLIGHT_CRYSTAL_RAMP, vein_color=FROST_COAT_RAMP[5], seed=s
+    )
+
+    star_pal = {
+        "d": TWILIGHT_SLATE_RAMP[0],
+        "m": TWILIGHT_SLATE_RAMP[2],
+        "M": TWILIGHT_SLATE_RAMP[4],
+        "f": FROST_COAT_RAMP[3],
+        "F": FROST_COAT_RAMP[5],
+        "p": PRISM_AMETHYST_RAMP[3],
+        "P": PRISM_AMETHYST_RAMP[5],
+        "c": STARLIGHT_CRYSTAL_RAMP[3],
+        "C": STARLIGHT_CRYSTAL_RAMP[5],
+        "g": SUNSTEEL_GOLD_RAMP[4],
+    }
+
+    mb.bone("root", None, [0, 0, 0])
+    mb.bone("body", "root", [0, 10.5, 0])
+
+    # Tapered celestial core + twilight-slate lower robe skirt + crescent shoulder mantle
+    mb.add_cube("body", [-3.5, 4.5, -3.5], [7, 4, 7], slate_mantle)
+    mb.add_cube("body", [-4.5, 8.0, -4.5], [9, 7, 9], frost_body)
+    mb.add_cube(
+        "body", [-5.5, 11.5, -4.0], [11, 3, 8], slate_mantle,
+        rotation=[6, 0, 0], pivot=[0, 13.0, 0],
+    )
+    # Top celestial crown gem
+    mb.add_cube(
+        "body", [-1.5, 15.0, -1.5], [3, 3, 3], amethyst,
+        glow_faces={
+            "front": (PRISM_AMETHYST_RAMP[3], STARLIGHT_CRYSTAL_RAMP[4]),
+            "top": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5]),
+        },
+    )
+    # Angled star-halo crown arch behind head
+    halo_cut = [
+        "..dCCCd..",
+        ".dPgggdP.",
+        "dCc...cCd",
+        "dm.....md",
+        "d.......d",
+    ]
+    mb.add_cutout("body", [-4.5, 15.5, 1.5], [9, 5, 0], halo_cut, star_pal, glow_chars="CcPg")
+
+    # Recessed 3D central eye socket + glowing star-eye core + animated eyelids
+    mb.bone("main_eye", "body", [0, 11.5, -4.5])
+    mb.add_cube("main_eye", [-3.5, 8.5, -5.0], [7, 6, 1], slate_mantle)
+    eu, ev, ew, eh, ed = mb.add_cube("main_eye", [-2.5, 9.5, -5.3], [5, 4, 1], starlight)
+    _paint_starweaver_eye_core(mb.sheet, mb.glow, box_faces(eu, ev, ew, eh, ed)["front"])
+
+    mb.bone("eyelid_top", "body", [0, 14.5, -5.2])
+    mb.add_cube("eyelid_top", [-3.5, 14.0, -5.5], [7, 1, 1], slate_mantle)
+    brow_cut = [
+        "d.....d",
+        "dmgggmd",
+    ]
+    mb.add_cutout("eyelid_top", [-3.5, 14.6, -5.6], [7, 2, 0], brow_cut, star_pal, glow_chars="g")
+
+    mb.bone("eyelid_bottom", "body", [0, 8.5, -5.2])
+    mb.add_cube("eyelid_bottom", [-3.5, 8.0, -5.5], [7, 1, 1], slate_mantle)
+
+    # Twin arched celestial eyebud stalks + orbital star-eyes
+    tuft_cut = [
+        ".C.",
+        "gPg",
+    ]
+    mb.bone("eyebud_left", "body", [3.2, 14.5, -0.5], rotation=[0, 0, 18])
+    mb.add_cube("eyebud_left", [2.7, 14.2, -1.0], [1, 4, 1], slate_mantle)
+    lu, lv, lw, lh, ld = mb.add_cube("eyebud_left", [1.7, 18.0, -2.0], [3, 3, 3], starlight)
+    _paint_eyebud_face(mb.sheet, mb.glow, box_faces(lu, lv, lw, lh, ld)["front"])
+    mb.add_cutout("eyebud_left", [1.7, 20.8, -0.5], [3, 2, 0], tuft_cut, star_pal, glow_chars="CPg")
+
+    mb.bone("eyebud_right", "body", [-3.2, 14.5, -0.5], rotation=[0, 0, -18])
+    mb.add_cube("eyebud_right", [-3.7, 14.2, -1.0], [1, 4, 1], slate_mantle)
+    ru, rv, rw, rh, rd = mb.add_cube("eyebud_right", [-4.7, 18.0, -2.0], [3, 3, 3], starlight)
+    _paint_eyebud_face(mb.sheet, mb.glow, box_faces(ru, rv, rw, rh, rd)["front"])
+    mb.add_cutout("eyebud_right", [-4.7, 20.8, -0.5], [3, 2, 0], tuft_cut, star_pal, glow_chars="CPg")
+
+    # Swept multi-layered feathered star-plume ear-wings
+    ear_wing_cut = [
+        "....CC.",
+        "..mPCf.",
+        ".dMPf..",
+        "dMMfC..",
+        "dmfP...",
+        "d......",
+    ]
+    mb.bone("ear_wing_left", "body", [5.0, 12.5, 0.0], rotation=[0, -14, 16])
+    mb.add_cube("ear_wing_left", [4.8, 11.5, -1.0], [2, 2, 2], slate_mantle)
+    mb.add_cutout("ear_wing_left", [6.2, 10.5, 0.0], [7, 6, 0], ear_wing_cut, star_pal, glow_chars="CP")
+
+    mb.bone("ear_wing_right", "body", [-5.0, 12.5, 0.0], rotation=[0, 14, -16])
+    mb.add_cube("ear_wing_right", [-6.8, 11.5, -1.0], [2, 2, 2], slate_mantle)
+    mb.add_cutout(
+        "ear_wing_right", [-13.2, 10.5, 0.0], [7, 6, 0],
+        [r[::-1] for r in ear_wing_cut], star_pal, glow_chars="CP",
+    )
+
+    # Articulated hanging star-lantern pendulum tail with glowing eye core
+    mb.bone("tail_eye", "body", [0, 6.5, 4.0], rotation=[16, 0, 0])
+    mb.add_cube("tail_eye", [-0.5, 4.0, 3.8], [1, 3, 1], slate_mantle)
+    tu, tv, tw, th, td = mb.add_cube(
+        "tail_eye", [-1.5, 1.0, 2.8], [3, 3, 3], amethyst,
+        glow_faces={
+            "front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5]),
+            "back": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5]),
+        },
+    )
+    _paint_eyebud_face(mb.sheet, mb.glow, box_faces(tu, tv, tw, th, td)["back"])
+
+    mb.build_and_save("peepkin_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.peepkin.idle": _loop_anim({
+                "body": {"position": [0, "1.2 + math.sin(query.anim_time*140)*0.8", 0], "rotation": [0, 0, "math.sin(query.anim_time*140)*2"]},
+                "eyebud_left": {"rotation": ["math.sin(query.anim_time*140)*6", 0, "18 + math.cos(query.anim_time*140)*5"]},
+                "eyebud_right": {"rotation": ["-math.sin(query.anim_time*140)*6", 0, "-18 - math.cos(query.anim_time*140)*5"]},
+                "ear_wing_left": {"rotation": [0, -14, "16 + math.sin(query.anim_time*220)*12"]},
+                "ear_wing_right": {"rotation": [0, 14, "-16 - math.sin(query.anim_time*220)*12"]},
+                "tail_eye": {"rotation": [16, "math.sin(query.anim_time*140)*14", 0]},
+            }),
+            "animation.peepkin.walk": _loop_anim({
+                "body": {"position": [0, "1.6 + math.abs(math.sin(query.anim_time*360))*1.0", 0], "rotation": [10, 0, 0]},
+                "ear_wing_left": {"rotation": [0, -10, "14 + math.sin(query.anim_time*480)*20"]},
+                "ear_wing_right": {"rotation": [0, 10, "-14 - math.sin(query.anim_time*480)*20"]},
+                "tail_eye": {"rotation": [26, "math.sin(query.anim_time*360)*16", 0]},
+            }),
+            "animation.peepkin.sit": _loop_anim({
+                "body": {"position": [0, -2.5, 0], "rotation": [-6, 0, 0]},
+                "eyebud_left": {"rotation": [0, 0, 10]},
+                "eyebud_right": {"rotation": [0, 0, -10]},
+                "ear_wing_left": {"rotation": [0, -8, 6]},
+                "ear_wing_right": {"rotation": [0, 8, -6]},
+            }),
+            "animation.peepkin.attack": _once_anim(0.55, {
+                "body": {"rotation": {"0.0": [0, 0, 0], "0.18": [-14, 0, 0], "0.36": [18, 0, 0], "0.55": [0, 0, 0]}},
+                "ear_wing_left": {"rotation": {"0.0": [0, -14, 16], "0.22": [0, -14, 38], "0.55": [0, -14, 16]}},
+                "ear_wing_right": {"rotation": {"0.0": [0, 14, -16], "0.22": [0, 14, -38], "0.55": [0, 14, -16]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "peepkin_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 7. Solarchon (sunbeam_evolved) - Legendary Sunsteel Seraph-Colossus
+# =====================================================================
+
+def _paint_solarchon_face(
+    sheet: Image.Image,
+    glow: Image.Image,
+    front_rect: tuple[int, int, int, int],
+) -> None:
+    """Paint Sunbeam's iconic smiling orange round sun-face with expressive 2x2 eyes."""
+    fx, fy, fw, fh = front_rect
+    # Warm sun-face eyes + smile (fw=9, fh=7)
+    _paint_expressive_eyes(
+        sheet, glow, front_rect,
+        iris_color=EMBER_FLAME_RAMP[4],
+        pupil_color=(36, 14, 8, 255),
+        brow_color=SUNSTEEL_GOLD_RAMP[0],
+        eye_y_offset=2,
+        forehead_gem=EMBER_FLAME_RAMP[5],
+    )
+    # Warm heroic smile across lower face
+    smile_y = fy + fh - 2
+    smile_col = (52, 20, 8, 255)
+    cx = fx + fw // 2
+    for dx in (-2, -1, 0, 1, 2):
+        sy = smile_y - (1 if abs(dx) == 2 else 0)
+        put_px(sheet, cx + dx, sy, smile_col)
+
+
+def build_sunbeam_evolved() -> None:
+    mb = ModelBuilder("geometry.sunbeam_evolved", 4.4, 3.2, 1.45)
+    obsidian_trim = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, VOLCANIC_OBSIDIAN_RAMP, rivet_color=SUNSTEEL_GOLD_RAMP[4], seed=s
+    )
+    sunsteel_gold = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, SUNSTEEL_GOLD_RAMP, rivet_color=EMBER_FLAME_RAMP[5], seed=s
+    )
+    ember_core = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, EMBER_FLAME_RAMP, vein_color=SUNSTEEL_GOLD_RAMP[5], seed=s
+    )
+
+    solar_pal = {
+        "o": VOLCANIC_OBSIDIAN_RAMP[0],
+        "O": VOLCANIC_OBSIDIAN_RAMP[2],
+        "g": SUNSTEEL_GOLD_RAMP[2],
+        "G": SUNSTEEL_GOLD_RAMP[4],
+        "y": SUNSTEEL_GOLD_RAMP[5],
+        "r": EMBER_FLAME_RAMP[2],
+        "a": EMBER_FLAME_RAMP[3],
+        "A": EMBER_FLAME_RAMP[4],
+        "w": EMBER_FLAME_RAMP[5],
+    }
+
+    mb.bone("root", None, [0, 0, 0])
+    mb.bone("body", "root", [0, 12.0, 0])
+
+    # Tapered obsidian waist + broad sculpted Sunsteel cuirass
+    mb.add_cube("body", [-4.0, 9.0, -3.0], [8, 4, 6], obsidian_trim)
+    mb.add_cube("body", [-5.5, 13.0, -3.5], [11, 8, 7], sunsteel_gold)
+
+    # Recessed 3D solar chest core
+    mb.add_cube("body", [-3.0, 14.5, -4.1], [6, 5, 1], obsidian_trim)
+    mb.add_cube(
+        "body", [-2.0, 15.5, -4.4], [4, 3, 1], ember_core,
+        glow_faces={"front": (EMBER_FLAME_RAMP[3], EMBER_FLAME_RAMP[5])},
+    )
+
+    # Beveled Sunsteel shoulder pauldrons
+    mb.add_cube(
+        "body", [5.0, 17.5, -2.5], [3, 4, 5], obsidian_trim,
+        rotation=[0, 0, -14], pivot=[5.5, 19.5, 0],
+    )
+    mb.add_cube(
+        "body", [-8.0, 17.5, -2.5], [3, 4, 5], obsidian_trim,
+        rotation=[0, 0, 14], pivot=[-5.5, 19.5, 0],
+    )
+
+    # Iconic long front flame-streamer banner hanging down the chest (from kid drawing)
+    streamer_cut = [
+        "oGGGo",
+        "oAwAo",
+        "oawao",
+        ".oAo.",
+        ".oao.",
+        ".oro.",
+        "..A..",
+        "..a..",
+        "..w..",
+        "..a..",
+    ]
+    mb.add_cutout("body", [-2.5, 4.5, -4.6], [5, 10, 0], streamer_cut, solar_pal, glow_chars="aAw")
+
+    # Neck + Sculpted golden-orange smiling sun-head + 3D sunburst ray-crown
+    mb.bone("neck", "body", [0, 21.0, 0])
+    mb.add_cube("neck", [-2.5, 20.5, -2.5], [5, 2, 5], obsidian_trim)
+
+    mb.bone("head", "neck", [0, 22.5, 0])
+    hu, hv, hw, hh, hd = mb.add_cube("head", [-4.5, 22.0, -4.0], [9, 7, 8], sunsteel_gold)
+    _paint_solarchon_face(mb.sheet, mb.glow, box_faces(hu, hv, hw, hh, hd)["front"])
+
+    sunburst_cut = [
+        ".......w.......",
+        "..w...yAy...w..",
+        "..yG.gAwAg.Gy..",
+        "...oGoooooGo...",
+        "w..o.......o..w",
+        "yAo.........oAy",
+        "...o.......o...",
+        "..oG.......Go..",
+        ".yA.........Ay.",
+        "w.............w",
+    ]
+    mb.add_cutout("head", [-7.5, 21.5, 0.5], [15, 10, 0], sunburst_cut, solar_pal, glow_chars="Aw")
+
+    # Dramatic 2-tier bladed spiky solar wings (4 articulated wings + tips)
+    upper_wing_cut = [
+        "....wAA.",
+        "..yAGGo.",
+        ".aAGoo..",
+        "oGGoo...",
+        "oooo....",
+        "oo......",
+    ]
+    upper_tip_cut = [
+        ".....ww.",
+        "...wAAy.",
+        ".yAGGo..",
+        "aAGoo...",
+        "oo......",
+    ]
+    lower_wing_cut = [
+        "...wAA.",
+        ".yAGGo.",
+        "oGGoo..",
+        "oooo...",
+        "oo.....",
+    ]
+    lower_tip_cut = [
+        "....ww.",
+        "..wAAy.",
+        "yAGGo..",
+        "oo.....",
+    ]
+
+    mb.bone("wing_left_upper", "body", [5.5, 19.5, 1.5])
+    mb.add_cutout("wing_left_upper", [5.5, 17.5, 1.5], [8, 6, 0], upper_wing_cut, solar_pal, glow_chars="aAw")
+    mb.bone("wing_left_upper_tip", "wing_left_upper", [13.0, 21.5, 1.5])
+    mb.add_cutout("wing_left_upper_tip", [13.0, 20.0, 1.5], [8, 5, 0], upper_tip_cut, solar_pal, glow_chars="aAw")
+
+    mb.bone("wing_right_upper", "body", [-5.5, 19.5, 1.5])
+    mb.add_cutout("wing_right_upper", [-13.5, 17.5, 1.5], [8, 6, 0], [r[::-1] for r in upper_wing_cut], solar_pal, glow_chars="aAw")
+    mb.bone("wing_right_upper_tip", "wing_right_upper", [-13.0, 21.5, 1.5])
+    mb.add_cutout("wing_right_upper_tip", [-21.0, 20.0, 1.5], [8, 5, 0], [r[::-1] for r in upper_tip_cut], solar_pal, glow_chars="aAw")
+
+    mb.bone("wing_left_lower", "body", [5.0, 15.5, 2.0])
+    mb.add_cutout("wing_left_lower", [5.0, 13.5, 2.0], [7, 5, 0], lower_wing_cut, solar_pal, glow_chars="aAw")
+    mb.bone("wing_left_lower_tip", "wing_left_lower", [11.5, 16.5, 2.0])
+    mb.add_cutout("wing_left_lower_tip", [11.5, 15.0, 2.0], [7, 4, 0], lower_tip_cut, solar_pal, glow_chars="aAw")
+
+    mb.bone("wing_right_lower", "body", [-5.0, 15.5, 2.0])
+    mb.add_cutout("wing_right_lower", [-12.0, 13.5, 2.0], [7, 5, 0], [r[::-1] for r in lower_wing_cut], solar_pal, glow_chars="aAw")
+    mb.bone("wing_right_lower_tip", "wing_right_lower", [-11.5, 16.5, 2.0])
+    mb.add_cutout("wing_right_lower_tip", [-18.5, 15.0, 2.0], [7, 4, 0], [r[::-1] for r in lower_tip_cut], solar_pal, glow_chars="aAw")
+
+    # Armored Sunsteel greave legs with flared sun-anklets
+    mb.bone("leg_left", "body", [2.5, 9.5, 0])
+    mb.add_cube("leg_left", [1.0, 2.0, -1.5], [3, 7, 3], obsidian_trim)
+    mb.add_cube("leg_left", [0.5, 0.0, -2.5], [4, 2, 5], sunsteel_gold)
+
+    mb.bone("leg_right", "body", [-2.5, 9.5, 0])
+    mb.add_cube("leg_right", [-4.0, 2.0, -1.5], [3, 7, 3], obsidian_trim)
+    mb.add_cube("leg_right", [-4.5, 0.0, -2.5], [4, 2, 5], sunsteel_gold)
+
+    mb.build_and_save("sunbeam_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.sunbeam.idle": _loop_anim({
+                "root": {"position": [0, "1.5 + math.sin(query.anim_time*150)*0.8", 0]},
+                "head": {"rotation": ["math.sin(query.anim_time*150)*2", 0, "math.cos(query.anim_time*150)*2"]},
+                "wing_left_upper": {"rotation": [0, "math.sin(query.anim_time*150)*6", "-math.sin(query.anim_time*150)*6"]},
+                "wing_left_upper_tip": {"rotation": [0, "math.sin(query.anim_time*150)*6", "-math.sin(query.anim_time*150)*8"]},
+                "wing_right_upper": {"rotation": [0, "-math.sin(query.anim_time*150)*6", "math.sin(query.anim_time*150)*6"]},
+                "wing_right_upper_tip": {"rotation": [0, "-math.sin(query.anim_time*150)*6", "math.sin(query.anim_time*150)*8"]},
+                "wing_left_lower": {"rotation": [0, "math.sin(query.anim_time*150)*8", "-math.sin(query.anim_time*150)*4"]},
+                "wing_left_lower_tip": {"rotation": [0, "math.sin(query.anim_time*150)*6", "-math.sin(query.anim_time*150)*6"]},
+                "wing_right_lower": {"rotation": [0, "-math.sin(query.anim_time*150)*8", "math.sin(query.anim_time*150)*4"]},
+                "wing_right_lower_tip": {"rotation": [0, "-math.sin(query.anim_time*150)*6", "math.sin(query.anim_time*150)*6"]},
+                "leg_left": {"rotation": ["10 + math.sin(query.anim_time*150)*4", 0, 6]},
+                "leg_right": {"rotation": ["10 - math.sin(query.anim_time*150)*4", 0, -6]},
+            }),
+            "animation.sunbeam.walk": _loop_anim({
+                "root": {"position": [0, "2.0 + math.abs(math.sin(query.anim_time*360))*0.9", 0]},
+                "body": {"rotation": [10, 0, 0]},
+                "head": {"rotation": [-8, 0, 0]},
+                "wing_left_upper": {"rotation": [0, "16 + math.sin(query.anim_time*360)*10", "-8 - math.sin(query.anim_time*360)*8"]},
+                "wing_left_upper_tip": {"rotation": [0, "10 + math.sin(query.anim_time*360)*8", "-8 - math.sin(query.anim_time*360)*8"]},
+                "wing_right_upper": {"rotation": [0, "-16 - math.sin(query.anim_time*360)*10", "8 + math.sin(query.anim_time*360)*8"]},
+                "wing_right_upper_tip": {"rotation": [0, "-10 - math.sin(query.anim_time*360)*8", "8 + math.sin(query.anim_time*360)*8"]},
+                "wing_left_lower": {"rotation": [0, "20 + math.sin(query.anim_time*360)*8", -4]},
+                "wing_right_lower": {"rotation": [0, "-20 - math.sin(query.anim_time*360)*8", 4]},
+                "leg_left": {"rotation": ["20 + math.sin(query.anim_time*360)*10", 0, 6]},
+                "leg_right": {"rotation": ["20 - math.sin(query.anim_time*360)*10", 0, -6]},
+            }),
+            "animation.sunbeam.sit": _loop_anim({
+                "root": {"position": [0, -4.5, 0]},
+                "head": {"rotation": [6, 0, 0]},
+                "wing_left_upper": {"rotation": [0, 12, 22]},
+                "wing_left_upper_tip": {"rotation": [0, 0, 14]},
+                "wing_right_upper": {"rotation": [0, -12, -22]},
+                "wing_right_upper_tip": {"rotation": [0, 0, -14]},
+                "wing_left_lower": {"rotation": [0, 16, 16]},
+                "wing_right_lower": {"rotation": [0, -16, -16]},
+                "leg_left": {"rotation": [-74, 10, 8]},
+                "leg_right": {"rotation": [-74, -10, -8]},
+            }),
+            "animation.sunbeam.attack": _once_anim(0.75, {
+                "body": {"rotation": {"0.0": [0, 0, 0], "0.2": [-12, 0, 0], "0.4": [14, 0, 0], "0.75": [0, 0, 0]}},
+                "wing_left_upper": {"rotation": {"0.0": [0, 0, 0], "0.2": [0, 28, -18], "0.4": [0, -28, 10], "0.75": [0, 0, 0]}},
+                "wing_right_upper": {"rotation": {"0.0": [0, 0, 0], "0.2": [0, -28, 18], "0.4": [0, 28, -10], "0.75": [0, 0, 0]}},
+                "wing_left_lower": {"rotation": {"0.0": [0, 0, 0], "0.2": [0, 24, -10], "0.4": [0, -24, 8], "0.75": [0, 0, 0]}},
+                "wing_right_lower": {"rotation": {"0.0": [0, 0, 0], "0.2": [0, -24, 10], "0.4": [0, 24, -8], "0.75": [0, 0, 0]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "sunbeam_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 8. Item Icons (16x16): evolution_shard.png & evolution_stone.png
 # =====================================================================
 
 def _draw_grid(path: Path, rows: list[str], palette: dict[str, Color]) -> None:
@@ -1322,13 +1765,23 @@ def main() -> None:
         build_zaphox_evolved()
         print("Generated zaphox_evolved (Voltphox) model/texture/glowmask/animation.")
         return
+    if "--peepkin" in sys.argv:
+        build_peepkin_evolved()
+        print("Generated peepkin_evolved (Starweaver) model/texture/glowmask/animation.")
+        return
+    if "--sunbeam" in sys.argv:
+        build_sunbeam_evolved()
+        print("Generated sunbeam_evolved (Solarchon) model/texture/glowmask/animation.")
+        return
     build_crystal_fox_evolved()
     build_ember_drake_evolved()
     build_galecorn_evolved()
     build_cinder_crag_evolved()
     build_zaphox_evolved()
+    build_peepkin_evolved()
+    build_sunbeam_evolved()
     build_item_icons()
-    print("Generated redesigned flagship evolved pet models/textures/glowmasks/animations and 2 item icons.")
+    print("Generated redesigned flagship + Starweaver & Solarchon evolved pet models/textures/glowmasks/animations and 2 item icons.")
 
 
 if __name__ == "__main__":

@@ -176,16 +176,29 @@ public final class PetSignatureAbilities {
     }
 
     private static void triggerStarlitBlinkHex(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        boolean evolved = pet.isEvolved();
         level.sendParticles(ParticleTypes.PORTAL, target.getX(), target.getY(0.6), target.getZ(),
                 14, 0.35, 0.35, 0.35, 0.08);
         level.sendParticles(ParticleTypes.GLOW, pet.getX(), pet.getY(0.7), pet.getZ(),
                 8, 0.25, 0.25, 0.25, 0.03);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.ENDERMAN_TELEPORT, SoundSource.NEUTRAL, 0.55F, 1.5F);
-        target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
-        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
-        pet.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 30, 0));
-        pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
+        int blindTicks = evolved ? 70 : 50;
+        int glowTicks = evolved ? 100 : 80;
+        if (evolved) {
+            for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 2)) {
+                enemy.hurt(level.damageSources().magic(), 2.5F);
+                enemy.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, blindTicks, 0));
+                enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, glowTicks, 0));
+            }
+            pet.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 40, 0));
+            pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 1));
+        } else {
+            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, blindTicks, 0));
+            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, glowTicks, 0));
+            pet.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 30, 0));
+            pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
+        }
     }
 
     private static void triggerPrismaticAdaptation(
@@ -253,19 +266,26 @@ public final class PetSignatureAbilities {
 
     private static void triggerSolarHaloPulse(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        boolean evolved = pet.isEvolved();
         spawnRing(level, ParticleTypes.WAX_ON, pet.position().add(0, 0.8, 0), 2.8, 18);
         level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
                 SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.9F, 1.45F);
+        float healAmount = evolved ? 3.5F : 2.0F;
         for (LivingEntity ally : findFriendlyAllies(pet, level, 5.0)) {
-            ally.heal(2.0F);
+            ally.heal(healAmount);
         }
         if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 25.0) {
-            owner.heal(2.0F);
-            owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 80, 0));
+            owner.heal(healAmount);
+            owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, evolved ? 100 : 80, evolved ? 1 : 0));
         }
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 6)) {
-            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
-            enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        int maxTargets = evolved ? 7 : 6;
+        int debuffTicks = evolved ? 80 : 60;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, maxTargets)) {
+            if (evolved) {
+                enemy.hurt(level.damageSources().magic(), 2.0F);
+            }
+            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, debuffTicks, 0));
+            enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, debuffTicks, 0));
         }
     }
 

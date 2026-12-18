@@ -11,6 +11,9 @@ import com.silkpanda.artilian.pet.PeepkinEntity;
 import com.silkpanda.artilian.pet.PetEvolution;
 import com.silkpanda.artilian.pet.PetRosterData;
 import com.silkpanda.artilian.pet.PetService;
+import com.silkpanda.artilian.pet.PetSignatureAbilities;
+import com.silkpanda.artilian.pet.PrismlingEntity;
+import com.silkpanda.artilian.pet.SunbeamEntity;
 import com.silkpanda.artilian.pet.ZaphoxEntity;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
 import com.silkpanda.artilian.registry.ArtilianEntities;
@@ -176,11 +179,11 @@ public class PetEvolutionGameTests {
         helper.assertTrue(!wildFox.isEvolved(), "Expected wild pet not to evolve");
         helper.assertTrue(alexStones.getCount() == 3, "Expected stone not to be consumed on wild pet");
 
-        // Unsupported species (Peepkin)
-        PeepkinEntity peepkin = spawnTamedPet(helper, ArtilianEntities.PEEPKIN.get(), alex, new Vec3(10.5, 2.0, 6.5));
-        peepkin.setProgression(12, 0, 75);
-        PetService.tryEvolvePet(alex, peepkin, alexStones);
-        helper.assertTrue(!peepkin.isEvolved(), "Expected non-flagship species not to evolve yet");
+        // Unsupported species (Prismling)
+        PrismlingEntity prismling = spawnTamedPet(helper, ArtilianEntities.PRISMLING.get(), alex, new Vec3(10.5, 2.0, 6.5));
+        prismling.setProgression(12, 0, 75);
+        PetService.tryEvolvePet(alex, prismling, alexStones);
+        helper.assertTrue(!prismling.isEvolved(), "Expected non-evolved species not to evolve yet");
         helper.assertTrue(alexStones.getCount() == 3, "Expected stone not to be consumed on unsupported species");
 
         // Evolve Alex's fox once, then try evolving again -> blocked
@@ -225,6 +228,62 @@ public class PetEvolutionGameTests {
         float beforeZaphoxHp = husk.getHealth();
         PetService.performElementalAttack(zaphox, husk, level);
         helper.assertTrue(husk.getHealth() < beforeZaphoxHp, "Expected evolved Zaphox attack to damage hostile Husk");
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void standardBatchSupportsPeepkinAndSunbeamEvolutions(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexStdBatch", new Vec3(7.5, 2.0, 6.5));
+
+        PeepkinEntity peepkin = spawnTamedPet(helper, ArtilianEntities.PEEPKIN.get(), alex, new Vec3(8.5, 2.0, 6.5));
+        SunbeamEntity sunbeam = spawnTamedPet(helper, ArtilianEntities.SUNBEAM.get(), alex, new Vec3(9.5, 2.0, 6.5));
+
+        double prePeepkinHp = peepkin.getAttributeValue(Attributes.MAX_HEALTH);
+        double preSunbeamHp = sunbeam.getAttributeValue(Attributes.MAX_HEALTH);
+
+        ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 2);
+        for (ArtilianPetEntity pet : new ArtilianPetEntity[]{peepkin, sunbeam}) {
+            pet.setProgression(10, 0, 50);
+            PetService.tryEvolvePet(alex, pet, stones);
+            helper.assertTrue(pet.isEvolved(), "Expected species to evolve: " + pet.getType());
+        }
+        helper.assertTrue(stones.isEmpty(), "Expected both Evolution Stones to be consumed");
+        helper.assertTrue(peepkin.getDisplayName().getString().contains("Starweaver"),
+                "Expected Starweaver display name, got: " + peepkin.getDisplayName().getString());
+        helper.assertTrue(sunbeam.getDisplayName().getString().contains("Solarchon"),
+                "Expected Solarchon display name, got: " + sunbeam.getDisplayName().getString());
+        helper.assertTrue(peepkin.getAttributeValue(Attributes.MAX_HEALTH) > prePeepkinHp,
+                "Expected Starweaver max health bonus");
+        helper.assertTrue(sunbeam.getAttributeValue(Attributes.MAX_HEALTH) > preSunbeamHp,
+                "Expected Solarchon max health bonus");
+
+        Husk husk = EntityType.HUSK.create(level);
+        Vec3 huskPos = helper.absoluteVec(new Vec3(10.5, 2.0, 6.5));
+        husk.moveTo(huskPos.x, huskPos.y, huskPos.z, 0.0F, 0.0F);
+        husk.setHealth(husk.getMaxHealth());
+        level.addFreshEntity(husk);
+
+        float beforeStarweaver = husk.getHealth();
+        PetService.performElementalAttack(peepkin, husk, level);
+        PetSignatureAbilities.triggerSignature(peepkin, husk, level);
+        helper.assertTrue(husk.getHealth() < beforeStarweaver,
+                "Expected Starweaver attack + Starlit Blink-Hex to damage hostile Husk");
+
+        Husk husk2 = EntityType.HUSK.create(level);
+        Vec3 husk2Pos = helper.absoluteVec(new Vec3(11.5, 2.0, 6.5));
+        husk2.moveTo(husk2Pos.x, husk2Pos.y, husk2Pos.z, 0.0F, 0.0F);
+        husk2.setHealth(husk2.getMaxHealth());
+        level.addFreshEntity(husk2);
+
+        alex.setHealth(10.0F);
+        float beforeSolarchon = husk2.getHealth();
+        PetService.performElementalAttack(sunbeam, husk2, level);
+        PetSignatureAbilities.triggerSignature(sunbeam, husk2, level);
+        helper.assertTrue(husk2.getHealth() < beforeSolarchon,
+                "Expected Solarchon attack + Solar Halo Pulse to damage hostile Husk");
+        helper.assertTrue(alex.getHealth() > 10.0F,
+                "Expected Solarchon Solar Halo Pulse to heal damaged owner");
         helper.succeed();
     }
 

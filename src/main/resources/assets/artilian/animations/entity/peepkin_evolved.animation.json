@@ -1,0 +1,207 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.peepkin.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "1.2 + math.sin(query.anim_time*140)*0.8",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time*140)*2"
+          ]
+        },
+        "eyebud_left": {
+          "rotation": [
+            "math.sin(query.anim_time*140)*6",
+            0,
+            "18 + math.cos(query.anim_time*140)*5"
+          ]
+        },
+        "eyebud_right": {
+          "rotation": [
+            "-math.sin(query.anim_time*140)*6",
+            0,
+            "-18 - math.cos(query.anim_time*140)*5"
+          ]
+        },
+        "ear_wing_left": {
+          "rotation": [
+            0,
+            -14,
+            "16 + math.sin(query.anim_time*220)*12"
+          ]
+        },
+        "ear_wing_right": {
+          "rotation": [
+            0,
+            14,
+            "-16 - math.sin(query.anim_time*220)*12"
+          ]
+        },
+        "tail_eye": {
+          "rotation": [
+            16,
+            "math.sin(query.anim_time*140)*14",
+            0
+          ]
+        }
+      }
+    },
+    "animation.peepkin.walk": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "1.6 + math.abs(math.sin(query.anim_time*360))*1.0",
+            0
+          ],
+          "rotation": [
+            10,
+            0,
+            0
+          ]
+        },
+        "ear_wing_left": {
+          "rotation": [
+            0,
+            -10,
+            "14 + math.sin(query.anim_time*480)*20"
+          ]
+        },
+        "ear_wing_right": {
+          "rotation": [
+            0,
+            10,
+            "-14 - math.sin(query.anim_time*480)*20"
+          ]
+        },
+        "tail_eye": {
+          "rotation": [
+            26,
+            "math.sin(query.anim_time*360)*16",
+            0
+          ]
+        }
+      }
+    },
+    "animation.peepkin.sit": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            -2.5,
+            0
+          ],
+          "rotation": [
+            -6,
+            0,
+            0
+          ]
+        },
+        "eyebud_left": {
+          "rotation": [
+            0,
+            0,
+            10
+          ]
+        },
+        "eyebud_right": {
+          "rotation": [
+            0,
+            0,
+            -10
+          ]
+        },
+        "ear_wing_left": {
+          "rotation": [
+            0,
+            -8,
+            6
+          ]
+        },
+        "ear_wing_right": {
+          "rotation": [
+            0,
+            8,
+            -6
+          ]
+        }
+      }
+    },
+    "animation.peepkin.attack": {
+      "animation_length": 0.55,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              -14,
+              0,
+              0
+            ],
+            "0.36": [
+              18,
+              0,
+              0
+            ],
+            "0.55": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "ear_wing_left": {
+          "rotation": {
+            "0.0": [
+              0,
+              -14,
+              16
+            ],
+            "0.22": [
+              0,
+              -14,
+              38
+            ],
+            "0.55": [
+              0,
+              -14,
+              16
+            ]
+          }
+        },
+        "ear_wing_right": {
+          "rotation": {
+            "0.0": [
+              0,
+              14,
+              -16
+            ],
+            "0.22": [
+              0,
+              14,
+              -38
+            ],
+            "0.55": [
+              0,
+              14,
+              -16
+            ]
+          }
+        }
+      }
+    }
+  }
+}
