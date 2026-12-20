@@ -2019,7 +2019,374 @@ def build_viner_evolved() -> None:
 
 
 # =====================================================================
-# 10. Item Icons (16x16): evolution_shard.png & evolution_stone.png
+# 10. Prismarch (prismling_evolved) - All-Types Prismatic Sovereign Knight
+# =====================================================================
+
+def build_prismling_evolved() -> None:
+    mb = ModelBuilder("geometry.prismling_evolved", 4.5, 5.5, 2.5)
+    obsidian = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, VOLCANIC_OBSIDIAN_RAMP, rivet_color=STARLIGHT_CRYSTAL_RAMP[4], seed=s
+    )
+    slate = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, TWILIGHT_SLATE_RAMP, rivet_color=SUNSTEEL_GOLD_RAMP[4], seed=s
+    )
+    frost_plate = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, FROST_COAT_RAMP, belly_color=FROST_COAT_RAMP[5], seed=s
+    )
+    cyan_crystal = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, STARLIGHT_CRYSTAL_RAMP, vein_color=FROST_COAT_RAMP[5], seed=s
+    )
+    amethyst = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, PRISM_AMETHYST_RAMP, vein_color=STARLIGHT_CRYSTAL_RAMP[5], seed=s
+    )
+    gold_trim = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, SUNSTEEL_GOLD_RAMP, rivet_color=SUNSTEEL_GOLD_RAMP[5], seed=s
+    )
+    emerald_crystal = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, CANOPY_EMERALD_RAMP, vein_color=FROST_COAT_RAMP[5], seed=s
+    )
+    ember_crystal = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, EMBER_FLAME_RAMP, vein_color=SUNSTEEL_GOLD_RAMP[5], seed=s
+    )
+
+    mb.bone("root", None, [0, 0, 0])
+
+    # Armored greaves + knee guards + boots
+    for side, sx in (("right", -1), ("left", 1)):
+        leg_name = f"leg_{side}"
+        mb.bone(leg_name, "root", [sx * 4.0, 10.0, 0])
+        mb.add_cube(leg_name, [sx * 4.0 - 2.0, 2.0, -2.5], [4, 8, 5], slate)
+        mb.add_cube(leg_name, [sx * 4.0 - 2.5, 5.5, -3.2], [5, 3, 2], gold_trim)
+        mb.add_cube(leg_name, [sx * 4.0 - 2.5, 0.0, -3.5], [5, 2, 6], obsidian)
+
+    # Tapered sovereign torso + frost-white breastplate + glowing rainbow chest core
+    mb.bone("body", "root", [0, 10.0, 0])
+    mb.add_cube("body", [-5.5, 9.5, -3.0], [11, 3, 6], obsidian)
+    mb.add_cube("body", [-7.0, 12.5, -3.5], [14, 9, 7], slate)
+    mb.add_cube("body", [-5.0, 13.5, -4.1], [10, 7, 1], frost_plate)
+    mb.add_cube(
+        "body", [-2.5, 15.0, -4.6], [5, 4, 1], amethyst,
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube("body", [-8.5, 21.0, -4.0], [17, 3, 8], obsidian)
+
+    # Angled layered crystal shoulder pauldrons
+    mb.add_cube("body", [-13.0, 21.5, -3.5], [5, 3, 7], slate, pivot=[-8.5, 22.5, 0], rotation=[0, 0, -16])
+    mb.add_cube(
+        "body", [-12.5, 24.0, -2.0], [3, 3, 4], cyan_crystal,
+        pivot=[-9.5, 24.0, 0], rotation=[0, 0, -22],
+        glow_faces={"top": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube("body", [8.0, 21.5, -3.5], [5, 3, 7], slate, pivot=[8.5, 22.5, 0], rotation=[0, 0, 16])
+    mb.add_cube(
+        "body", [9.5, 24.0, -2.0], [3, 3, 4], amethyst,
+        pivot=[9.5, 24.0, 0], rotation=[0, 0, 22],
+        glow_faces={"top": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    # Armored helm with expressive starlight eyes & 3-spire prismatic crown
+    mb.bone("head", "body", [0, 24.0, 0])
+    head_uv = mb.add_cube("head", [-5.0, 24.0, -4.5], [10, 9, 9], frost_plate)
+    _paint_expressive_eyes(
+        mb.sheet, mb.glow, box_faces(*head_uv)["front"],
+        iris_color=STARLIGHT_CRYSTAL_RAMP[4],
+        pupil_color=(16, 14, 34, 255),
+        brow_color=TWILIGHT_SLATE_RAMP[0],
+        eye_y_offset=3,
+        forehead_gem=PRISM_AMETHYST_RAMP[5],
+    )
+    mb.add_cube("head", [-6.2, 24.5, -5.0], [1, 7, 9], obsidian)
+    mb.add_cube("head", [5.2, 24.5, -5.0], [1, 7, 9], obsidian)
+    mb.add_cube("head", [-5.5, 32.0, -5.0], [11, 2, 10], slate)
+    mb.add_cube(
+        "head", [-1.5, 34.0, -4.8], [3, 5, 2], gold_trim,
+        glow_faces={"front": (SUNSTEEL_GOLD_RAMP[4], SUNSTEEL_GOLD_RAMP[5])},
+    )
+    mb.add_cube(
+        "head", [-5.5, 33.5, -2.0], [2, 4, 2], cyan_crystal,
+        pivot=[-4.5, 33.5, -1.0], rotation=[0, 0, -18],
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube(
+        "head", [3.5, 33.5, -2.0], [2, 4, 2], amethyst,
+        pivot=[4.5, 33.5, -1.0], rotation=[0, 0, 18],
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    # Articulated arms + crystal gauntlets + energy-blade claws
+    mb.bone("arm_right", "body", [-8.5, 20.0, 0])
+    mb.add_cube("arm_right", [-13.5, 18.5, -1.5], [5, 3, 3], obsidian)
+    mb.add_cube(
+        "arm_right", [-15.0, 17.5, -2.0], [3, 5, 4], cyan_crystal,
+        glow_faces={"top": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.bone("hand_right", "arm_right", [-15.0, 19.5, 0])
+    mb.add_cube("hand_right", [-18.0, 16.5, -1.5], [3, 6, 3], slate)
+    mb.add_cube(
+        "hand_right", [-21.0, 20.5, -0.5], [3, 1, 1], cyan_crystal,
+        pivot=[-18.0, 21.0, 0], rotation=[0, 0, -16],
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube(
+        "hand_right", [-22.0, 18.5, -0.5], [4, 2, 1], amethyst,
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube(
+        "hand_right", [-21.0, 16.0, -0.5], [3, 1, 1], gold_trim,
+        pivot=[-18.0, 16.5, 0], rotation=[0, 0, 16],
+        glow_faces={"front": (SUNSTEEL_GOLD_RAMP[4], SUNSTEEL_GOLD_RAMP[5])},
+    )
+
+    mb.bone("arm_left", "body", [8.5, 20.0, 0])
+    mb.add_cube("arm_left", [8.5, 18.5, -1.5], [5, 3, 3], obsidian)
+    mb.add_cube(
+        "arm_left", [12.0, 17.5, -2.0], [3, 5, 4], amethyst,
+        glow_faces={"top": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.bone("hand_left", "arm_left", [15.0, 19.5, 0])
+    mb.add_cube("hand_left", [15.0, 16.5, -1.5], [3, 6, 3], slate)
+    mb.add_cube(
+        "hand_left", [18.0, 20.5, -0.5], [3, 1, 1], cyan_crystal,
+        pivot=[18.0, 21.0, 0], rotation=[0, 0, 16],
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube(
+        "hand_left", [18.0, 18.5, -0.5], [4, 2, 1], amethyst,
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube(
+        "hand_left", [18.0, 16.0, -0.5], [3, 1, 1], gold_trim,
+        pivot=[18.0, 16.5, 0], rotation=[0, 0, -16],
+        glow_faces={"front": (SUNSTEEL_GOLD_RAMP[4], SUNSTEEL_GOLD_RAMP[5])},
+    )
+
+    # Floating elemental crystal shard halo arch behind/above the crown
+    mb.bone("halo", "body", [0, 36.0, 2.0])
+    shard_specs = [
+        ("shard_ember", [-14.0, 33.0, 1.5], [-12.5, 35.0, 2.0], [0, 0, -28], ember_crystal, EMBER_FLAME_RAMP),
+        ("shard_gold", [-9.5, 38.0, 1.0], [-8.0, 40.0, 1.5], [0, 0, -16], gold_trim, SUNSTEEL_GOLD_RAMP),
+        ("shard_emerald", [-4.5, 41.0, 0.5], [-3.0, 43.0, 1.0], [0, 0, -6], emerald_crystal, CANOPY_EMERALD_RAMP),
+        ("shard_cyan", [1.5, 41.0, 0.5], [3.0, 43.0, 1.0], [0, 0, 6], cyan_crystal, STARLIGHT_CRYSTAL_RAMP),
+        ("shard_amethyst", [6.5, 38.0, 1.0], [8.0, 40.0, 1.5], [0, 0, 16], amethyst, PRISM_AMETHYST_RAMP),
+        ("shard_obsidian", [11.0, 33.0, 1.5], [12.5, 35.0, 2.0], [0, 0, 28], slate, PRISM_AMETHYST_RAMP),
+    ]
+    for sname, orig, piv, rot, painter, ramp in shard_specs:
+        mb.bone(sname, "halo", piv, rotation=rot)
+        mb.add_cube(
+            sname, orig, [3, 4, 1], painter,
+            glow_faces={"front": (ramp[3], ramp[5]), "back": (ramp[3], ramp[5])},
+        )
+
+    mb.build_and_save("prismling_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.prismling.idle": _loop_anim({
+                "body": {"position": [0, "math.sin(query.anim_time*140)*0.6", 0]},
+                "halo": {"position": [0, "math.sin(query.anim_time*140)*0.9", 0], "rotation": [0, "math.sin(query.anim_time*70)*8", 0]},
+                "arm_left": {"rotation": ["math.sin(query.anim_time*140)*5", 0, 0]},
+                "arm_right": {"rotation": ["-math.sin(query.anim_time*140)*5", 0, 0]},
+            }),
+            "animation.prismling.walk": _loop_anim({
+                "leg_left": {"rotation": ["math.sin(query.anim_time*360)*26", 0, 0]},
+                "leg_right": {"rotation": ["-math.sin(query.anim_time*360)*26", 0, 0]},
+                "arm_left": {"rotation": ["-math.sin(query.anim_time*360)*22", 0, 0]},
+                "arm_right": {"rotation": ["math.sin(query.anim_time*360)*22", 0, 0]},
+                "halo": {"position": [0, "math.abs(math.sin(query.anim_time*360))*0.8", 0]},
+            }),
+            "animation.prismling.sit": _loop_anim({
+                "body": {"position": [0, -3.5, 0]},
+                "leg_left": {"rotation": [-70, 12, 0]},
+                "leg_right": {"rotation": [-70, -12, 0]},
+            }),
+            "animation.prismling.attack": _once_anim(0.55, {
+                "arm_right": {"rotation": {"0.0": [0, 0, 0], "0.18": [-65, 0, -15], "0.35": [35, 0, 10], "0.55": [0, 0, 0]}},
+                "arm_left": {"rotation": {"0.0": [0, 0, 0], "0.18": [-65, 0, 15], "0.35": [35, 0, -10], "0.55": [0, 0, 0]}},
+                "halo": {"rotation": {"0.0": [0, 0, 0], "0.25": [12, 0, 0], "0.55": [0, 0, 0]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "prismling_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 11. Glaciara (flurrywing_evolved) - Ascended 4-Winged Frost Monarch
+# =====================================================================
+
+def _paint_glaciara_face(
+    sheet: Image.Image,
+    glow: Image.Image,
+    front_rect: tuple[int, int, int, int],
+) -> None:
+    """Paint Glaciara's icy-cyan eyes and cheerful frosty cheeks."""
+    fx, fy, fw, fh = front_rect
+    _paint_expressive_eyes(
+        sheet, glow, front_rect,
+        iris_color=STARLIGHT_CRYSTAL_RAMP[4],
+        pupil_color=(16, 28, 52, 255),
+        brow_color=STORM_TEAL_RAMP[0],
+        eye_y_offset=2,
+        forehead_gem=STARLIGHT_CRYSTAL_RAMP[5],
+    )
+    cheek_y = fy + fh - 2
+    cheek_col = (146, 224, 248, 255)
+    put_px(sheet, fx + 1, cheek_y, cheek_col)
+    put_px(sheet, fx + fw - 2, cheek_y, cheek_col)
+
+
+def build_flurrywing_evolved() -> None:
+    mb = ModelBuilder("geometry.flurrywing_evolved", 3.6, 3.8, 1.5)
+    snow = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, FROST_COAT_RAMP, belly_color=FROST_COAT_RAMP[5], seed=s
+    )
+    navy_mantle = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, STORM_INDIGO_RAMP, rivet_color=STARLIGHT_CRYSTAL_RAMP[4], seed=s
+    )
+    ice_crystal = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, STARLIGHT_CRYSTAL_RAMP, vein_color=FROST_COAT_RAMP[5], seed=s
+    )
+    aurora_amethyst = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, PRISM_AMETHYST_RAMP, vein_color=STARLIGHT_CRYSTAL_RAMP[5], seed=s
+    )
+    carrot_nose = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, EMBER_FLAME_RAMP, belly_color=SUNSTEEL_GOLD_RAMP[4], seed=s
+    )
+    branch_wood = lambda img, u, v, w, h, d, s: paint_weathered_stone(
+        img, u, v, w, h, d, TWILIGHT_SLATE_RAMP, crack_color=STARLIGHT_CRYSTAL_RAMP[3], seed=s
+    )
+
+    wing_pal = {
+        "n": STORM_INDIGO_RAMP[1],
+        "b": STORM_TEAL_RAMP[3],
+        "c": STARLIGHT_CRYSTAL_RAMP[3],
+        "C": STARLIGHT_CRYSTAL_RAMP[5],
+        "p": PRISM_AMETHYST_RAMP[3],
+        "P": PRISM_AMETHYST_RAMP[4],
+        "w": FROST_COAT_RAMP[5],
+    }
+
+    mb.bone("root", None, [0, 0, 0])
+    mb.bone("body", "root", [0, 2.0, 0])
+
+    # Sculpted snow base + glacial icicle skirt
+    mb.bone("bottom_ball", "body", [0, 2.0, 0])
+    mb.add_cube("bottom_ball", [-4.5, 3.0, -4.5], [9, 6, 9], snow)
+    mb.add_cube("bottom_ball", [-3.5, 2.0, -3.5], [7, 8, 7], snow)
+    for ic_orig, ic_piv, ic_rot in [
+        ([-1.5, 0.5, -4.2], [0, 3.0, -3.5], [-14, 0, 0]),
+        ([-1.5, 0.5, 3.2], [0, 3.0, 3.5], [14, 0, 0]),
+        ([-4.2, 0.5, -1.5], [-3.5, 3.0, 0], [0, 0, -14]),
+        ([3.2, 0.5, -1.5], [3.5, 3.0, 0], [0, 0, 14]),
+    ]:
+        mb.add_cube(
+            "bottom_ball", ic_orig, [3, 3, 1] if ic_orig[2] != -1.5 else [1, 3, 3], ice_crystal,
+            pivot=ic_piv, rotation=ic_rot,
+            glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+        )
+
+    # Snow torso + royal winter mantle collar + glowing snowflake chest core
+    mb.bone("middle_ball", "body", [0, 10.0, 0])
+    mb.add_cube("middle_ball", [-3.5, 10.0, -3.5], [7, 5, 7], snow)
+    mb.add_cube("middle_ball", [-4.0, 14.0, -4.0], [8, 2, 8], navy_mantle)
+    mb.add_cube(
+        "middle_ball", [-1.5, 11.0, -3.9], [3, 3, 1], ice_crystal,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    # Expressive snow head + frost-orange nose + royal winter crown-hat
+    mb.bone("head", "body", [0, 16.0, 0])
+    head_uv = mb.add_cube("head", [-3.5, 16.0, -3.5], [7, 6, 7], snow)
+    _paint_glaciara_face(mb.sheet, mb.glow, box_faces(*head_uv)["front"])
+    mb.add_cube("head", [-0.5, 17.5, -4.6], [1, 1, 2], carrot_nose)
+
+    mb.bone("hat", "head", [0, 21.5, 0])
+    mb.add_cube("hat", [-4.0, 21.5, -4.0], [8, 2, 8], navy_mantle)
+    mb.add_cube("hat", [-2.5, 23.5, -2.5], [5, 2, 5], aurora_amethyst)
+    mb.add_cube(
+        "hat", [-1.0, 24.5, -3.8], [2, 3, 1], ice_crystal,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    # Branch arms + winter mittens + glowing frost-crystal wand on left hand
+    mb.bone("arm_right", "body", [-3.5, 13.0, 0])
+    mb.add_cube("arm_right", [-7.5, 12.5, -0.5], [4, 1, 1], branch_wood)
+    mb.add_cube("arm_right", [-9.5, 12.0, -1.0], [2, 2, 2], navy_mantle)
+
+    mb.bone("arm_left", "body", [3.5, 13.0, 0])
+    mb.add_cube("arm_left", [3.5, 12.5, -0.5], [4, 1, 1], branch_wood)
+    mb.add_cube("arm_left", [7.5, 12.0, -1.0], [2, 2, 2], navy_mantle)
+    mb.add_cube("arm_left", [8.5, 11.0, -0.5], [1, 5, 1], branch_wood)
+    mb.add_cube(
+        "arm_left", [8.0, 16.0, -1.0], [2, 2, 2], ice_crystal,
+        glow_faces={
+            "front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5]),
+            "top": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5]),
+        },
+    )
+
+    # 4 grand aurora-frost fairy wings
+    upper_wing_cut = [
+        "....CCww",
+        "..ccCCPw",
+        ".bbCCcPw",
+        "nbbCcPw.",
+        "nbCcP...",
+        "nbw.....",
+    ]
+    lower_wing_cut = [
+        "nbbCcP..",
+        ".nbCCcw.",
+        "..bCcPw.",
+        "...cP...",
+    ]
+    mb.bone("wing_upper_left", "body", [2.5, 14.0, 3.5], rotation=[0, 18, -16])
+    mb.add_cutout("wing_upper_left", [2.5, 14.0, 3.5], [8, 6, 0], upper_wing_cut, wing_pal, glow_chars="CP")
+    mb.bone("wing_upper_right", "body", [-2.5, 14.0, 3.5], rotation=[0, -18, 16])
+    mb.add_cutout("wing_upper_right", [-10.5, 14.0, 3.5], [8, 6, 0], [row[::-1] for row in upper_wing_cut], wing_pal, glow_chars="CP")
+
+    mb.bone("wing_lower_left", "body", [2.5, 11.0, 3.5], rotation=[0, 14, 14])
+    mb.add_cutout("wing_lower_left", [2.5, 7.5, 3.5], [8, 4, 0], lower_wing_cut, wing_pal, glow_chars="CP")
+    mb.bone("wing_lower_right", "body", [-2.5, 11.0, 3.5], rotation=[0, -14, -14])
+    mb.add_cutout("wing_lower_right", [-10.5, 7.5, 3.5], [8, 4, 0], [row[::-1] for row in lower_wing_cut], wing_pal, glow_chars="CP")
+
+    mb.build_and_save("flurrywing_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.flurrywing.idle": _loop_anim({
+                "body": {"position": [0, "1.2 + math.sin(query.anim_time*140)*0.8", 0]},
+                "wing_upper_left": {"rotation": [0, "18 + math.sin(query.anim_time*360)*16", -16]},
+                "wing_upper_right": {"rotation": [0, "-18 - math.sin(query.anim_time*360)*16", 16]},
+                "wing_lower_left": {"rotation": [0, "14 + math.sin(query.anim_time*360)*12", 14]},
+                "wing_lower_right": {"rotation": [0, "-14 - math.sin(query.anim_time*360)*12", -14]},
+            }),
+            "animation.flurrywing.walk": _loop_anim({
+                "body": {"position": [0, "1.6 + math.sin(query.anim_time*420)*0.9", 0], "rotation": [10, 0, 0]},
+                "wing_upper_left": {"rotation": [0, "24 + math.sin(query.anim_time*540)*24", -16]},
+                "wing_upper_right": {"rotation": [0, "-24 - math.sin(query.anim_time*540)*24", 16]},
+                "wing_lower_left": {"rotation": [0, "18 + math.sin(query.anim_time*540)*18", 14]},
+                "wing_lower_right": {"rotation": [0, "-18 - math.sin(query.anim_time*540)*18", -14]},
+            }),
+            "animation.flurrywing.sit": _loop_anim({
+                "body": {"position": [0, -2.5, 0]},
+                "wing_upper_left": {"rotation": [0, 8, -24]},
+                "wing_upper_right": {"rotation": [0, -8, 24]},
+                "wing_lower_left": {"rotation": [0, 6, 20]},
+                "wing_lower_right": {"rotation": [0, -6, -20]},
+            }),
+            "animation.flurrywing.attack": _once_anim(0.55, {
+                "arm_left": {"rotation": {"0.0": [0, 0, 0], "0.2": [-50, 0, 20], "0.4": [20, 0, -10], "0.55": [0, 0, 0]}},
+                "body": {"rotation": {"0.0": [0, 0, 0], "0.2": [-12, 0, 0], "0.4": [14, 0, 0], "0.55": [0, 0, 0]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "flurrywing_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 12. Item Icons (16x16): evolution_shard.png & evolution_stone.png
 # =====================================================================
 
 def _draw_grid(path: Path, rows: list[str], palette: dict[str, Color]) -> None:
@@ -2107,6 +2474,14 @@ def main() -> None:
         build_viner_evolved()
         print("Generated viner_evolved (Tidebloom) model/texture/glowmask/animation.")
         return
+    if "--prismling" in sys.argv:
+        build_prismling_evolved()
+        print("Generated prismling_evolved (Prismarch) model/texture/glowmask/animation.")
+        return
+    if "--flurrywing" in sys.argv:
+        build_flurrywing_evolved()
+        print("Generated flurrywing_evolved (Glaciara) model/texture/glowmask/animation.")
+        return
     build_crystal_fox_evolved()
     build_ember_drake_evolved()
     build_galecorn_evolved()
@@ -2116,8 +2491,10 @@ def main() -> None:
     build_sunbeam_evolved()
     build_blinky_evolved()
     build_viner_evolved()
+    build_prismling_evolved()
+    build_flurrywing_evolved()
     build_item_icons()
-    print("Generated redesigned flagship + Starweaver, Solarchon, Stargazer & Tidebloom evolved pet assets and 2 item icons.")
+    print("Generated redesigned flagship + Starweaver, Solarchon, Stargazer, Tidebloom, Prismarch & Glaciara evolved pet assets and 2 item icons.")
 
 
 if __name__ == "__main__":

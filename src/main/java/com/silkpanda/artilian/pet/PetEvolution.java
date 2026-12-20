@@ -41,61 +41,73 @@ public final class PetEvolution {
             ResourceLocation evolvedAnimation
     ) {}
 
-    private static final Map<ResourceLocation, Spec> FLAGSHIP_SPECS = Map.of(
-            ArtilianMod.id("crystal_fox"), new Spec(
+    private static final Map<ResourceLocation, Spec> FLAGSHIP_SPECS = Map.ofEntries(
+            Map.entry(ArtilianMod.id("crystal_fox"), new Spec(
                     ArtilianMod.id("crystal_fox"),
                     "entity.artilian.crystal_fox.evolved",
                     ArtilianMod.id("geo/entity/crystal_fox_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/crystal_fox_evolved.png"),
-                    ArtilianMod.id("animations/entity/crystal_fox_evolved.animation.json")),
-            ArtilianMod.id("ember_drake"), new Spec(
+                    ArtilianMod.id("animations/entity/crystal_fox_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("ember_drake"), new Spec(
                     ArtilianMod.id("ember_drake"),
                     "entity.artilian.ember_drake.evolved",
                     ArtilianMod.id("geo/entity/ember_drake_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/ember_drake_evolved.png"),
-                    ArtilianMod.id("animations/entity/ember_drake_evolved.animation.json")),
-            ArtilianMod.id("galecorn"), new Spec(
+                    ArtilianMod.id("animations/entity/ember_drake_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("galecorn"), new Spec(
                     ArtilianMod.id("galecorn"),
                     "entity.artilian.galecorn.evolved",
                     ArtilianMod.id("geo/entity/galecorn_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/galecorn_evolved.png"),
-                    ArtilianMod.id("animations/entity/galecorn_evolved.animation.json")),
-            ArtilianMod.id("cinder_crag"), new Spec(
+                    ArtilianMod.id("animations/entity/galecorn_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("cinder_crag"), new Spec(
                     ArtilianMod.id("cinder_crag"),
                     "entity.artilian.cinder_crag.evolved",
                     ArtilianMod.id("geo/entity/cinder_crag_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/cinder_crag_evolved.png"),
-                    ArtilianMod.id("animations/entity/cinder_crag_evolved.animation.json")),
-            ArtilianMod.id("zaphox"), new Spec(
+                    ArtilianMod.id("animations/entity/cinder_crag_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("zaphox"), new Spec(
                     ArtilianMod.id("zaphox"),
                     "entity.artilian.zaphox.evolved",
                     ArtilianMod.id("geo/entity/zaphox_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/zaphox_evolved.png"),
-                    ArtilianMod.id("animations/entity/zaphox_evolved.animation.json")),
-            ArtilianMod.id("peepkin"), new Spec(
+                    ArtilianMod.id("animations/entity/zaphox_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("peepkin"), new Spec(
                     ArtilianMod.id("peepkin"),
                     "entity.artilian.peepkin.evolved",
                     ArtilianMod.id("geo/entity/peepkin_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/peepkin_evolved.png"),
-                    ArtilianMod.id("animations/entity/peepkin_evolved.animation.json")),
-            ArtilianMod.id("sunbeam"), new Spec(
+                    ArtilianMod.id("animations/entity/peepkin_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("sunbeam"), new Spec(
                     ArtilianMod.id("sunbeam"),
                     "entity.artilian.sunbeam.evolved",
                     ArtilianMod.id("geo/entity/sunbeam_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/sunbeam_evolved.png"),
-                    ArtilianMod.id("animations/entity/sunbeam_evolved.animation.json")),
-            ArtilianMod.id("blinky"), new Spec(
+                    ArtilianMod.id("animations/entity/sunbeam_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("blinky"), new Spec(
                     ArtilianMod.id("blinky"),
                     "entity.artilian.blinky.evolved",
                     ArtilianMod.id("geo/entity/blinky_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/blinky_evolved.png"),
-                    ArtilianMod.id("animations/entity/blinky_evolved.animation.json")),
-            ArtilianMod.id("viner"), new Spec(
+                    ArtilianMod.id("animations/entity/blinky_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("viner"), new Spec(
                     ArtilianMod.id("viner"),
                     "entity.artilian.viner.evolved",
                     ArtilianMod.id("geo/entity/viner_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/viner_evolved.png"),
-                    ArtilianMod.id("animations/entity/viner_evolved.animation.json"))
+                    ArtilianMod.id("animations/entity/viner_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("prismling"), new Spec(
+                    ArtilianMod.id("prismling"),
+                    "entity.artilian.prismling.evolved",
+                    ArtilianMod.id("geo/entity/prismling_evolved.geo.json"),
+                    ArtilianMod.id("textures/entity/prismling_evolved.png"),
+                    ArtilianMod.id("animations/entity/prismling_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("flurrywing"), new Spec(
+                    ArtilianMod.id("flurrywing"),
+                    "entity.artilian.flurrywing.evolved",
+                    ArtilianMod.id("geo/entity/flurrywing_evolved.geo.json"),
+                    ArtilianMod.id("textures/entity/flurrywing_evolved.png"),
+                    ArtilianMod.id("animations/entity/flurrywing_evolved.animation.json")))
     );
 
     private PetEvolution() {}

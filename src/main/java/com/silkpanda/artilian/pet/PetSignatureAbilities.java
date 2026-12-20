@@ -203,25 +203,51 @@ public final class PetSignatureAbilities {
 
     private static void triggerPrismaticAdaptation(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
-        spawnRing(level, ParticleTypes.END_ROD, target.position().add(0, 0.7, 0), 1.8, 12);
+        boolean evolved = pet.isEvolved();
+        spawnRing(level, ParticleTypes.END_ROD, target.position().add(0, 0.7, 0), evolved ? 2.4 : 1.8, evolved ? 18 : 12);
+        if (evolved) {
+            spawnRing(level, ParticleTypes.GLOW, pet.position().add(0, 0.9, 0), 2.2, 16);
+        }
         level.sendParticles(ParticleTypes.HEART, pet.getX(), pet.getY(0.9), pet.getZ(),
-                4, 0.2, 0.2, 0.2, 0.02);
+                evolved ? 6 : 4, 0.2, 0.2, 0.2, 0.02);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.ALLAY_AMBIENT_WITH_ITEM, SoundSource.NEUTRAL, 0.8F, 1.4F);
-        target.hurt(level.damageSources().magic(), 2.5F);
-        pet.heal(2.0F);
+        if (evolved) {
+            for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 2)) {
+                enemy.hurt(level.damageSources().magic(), 4.0F);
+            }
+        } else {
+            target.hurt(level.damageSources().magic(), 2.5F);
+        }
+        float healAmount = evolved ? 3.0F : 2.0F;
+        pet.heal(healAmount);
         if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
-            owner.heal(2.0F);
+            owner.heal(healAmount);
+            if (evolved) {
+                owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
+            }
         }
     }
 
     private static void triggerFrostGaleRing(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
-        spawnRing(level, ParticleTypes.SNOWFLAKE, target.position().add(0, 0.6, 0), 2.8, 20);
+        boolean evolved = pet.isEvolved();
+        spawnRing(level, ParticleTypes.SNOWFLAKE, target.position().add(0, 0.6, 0), evolved ? 3.4 : 2.8, evolved ? 28 : 20);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.POWDER_SNOW_BREAK, SoundSource.NEUTRAL, 0.85F, 1.25F);
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 6)) {
-            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
-            enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        double radius = evolved ? 5.0 : 4.0;
+        int maxTargets = evolved ? 8 : 6;
+        int slowTicks = evolved ? 100 : 80;
+        int slowAmp = evolved ? 2 : 1;
+        int weakTicks = evolved ? 80 : 60;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), radius, maxTargets)) {
+            if (evolved) {
+                enemy.hurt(level.damageSources().magic(), 2.5F);
+            }
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, slowAmp));
+            enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, weakTicks, 0));
+        }
+        if (evolved) {
+            pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
         }
     }
 

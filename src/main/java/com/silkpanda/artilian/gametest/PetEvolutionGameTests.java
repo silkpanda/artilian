@@ -3,10 +3,12 @@ package com.silkpanda.artilian.gametest;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.pet.BlinkyEntity;
+import com.silkpanda.artilian.pet.CanopyDragonlingEntity;
 import com.silkpanda.artilian.pet.CapturedPetData;
 import com.silkpanda.artilian.pet.CinderCragEntity;
 import com.silkpanda.artilian.pet.CrystalFoxEntity;
 import com.silkpanda.artilian.pet.EmberDrakeEntity;
+import com.silkpanda.artilian.pet.FlurrywingEntity;
 import com.silkpanda.artilian.pet.GalecornEntity;
 import com.silkpanda.artilian.pet.PeepkinEntity;
 import com.silkpanda.artilian.pet.PetEvolution;
@@ -182,11 +184,11 @@ public class PetEvolutionGameTests {
         helper.assertTrue(!wildFox.isEvolved(), "Expected wild pet not to evolve");
         helper.assertTrue(alexStones.getCount() == 3, "Expected stone not to be consumed on wild pet");
 
-        // Unsupported species (Prismling)
-        PrismlingEntity prismling = spawnTamedPet(helper, ArtilianEntities.PRISMLING.get(), alex, new Vec3(10.5, 2.0, 6.5));
-        prismling.setProgression(12, 0, 75);
-        PetService.tryEvolvePet(alex, prismling, alexStones);
-        helper.assertTrue(!prismling.isEvolved(), "Expected non-evolved species not to evolve yet");
+        // Unsupported species (Canopy Dragonling — grows into adult mount in Stage 3, not via Evolution Stone)
+        CanopyDragonlingEntity dragonling = spawnTamedPet(helper, ArtilianEntities.CANOPY_DRAGONLING.get(), alex, new Vec3(10.5, 2.0, 6.5));
+        dragonling.setProgression(12, 0, 75);
+        PetService.tryEvolvePet(alex, dragonling, alexStones);
+        helper.assertTrue(!dragonling.isEvolved(), "Expected non-evolved species not to evolve yet");
         helper.assertTrue(alexStones.getCount() == 3, "Expected stone not to be consumed on unsupported species");
 
         // Evolve Alex's fox once, then try evolving again -> blocked
@@ -345,6 +347,66 @@ public class PetEvolutionGameTests {
                 "Expected Tidebloom attack + Tidal Vine Snare to damage hostile Husk");
         helper.assertTrue(alex.getHealth() > 10.0F,
                 "Expected Tidebloom Tidal Vine Snare to heal damaged owner");
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void standardBatchSupportsPrismlingAndFlurrywingEvolutions(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexStdBatch3", new Vec3(7.5, 2.0, 6.5));
+
+        PrismlingEntity prismling = spawnTamedPet(helper, ArtilianEntities.PRISMLING.get(), alex, new Vec3(8.5, 2.0, 6.5));
+        FlurrywingEntity flurrywing = spawnTamedPet(helper, ArtilianEntities.FLURRYWING.get(), alex, new Vec3(9.5, 2.0, 6.5));
+
+        double prePrismlingHp = prismling.getAttributeValue(Attributes.MAX_HEALTH);
+        double preFlurrywingHp = flurrywing.getAttributeValue(Attributes.MAX_HEALTH);
+
+        ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 2);
+        for (ArtilianPetEntity pet : new ArtilianPetEntity[]{prismling, flurrywing}) {
+            pet.setProgression(10, 0, 50);
+            PetService.tryEvolvePet(alex, pet, stones);
+            helper.assertTrue(pet.isEvolved(), "Expected species to evolve: " + pet.getType());
+        }
+        helper.assertTrue(stones.isEmpty(), "Expected both Evolution Stones to be consumed");
+        helper.assertTrue(prismling.getDisplayName().getString().contains("Prismarch"),
+                "Expected Prismarch display name, got: " + prismling.getDisplayName().getString());
+        helper.assertTrue(flurrywing.getDisplayName().getString().contains("Glaciara"),
+                "Expected Glaciara display name, got: " + flurrywing.getDisplayName().getString());
+        helper.assertTrue(prismling.getAttributeValue(Attributes.MAX_HEALTH) > prePrismlingHp,
+                "Expected Prismarch max health bonus");
+        helper.assertTrue(flurrywing.getAttributeValue(Attributes.MAX_HEALTH) > preFlurrywingHp,
+                "Expected Glaciara max health bonus");
+
+        Husk husk1 = EntityType.HUSK.create(level);
+        Vec3 husk1Pos = helper.absoluteVec(new Vec3(10.5, 2.0, 6.5));
+        husk1.moveTo(husk1Pos.x, husk1Pos.y, husk1Pos.z, 0.0F, 0.0F);
+        husk1.setHealth(husk1.getMaxHealth());
+        level.addFreshEntity(husk1);
+
+        alex.setHealth(10.0F);
+        float beforePrismarch = husk1.getHealth();
+        PetSignatureAbilities.triggerSignature(prismling, husk1, level);
+        PetService.performElementalAttack(prismling, husk1, level);
+        helper.assertTrue(husk1.getHealth() < beforePrismarch,
+                "Expected Prismarch attack + Prismatic Adaptation to damage hostile Husk");
+        helper.assertTrue(alex.getHealth() > 10.0F,
+                "Expected Prismarch Prismatic Adaptation to heal damaged owner");
+        helper.assertTrue(alex.hasEffect(MobEffects.REGENERATION),
+                "Expected Prismarch Prismatic Adaptation to grant owner Regeneration");
+
+        Husk husk2 = EntityType.HUSK.create(level);
+        Vec3 husk2Pos = helper.absoluteVec(new Vec3(11.5, 2.0, 6.5));
+        husk2.moveTo(husk2Pos.x, husk2Pos.y, husk2Pos.z, 0.0F, 0.0F);
+        husk2.setHealth(husk2.getMaxHealth());
+        level.addFreshEntity(husk2);
+
+        float beforeGlaciara = husk2.getHealth();
+        PetSignatureAbilities.triggerSignature(flurrywing, husk2, level);
+        PetService.performElementalAttack(flurrywing, husk2, level);
+        helper.assertTrue(husk2.getHealth() < beforeGlaciara,
+                "Expected Glaciara attack + Frost Gale Ring to damage hostile Husk");
+        helper.assertTrue(husk2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+                "Expected Glaciara Frost Gale Ring to slow hostile Husk");
         helper.succeed();
     }
 
