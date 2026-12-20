@@ -96,6 +96,11 @@ public class ArtilianCreativeTabs {
                         output.accept(ArtilianItems.ZEPHYR_DASH_WAND.get());
                         output.accept(ArtilianItems.PRISM_NOVA_STAFF.get());
                         output.accept(ArtilianItems.BRIMSTONE_METEOR_STAFF.get());
+                        output.accept(ArtilianItems.MANA_CRYSTAL.get());
+                        output.accept(ArtilianItems.FROST_BLOSSOM_STAFF.get());
+                        output.accept(ArtilianItems.BUBBLE_BOUNCE_WAND.get());
+                        output.accept(ArtilianItems.STARFALL_LANTERN_STAFF.get());
+                        output.accept(ArtilianItems.STARLIGHT_VORTEX_STAFF.get());
                         output.accept(ArtilianItems.CRYSTAL_TURF_ITEM.get());
                         output.accept(ArtilianItems.CRYSTAL_CANOPY_LOG_ITEM.get());
                         output.accept(ArtilianItems.CRYSTAL_CANOPY_PLANKS_ITEM.get());

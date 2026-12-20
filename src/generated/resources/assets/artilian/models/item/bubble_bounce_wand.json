@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "artilian:item/bubble_bounce_wand"
+  }
+}

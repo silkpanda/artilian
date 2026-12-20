@@ -156,6 +156,18 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("item.artilian.prism_nova_staff.tooltip", "40 Mana — Radiant starlight shockwave!");
         this.addItem(ArtilianItems.BRIMSTONE_METEOR_STAFF, "Brimstone Meteor Staff");
         this.add("item.artilian.brimstone_meteor_staff.tooltip", "45 Mana — Calls a safe fiery meteor!");
+        this.addItem(ArtilianItems.MANA_CRYSTAL, "Mana Crystal");
+        this.add("item.artilian.mana_crystal.tooltip", "+%s Max Mana permanently (up to %s crystals / %s max)");
+        this.addItem(ArtilianItems.FROST_BLOSSOM_STAFF, "Frost Blossom Staff");
+        this.add("item.artilian.frost_blossom_staff.tooltip", "25 Mana — Chills and slows foes in a frost ring!");
+        this.addItem(ArtilianItems.BUBBLE_BOUNCE_WAND, "Bubble Bounce Wand");
+        this.add("item.artilian.bubble_bounce_wand.tooltip", "20 Mana — Floats foes & boosts allies' jump!");
+        this.addItem(ArtilianItems.STARFALL_LANTERN_STAFF, "Starfall Lantern Staff");
+        this.add("item.artilian.starfall_lantern_staff.tooltip", "35 Mana — Drops starbeams & lights the night!");
+        this.addItem(ArtilianItems.STARLIGHT_VORTEX_STAFF, "Starlight Vortex Staff");
+        this.add("item.artilian.starlight_vortex_staff.tooltip", "40 Mana — Pulls foes into a swirling starlight vortex!");
+        this.add("message.artilian.mana_crystal.upgraded", "Max Mana increased to %s! (%s/%s Mana Crystals)");
+        this.add("message.artilian.mana_crystal.maxed", "Your Mana pool is already at maximum (%s)!");
         this.add("message.artilian.mana.not_enough", "Need %s Mana (have %s)");
         this.add("hud.artilian.mana", "%s / %s");
         this.add("hud.artilian.armor_set.sunsteel", "Sunsteel %s/4");

@@ -559,6 +559,60 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_brimstone_doubloon", has(ArtilianItems.BRIMSTONE_DOUBLOON.get()))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.MANA_CRYSTAL.get())
+                .pattern(" S ")
+                .pattern("CAC")
+                .pattern(" S ")
+                .define('S', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('C', Items.AMETHYST_SHARD)
+                .define('A', ArtilianItems.SUNSTEEL_INGOT.get())
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ArtilianItems.FROST_BLOSSOM_STAFF.get())
+                .pattern(" BC")
+                .pattern(" NB")
+                .pattern("S  ")
+                .define('B', Items.BLUE_ICE)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('N', Items.SNOWBALL)
+                .define('S', Items.STICK)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.BUBBLE_BOUNCE_WAND.get())
+                .pattern(" LC")
+                .pattern(" FL")
+                .pattern("S  ")
+                .define('L', Items.SLIME_BALL)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('F', Items.FEATHER)
+                .define('S', Items.STICK)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ArtilianItems.STARFALL_LANTERN_STAFF.get())
+                .pattern(" LC")
+                .pattern(" GL")
+                .pattern("S  ")
+                .define('L', Items.LANTERN)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('G', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('S', Items.STICK)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ArtilianItems.STARLIGHT_VORTEX_STAFF.get())
+                .pattern(" EC")
+                .pattern(" AE")
+                .pattern("S  ")
+                .define('E', Items.ENDER_PEARL)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('A', Items.AMETHYST_SHARD)
+                .define('S', Items.STICK)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ArtilianItems.GAZING_EYE.get())
                 .requires(Items.ENDER_EYE)
                 .requires(ArtilianItems.STARLIGHT_CRYSTAL.get())

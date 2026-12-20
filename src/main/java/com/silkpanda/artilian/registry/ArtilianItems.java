@@ -40,6 +40,7 @@ import com.silkpanda.artilian.gear.TwinStarShovelItem;
 import com.silkpanda.artilian.gear.TwinStarStaffItem;
 import com.silkpanda.artilian.guide.FieldGuideItem;
 import com.silkpanda.artilian.mana.ArtilianWandItem;
+import com.silkpanda.artilian.mana.ManaCrystalItem;
 import com.silkpanda.artilian.mana.WandSpell;
 import com.silkpanda.artilian.pet.BiomeTreatItem;
 import com.silkpanda.artilian.pet.CaptureCrystalItem;
@@ -300,6 +301,20 @@ public class ArtilianItems {
     public static final DeferredItem<ArtilianWandItem> BRIMSTONE_METEOR_STAFF = ITEMS.register("brimstone_meteor_staff",
             () -> new ArtilianWandItem(WandSpell.BRIMSTONE_METEOR,
                     new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC)));
+    public static final DeferredItem<ManaCrystalItem> MANA_CRYSTAL = ITEMS.register("mana_crystal",
+            () -> new ManaCrystalItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+    public static final DeferredItem<ArtilianWandItem> FROST_BLOSSOM_STAFF = ITEMS.register("frost_blossom_staff",
+            () -> new ArtilianWandItem(WandSpell.FROST_BLOSSOM,
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ArtilianWandItem> BUBBLE_BOUNCE_WAND = ITEMS.register("bubble_bounce_wand",
+            () -> new ArtilianWandItem(WandSpell.BUBBLE_BOUNCE,
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ArtilianWandItem> STARFALL_LANTERN_STAFF = ITEMS.register("starfall_lantern_staff",
+            () -> new ArtilianWandItem(WandSpell.STARFALL_LANTERN,
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ArtilianWandItem> STARLIGHT_VORTEX_STAFF = ITEMS.register("starlight_vortex_staff",
+            () -> new ArtilianWandItem(WandSpell.STARLIGHT_VORTEX,
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     // Raw & refined materials
     public static final DeferredItem<Item> RAW_SUNSTEEL =

@@ -136,6 +136,11 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.handheldItem(ArtilianItems.ZEPHYR_DASH_WAND.get());
         this.handheldItem(ArtilianItems.PRISM_NOVA_STAFF.get());
         this.handheldItem(ArtilianItems.BRIMSTONE_METEOR_STAFF.get());
+        this.basicItem(ArtilianItems.MANA_CRYSTAL.get());
+        this.handheldItem(ArtilianItems.FROST_BLOSSOM_STAFF.get());
+        this.handheldItem(ArtilianItems.BUBBLE_BOUNCE_WAND.get());
+        this.handheldItem(ArtilianItems.STARFALL_LANTERN_STAFF.get());
+        this.handheldItem(ArtilianItems.STARLIGHT_VORTEX_STAFF.get());
 
         this.basicItem(ArtilianItems.CRYSTAL_CANOPY_DOOR_ITEM.get());
         this.basicItem(ArtilianItems.EMBERWOOD_DOOR_ITEM.get());
