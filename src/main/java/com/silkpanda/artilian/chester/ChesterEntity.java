@@ -1,5 +1,6 @@
 package com.silkpanda.artilian.chester;
 
+import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -26,6 +27,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -50,6 +52,12 @@ public class ChesterEntity extends PathfinderMob implements GeoEntity, MenuProvi
 
     private static final String KEY_OWNER = "Owner";
     private static final EntityDataAccessor<Boolean> ASLEEP =
+            SynchedEntityData.defineId(ChesterEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<String> HAT_ID =
+            SynchedEntityData.defineId(ChesterEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> THEME_ID =
+            SynchedEntityData.defineId(ChesterEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Boolean> MAGNET_ACTIVE =
             SynchedEntityData.defineId(ChesterEntity.class, EntityDataSerializers.BOOLEAN);
 
     private static final String KEY_OWNER_NAME = "OwnerName";
@@ -82,6 +90,9 @@ public class ChesterEntity extends PathfinderMob implements GeoEntity, MenuProvi
         super.defineSynchedData(builder);
         builder.define(OWNER_ID, Optional.empty());
         builder.define(ASLEEP, false);
+        builder.define(HAT_ID, ChesterHat.NONE.getId());
+        builder.define(THEME_ID, ChesterTheme.OAK.getId());
+        builder.define(MAGNET_ACTIVE, false);
     }
 
     @Override
@@ -112,6 +123,25 @@ public class ChesterEntity extends PathfinderMob implements GeoEntity, MenuProvi
         return this.getOwnerId().filter(player.getUUID()::equals).isPresent();
     }
 
+    public ChesterHat getHat() {
+        return ChesterHat.byId(this.entityData.get(HAT_ID));
+    }
+
+    public ChesterTheme getTheme() {
+        return ChesterTheme.byId(this.entityData.get(THEME_ID));
+    }
+
+    public boolean isMagnetActive() {
+        return this.entityData.get(MAGNET_ACTIVE);
+    }
+
+    /** Copies the owner's cosmetic & magnet visual flags onto this entity for client rendering. */
+    public void syncCosmeticsFrom(ChesterData data) {
+        this.entityData.set(HAT_ID, data.getHat().getId());
+        this.entityData.set(THEME_ID, data.getTheme().getId());
+        this.entityData.set(MAGNET_ACTIVE, data.isMagnetInstalled() && data.isMagnetEnabled());
+    }
+
     /** The owner, if they are in this dimension right now. Used for following only. */
     @Nullable
     public Player getOwnerInLevel() {
@@ -133,6 +163,19 @@ public class ChesterEntity extends PathfinderMob implements GeoEntity, MenuProvi
             this.playSound(SoundEvents.CHEST_LOCKED, 0.6F, 1.0F);
             return InteractionResult.CONSUME;
         }
+        ItemStack held = player.getItemInHand(hand);
+        if (player instanceof ServerPlayer serverPlayer) {
+            if (held.getItem() instanceof ChesterUpgradeItem || held.getItem() instanceof ChesterCosmeticItem) {
+                ChesterUpgrades.tryApplyUpgradeOrCosmetic(this, serverPlayer, held);
+                return InteractionResult.CONSUME;
+            }
+            if (player.isShiftKeyDown()
+                    && held.is(ArtilianItems.CHESTER_WHISTLE.get())
+                    && ChesterData.get(serverPlayer).isMagnetInstalled()) {
+                ChesterUpgrades.tryToggleMagnet(this, serverPlayer);
+                return InteractionResult.CONSUME;
+            }
+        }
         if (player.isShiftKeyDown()) {
             this.toggleSitAndSleep(player);
             return InteractionResult.CONSUME;
@@ -153,7 +196,10 @@ public class ChesterEntity extends PathfinderMob implements GeoEntity, MenuProvi
         if (!this.isOwner(player)) {
             return null;
         }
-        return ChestMenu.threeRows(containerId, playerInventory, new ChesterContainer(this, player));
+        ChesterContainer container = new ChesterContainer(this, player);
+        return ChesterData.get(player).isPouchUpgraded()
+                ? ChestMenu.sixRows(containerId, playerInventory, container)
+                : ChestMenu.threeRows(containerId, playerInventory, container);
     }
 
     // ---- One Chester per player ----
@@ -166,8 +212,13 @@ public class ChesterEntity extends PathfinderMob implements GeoEntity, MenuProvi
         super.tick();
         if (!this.level().isClientSide && this.tickCount % 5 == 0 && this.getServer() != null) {
             ServerPlayer owner = this.getOwnerId().map(this.getServer().getPlayerList()::getPlayer).orElse(null);
-            if (owner != null && !this.discardIfOrphan(ChesterData.get(owner))) {
-                this.applyOwnerBedState(owner.isSleeping());
+            if (owner != null) {
+                ChesterData ownerData = ChesterData.get(owner);
+                if (!this.discardIfOrphan(ownerData)) {
+                    this.applyOwnerBedState(owner.isSleeping());
+                    this.syncCosmeticsFrom(ownerData);
+                    ChesterUpgrades.tickPickupMagnet(this, owner, ownerData);
+                }
             }
         }
     }

@@ -4,6 +4,10 @@ import com.silkpanda.artilian.boss.BossSummonItem;
 import com.silkpanda.artilian.boss.BossTrophyItem;
 import com.silkpanda.artilian.dimension.GazingEyeItem;
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.chester.ChesterCosmeticItem;
+import com.silkpanda.artilian.chester.ChesterHat;
+import com.silkpanda.artilian.chester.ChesterTheme;
+import com.silkpanda.artilian.chester.ChesterUpgradeItem;
 import com.silkpanda.artilian.chester.ChesterWhistleItem;
 import com.silkpanda.artilian.gear.ArtilianArmorItem;
 import com.silkpanda.artilian.gear.ArtilianSwordItem;
@@ -66,6 +70,27 @@ public class ArtilianItems {
 
     public static final DeferredItem<ChesterWhistleItem> CHESTER_WHISTLE =
             ITEMS.register("chester_whistle", () -> new ChesterWhistleItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<ChesterUpgradeItem> CHESTER_POUCH_UPGRADE =
+            ITEMS.register("chester_pouch_upgrade", () -> new ChesterUpgradeItem(
+                    ChesterUpgradeItem.Kind.POUCH, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ChesterUpgradeItem> CHESTER_MAGNET_CHARM =
+            ITEMS.register("chester_magnet_charm", () -> new ChesterUpgradeItem(
+                    ChesterUpgradeItem.Kind.MAGNET, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_EXPLORER_HAT =
+            ITEMS.register("chester_explorer_hat", () -> ChesterCosmeticItem.hat(
+                    ChesterHat.EXPLORER, "tooltip.artilian.chester_explorer_hat", new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_CROWN =
+            ITEMS.register("chester_crown", () -> ChesterCosmeticItem.hat(
+                    ChesterHat.CROWN, "tooltip.artilian.chester_crown", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_WIZARD_HAT =
+            ITEMS.register("chester_wizard_hat", () -> ChesterCosmeticItem.hat(
+                    ChesterHat.WIZARD, "tooltip.artilian.chester_wizard_hat", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_STARLIGHT_PAINT =
+            ITEMS.register("chester_starlight_paint", () -> ChesterCosmeticItem.theme(
+                    ChesterTheme.STARLIGHT, "tooltip.artilian.chester_starlight_paint", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_DRAGONSCALE_PAINT =
+            ITEMS.register("chester_dragonscale_paint", () -> ChesterCosmeticItem.theme(
+                    ChesterTheme.DRAGONSCALE, "tooltip.artilian.chester_dragonscale_paint", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<FieldGuideItem> FIELD_GUIDE =
             ITEMS.register("field_guide", () -> new FieldGuideItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<BlockItem> QUEST_BOARD_ITEM =

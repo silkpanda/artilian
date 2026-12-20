@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 8 Stage 5 (`1.3.0` Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint)** complete on `phase-8-stage-5-checkpoint` (`334/334` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.3.0.jar` built). |
-| **Next** | Start **Phase 9 Stage 1 (`1.3.1` Chester Upgrades & Cosmetics)**, or open PRs for `phase-7-stage-1-field-guide` through `phase-8-stage-5-checkpoint`. |
+| **In progress** | **Phase 9 Stage 1 (`1.3.1` Chester Upgrades & Cosmetics)** complete on `phase-9-stage-1-chester-upgrades` (`339/339` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.3.1.jar` built). Phase 8 (`adventures-in-artilian-1.3.0.jar`) deployed to CurseForge `mods/`. |
+| **Next** | Start **Phase 9 Stage 2 (`1.3.2` Magic Expansion & New Staves)**, or open PRs for `phase-8-stage-5-checkpoint` and `phase-9-stage-1-chester-upgrades`. |
 | **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.3.0` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, Pet Leveling/Bond progression, Pet Evolution, Rideable Adult Dragon Mounts, and Pet Battle Arena (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `phase-8-stage-3-dragon-mounts` (`1.2.3`), `phase-8-stage-4-pet-battle-arena` (`1.2.4`), `phase-8-stage-5-checkpoint` (`1.3.0`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `phase-8-stage-3-dragon-mounts` (`1.2.3`), `phase-8-stage-4-pet-battle-arena` (`1.2.4`), `phase-8-stage-5-checkpoint` (`1.3.0`), `phase-9-stage-1-chester-upgrades` (`1.3.1`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -33,7 +33,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
 | Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | ✅ Complete (`1.2.0`) |
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ✅ Complete (`1.3.0`) |
-| 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
+| 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | 🚧 In progress (`1.3.1`) |
 | 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | ⏹ Planned |
 | 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | ⏹ Planned |
 
@@ -1429,10 +1429,33 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.3.1` | Chester Upgrades & Cosmetics | Expandable pouches (`27` → `54` slots), optional pickup magnet, craftable Chester hats/themes while keeping sleeping disguise & `P1-01`–`P1-06` owner-only security | ⏹ Planned |
+| 1 | `1.3.1` | Chester Upgrades & Cosmetics | Expandable pouches (`27` → `54` slots), optional pickup magnet, craftable Chester hats/themes while keeping sleeping disguise & `P1-01`–`P1-06` / `P9-01` owner-only security | ✅ Complete (`1.3.1`) |
 | 2 | `1.3.2` | Magic Expansion & New Staves | Mana Crystal max-mana upgrades + 4 new playful `KidSafeTargets`-safe spells/staves & HUD polish | ⏹ Planned |
 | 3 | `1.3.3` | Co-op Base Decor & Trophy Displays | Boss trophy pedestals, pet beds/perches, biome lanterns, weapon/armor racks | ⏹ Planned |
 | 4 | `1.4.0` | Custom Soundscape, VFX Pass & `1.4.0` Checkpoint | Custom spell/pet/boss sound & particle polish and `1.4.0` CurseForge JAR | ⏹ Planned |
+
+#### Phase 9 — Stage 1: Chester Upgrades & Cosmetics (`1.3.1`)
+- [x] **Complete (`339/339` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `P9-01` HELD, `1.3.1` JAR Built)**
+- **Art Brief (Chester Hats, Paint Themes & Upgrade Icons, `256×128` sheets):**
+  - Expanded `chester.geo.json` (`128×64` UV layout) with 3 lid-mounted 3D hat groups (`hat_explorer`, `hat_crown`, `hat_wizard` + angled `hat_wizard_tip`) in `[64..128, 0..64]` with zero UV overlap; `chester_sleep.geo.json` untouched so sleeping disguise stays 1:1 vanilla oak chest.
+  - Updated `tools/art/make_chester_art.py` to generate 6–8 stop shaded `256×128` sheets for `oak` (`chester.png`), `starlight` (`chester_starlight.png`), and `dragonscale` (`chester_dragonscale.png`), plus 7 crisp `16×16` item icons (`chester_pouch_upgrade.png`, `chester_magnet_charm.png`, `chester_explorer_hat.png`, `chester_crown.png`, `chester_wizard_hat.png`, `chester_starlight_paint.png`, `chester_dragonscale_paint.png`); 4-angle preview rendered at `qa/evidence/previews/chester_hats.png`.
+- **Why & Decisions:**
+  1. **54-Slot Pouch Expansion (`ChesterData` + `ChesterEntity#createMenu`):** `ChesterData` keeps `SLOTS = 27` for fresh players and adds `EXPANDED_SLOTS = 54`, using `resizePreservingItems()` before/after `ItemStackHandler#setSize` so existing items never wipe on upgrade or reload. `ChesterEntity#createMenu` opens `ChestMenu.sixRows` when upgraded.
+  2. **Owner-Only Pickup Magnet (`ChesterUpgrades#tickPickupMagnet`):** Craftable `Chester Magnet Charm` installs and enables a `5.0`-block item vacuum (when awake, magnet ON, and owner within `16` blocks) that skips `hasPickUpDelay()` drops and skips any `ItemEntity` targeted to another player (`P9-01`). `Shift + Right-Click` with `Chester Whistle` (or reusing the charm) toggles magnet ON/OFF.
+  3. **Reusable Cosmetics & Preserved Sleep Disguise (`ChesterHat`, `ChesterTheme`, `ChesterModel`):** Craftable `Explorer Hat`, `Royal Crown`, `Wizard Hat`, `Starlight Paint`, and `Dragonscale Paint` toggle cleanly on right-click and sync via `EntityDataAccessor`s; `ChesterModel` hides all hats and switches to `VANILLA_CHEST_TEXTURE` whenever `chester.isAsleep()`.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Art Brief, Geo Hats, Themes & Icons | `phase-9-stage-1-chester-upgrades` | `chester.geo.json`, `make_chester_art.py`, `chester.png`, `chester_starlight.png`, `chester_dragonscale.png`, 7 item icons, `qa/evidence/previews/chester_hats.png`, `lint_art.py --strict` clean across all 56 models. |
+  | 2 Upgrades, Cosmetics, Registry & Datagen | `phase-9-stage-1-chester-upgrades` | `ChesterHat`, `ChesterTheme`, `ChesterUpgrades`, `ChesterUpgradeItem`, `ChesterCosmeticItem`, `ChesterData`, `ChesterEntity`, `ChesterService`, `ChesterModel`, `ArtilianItems`, `ArtilianCreativeTabs`, `ArtilianItemModelProvider`, `ArtilianRecipeProvider`, `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, Red-Proofs, `P9-01` & `1.3.1` Build | `phase-9-stage-1-chester-upgrades` | `ChesterUpgradesGameTests` (`5` new tests, `339/339` green), `security/FINDINGS.md` (`P9-01` HELD), `mod_version=1.3.1` (`adventures-in-artilian-1.3.1.jar`). |
+
+- **Tests & Red-proofs (`ChesterUpgradesGameTests`, `339/339` green):**
+  - Red-proof #1: returned `false` in `ChesterUpgrades.isUpgradesEnabled()` → `4` `ChesterUpgradesGameTests` failed (exit 4) → restored green.
+  - Red-proof #2 (`P9-01`): bypassed `chester.isOwner(player)` in `ChesterUpgrades.tryApplyUpgradeOrCosmetic` → `p9_01_nonownercannotapplyupgradestogglemagnetchangecosmeticsorhijackmagnet` failed (exit 1) → restored green.
+- **Security Gate:** `P9-01` (`HELD` in `security/FINDINGS.md`: owner-only upgrade/cosmetic/magnet mutations and `ItemEntity#getTarget()` isolation).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`339/339` green), `adventures-in-artilian-1.3.1.jar` built; live `./gradlew runClient` check pending family playtest.
 
 ### Phase 10: Pilotable Buildable Mech Suits (`1.4.1` → `1.5.0`)
 
@@ -1465,9 +1488,9 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 ---
 
-## Security Gates Summary (`P1-01`–`P8-01`)
+## Security Gates Summary (`P1-01`–`P9-01`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`334/334`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`339/339`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
@@ -1482,6 +1505,7 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P7-01` | Phase 7 Stage 2 | Co-op Player Locator spectator privacy, config kill-switch & sneak-hide toggle | `PlayerLocatorGameTests` | `security/FINDINGS.md` |
 | `P7-02` | Phase 7 Stage 5 | Co-op Quest Board server-authoritative claim validation (uncompleted, duplicate, stale-instance, spectator) | `QuestBoardGameTests` | `security/FINDINGS.md` |
 | `P8-01` | Phase 8 Stage 4 | Pet Battle Arena non-lethal sparring knockout, zero faint/crystal cooldown, auto-heal & bystander isolation | `PetBattleArenaGameTests` | `security/FINDINGS.md` |
+| `P9-01` | Phase 9 Stage 1 | Chester upgrades/cosmetics/magnet owner-only gate & `ItemEntity#getTarget()` isolation | `ChesterUpgradesGameTests` | `security/FINDINGS.md` |
 
 ---
 

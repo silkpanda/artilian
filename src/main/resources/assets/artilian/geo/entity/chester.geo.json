@@ -4,7 +4,7 @@
     {
       "description": {
         "identifier": "geometry.chester",
-        "texture_width": 64,
+        "texture_width": 128,
         "texture_height": 64,
         "visible_bounds_width": 2,
         "visible_bounds_height": 2,
@@ -71,6 +71,48 @@
           "parent": "eyes",
           "pivot": [-4.2, 13.7, -7],
           "cubes": [ { "origin": [-6.2, 11.7, -7.8], "size": [4, 4, 1], "uv": [12, 54] } ]
+        },
+        {
+          "name": "hat_explorer",
+          "parent": "lid",
+          "pivot": [0, 16, 0],
+          "cubes": [
+            { "origin": [-6, 16.0, -6], "size": [12, 1, 12], "uv": [64, 0] },
+            { "origin": [-3.5, 17.0, -3.5], "size": [7, 4, 7], "uv": [64, 14] },
+            { "origin": [-3.7, 17.0, -3.7], "size": [7.4, 1.2, 7.4], "uv": [92, 14] }
+          ]
+        },
+        {
+          "name": "hat_crown",
+          "parent": "lid",
+          "pivot": [0, 16, 0],
+          "cubes": [
+            { "origin": [-4, 16.0, -4], "size": [8, 2, 8], "uv": [64, 26] },
+            { "origin": [-1, 18.0, -4], "size": [2, 2.5, 1], "uv": [96, 26] },
+            { "origin": [-1, 18.0, 3], "size": [2, 2.5, 1], "uv": [102, 26] },
+            { "origin": [3, 18.0, -1], "size": [1, 2.5, 2], "uv": [108, 26] },
+            { "origin": [-4, 18.0, -1], "size": [1, 2.5, 2], "uv": [114, 26] },
+            { "origin": [-1, 16.6, -4.4], "size": [2, 2, 1], "uv": [120, 26] }
+          ]
+        },
+        {
+          "name": "hat_wizard",
+          "parent": "lid",
+          "pivot": [0, 16, 0],
+          "cubes": [
+            { "origin": [-6, 16.0, -6], "size": [12, 1, 12], "uv": [64, 37] },
+            { "origin": [-3.6, 17.0, -3.6], "size": [7.2, 1.2, 7.2], "uv": [64, 51] },
+            { "origin": [-3.5, 18.0, -3.5], "size": [7, 4, 7], "uv": [92, 51] }
+          ]
+        },
+        {
+          "name": "hat_wizard_tip",
+          "parent": "hat_wizard",
+          "pivot": [0, 21.5, 0],
+          "rotation": [-14, 0, 8],
+          "cubes": [
+            { "origin": [-2, 21.5, -2], "size": [4, 4, 4], "uv": [112, 0] }
+          ]
         }
       ]
     }

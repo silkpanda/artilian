@@ -24,9 +24,34 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("message.artilian.chester.sleeping", "Chester is sleeping. Shh!");
         this.add("message.artilian.chester.awake", "Chester is awake!");
         this.add("message.artilian.chester.lost", "Chester got lost! Blow your Chester Whistle to call him back.");
+        this.add("message.artilian.chester.upgrades_disabled", "Chester upgrades are currently disabled.");
+        this.add("message.artilian.chester.pouch_upgraded", "Chester's Pouch expanded to 54 slots!");
+        this.add("message.artilian.chester.pouch_already_upgraded", "Chester already has the 54-slot Pouch Upgrade!");
+        this.add("message.artilian.chester.magnet_installed", "Chester Magnet Charm installed and ON!");
+        this.add("message.artilian.chester.magnet_on", "Chester Pickup Magnet: ON");
+        this.add("message.artilian.chester.magnet_off", "Chester Pickup Magnet: OFF");
+        this.add("message.artilian.chester.hat_equipped", "Chester put on: %s");
+        this.add("message.artilian.chester.hat_removed", "Chester took off his hat.");
+        this.add("message.artilian.chester.theme_applied", "Chester painted: %s");
+        this.add("chester_hat.artilian.none", "No Hat");
+        this.add("chester_theme.artilian.oak", "Classic Oak");
 
         this.addItem(ArtilianItems.CHESTER_WHISTLE, "Chester Whistle");
-        this.add("item.artilian.chester_whistle.tooltip", "Calls Chester");
+        this.add("item.artilian.chester_whistle.tooltip", "Calls Chester (Shift+Right-Click Chester with Magnet installed to toggle)");
+        this.addItem(ArtilianItems.CHESTER_POUCH_UPGRADE, "Chester Pouch Upgrade");
+        this.add("tooltip.artilian.chester_pouch_upgrade", "Right-Click your Chester to expand storage from 27 to 54 slots");
+        this.addItem(ArtilianItems.CHESTER_MAGNET_CHARM, "Chester Magnet Charm");
+        this.add("tooltip.artilian.chester_magnet_charm", "Right-Click your Chester to install/toggle automatic item pickup");
+        this.addItem(ArtilianItems.CHESTER_EXPLORER_HAT, "Chester Explorer Hat");
+        this.add("tooltip.artilian.chester_explorer_hat", "Right-Click your Chester to equip or remove an Explorer Hat");
+        this.addItem(ArtilianItems.CHESTER_CROWN, "Chester Royal Crown");
+        this.add("tooltip.artilian.chester_crown", "Right-Click your Chester to equip or remove a Royal Crown");
+        this.addItem(ArtilianItems.CHESTER_WIZARD_HAT, "Chester Wizard Hat");
+        this.add("tooltip.artilian.chester_wizard_hat", "Right-Click your Chester to equip or remove a Wizard Hat");
+        this.addItem(ArtilianItems.CHESTER_STARLIGHT_PAINT, "Starlight Chester Paint");
+        this.add("tooltip.artilian.chester_starlight_paint", "Right-Click your Chester to toggle Starlight Slate paint");
+        this.addItem(ArtilianItems.CHESTER_DRAGONSCALE_PAINT, "Dragonscale Chester Paint");
+        this.add("tooltip.artilian.chester_dragonscale_paint", "Right-Click your Chester to toggle Dragonscale paint");
         this.addItem(ArtilianItems.CHESTER_SPAWN_EGG, "Chester Spawn Egg");
 
         this.addBlock(ArtilianBlocks.SUNSTEEL_ORE, "Sunsteel Ore");

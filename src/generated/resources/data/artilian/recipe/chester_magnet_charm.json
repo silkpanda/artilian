@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "artilian:starlight_crystal"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "artilian:sunsteel_ingot"
+    }
+  },
+  "pattern": [
+    "I I",
+    "S S",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:chester_magnet_charm"
+  }
+}

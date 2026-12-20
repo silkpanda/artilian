@@ -14,6 +14,13 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         this.basicItem(ArtilianItems.CHESTER_WHISTLE.get());
+        this.basicItem(ArtilianItems.CHESTER_POUCH_UPGRADE.get());
+        this.basicItem(ArtilianItems.CHESTER_MAGNET_CHARM.get());
+        this.basicItem(ArtilianItems.CHESTER_EXPLORER_HAT.get());
+        this.basicItem(ArtilianItems.CHESTER_CROWN.get());
+        this.basicItem(ArtilianItems.CHESTER_WIZARD_HAT.get());
+        this.basicItem(ArtilianItems.CHESTER_STARLIGHT_PAINT.get());
+        this.basicItem(ArtilianItems.CHESTER_DRAGONSCALE_PAINT.get());
         this.basicItem(ArtilianItems.FIELD_GUIDE.get());
         this.basicItem(ArtilianItems.PET_WHISTLE.get());
         this.basicItem(ArtilianItems.EVOLUTION_SHARD.get());

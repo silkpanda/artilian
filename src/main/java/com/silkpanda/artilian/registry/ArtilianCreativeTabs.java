@@ -22,6 +22,13 @@ public class ArtilianCreativeTabs {
                         output.accept(ArtilianItems.QUEST_BOARD_ITEM.get());
                         output.accept(ArtilianItems.ADVENTURE_BADGE.get());
                         output.accept(ArtilianItems.CHESTER_WHISTLE.get());
+                        output.accept(ArtilianItems.CHESTER_POUCH_UPGRADE.get());
+                        output.accept(ArtilianItems.CHESTER_MAGNET_CHARM.get());
+                        output.accept(ArtilianItems.CHESTER_EXPLORER_HAT.get());
+                        output.accept(ArtilianItems.CHESTER_CROWN.get());
+                        output.accept(ArtilianItems.CHESTER_WIZARD_HAT.get());
+                        output.accept(ArtilianItems.CHESTER_STARLIGHT_PAINT.get());
+                        output.accept(ArtilianItems.CHESTER_DRAGONSCALE_PAINT.get());
                         output.accept(ArtilianItems.CHESTER_SPAWN_EGG.get());
                         output.accept(ArtilianItems.CAPTURE_CRYSTAL.get());
                         output.accept(ArtilianItems.BIOME_TREAT.get());
