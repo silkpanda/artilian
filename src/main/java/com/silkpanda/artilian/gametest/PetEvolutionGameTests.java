@@ -9,6 +9,7 @@ import com.silkpanda.artilian.pet.CapturedPetData;
 import com.silkpanda.artilian.pet.CinderCragEntity;
 import com.silkpanda.artilian.pet.CrystalFoxEntity;
 import com.silkpanda.artilian.pet.EmberDrakeEntity;
+import com.silkpanda.artilian.pet.FangwingEntity;
 import com.silkpanda.artilian.pet.FlurrywingEntity;
 import com.silkpanda.artilian.pet.FrogduckEntity;
 import com.silkpanda.artilian.pet.GalecornEntity;
@@ -18,6 +19,7 @@ import com.silkpanda.artilian.pet.PetRosterData;
 import com.silkpanda.artilian.pet.PetService;
 import com.silkpanda.artilian.pet.PetSignatureAbilities;
 import com.silkpanda.artilian.pet.PrismlingEntity;
+import com.silkpanda.artilian.pet.ShadowWispEntity;
 import com.silkpanda.artilian.pet.SunbeamEntity;
 import com.silkpanda.artilian.pet.VinerEntity;
 import com.silkpanda.artilian.pet.ZaphoxEntity;
@@ -475,6 +477,67 @@ public class PetEvolutionGameTests {
                 "Expected Voltkin Static Overcharge to restore at least 14 Mana");
         helper.assertTrue(alex.hasEffect(MobEffects.MOVEMENT_SPEED),
                 "Expected Voltkin Static Overcharge to grant owner Speed");
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void standardBatchSupportsShadowWispAndFangwingEvolutions(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexStdBatch5", new Vec3(7.5, 2.0, 6.5));
+
+        ShadowWispEntity shadowWisp = spawnTamedPet(helper, ArtilianEntities.SHADOW_WISP.get(), alex, new Vec3(8.5, 2.0, 6.5));
+        FangwingEntity fangwing = spawnTamedPet(helper, ArtilianEntities.FANGWING.get(), alex, new Vec3(9.5, 2.0, 6.5));
+
+        double preShadowHp = shadowWisp.getAttributeValue(Attributes.MAX_HEALTH);
+        double preFangwingHp = fangwing.getAttributeValue(Attributes.MAX_HEALTH);
+
+        ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 2);
+        for (ArtilianPetEntity pet : new ArtilianPetEntity[]{shadowWisp, fangwing}) {
+            pet.setProgression(10, 0, 50);
+            PetService.tryEvolvePet(alex, pet, stones);
+            helper.assertTrue(pet.isEvolved(), "Expected species to evolve: " + pet.getType());
+        }
+        helper.assertTrue(stones.isEmpty(), "Expected both Evolution Stones to be consumed");
+        helper.assertTrue(shadowWisp.getDisplayName().getString().contains("Umbrax"),
+                "Expected Umbrax display name, got: " + shadowWisp.getDisplayName().getString());
+        helper.assertTrue(fangwing.getDisplayName().getString().contains("Dreadwing"),
+                "Expected Dreadwing display name, got: " + fangwing.getDisplayName().getString());
+        helper.assertTrue(shadowWisp.getAttributeValue(Attributes.MAX_HEALTH) > preShadowHp,
+                "Expected Umbrax max health bonus");
+        helper.assertTrue(fangwing.getAttributeValue(Attributes.MAX_HEALTH) > preFangwingHp,
+                "Expected Dreadwing max health bonus");
+
+        Husk husk1 = EntityType.HUSK.create(level);
+        Vec3 husk1Pos = helper.absoluteVec(new Vec3(10.5, 2.0, 6.5));
+        husk1.moveTo(husk1Pos.x, husk1Pos.y, husk1Pos.z, 0.0F, 0.0F);
+        husk1.setHealth(husk1.getMaxHealth());
+        level.addFreshEntity(husk1);
+
+        float beforeUmbrax = husk1.getHealth();
+        PetSignatureAbilities.triggerSignature(shadowWisp, husk1, level);
+        PetService.performElementalAttack(shadowWisp, husk1, level);
+        helper.assertTrue(husk1.getHealth() < beforeUmbrax,
+                "Expected Umbrax attack + Umbral Siphon to damage hostile Husk");
+        helper.assertTrue(husk1.hasEffect(MobEffects.BLINDNESS) && husk1.hasEffect(MobEffects.WEAKNESS),
+                "Expected Umbrax Umbral Siphon to blind and weaken hostile Husk");
+        helper.assertTrue(shadowWisp.hasEffect(MobEffects.DAMAGE_RESISTANCE),
+                "Expected Umbrax Umbral Siphon to grant Resistance");
+
+        Husk husk2 = EntityType.HUSK.create(level);
+        Vec3 husk2Pos = helper.absoluteVec(new Vec3(11.5, 2.0, 6.5));
+        husk2.moveTo(husk2Pos.x, husk2Pos.y, husk2Pos.z, 0.0F, 0.0F);
+        husk2.setHealth(husk2.getMaxHealth());
+        level.addFreshEntity(husk2);
+
+        float beforeDreadwing = husk2.getHealth();
+        PetSignatureAbilities.triggerSignature(fangwing, husk2, level);
+        PetService.performElementalAttack(fangwing, husk2, level);
+        helper.assertTrue(husk2.getHealth() < beforeDreadwing,
+                "Expected Dreadwing attack + Nightfang Lunge to damage hostile Husk");
+        helper.assertTrue(husk2.hasEffect(MobEffects.WEAKNESS),
+                "Expected Dreadwing Nightfang Lunge to weaken hostile Husk");
+        helper.assertTrue(fangwing.hasEffect(MobEffects.MOVEMENT_SPEED) && fangwing.hasEffect(MobEffects.DAMAGE_BOOST),
+                "Expected Dreadwing Nightfang Lunge to grant Speed and Strength");
         helper.succeed();
     }
 

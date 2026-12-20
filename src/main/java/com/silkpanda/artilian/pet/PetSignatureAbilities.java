@@ -340,16 +340,27 @@ public final class PetSignatureAbilities {
     }
 
     private static void triggerUmbralSiphon(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        boolean evolved = pet.isEvolved();
         level.sendParticles(ParticleTypes.PORTAL, target.getX(), target.getY(0.7), target.getZ(),
-                12, 0.3, 0.3, 0.3, 0.06);
+                evolved ? 18 : 12, 0.3, 0.3, 0.3, 0.06);
         level.sendParticles(ParticleTypes.HEART, pet.getX(), pet.getY(0.85), pet.getZ(),
-                4, 0.2, 0.2, 0.2, 0.02);
+                evolved ? 6 : 4, 0.2, 0.2, 0.2, 0.02);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.PHANTOM_BITE, SoundSource.NEUTRAL, 0.6F, 1.35F);
-        target.hurt(level.damageSources().magic(), 2.5F);
-        target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
-        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
-        pet.heal(2.5F);
+        if (evolved) {
+            for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 2)) {
+                enemy.hurt(level.damageSources().magic(), 4.0F);
+                enemy.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 70, 0));
+                enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
+            }
+            pet.heal(4.0F);
+            pet.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 0));
+        } else {
+            target.hurt(level.damageSources().magic(), 2.5F);
+            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
+            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+            pet.heal(2.5F);
+        }
     }
 
     private static void triggerMagmaQuake(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
@@ -441,14 +452,26 @@ public final class PetSignatureAbilities {
     }
 
     private static void triggerNightfangLunge(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        boolean evolved = pet.isEvolved();
         level.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY(0.7), target.getZ(),
-                10, 0.25, 0.25, 0.25, 0.04);
+                evolved ? 16 : 10, 0.25, 0.25, 0.25, 0.04);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.FOX_BITE, SoundSource.NEUTRAL, 0.85F, 1.15F);
-        target.igniteForSeconds(3.0F);
-        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
-        pet.heal(2.0F);
-        pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 50, 1));
+        if (evolved) {
+            for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 2)) {
+                enemy.hurt(level.damageSources().magic(), 3.5F);
+                enemy.igniteForSeconds(4.0F);
+                enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
+            }
+            pet.heal(3.5F);
+            pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 1));
+            pet.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0));
+        } else {
+            target.igniteForSeconds(3.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+            pet.heal(2.0F);
+            pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 50, 1));
+        }
     }
 
     private static void triggerTidalVineSnare(

@@ -119,7 +119,19 @@ public final class PetEvolution {
                     "entity.artilian.zapkin.evolved",
                     ArtilianMod.id("geo/entity/zapkin_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/zapkin_evolved.png"),
-                    ArtilianMod.id("animations/entity/zapkin_evolved.animation.json")))
+                    ArtilianMod.id("animations/entity/zapkin_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("shadow_wisp"), new Spec(
+                    ArtilianMod.id("shadow_wisp"),
+                    "entity.artilian.shadow_wisp.evolved",
+                    ArtilianMod.id("geo/entity/shadow_wisp_evolved.geo.json"),
+                    ArtilianMod.id("textures/entity/shadow_wisp_evolved.png"),
+                    ArtilianMod.id("animations/entity/shadow_wisp_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("fangwing"), new Spec(
+                    ArtilianMod.id("fangwing"),
+                    "entity.artilian.fangwing.evolved",
+                    ArtilianMod.id("geo/entity/fangwing_evolved.geo.json"),
+                    ArtilianMod.id("textures/entity/fangwing_evolved.png"),
+                    ArtilianMod.id("animations/entity/fangwing_evolved.animation.json")))
     );
 
     private PetEvolution() {}

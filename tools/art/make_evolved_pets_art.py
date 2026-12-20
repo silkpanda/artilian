@@ -2684,7 +2684,277 @@ def build_zapkin_evolved() -> None:
 
 
 # =====================================================================
-# 14. Item Icons (16x16): evolution_shard.png & evolution_stone.png
+# 14. Umbrax (shadow_wisp_evolved) - Ascended Umbral Wraith Sovereign
+# =====================================================================
+
+def _paint_umbrax_face(
+    sheet: Image.Image,
+    glow: Image.Image,
+    front_rect: tuple[int, int, int, int],
+) -> None:
+    """Paint Umbrax's spectral magenta/amethyst eyes and umbral rune mark."""
+    fx, fy, fw, fh = front_rect
+    _paint_expressive_eyes(
+        sheet, glow, front_rect,
+        iris_color=PRISM_AMETHYST_RAMP[4],
+        pupil_color=(16, 10, 28, 255),
+        brow_color=VOLCANIC_OBSIDIAN_RAMP[0],
+        eye_y_offset=2,
+        forehead_gem=STARLIGHT_CRYSTAL_RAMP[5],
+    )
+
+
+def build_shadow_wisp_evolved() -> None:
+    mb = ModelBuilder("geometry.shadow_wisp_evolved", 2.8, 2.8, 1.0)
+    obsidian = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, VOLCANIC_OBSIDIAN_RAMP, rivet_color=PRISM_AMETHYST_RAMP[4], seed=s
+    )
+    slate = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, TWILIGHT_SLATE_RAMP, belly_color=PRISM_AMETHYST_RAMP[2], seed=s
+    )
+    amethyst = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, PRISM_AMETHYST_RAMP, vein_color=STARLIGHT_CRYSTAL_RAMP[4], seed=s
+    )
+
+    mb.bone("root", None, [0, 0, 0])
+
+    # Tapered wraith cloak torso + glowing amethyst rift chest core + spectral pauldrons
+    mb.bone("body", "root", [0, 10.0, 0])
+    mb.add_cube("body", [-3.0, 9.5, -2.5], [6, 5, 5], obsidian)
+    mb.add_cube("body", [-2.0, 6.5, -2.0], [4, 3, 4], slate)
+    mb.add_cube(
+        "body", [-1.5, 10.5, -2.9], [3, 3, 1], amethyst,
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube("body", [2.5, 12.5, -2.5], [3, 2, 5], obsidian, pivot=[3.0, 13.5, 0], rotation=[0, 0, 18])
+    mb.add_cube("body", [-5.5, 12.5, -2.5], [3, 2, 5], obsidian, pivot=[-3.0, 13.5, 0], rotation=[0, 0, -18])
+
+    # Blocky Shadow Wisp head elevated with horned hood-crest + crescent halo
+    mb.bone("head", "body", [0, 14.5, 0])
+    head_uv = mb.add_cube("head", [-4.0, 14.5, -3.5], [8, 6, 7], slate)
+    _paint_umbrax_face(mb.sheet, mb.glow, box_faces(*head_uv)["front"])
+    mb.add_cube("head", [-4.5, 19.5, -4.0], [9, 2, 8], obsidian)
+    mb.add_cube(
+        "head", [3.0, 21.0, -1.5], [2, 3, 2], amethyst,
+        pivot=[3.5, 21.0, -0.5], rotation=[0, 0, 18],
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube(
+        "head", [-5.0, 21.0, -1.5], [2, 3, 2], amethyst,
+        pivot=[-3.5, 21.0, -0.5], rotation=[0, 0, -18],
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    # Floating amethyst crescent halo behind crown
+    mb.add_cube(
+        "head", [-3.0, 22.5, 2.5], [6, 1, 1], amethyst,
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5]), "back": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    # Articulated spectral arms ending in 3-pronged glowing amethyst shadow claws
+    for side, sx, rot_z in (("left", 1, -30), ("right", -1, 30)):
+        arm_name = f"arm_{side}"
+        claw_name = f"claw_{side}"
+        mb.bone(arm_name, "body", [sx * 2.8, 10.5, 0], rotation=[0, 0, rot_z])
+        mb.add_cube(arm_name, [sx * 2.8 - 0.5, 5.5, -0.5], [1, 5, 1], obsidian)
+        mb.bone(claw_name, arm_name, [sx * 2.8, 5.5, 0])
+        for cz in (-22, 0, 22):
+            mb.add_cube(
+                claw_name, [sx * 2.8 - 0.5, 2.0, -0.5], [1, 3, 1], amethyst,
+                pivot=[sx * 2.8, 5.5, 0], rotation=[0, 0, cz],
+                glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+            )
+
+    # Trailing tapered shadow-tendril legs with glowing violet wisp tips
+    for side, sx, rot_z in (("left", 1, -14), ("right", -1, 14)):
+        leg_name = f"leg_{side}"
+        tip_name = f"leg_{side}_tip"
+        mb.bone(leg_name, "body", [sx * 1.4, 6.5, 0], rotation=[0, 0, rot_z])
+        mb.add_cube(leg_name, [sx * 1.4 - 1.0, 2.5, -1.0], [2, 4, 2], slate)
+        mb.bone(tip_name, leg_name, [sx * 1.4, 2.5, 0], rotation=[0, 0, -rot_z * 0.7])
+        mb.add_cube(
+            tip_name, [sx * 1.4 - 1.0, 0.0, -1.0], [2, 3, 2], amethyst,
+            glow_faces={"front": (PRISM_AMETHYST_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+        )
+
+    mb.build_and_save("shadow_wisp_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.shadow_wisp.idle": _loop_anim({
+                "body": {"position": [0, "1.0 + math.sin(query.anim_time*140)*0.7", 0]},
+                "arm_left": {"rotation": ["math.sin(query.anim_time*140)*8", 0, -30]},
+                "arm_right": {"rotation": ["-math.sin(query.anim_time*140)*8", 0, 30]},
+                "leg_left": {"rotation": ["math.sin(query.anim_time*140)*10", 0, -14]},
+                "leg_right": {"rotation": ["-math.sin(query.anim_time*140)*10", 0, 14]},
+            }),
+            "animation.shadow_wisp.walk": _loop_anim({
+                "body": {"position": [0, "1.4 + math.sin(query.anim_time*360)*0.8", 0], "rotation": [12, 0, 0]},
+                "leg_left": {"rotation": [24, 0, -14]},
+                "leg_right": {"rotation": [24, 0, 14]},
+            }),
+            "animation.shadow_wisp.sit": _loop_anim({
+                "body": {"position": [0, -3.0, 0]},
+                "arm_left": {"rotation": [-20, 0, -24]},
+                "arm_right": {"rotation": [-20, 0, 24]},
+            }),
+            "animation.shadow_wisp.attack": _once_anim(0.55, {
+                "arm_left": {"rotation": {"0.0": [0, 0, -30], "0.2": [-75, 0, -10], "0.4": [25, 0, -30], "0.55": [0, 0, -30]}},
+                "arm_right": {"rotation": {"0.0": [0, 0, 30], "0.2": [-75, 0, 10], "0.4": [25, 0, 30], "0.55": [0, 0, 30]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "shadow_wisp_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 15. Dreadwing (fangwing_evolved) - Ascended Twilight Bat Sovereign
+# =====================================================================
+
+def _paint_dreadwing_face(
+    sheet: Image.Image,
+    glow: Image.Image,
+    front_rect: tuple[int, int, int, int],
+) -> None:
+    """Paint Dreadwing's fierce crimson-magenta eyes and prominent ivory fangs."""
+    fx, fy, fw, fh = front_rect
+    _paint_expressive_eyes(
+        sheet, glow, front_rect,
+        iris_color=EMBER_FLAME_RAMP[3],
+        pupil_color=(20, 10, 24, 255),
+        brow_color=VOLCANIC_OBSIDIAN_RAMP[0],
+        eye_y_offset=2,
+        forehead_gem=PRISM_AMETHYST_RAMP[5],
+    )
+    mouth_y = fy + fh - 2
+    fang_col: Color = (248, 252, 255, 255)
+    mouth_dark: Color = (18, 12, 24, 255)
+    cx = fx + fw // 2
+    for dx in (-2, -1, 0, 1, 2):
+        put_px(sheet, cx + dx, mouth_y, mouth_dark)
+    put_px(sheet, cx - 2, mouth_y + 1, fang_col)
+    put_px(sheet, cx + 2, mouth_y + 1, fang_col)
+
+
+def build_fangwing_evolved() -> None:
+    mb = ModelBuilder("geometry.fangwing_evolved", 4.2, 2.8, 1.1)
+    obsidian = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, VOLCANIC_OBSIDIAN_RAMP, rivet_color=PRISM_AMETHYST_RAMP[4], seed=s
+    )
+    slate = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, TWILIGHT_SLATE_RAMP, belly_color=PRISM_AMETHYST_RAMP[2], seed=s
+    )
+    crimson = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, CRIMSON_STONE_RAMP, vein_color=EMBER_FLAME_RAMP[4], seed=s
+    )
+    amethyst = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, PRISM_AMETHYST_RAMP, vein_color=EMBER_FLAME_RAMP[4], seed=s
+    )
+
+    wing_pal = {
+        "o": VOLCANIC_OBSIDIAN_RAMP[0],
+        "s": TWILIGHT_SLATE_RAMP[2],
+        "p": PRISM_AMETHYST_RAMP[2],
+        "P": PRISM_AMETHYST_RAMP[4],
+        "r": CRIMSON_STONE_RAMP[3],
+        "R": EMBER_FLAME_RAMP[3],
+    }
+
+    mb.bone("root", None, [0, 0, 0])
+
+    # Armored bat-sovereign torso + glowing crimson/amethyst chest sigil + ears + tail ribbons
+    mb.bone("body", "root", [0, 11.0, 0])
+    body_uv = mb.add_cube("body", [-4.5, 8.0, -3.0], [9, 9, 6], slate)
+    _paint_dreadwing_face(mb.sheet, mb.glow, box_faces(*body_uv)["front"])
+    mb.add_cube("body", [-5.0, 16.5, -3.5], [10, 2, 7], obsidian)
+    mb.add_cube(
+        "body", [-2.0, 8.8, -3.5], [4, 2, 1], crimson,
+        glow_faces={"front": (EMBER_FLAME_RAMP[3], PRISM_AMETHYST_RAMP[5])},
+    )
+    # Tall angled bat ears with glowing inner amethyst membranes
+    mb.add_cube(
+        "body", [2.5, 18.0, -1.0], [2, 5, 2], obsidian,
+        pivot=[3.5, 18.0, 0], rotation=[0, 0, 16],
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[3], PRISM_AMETHYST_RAMP[5])},
+    )
+    mb.add_cube(
+        "body", [-4.5, 18.0, -1.0], [2, 5, 2], obsidian,
+        pivot=[-3.5, 18.0, 0], rotation=[0, 0, -16],
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[3], PRISM_AMETHYST_RAMP[5])},
+    )
+    # Twin hanging shadow-tail ribbons
+    mb.add_cube(
+        "body", [1.5, 3.0, 1.5], [1, 5, 1], amethyst,
+        pivot=[2.0, 8.0, 2.0], rotation=[16, 0, 10],
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], EMBER_FLAME_RAMP[4])},
+    )
+    mb.add_cube(
+        "body", [-2.5, 3.0, 1.5], [1, 5, 1], amethyst,
+        pivot=[-2.0, 8.0, 2.0], rotation=[16, 0, -10],
+        glow_faces={"front": (PRISM_AMETHYST_RAMP[4], EMBER_FLAME_RAMP[4])},
+    )
+
+    # Broad 2-segment sculpted bat wings
+    inner_wing_cut = [
+        "oooooo..",
+        "osssPRoo",
+        "opPPPPRo",
+        "opPPrrs.",
+        ".pp..s..",
+    ]
+    outer_wing_cut = [
+        "oooooo..",
+        "oPPPPRoo",
+        ".ssPRRo.",
+        "..sR....",
+        "..o.....",
+    ]
+    mb.bone("wing_left", "body", [4.5, 14.0, 1.0], rotation=[0, 8, -10])
+    mb.add_cutout("wing_left", [4.5, 11.0, 1.0], [8, 5, 0], inner_wing_cut, wing_pal, glow_chars="PR")
+    mb.bone("wing_left_tip", "wing_left", [12.5, 14.0, 1.0], rotation=[0, 16, 12])
+    mb.add_cutout("wing_left_tip", [12.5, 11.0, 1.0], [8, 5, 0], outer_wing_cut, wing_pal, glow_chars="PR")
+
+    mb.bone("wing_right", "body", [-4.5, 14.0, 1.0], rotation=[0, -8, 10])
+    mb.add_cutout("wing_right", [-12.5, 11.0, 1.0], [8, 5, 0], [row[::-1] for row in inner_wing_cut], wing_pal, glow_chars="PR")
+    mb.bone("wing_right_tip", "wing_right", [-12.5, 14.0, 1.0], rotation=[0, -16, -12])
+    mb.add_cutout("wing_right_tip", [-20.5, 11.0, 1.0], [8, 5, 0], [row[::-1] for row in outer_wing_cut], wing_pal, glow_chars="PR")
+
+    mb.build_and_save("fangwing_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.fangwing.idle": _loop_anim({
+                "body": {"position": [0, "1.2 + math.sin(query.anim_time*160)*0.8", 0]},
+                "wing_left": {"rotation": [0, "8 + math.sin(query.anim_time*360)*18", -10]},
+                "wing_right": {"rotation": [0, "-8 - math.sin(query.anim_time*360)*18", 10]},
+                "wing_left_tip": {"rotation": [0, "16 + math.sin(query.anim_time*360)*14", 12]},
+                "wing_right_tip": {"rotation": [0, "-16 - math.sin(query.anim_time*360)*14", -12]},
+            }),
+            "animation.fangwing.walk": _loop_anim({
+                "body": {"position": [0, "1.5 + math.sin(query.anim_time*480)*1.0", 0], "rotation": [14, 0, 0]},
+                "wing_left": {"rotation": [0, "12 + math.sin(query.anim_time*540)*28", -10]},
+                "wing_right": {"rotation": [0, "-12 - math.sin(query.anim_time*540)*28", 10]},
+                "wing_left_tip": {"rotation": [0, "20 + math.sin(query.anim_time*540)*20", 12]},
+                "wing_right_tip": {"rotation": [0, "-20 - math.sin(query.anim_time*540)*20", -12]},
+            }),
+            "animation.fangwing.sit": _loop_anim({
+                "body": {"position": [0, -3.5, 0]},
+                "wing_left": {"rotation": [0, -28, -20]},
+                "wing_right": {"rotation": [0, 28, 20]},
+            }),
+            "animation.fangwing.attack": _once_anim(0.5, {
+                "body": {"rotation": {"0.0": [0, 0, 0], "0.18": [-18, 0, 0], "0.35": [22, 0, 0], "0.5": [0, 0, 0]}},
+                "wing_left": {"rotation": {"0.0": [0, 8, -10], "0.2": [0, 32, -26], "0.5": [0, 8, -10]}},
+                "wing_right": {"rotation": {"0.0": [0, -8, 10], "0.2": [0, -32, 26], "0.5": [0, -8, 10]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "fangwing_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 16. Item Icons (16x16): evolution_shard.png & evolution_stone.png
 # =====================================================================
 
 def _draw_grid(path: Path, rows: list[str], palette: dict[str, Color]) -> None:
@@ -2788,6 +3058,14 @@ def main() -> None:
         build_zapkin_evolved()
         print("Generated zapkin_evolved (Voltkin) model/texture/glowmask/animation.")
         return
+    if "--shadow-wisp" in sys.argv:
+        build_shadow_wisp_evolved()
+        print("Generated shadow_wisp_evolved (Umbrax) model/texture/glowmask/animation.")
+        return
+    if "--fangwing" in sys.argv:
+        build_fangwing_evolved()
+        print("Generated fangwing_evolved (Dreadwing) model/texture/glowmask/animation.")
+        return
     build_crystal_fox_evolved()
     build_ember_drake_evolved()
     build_galecorn_evolved()
@@ -2801,8 +3079,10 @@ def main() -> None:
     build_flurrywing_evolved()
     build_frogduck_evolved()
     build_zapkin_evolved()
+    build_shadow_wisp_evolved()
+    build_fangwing_evolved()
     build_item_icons()
-    print("Generated redesigned flagship + Starweaver, Solarchon, Stargazer, Tidebloom, Prismarch, Glaciara, Tidequack & Voltkin evolved pet assets and 2 item icons.")
+    print("Generated all 15 flagship + standard evolved pet assets and 2 item icons.")
 
 
 if __name__ == "__main__":
