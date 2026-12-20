@@ -79,6 +79,18 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_evolution_shard", has(ArtilianItems.EVOLUTION_SHARD.get()))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.DRAGON_SADDLE.get())
+                .pattern("LDL")
+                .pattern("ISI")
+                .pattern(" C ")
+                .define('L', Items.LEATHER)
+                .define('D', ArtilianItems.DRAGON_SCALE.get())
+                .define('I', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('S', Items.SADDLE)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .unlockedBy("has_dragon_scale", has(ArtilianItems.DRAGON_SCALE.get()))
+                .save(output);
+
         List<ItemLike> sunsteelSmeltables = List.of(
                 ArtilianBlocks.SUNSTEEL_ORE.get(),
                 ArtilianBlocks.DEEPSLATE_SUNSTEEL_ORE.get(),

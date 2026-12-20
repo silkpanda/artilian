@@ -507,6 +507,9 @@ public final class PetService {
             owner.displayClientMessage(Component.translatable("message.artilian.pet.fainted",
                     pet.getDisplayName()).withStyle(ChatFormatting.GOLD), false);
         }
+        if (pet.isVehicle()) {
+            pet.ejectPassengers();
+        }
         pet.discard();
     }
 
@@ -581,6 +584,9 @@ public final class PetService {
                 SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9F, 1.1F);
         player.displayClientMessage(Component.translatable("message.artilian.crystal.recalled",
                 pet.getDisplayName()).withStyle(ChatFormatting.AQUA), true);
+        if (pet.isVehicle()) {
+            pet.ejectPassengers();
+        }
         pet.discard();
     }
 
@@ -628,7 +634,7 @@ public final class PetService {
         return synced;
     }
 
-    private static void syncPetSnapshotToOwner(Player owner, ArtilianPetEntity pet) {
+    static void syncPetSnapshotToOwner(Player owner, ArtilianPetEntity pet) {
         if (pet.getPetId().isEmpty()) {
             return;
         }

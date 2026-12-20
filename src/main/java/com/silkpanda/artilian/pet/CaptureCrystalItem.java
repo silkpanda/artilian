@@ -83,9 +83,17 @@ public class CaptureCrystalItem extends Item {
         Component petName = data.customName()
                 .filter(name -> !name.isBlank())
                 .<Component>map(Component::literal)
-                .orElseGet(() -> data.evolved() && PetEvolution.canSpeciesEvolve(data.entityType())
-                        ? PetEvolution.evolvedSpeciesName(data.entityType())
-                        : BuiltInRegistries.ENTITY_TYPE.get(data.entityType()).getDescription());
+                .orElseGet(() -> {
+                    if (data.evolved()) {
+                        if (PetEvolution.canSpeciesEvolve(data.entityType())) {
+                            return PetEvolution.evolvedSpeciesName(data.entityType());
+                        }
+                        if (DragonMount.isDragonMountSpecies(data.entityType())) {
+                            return DragonMount.adultSpeciesName(data.entityType());
+                        }
+                    }
+                    return BuiltInRegistries.ENTITY_TYPE.get(data.entityType()).getDescription();
+                });
         return Component.translatable("item.artilian.capture_crystal.filled", petName);
     }
 
@@ -111,13 +119,23 @@ public class CaptureCrystalItem extends Item {
                     data.level(), data.xp(), nextXp, data.friendship(), bondTier).withStyle(ChatFormatting.YELLOW));
         }
         if (data.evolved()) {
-            tooltip.add(Component.translatable("tooltip.artilian.crystal.evolved")
-                    .withStyle(ChatFormatting.GOLD));
+            if (DragonMount.isDragonMountSpecies(data.entityType())) {
+                tooltip.add(Component.translatable("tooltip.artilian.crystal.adult_mount")
+                        .withStyle(ChatFormatting.GOLD));
+            } else {
+                tooltip.add(Component.translatable("tooltip.artilian.crystal.evolved")
+                        .withStyle(ChatFormatting.GOLD));
+            }
         } else if (PetEvolution.canSpeciesEvolve(data.entityType())
                 && data.level() >= PetEvolution.MIN_EVOLUTION_LEVEL
                 && data.friendship() >= PetEvolution.MIN_EVOLUTION_FRIENDSHIP) {
             tooltip.add(Component.translatable("tooltip.artilian.crystal.ready_to_evolve")
                     .withStyle(ChatFormatting.LIGHT_PURPLE));
+        } else if (DragonMount.isDragonMountSpecies(data.entityType())
+                && data.level() >= DragonMount.MIN_MOUNT_LEVEL
+                && data.friendship() >= DragonMount.MIN_MOUNT_FRIENDSHIP) {
+            tooltip.add(Component.translatable("tooltip.artilian.crystal.ready_to_mount")
+                    .withStyle(ChatFormatting.AQUA));
         }
         if (data.fainted()) {
             tooltip.add(Component.translatable("tooltip.artilian.crystal.fainted", data.ownerName())

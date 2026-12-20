@@ -407,47 +407,56 @@ public final class PetSignatureAbilities {
 
     private static void triggerVerdantBreath(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
-        spawnRing(level, ParticleTypes.HAPPY_VILLAGER, pet.position().add(0, 0.7, 0), 3.0, 18);
+        boolean adult = pet.isEvolved();
+        spawnRing(level, ParticleTypes.HAPPY_VILLAGER, pet.position().add(0, 0.7, 0), adult ? 3.6 : 3.0, adult ? 24 : 18);
         level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
                 SoundEvents.AZALEA_LEAVES_STEP, SoundSource.NEUTRAL, 0.85F, 1.2F);
-        for (LivingEntity ally : findFriendlyAllies(pet, level, 6.0)) {
-            ally.heal(2.5F);
-            ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
+        float healAmount = adult ? 4.0F : 2.5F;
+        for (LivingEntity ally : findFriendlyAllies(pet, level, adult ? 7.5 : 6.0)) {
+            ally.heal(healAmount);
+            ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, adult ? 80 : 60, 0));
         }
         if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 36.0) {
-            owner.heal(2.5F);
-            owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
+            owner.heal(healAmount);
+            owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, adult ? 80 : 60, 0));
         }
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 6)) {
-            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0));
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, adult ? 8 : 6)) {
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, adult ? 80 : 60, 0));
+            if (adult) {
+                enemy.hurt(level.damageSources().magic(), 1.5F);
+            }
         }
     }
 
     private static void triggerAmberFlameBurst(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
-        spawnRing(level, ParticleTypes.DRAGON_BREATH, target.position().add(0, 0.7, 0), 2.8, 20);
+        boolean adult = pet.isEvolved();
+        spawnRing(level, ParticleTypes.DRAGON_BREATH, target.position().add(0, 0.7, 0), adult ? 3.4 : 2.8, adult ? 26 : 20);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.ENDER_DRAGON_GROWL, SoundSource.NEUTRAL, 0.45F, 1.6F);
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 6)) {
-            enemy.hurt(level.damageSources().magic(), 3.0F);
-            enemy.igniteForSeconds(3.0F);
+        float damage = adult ? 4.5F : 3.0F;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), adult ? 5.2 : 4.5, adult ? 8 : 6)) {
+            enemy.hurt(level.damageSources().magic(), damage);
+            enemy.igniteForSeconds(adult ? 4.0F : 3.0F);
         }
         if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
-            owner.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0));
+            owner.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, adult ? 80 : 60, 0));
         }
     }
 
     private static void triggerTempestChain(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
-        spawnRing(level, ParticleTypes.ELECTRIC_SPARK, target.position().add(0, 0.7, 0), 2.5, 16);
+        boolean adult = pet.isEvolved();
+        spawnRing(level, ParticleTypes.ELECTRIC_SPARK, target.position().add(0, 0.7, 0), adult ? 3.0 : 2.5, adult ? 22 : 16);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.TRIDENT_THUNDER.value(), SoundSource.NEUTRAL, 0.5F, 1.65F);
-        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 6.0, 3)) {
-            enemy.hurt(level.damageSources().magic(), 3.0F);
+        float damage = adult ? 4.5F : 3.0F;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), adult ? 7.0 : 6.0, adult ? 4 : 3)) {
+            enemy.hurt(level.damageSources().magic(), damage);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
         }
         if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 12.0 * 12.0) {
-            owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0));
+            owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, adult ? 100 : 80, 0));
         }
     }
 

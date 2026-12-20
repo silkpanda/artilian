@@ -18,6 +18,7 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.basicItem(ArtilianItems.PET_WHISTLE.get());
         this.basicItem(ArtilianItems.EVOLUTION_SHARD.get());
         this.basicItem(ArtilianItems.EVOLUTION_STONE.get());
+        this.basicItem(ArtilianItems.DRAGON_SADDLE.get());
         this.withExistingParent("chester_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.basicItem(ArtilianItems.BIOME_TREAT.get());
         this.basicItem(ArtilianItems.ADVENTURE_BADGE.get());

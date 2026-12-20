@@ -266,6 +266,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     public void setEvolved(boolean evolved) {
         this.entityData.set(EVOLVED, evolved);
         PetEvolution.applyEvolutionModifiers(this);
+        this.onEvolutionStateChanged();
     }
 
     public void setProgression(int level, int xp, int friendship) {
@@ -279,6 +280,18 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         this.entityData.set(EVOLVED, evolved);
         PetProgression.applyLevelModifiers(this);
         PetEvolution.applyEvolutionModifiers(this);
+        this.onEvolutionStateChanged();
+    }
+
+    /** Hook for subclasses (such as {@link PetDragonEntity}) to update dimensions or mount modifiers. */
+    protected void onEvolutionStateChanged() {}
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (EVOLVED.equals(key)) {
+            this.onEvolutionStateChanged();
+        }
     }
 
     @Override
@@ -357,6 +370,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     public boolean canAttack(LivingEntity target) {
         PetStance stance = this.getStance();
         return this.isTamed()
+                && !this.isVehicle()
                 && !this.isHoldingPosition()
                 && stance != PetStance.PASSIVE
                 && PetService.isValidBattleTarget(this.getOwnerInLevel(), target)
@@ -372,7 +386,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     }
 
     public boolean canFollow() {
-        return this.isTamed() && !this.isHoldingPosition();
+        return this.isTamed() && !this.isVehicle() && !this.isHoldingPosition();
     }
 
     public boolean isTooFarFromOwner() {
@@ -399,8 +413,9 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         ItemStack held = player.getItemInHand(hand);
         if (held.getItem() instanceof CaptureCrystalItem
                 || held.getItem() instanceof BiomeTreatItem
-                || held.getItem() instanceof EvolutionStoneItem) {
-            // Let Item#interactLivingEntity handle capture, feeding, and evolution cleanly.
+                || held.getItem() instanceof EvolutionStoneItem
+                || held.getItem() instanceof DragonSaddleItem) {
+            // Let Item#interactLivingEntity handle capture, feeding, evolution, and saddling cleanly.
             return InteractionResult.PASS;
         }
         if (this.level().isClientSide) {

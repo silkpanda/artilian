@@ -5,6 +5,7 @@ import com.silkpanda.artilian.bestiary.BestiarySyncPayload;
 import com.silkpanda.artilian.config.ArtilianConfig;
 import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.mana.ManaSyncPayload;
+import com.silkpanda.artilian.pet.DragonMountInputPayload;
 import com.silkpanda.artilian.progression.ProgressionSyncPayload;
 import com.silkpanda.artilian.quest.QuestActionPayload;
 import com.silkpanda.artilian.quest.QuestBoardSyncPayload;
@@ -85,6 +86,10 @@ public class ArtilianMod {
                 QuestActionPayload.TYPE,
                 QuestActionPayload.STREAM_CODEC,
                 QuestActionPayload::handleOnServer);
+        registrar.playToServer(
+                DragonMountInputPayload.TYPE,
+                DragonMountInputPayload.STREAM_CODEC,
+                DragonMountInputPayload::handleOnServer);
     }
 
     public static ResourceLocation id(String path) {
