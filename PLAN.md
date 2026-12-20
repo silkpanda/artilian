@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 8 Stage 4 (`1.2.4` Pet Battle Arena & Friendly Sparring)** on `phase-8-stage-4-pet-battle-arena` (`332/332` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.2.4.jar` built). |
-| **Next** | Start **Phase 8 Stage 5 (`1.3.0` Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint)**, or open PRs for `phase-7-stage-1-field-guide` through `phase-8-stage-4-pet-battle-arena`. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.4` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, Pet Leveling/Bond progression, Pet Evolution, Rideable Adult Dragon Mounts, and Pet Battle Arena (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `phase-8-stage-3-dragon-mounts` (`1.2.3`), `phase-8-stage-4-pet-battle-arena` (`1.2.4`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
+| **In progress** | **Phase 8 Stage 5 (`1.3.0` Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint)** complete on `phase-8-stage-5-checkpoint` (`334/334` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.3.0.jar` built). |
+| **Next** | Start **Phase 9 Stage 1 (`1.3.1` Chester Upgrades & Cosmetics)**, or open PRs for `phase-7-stage-1-field-guide` through `phase-8-stage-5-checkpoint`. |
+| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.3.0` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, Pet Leveling/Bond progression, Pet Evolution, Rideable Adult Dragon Mounts, and Pet Battle Arena (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `phase-8-stage-3-dragon-mounts` (`1.2.3`), `phase-8-stage-4-pet-battle-arena` (`1.2.4`), `phase-8-stage-5-checkpoint` (`1.3.0`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -32,7 +32,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 5 | Steve's Dimension: Giant Dragon Jungle & Grand Finale | 10 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
 | Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | ✅ Complete (`1.2.0`) |
-| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | 🔄 In progress (Stages 1–4: `1.2.4`) |
+| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ✅ Complete (`1.3.0`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
 | 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | ⏹ Planned |
 | 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | ⏹ Planned |
@@ -1296,7 +1296,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | 2 | `1.2.2` | Pet Evolution System & Evolved Forms | Evolution Shards/Stones + bespoke Art-Gate GeckoLib evolved models & glowmasks (Flagship batch first) | ✅ Complete (`1.2.2`) |
 | 3 | `1.2.3` | Rideable Adult Dragon Mounts | Grow hatched dragonlings into rideable `Canopy`/`Amber`/`Storm` dragons with kid-friendly flying controls & zero fall-death dismount | ✅ Complete (`1.2.3`) |
 | 4 | `1.2.4` | Pet Battle Arena & Friendly Sparring | Non-lethal co-op duels between Alex & Steve's teams (`P8-01` zero loss + auto-heal) | ✅ Complete (`1.2.4`) |
-| 5 | `1.3.0` | Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint | Art lint + co-op verification and `1.3.0` CurseForge JAR | ⏹ Planned |
+| 5 | `1.3.0` | Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint | Art lint + co-op verification and `1.3.0` CurseForge JAR | ✅ Complete (`1.3.0`) |
 
 #### Phase 8 — Stage 1: Pet Leveling, XP & Friendship Progression (`1.2.1`)
 - [x] **Complete (`293/293` GameTests Green, Red-Proofs Confirmed, `1.2.1` JAR Built)**
@@ -1404,6 +1404,25 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Security Gate:** `P8-01` (`HELD` in `security/FINDINGS.md`: non-lethal knockout interception, zero faint/crystal cooldown, full auto-heal, and bystander/non-sparring pet isolation).
 - **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`332/332` green), `adventures-in-artilian-1.2.4.jar` built; live `./gradlew runClient` check pending family playtest.
 
+#### Phase 8 — Stage 5: Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint
+- [x] **Complete (`334/334` GameTests Green, `lint_art.py --strict` Clean, Red-Proof Confirmed, `1.3.0` JAR Built)**
+- **Why & Decisions:** Run a final Phase 8 art/asset audit, close cross-feature interaction edges between adult dragon mounts and Pet Battle Arena sparring, document Phase 8 features in the Artilian Field Guide, and ship the `1.3.0` milestone JAR:
+  1. **Cross-Feature Dragon Mount & Arena Guards (`PetDragonEntity`):** Added `PetWhistleItem` pass-through in `mobInteract` so whistle stance/rally commands reach adult mounts cleanly, and added `!this.isSparring()` guards to `tryMount` and `canAddPassenger` so an adult dragon actively sparring in a Pet Battle Arena cannot be mounted mid-duel.
+  2. **Field Guide Phase 8 Pages (`FieldGuideContent`, `ArtilianLanguageProvider`, `FieldGuideGameTests`):** Expanded the Field Guide from `18` to `21` illustrated pages across 8 chapters, adding `Pet Leveling & Evolution`, `Pet Battle Arena` (under `Pets`), and `Rideable Dragon Mounts` (under `Dragon Jungle`).
+  3. **Full-Roster & Checkpoint Sign-Off (`Phase8SignOffGameTests`):** Verified all 4 Phase 8 recipes, all 6 Phase 8 item/block textures, all `15` evolved pet `.geo.json`/`.png`/`_glowmask.png`/`.animation.json`/lang bundles, all `3` adult dragon mount bundles, kid-safe defaults, and the live sparring-blocks-mounting cross-feature guard.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Cross-feature guards & Field Guide pages | `phase-8-stage-5-checkpoint` | `PetDragonEntity` (`PetWhistleItem` pass-through + `!isSparring()` mount guards), `FieldGuideContent` (`18` → `21` pages), `ArtilianLanguageProvider`, `FieldGuideGameTests`, `./gradlew runData`. |
+  | 2 Sign-off tests, red-proof, art lint & `1.3.0` build | `phase-8-stage-5-checkpoint` | `Phase8SignOffGameTests` (`2` new tests, `334/334` green), red-proof confirmed, `lint_art.py --strict` clean across all 56 models, `mod_version=1.3.0` (`adventures-in-artilian-1.3.0.jar`). |
+
+- **Tests & Red-proofs (`Phase8SignOffGameTests`, `334/334` green):**
+  - `phase8ArtAssetsRecipesLangAndFullRosterCoverage`
+  - `phase8CoopSafetyInvariantsAndCrossFeatureGuardsHold` (red-proof: removed `!this.isSparring()` from `PetDragonEntity#tryMount` and `#canAddPassenger` → `phase8coopsafetyinvariantsandcrossfeatureguardshold` failed, exit 1 → restored green)
+- **Security Gate:** `P8-01` + Phase 8 cross-feature guard (`!isSparring()` mount block) verified green.
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`334/334` green), `adventures-in-artilian-1.3.0.jar` built; live `./gradlew runClient` / LAN co-op check pending family playtest.
+
 ### Phase 9: Co-op Home, Chester Upgrades & Magic Expansion (`1.3.1` → `1.4.0`)
 
 - **Goal:** Reward base-building, expand Chester & magic progression, and elevate audio/VFX polish.
@@ -1448,7 +1467,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 ## Security Gates Summary (`P1-01`–`P8-01`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`332/332`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`334/334`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|

@@ -146,7 +146,8 @@ public abstract class PetDragonEntity extends ArtilianPetEntity {
         if (held.getItem() instanceof CaptureCrystalItem
                 || held.getItem() instanceof BiomeTreatItem
                 || held.getItem() instanceof EvolutionStoneItem
-                || held.getItem() instanceof DragonSaddleItem) {
+                || held.getItem() instanceof DragonSaddleItem
+                || held.getItem() instanceof PetWhistleItem) {
             return InteractionResult.PASS;
         }
         if (this.isAdultMount() && this.isTamed()) {
@@ -168,7 +169,11 @@ public abstract class PetDragonEntity extends ArtilianPetEntity {
     }
 
     public boolean tryMount(Player player) {
-        if (!DragonMount.isDragonMountingEnabled() || !this.isAdultMount() || !this.isTamed() || !this.isOwner(player)) {
+        if (!DragonMount.isDragonMountingEnabled()
+                || !this.isAdultMount()
+                || !this.isTamed()
+                || !this.isOwner(player)
+                || this.isSparring()) {
             return false;
         }
         this.setSitting(false);
@@ -185,6 +190,7 @@ public abstract class PetDragonEntity extends ArtilianPetEntity {
     protected boolean canAddPassenger(Entity passenger) {
         return DragonMount.isDragonMountingEnabled()
                 && this.isAdultMount()
+                && !this.isSparring()
                 && this.getPassengers().isEmpty()
                 && passenger instanceof Player player
                 && this.isTamed()

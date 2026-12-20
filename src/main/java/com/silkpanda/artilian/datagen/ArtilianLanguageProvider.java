@@ -576,6 +576,20 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.pet_synergies.b3", "Prismling counts as a wildcard element to complete any team combo!");
         this.add("guide.artilian.page.pet_synergies.tip", "Bring 2 different elemental pets in co-op for constant team buffs.");
 
+        this.add("guide.artilian.page.pet_leveling_evolution.title", "Pet Leveling & Evolution");
+        this.add("guide.artilian.page.pet_leveling_evolution.summary", "Train your pets from Level 1 to 20 and evolve them into mighty forms!");
+        this.add("guide.artilian.page.pet_leveling_evolution.b1", "Pets gain XP from battles and Biome Treats, plus Friendship from treats and petting.");
+        this.add("guide.artilian.page.pet_leveling_evolution.b2", "At Level 10+ and Devoted bond (50+), use an Evolution Stone to evolve!");
+        this.add("guide.artilian.page.pet_leveling_evolution.b3", "All 15 non-dragon pets have glowing evolved forms with stronger stats and skills.");
+        this.add("guide.artilian.page.pet_leveling_evolution.tip", "Craft Evolution Shards into an Evolution Stone with a Starlight Crystal.");
+
+        this.add("guide.artilian.page.pet_battle_arena.title", "Pet Battle Arena");
+        this.add("guide.artilian.page.pet_battle_arena.summary", "Challenge your co-op friends to safe, friendly pet sparring matches!");
+        this.add("guide.artilian.page.pet_battle_arena.b1", "Place a Pet Battle Arena and have two players Right-Click to enter their pets.");
+        this.add("guide.artilian.page.pet_battle_arena.b2", "Sparring never faints pets or triggers crystal cooldowns—both heal to full HP!");
+        this.add("guide.artilian.page.pet_battle_arena.b3", "Both pets earn bonus XP and Friendship after every friendly duel.");
+        this.add("guide.artilian.page.pet_battle_arena.tip", "Shift + Right-Click the Arena anytime to cancel a match and heal both pets.");
+
         // Chapter 6: Bosses
         this.add("guide.artilian.page.crystal_colossus.title", "Crystal Colossus");
         this.add("guide.artilian.page.crystal_colossus.summary", "A towering stone-and-prism guardian summoned with a Colossus Heart.");
@@ -620,6 +634,13 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.embercrown_twin_star.b2", "Combine Sovereign's Ember Heart + All-Seer's Lens into Twin-Star Core.");
         this.add("guide.artilian.page.embercrown_twin_star.b3", "Craft Twin-Star Blade, Staff, Tools, and Armor for co-op mastery!");
         this.add("guide.artilian.page.embercrown_twin_star.tip", "Twin-Star Harmony links Alex & Steve's teams for the grand finale!");
+
+        this.add("guide.artilian.page.rideable_dragon_mounts.title", "Rideable Dragon Mounts");
+        this.add("guide.artilian.page.rideable_dragon_mounts.summary", "Grow hatched dragonlings into giant flying mounts you can ride together!");
+        this.add("guide.artilian.page.rideable_dragon_mounts.b1", "Raise a Canopy, Amber, or Storm Dragonling to Level 8+ and Bonded (40+).");
+        this.add("guide.artilian.page.rideable_dragon_mounts.b2", "Right-Click with a Dragon Saddle to grow it into a saddled adult dragon.");
+        this.add("guide.artilian.page.rideable_dragon_mounts.b3", "Press Space to climb, C to descend, and Shift to dismount with safe Slow Falling.");
+        this.add("guide.artilian.page.rideable_dragon_mounts.tip", "Storm flies fastest, Amber grants Fire Resistance, and Canopy glides smoothly!");
 
         // Phase 7 Stage 2: Co-op Player Locator Bar
         this.add("hud.artilian.locator.distance_m", "%sm");
