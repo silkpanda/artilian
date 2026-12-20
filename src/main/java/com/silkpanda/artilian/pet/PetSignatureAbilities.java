@@ -253,21 +253,34 @@ public final class PetSignatureAbilities {
 
     private static void triggerTidalSplashHop(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
-        spawnRing(level, ParticleTypes.SPLASH, target.position().add(0, 0.5, 0), 2.6, 20);
+        boolean evolved = pet.isEvolved();
+        spawnRing(level, ParticleTypes.SPLASH, target.position().add(0, 0.5, 0), evolved ? 3.2 : 2.6, evolved ? 28 : 20);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.PLAYER_SPLASH, SoundSource.NEUTRAL, 0.8F, 1.2F);
         pet.clearFire();
-        pet.heal(2.5F);
+        pet.heal(evolved ? 3.5F : 2.5F);
         if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
             owner.clearFire();
+            if (evolved) {
+                owner.heal(2.5F);
+            }
         }
         Vec3 center = target.position();
-        for (LivingEntity enemy : findValidHostiles(pet, level, center, 4.0, 6)) {
-            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+        double radius = evolved ? 5.0 : 4.0;
+        int maxTargets = evolved ? 8 : 6;
+        int slowTicks = evolved ? 80 : 60;
+        int slowAmp = evolved ? 2 : 1;
+        double pushScale = evolved ? 0.55 : 0.45;
+        double liftY = evolved ? 0.25 : 0.2;
+        for (LivingEntity enemy : findValidHostiles(pet, level, center, radius, maxTargets)) {
+            if (evolved) {
+                enemy.hurt(level.damageSources().magic(), 2.5F);
+            }
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, slowAmp));
             Vec3 away = enemy.position().subtract(pet.position());
             Vec3 flat = new Vec3(away.x, 0.0, away.z);
-            Vec3 push = flat.lengthSqr() > 1.0E-4 ? flat.normalize().scale(0.45) : Vec3.ZERO;
-            enemy.setDeltaMovement(enemy.getDeltaMovement().add(push.x, 0.2, push.z));
+            Vec3 push = flat.lengthSqr() > 1.0E-4 ? flat.normalize().scale(pushScale) : Vec3.ZERO;
+            enemy.setDeltaMovement(enemy.getDeltaMovement().add(push.x, liftY, push.z));
             enemy.hasImpulse = true;
             enemy.hurtMarked = true;
         }
@@ -275,18 +288,29 @@ public final class PetSignatureAbilities {
 
     private static void triggerStaticOvercharge(
             ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        boolean evolved = pet.isEvolved();
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY(0.7), target.getZ(),
-                14, 0.35, 0.35, 0.35, 0.07);
+                evolved ? 20 : 14, 0.35, 0.35, 0.35, 0.07);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.85F, 1.65F);
-        target.hurt(level.damageSources().magic(), 2.5F);
-        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+        if (evolved) {
+            for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 2)) {
+                enemy.hurt(level.damageSources().magic(), 4.0F);
+                enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+            }
+        } else {
+            target.hurt(level.damageSources().magic(), 2.5F);
+            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+        }
         if (owner instanceof ServerPlayer serverPlayer && serverPlayer.isAlive() && pet.distanceToSqr(serverPlayer) <= 16.0 * 16.0) {
-            if (ManaData.get(serverPlayer).restore(8)) {
+            if (ManaData.get(serverPlayer).restore(evolved ? 14 : 8)) {
                 ManaService.sync(serverPlayer);
             }
+            if (evolved) {
+                serverPlayer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0));
+            }
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, serverPlayer.getX(), serverPlayer.getY(1.0), serverPlayer.getZ(),
-                    6, 0.25, 0.25, 0.25, 0.03);
+                    evolved ? 10 : 6, 0.25, 0.25, 0.25, 0.03);
         }
     }
 

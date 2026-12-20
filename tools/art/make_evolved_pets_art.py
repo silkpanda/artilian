@@ -2386,7 +2386,305 @@ def build_flurrywing_evolved() -> None:
 
 
 # =====================================================================
-# 12. Item Icons (16x16): evolution_shard.png & evolution_stone.png
+# 12. Tidequack (frogduck_evolved) - Lily-Armor Frog & Royal Duck Duo
+# =====================================================================
+
+def _paint_tidequack_frog_face(
+    sheet: Image.Image,
+    glow: Image.Image,
+    front_rect: tuple[int, int, int, int],
+) -> None:
+    """Paint Frogduck's front chest-face with bright cyan eyes and cheerful wide frog smile."""
+    fx, fy, fw, fh = front_rect
+    _paint_expressive_eyes(
+        sheet, glow, front_rect,
+        iris_color=STARLIGHT_CRYSTAL_RAMP[4],
+        pupil_color=(12, 32, 36, 255),
+        brow_color=STORM_TEAL_RAMP[0],
+        eye_y_offset=2,
+        forehead_gem=STARLIGHT_CRYSTAL_RAMP[5],
+    )
+    smile_y = fy + fh - 2
+    smile_col = (10, 38, 36, 255)
+    cx = fx + fw // 2
+    for dx in (-2, -1, 0, 1, 2):
+        put_px(sheet, cx + dx, smile_y, smile_col)
+
+
+def build_frogduck_evolved() -> None:
+    mb = ModelBuilder("geometry.frogduck_evolved", 2.8, 2.5, 1.0)
+    teal_armor = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, STORM_TEAL_RAMP, rivet_color=STARLIGHT_CRYSTAL_RAMP[4], seed=s
+    )
+    emerald_frog = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, CANOPY_EMERALD_RAMP, belly_color=STARLIGHT_CRYSTAL_RAMP[3], seed=s
+    )
+    tidal_crest = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, STARLIGHT_CRYSTAL_RAMP, vein_color=FROST_COAT_RAMP[5], seed=s
+    )
+    gold_duck = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, SUNSTEEL_GOLD_RAMP, belly_color=SUNSTEEL_GOLD_RAMP[5], seed=s
+    )
+    orange_beak = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, EMBER_FLAME_RAMP, belly_color=SUNSTEEL_GOLD_RAMP[4], seed=s
+    )
+
+    wing_pal = {
+        "o": SUNSTEEL_GOLD_RAMP[1],
+        "g": SUNSTEEL_GOLD_RAMP[3],
+        "G": SUNSTEEL_GOLD_RAMP[4],
+        "y": SUNSTEEL_GOLD_RAMP[5],
+        "c": STARLIGHT_CRYSTAL_RAMP[3],
+        "C": STARLIGHT_CRYSTAL_RAMP[5],
+    }
+
+    mb.bone("root", None, [0, 0, 0])
+
+    # Broad lily-armored frog torso + expressive front face + tidal chest crest + side gill fins
+    mb.bone("body", "root", [0, 6.0, 0])
+    mb.add_cube("body", [-6.0, 3.0, -5.0], [12, 8, 10], teal_armor)
+    mb.add_cube("body", [-5.0, 11.0, -4.0], [10, 1, 8], emerald_frog)
+    face_uv = mb.add_cube("body", [-4.5, 3.5, -5.8], [9, 7, 1], emerald_frog)
+    _paint_tidequack_frog_face(mb.sheet, mb.glow, box_faces(*face_uv)["front"])
+    mb.add_cube(
+        "body", [-2.0, 2.0, -6.1], [4, 2, 1], tidal_crest,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    # Angled side gill-fins
+    mb.add_cube(
+        "body", [6.0, 6.0, -3.5], [2, 4, 5], tidal_crest,
+        pivot=[6.0, 8.0, -1.0], rotation=[0, -18, 0],
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube(
+        "body", [-8.0, 6.0, -3.5], [2, 4, 5], tidal_crest,
+        pivot=[-6.0, 8.0, -1.0], rotation=[0, 18, 0],
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    # 4 articulated webbed frog legs
+    for lname, piv, x_off, z_off in [
+        ("leg_front_left", [5.0, 5.5, -3.0], 5.0, -4.5),
+        ("leg_front_right", [-5.0, 5.5, -3.0], -8.0, -4.5),
+        ("leg_back_left", [5.0, 5.0, 3.0], 5.0, 1.0),
+        ("leg_back_right", [-5.0, 5.0, 3.0], -8.0, 1.0),
+    ]:
+        mb.bone(lname, "body", piv)
+        mb.add_cube(lname, [x_off, 1.0, z_off], [3, 5, 3], emerald_frog)
+        foot_x = x_off if x_off > 0 else x_off - 1.0
+        mb.add_cube(lname, [foot_x, 0.0, z_off - 1.0], [4, 1, 4], teal_armor)
+
+    # Royal golden-orange duck perched on top + tidal crown + sculpted wings
+    mb.bone("duck_body", "body", [0, 12.0, 0])
+    mb.add_cube("duck_body", [-3.5, 12.0, -3.5], [7, 4, 7], gold_duck)
+    mb.add_cube("duck_body", [-1.5, 13.0, 3.5], [3, 2, 2], orange_beak, pivot=[0, 13.5, 3.5], rotation=[20, 0, 0])
+
+    mb.bone("duck_head", "duck_body", [0, 16.0, -1.0])
+    dhead_uv = mb.add_cube("duck_head", [-3.0, 16.0, -4.0], [6, 5, 6], gold_duck)
+    _paint_expressive_eyes(
+        mb.sheet, mb.glow, box_faces(*dhead_uv)["front"],
+        iris_color=STARLIGHT_CRYSTAL_RAMP[4],
+        pupil_color=(28, 16, 12, 255),
+        brow_color=SUNSTEEL_GOLD_RAMP[0],
+        eye_y_offset=2,
+        forehead_gem=STARLIGHT_CRYSTAL_RAMP[5],
+    )
+    mb.add_cube("duck_head", [-1.5, 16.5, -6.0], [3, 1, 2], orange_beak)
+    mb.add_cube(
+        "duck_head", [-1.5, 21.0, -2.5], [3, 2, 3], tidal_crest,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    duck_wing_cut = [
+        "....CCyy",
+        "..ccGGGy",
+        ".ooggGGy",
+        "ooogGGc.",
+        "oogGc...",
+    ]
+    mb.bone("duck_wing_left", "duck_body", [3.5, 14.5, 0], rotation=[0, 12, -14])
+    mb.add_cutout("duck_wing_left", [3.5, 13.0, 0], [8, 5, 0], duck_wing_cut, wing_pal, glow_chars="C")
+    mb.bone("duck_wing_right", "duck_body", [-3.5, 14.5, 0], rotation=[0, -12, 14])
+    mb.add_cutout("duck_wing_right", [-11.5, 13.0, 0], [8, 5, 0], [row[::-1] for row in duck_wing_cut], wing_pal, glow_chars="C")
+
+    mb.build_and_save("frogduck_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.frogduck.idle": _loop_anim({
+                "body": {"position": [0, "math.sin(query.anim_time*140)*0.4", 0]},
+                "duck_head": {"rotation": ["math.sin(query.anim_time*140)*6", 0, 0]},
+                "duck_wing_left": {"rotation": [0, 12, "-14 + math.sin(query.anim_time*240)*10"]},
+                "duck_wing_right": {"rotation": [0, -12, "14 - math.sin(query.anim_time*240)*10"]},
+            }),
+            "animation.frogduck.walk": _loop_anim({
+                "body": {"position": [0, "math.abs(math.sin(query.anim_time*360))*1.6", 0]},
+                "leg_front_left": {"rotation": ["math.sin(query.anim_time*360)*26", 0, 0]},
+                "leg_front_right": {"rotation": ["-math.sin(query.anim_time*360)*26", 0, 0]},
+                "leg_back_left": {"rotation": ["-math.sin(query.anim_time*360)*26", 0, 0]},
+                "leg_back_right": {"rotation": ["math.sin(query.anim_time*360)*26", 0, 0]},
+                "duck_wing_left": {"rotation": [0, 12, "-14 + math.sin(query.anim_time*540)*22"]},
+                "duck_wing_right": {"rotation": [0, -12, "14 - math.sin(query.anim_time*540)*22"]},
+            }),
+            "animation.frogduck.sit": _loop_anim({
+                "body": {"position": [0, -2.0, 0]},
+                "duck_wing_left": {"rotation": [0, 6, -4]},
+                "duck_wing_right": {"rotation": [0, -6, 4]},
+            }),
+            "animation.frogduck.attack": _once_anim(0.55, {
+                "body": {"position": {"0.0": [0, 0, 0], "0.18": [0, 3.0, -2.0], "0.38": [0, 0, 0], "0.55": [0, 0, 0]}},
+                "duck_wing_left": {"rotation": {"0.0": [0, 12, -14], "0.2": [0, 24, -40], "0.55": [0, 12, -14]}},
+                "duck_wing_right": {"rotation": {"0.0": [0, -12, 14], "0.2": [0, -24, 40], "0.55": [0, -12, 14]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "frogduck_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 13. Voltkin (zapkin_evolved) - Supercharged Tesla Striker
+# =====================================================================
+
+def build_zapkin_evolved() -> None:
+    mb = ModelBuilder("geometry.zapkin_evolved", 3.2, 3.2, 1.3)
+    indigo = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, STORM_INDIGO_RAMP, rivet_color=VOLT_YELLOW_RAMP[4], seed=s
+    )
+    volt_gold = lambda img, u, v, w, h, d, s: paint_forged_metal(
+        img, u, v, w, h, d, VOLT_YELLOW_RAMP, rivet_color=EMBER_FLAME_RAMP[4], seed=s
+    )
+    ember_red = lambda img, u, v, w, h, d, s: paint_organic_shaded(
+        img, u, v, w, h, d, EMBER_FLAME_RAMP, belly_color=VOLT_YELLOW_RAMP[4], seed=s
+    )
+    plasma_cyan = lambda img, u, v, w, h, d, s: paint_faceted_crystal(
+        img, u, v, w, h, d, STARLIGHT_CRYSTAL_RAMP, vein_color=VOLT_YELLOW_RAMP[5], seed=s
+    )
+
+    spark_pal = {
+        "y": VOLT_YELLOW_RAMP[3],
+        "Y": VOLT_YELLOW_RAMP[5],
+        "c": STARLIGHT_CRYSTAL_RAMP[4],
+        "C": STARLIGHT_CRYSTAL_RAMP[5],
+    }
+
+    mb.bone("root", None, [0, 0, 0])
+    mb.bone("body", "root", [0, 8.0, 0])
+
+    # Armored sprinter legs + volt boots
+    for side, sx in (("left", 1), ("right", -1)):
+        leg_name = f"leg_{side}"
+        foot_name = f"foot_{side}"
+        mb.bone(leg_name, "body", [sx * 2.5, 7.5, 0])
+        mb.add_cube(leg_name, [sx * 2.5 - 1.5, 2.0, -1.5], [3, 6, 3], indigo)
+        mb.bone(foot_name, leg_name, [sx * 2.5, 2.0, 0])
+        mb.add_cube(
+            foot_name, [sx * 2.5 - 2.0, 0.0, -3.0], [4, 2, 5], volt_gold,
+            glow_faces={"front": (VOLT_YELLOW_RAMP[4], VOLT_YELLOW_RAMP[5])},
+        )
+
+    # Insulator-armored torso + blazing chest lightning core + pauldrons + twin back tesla coils
+    mb.bone("torso", "body", [0, 7.5, 0])
+    mb.add_cube("torso", [-3.0, 7.5, -2.5], [6, 3, 5], indigo)
+    mb.add_cube("torso", [-4.5, 10.5, -3.0], [9, 5, 6], volt_gold)
+    mb.add_cube(
+        "torso", [-2.5, 11.0, -3.5], [5, 4, 1], ember_red,
+        glow_faces={"front": (VOLT_YELLOW_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube("torso", [4.0, 13.5, -2.5], [4, 2, 5], indigo, pivot=[4.5, 14.5, 0], rotation=[0, 0, 18])
+    mb.add_cube("torso", [-8.0, 13.5, -2.5], [4, 2, 5], indigo, pivot=[-4.5, 14.5, 0], rotation=[0, 0, -18])
+    mb.add_cube(
+        "torso", [1.5, 12.5, 2.5], [2, 6, 2], plasma_cyan,
+        pivot=[2.5, 13.5, 3.0], rotation=[-22, 0, 22],
+        glow_faces={"top": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.add_cube(
+        "torso", [-3.5, 12.5, 2.5], [2, 6, 2], plasma_cyan,
+        pivot=[-2.5, 13.5, 3.0], rotation=[-22, 0, -22],
+        glow_faces={"top": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    # Expressive head + swept-back jagged lightning horns
+    mb.bone("head", "torso", [0, 15.5, 0])
+    head_uv = mb.add_cube("head", [-3.5, 15.5, -3.5], [7, 6, 7], volt_gold)
+    _paint_expressive_eyes(
+        mb.sheet, mb.glow, box_faces(*head_uv)["front"],
+        iris_color=STARLIGHT_CRYSTAL_RAMP[4],
+        pupil_color=(24, 14, 42, 255),
+        brow_color=EMBER_FLAME_RAMP[0],
+        eye_y_offset=2,
+        forehead_gem=STARLIGHT_CRYSTAL_RAMP[5],
+    )
+    mb.add_cube(
+        "head", [2.5, 20.5, -1.0], [2, 5, 2], ember_red,
+        pivot=[3.0, 21.0, 0], rotation=[-18, 0, 24],
+        glow_faces={"front": (VOLT_YELLOW_RAMP[4], VOLT_YELLOW_RAMP[5])},
+    )
+    mb.add_cube(
+        "head", [-4.5, 20.5, -1.0], [2, 5, 2], ember_red,
+        pivot=[-3.0, 21.0, 0], rotation=[-18, 0, -24],
+        glow_faces={"front": (VOLT_YELLOW_RAMP[4], VOLT_YELLOW_RAMP[5])},
+    )
+
+    # Articulated arms + glowing plasma-orb gauntlets
+    mb.bone("arm_left", "torso", [4.5, 13.5, 0])
+    mb.add_cube("arm_left", [4.5, 12.5, -1.0], [4, 2, 2], indigo)
+    mb.add_cube(
+        "arm_left", [8.0, 12.0, -1.5], [3, 3, 3], plasma_cyan,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5]), "top": (VOLT_YELLOW_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+    mb.bone("arm_right", "torso", [-4.5, 13.5, 0])
+    mb.add_cube("arm_right", [-8.5, 12.5, -1.0], [4, 2, 2], indigo)
+    mb.add_cube(
+        "arm_right", [-11.0, 12.0, -1.5], [3, 3, 3], plasma_cyan,
+        glow_faces={"front": (STARLIGHT_CRYSTAL_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5]), "top": (VOLT_YELLOW_RAMP[4], STARLIGHT_CRYSTAL_RAMP[5])},
+    )
+
+    # Floating cutout lightning arcs flanking the torso
+    spark_cut = [
+        "..CC",
+        ".YY.",
+        "yy..",
+        ".YY.",
+        "..CC",
+    ]
+    mb.bone("spark_left", "body", [6.5, 9.0, -1.0])
+    mb.add_cutout("spark_left", [5.0, 7.0, -1.0], [4, 5, 0], spark_cut, spark_pal, glow_chars="YC")
+    mb.bone("spark_right", "body", [-6.5, 9.0, -1.0])
+    mb.add_cutout("spark_right", [-9.0, 7.0, -1.0], [4, 5, 0], [row[::-1] for row in spark_cut], spark_pal, glow_chars="YC")
+
+    mb.build_and_save("zapkin_evolved")
+
+    anims = {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.zapkin.idle": _loop_anim({
+                "body": {"position": [0, "math.sin(query.anim_time*180)*0.5", 0]},
+                "spark_left": {"position": [0, "math.sin(query.anim_time*360)*0.8", 0]},
+                "spark_right": {"position": [0, "-math.sin(query.anim_time*360)*0.8", 0]},
+            }),
+            "animation.zapkin.walk": _loop_anim({
+                "leg_left": {"rotation": ["math.sin(query.anim_time*480)*34", 0, 0]},
+                "leg_right": {"rotation": ["-math.sin(query.anim_time*480)*34", 0, 0]},
+                "arm_left": {"rotation": ["-math.sin(query.anim_time*480)*24", 0, 0]},
+                "arm_right": {"rotation": ["math.sin(query.anim_time*480)*24", 0, 0]},
+            }),
+            "animation.zapkin.sit": _loop_anim({
+                "body": {"position": [0, -4.0, 0]},
+                "leg_left": {"rotation": [-70, 12, 0]},
+                "leg_right": {"rotation": [-70, -12, 0]},
+            }),
+            "animation.zapkin.attack": _once_anim(0.5, {
+                "arm_left": {"rotation": {"0.0": [0, 0, 0], "0.18": [-65, 0, 18], "0.35": [25, 0, -10], "0.5": [0, 0, 0]}},
+                "arm_right": {"rotation": {"0.0": [0, 0, 0], "0.18": [-65, 0, -18], "0.35": [25, 0, 10], "0.5": [0, 0, 0]}},
+            }),
+        },
+    }
+    _save_json(ANIM_DIR / "zapkin_evolved.animation.json", anims)
+
+
+# =====================================================================
+# 14. Item Icons (16x16): evolution_shard.png & evolution_stone.png
 # =====================================================================
 
 def _draw_grid(path: Path, rows: list[str], palette: dict[str, Color]) -> None:
@@ -2482,6 +2780,14 @@ def main() -> None:
         build_flurrywing_evolved()
         print("Generated flurrywing_evolved (Glaciara) model/texture/glowmask/animation.")
         return
+    if "--frogduck" in sys.argv:
+        build_frogduck_evolved()
+        print("Generated frogduck_evolved (Tidequack) model/texture/glowmask/animation.")
+        return
+    if "--zapkin" in sys.argv:
+        build_zapkin_evolved()
+        print("Generated zapkin_evolved (Voltkin) model/texture/glowmask/animation.")
+        return
     build_crystal_fox_evolved()
     build_ember_drake_evolved()
     build_galecorn_evolved()
@@ -2493,8 +2799,10 @@ def main() -> None:
     build_viner_evolved()
     build_prismling_evolved()
     build_flurrywing_evolved()
+    build_frogduck_evolved()
+    build_zapkin_evolved()
     build_item_icons()
-    print("Generated redesigned flagship + Starweaver, Solarchon, Stargazer, Tidebloom, Prismarch & Glaciara evolved pet assets and 2 item icons.")
+    print("Generated redesigned flagship + Starweaver, Solarchon, Stargazer, Tidebloom, Prismarch, Glaciara, Tidequack & Voltkin evolved pet assets and 2 item icons.")
 
 
 if __name__ == "__main__":

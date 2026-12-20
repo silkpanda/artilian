@@ -292,6 +292,8 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("entity.artilian.viner.evolved", "Tidebloom");
         this.add("entity.artilian.prismling.evolved", "Prismarch");
         this.add("entity.artilian.flurrywing.evolved", "Glaciara");
+        this.add("entity.artilian.frogduck.evolved", "Tidequack");
+        this.add("entity.artilian.zapkin.evolved", "Voltkin");
         this.add("message.artilian.evolution.must_be_tamed", "Tame %s with a Capture Crystal before evolving it!");
         this.add("message.artilian.evolution.not_supported", "%s doesn't have an Evolved Form yet!");
         this.add("message.artilian.evolution.already_evolved", "%s has already reached its Evolved Form!");

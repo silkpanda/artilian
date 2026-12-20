@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.gametest;
 
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.mana.ManaData;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.pet.BlinkyEntity;
 import com.silkpanda.artilian.pet.CanopyDragonlingEntity;
@@ -9,6 +10,7 @@ import com.silkpanda.artilian.pet.CinderCragEntity;
 import com.silkpanda.artilian.pet.CrystalFoxEntity;
 import com.silkpanda.artilian.pet.EmberDrakeEntity;
 import com.silkpanda.artilian.pet.FlurrywingEntity;
+import com.silkpanda.artilian.pet.FrogduckEntity;
 import com.silkpanda.artilian.pet.GalecornEntity;
 import com.silkpanda.artilian.pet.PeepkinEntity;
 import com.silkpanda.artilian.pet.PetEvolution;
@@ -19,6 +21,7 @@ import com.silkpanda.artilian.pet.PrismlingEntity;
 import com.silkpanda.artilian.pet.SunbeamEntity;
 import com.silkpanda.artilian.pet.VinerEntity;
 import com.silkpanda.artilian.pet.ZaphoxEntity;
+import com.silkpanda.artilian.pet.ZapkinEntity;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
@@ -407,6 +410,71 @@ public class PetEvolutionGameTests {
                 "Expected Glaciara attack + Frost Gale Ring to damage hostile Husk");
         helper.assertTrue(husk2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
                 "Expected Glaciara Frost Gale Ring to slow hostile Husk");
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void standardBatchSupportsFrogduckAndZapkinEvolutions(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexStdBatch4", new Vec3(7.5, 2.0, 6.5));
+
+        FrogduckEntity frogduck = spawnTamedPet(helper, ArtilianEntities.FROGDUCK.get(), alex, new Vec3(8.5, 2.0, 6.5));
+        ZapkinEntity zapkin = spawnTamedPet(helper, ArtilianEntities.ZAPKIN.get(), alex, new Vec3(9.5, 2.0, 6.5));
+
+        double preFrogduckHp = frogduck.getAttributeValue(Attributes.MAX_HEALTH);
+        double preZapkinHp = zapkin.getAttributeValue(Attributes.MAX_HEALTH);
+
+        ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 2);
+        for (ArtilianPetEntity pet : new ArtilianPetEntity[]{frogduck, zapkin}) {
+            pet.setProgression(10, 0, 50);
+            PetService.tryEvolvePet(alex, pet, stones);
+            helper.assertTrue(pet.isEvolved(), "Expected species to evolve: " + pet.getType());
+        }
+        helper.assertTrue(stones.isEmpty(), "Expected both Evolution Stones to be consumed");
+        helper.assertTrue(frogduck.getDisplayName().getString().contains("Tidequack"),
+                "Expected Tidequack display name, got: " + frogduck.getDisplayName().getString());
+        helper.assertTrue(zapkin.getDisplayName().getString().contains("Voltkin"),
+                "Expected Voltkin display name, got: " + zapkin.getDisplayName().getString());
+        helper.assertTrue(frogduck.getAttributeValue(Attributes.MAX_HEALTH) > preFrogduckHp,
+                "Expected Tidequack max health bonus");
+        helper.assertTrue(zapkin.getAttributeValue(Attributes.MAX_HEALTH) > preZapkinHp,
+                "Expected Voltkin max health bonus");
+
+        Husk husk1 = EntityType.HUSK.create(level);
+        Vec3 husk1Pos = helper.absoluteVec(new Vec3(10.5, 2.0, 6.5));
+        husk1.moveTo(husk1Pos.x, husk1Pos.y, husk1Pos.z, 0.0F, 0.0F);
+        husk1.setHealth(husk1.getMaxHealth());
+        level.addFreshEntity(husk1);
+
+        alex.setHealth(10.0F);
+        float beforeTidequack = husk1.getHealth();
+        PetSignatureAbilities.triggerSignature(frogduck, husk1, level);
+        PetService.performElementalAttack(frogduck, husk1, level);
+        helper.assertTrue(husk1.getHealth() < beforeTidequack,
+                "Expected Tidequack attack + Tidal Splash Hop to damage hostile Husk");
+        helper.assertTrue(husk1.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+                "Expected Tidequack Tidal Splash Hop to slow hostile Husk");
+        helper.assertTrue(alex.getHealth() > 10.0F,
+                "Expected Tidequack Tidal Splash Hop to heal damaged owner");
+
+        Husk husk2 = EntityType.HUSK.create(level);
+        Vec3 husk2Pos = helper.absoluteVec(new Vec3(11.5, 2.0, 6.5));
+        husk2.moveTo(husk2Pos.x, husk2Pos.y, husk2Pos.z, 0.0F, 0.0F);
+        husk2.setHealth(husk2.getMaxHealth());
+        level.addFreshEntity(husk2);
+
+        ManaData mana = ManaData.get(alex);
+        mana.trySpend(20);
+        int manaBefore = mana.getMana();
+        float beforeVoltkin = husk2.getHealth();
+        PetSignatureAbilities.triggerSignature(zapkin, husk2, level);
+        PetService.performElementalAttack(zapkin, husk2, level);
+        helper.assertTrue(husk2.getHealth() < beforeVoltkin,
+                "Expected Voltkin attack + Static Overcharge to damage hostile Husk");
+        helper.assertTrue(mana.getMana() >= manaBefore + 14,
+                "Expected Voltkin Static Overcharge to restore at least 14 Mana");
+        helper.assertTrue(alex.hasEffect(MobEffects.MOVEMENT_SPEED),
+                "Expected Voltkin Static Overcharge to grant owner Speed");
         helper.succeed();
     }
 
