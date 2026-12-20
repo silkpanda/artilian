@@ -116,6 +116,9 @@ public class ArtilianBlockLootSubProvider extends BlockLootSubProvider {
 
         // Phase 7 Stage 5: Co-op Quest Board
         dropSelf(ArtilianBlocks.QUEST_BOARD.get());
+
+        // Phase 8 Stage 4: Pet Battle Arena
+        dropSelf(ArtilianBlocks.PET_BATTLE_ARENA.get());
     }
 
     @Override

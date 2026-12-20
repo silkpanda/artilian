@@ -651,6 +651,10 @@ public class ArtilianItems {
                             .fireResistant().rarity(Rarity.EPIC),
                     "twin_star"));
 
+    // Phase 8 Stage 4: Pet Battle Arena
+    public static final DeferredItem<BlockItem> PET_BATTLE_ARENA_ITEM =
+            ITEMS.registerSimpleBlockItem("pet_battle_arena", ArtilianBlocks.PET_BATTLE_ARENA);
+
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
     }

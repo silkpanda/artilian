@@ -148,6 +148,12 @@ public class ArtilianBlockStateProvider extends BlockStateProvider {
                 .texture("bottom", modLoc("block/quest_board_bottom"));
         horizontalBlock(ArtilianBlocks.QUEST_BOARD.get(), questBoardModel);
         simpleBlockItem(ArtilianBlocks.QUEST_BOARD.get(), questBoardModel);
+
+        simpleBlockWithItem(ArtilianBlocks.PET_BATTLE_ARENA.get(), models().cubeBottomTop(
+                "pet_battle_arena",
+                modLoc("block/pet_battle_arena_side"),
+                modLoc("block/pet_battle_arena_bottom"),
+                modLoc("block/pet_battle_arena_top")));
     }
 
     private void dragonEggBlock(Block block, String name) {

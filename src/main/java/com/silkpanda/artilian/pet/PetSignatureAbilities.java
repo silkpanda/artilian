@@ -31,7 +31,7 @@ public final class PetSignatureAbilities {
      */
     public static void triggerSignature(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
         Player owner = pet.getOwnerInLevel();
-        if (target == null || !PetService.isValidBattleTarget(owner, target)) {
+        if (target == null || !PetService.isValidCombatTargetForPet(pet, target)) {
             return;
         }
         if (pet instanceof CrystalFoxEntity) {
@@ -515,6 +515,17 @@ public final class PetSignatureAbilities {
 
     private static List<LivingEntity> findValidHostiles(
             ArtilianPetEntity pet, ServerLevel level, Vec3 center, double radius, int maxCount) {
+        if (pet.isSparring()) {
+            java.util.UUID opponentUuid = pet.getSparOpponentUuid();
+            if (opponentUuid != null
+                    && level.getEntity(opponentUuid) instanceof ArtilianPetEntity opponent
+                    && opponent.isAlive()
+                    && opponent.isSparOpponent(pet)
+                    && opponent.position().distanceToSqr(center) <= radius * radius) {
+                return List.of(opponent);
+            }
+            return List.of();
+        }
         Player owner = pet.getOwnerInLevel();
         AABB box = new AABB(center, center).inflate(radius);
         return level.getEntitiesOfClass(LivingEntity.class, box,

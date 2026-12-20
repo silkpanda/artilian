@@ -96,6 +96,10 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     private WeakReference<Player> cachedOwner = new WeakReference<>(null);
     private int signatureCooldownTicks = 0;
     private long lastPettedTick = -1000L;
+    @Nullable
+    private UUID sparOpponentUuid;
+    @Nullable
+    private BlockPos sparArenaPos;
 
     protected ArtilianPetEntity(EntityType<? extends ArtilianPetEntity> type, Level level) {
         super(type, level);
@@ -366,8 +370,50 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         return this.isSitting() || this.getStance() == PetStance.HOLD;
     }
 
+    public boolean isSparring() {
+        return this.sparOpponentUuid != null;
+    }
+
+    @Nullable
+    public UUID getSparOpponentUuid() {
+        return this.sparOpponentUuid;
+    }
+
+    @Nullable
+    public BlockPos getSparArenaPos() {
+        return this.sparArenaPos;
+    }
+
+    public boolean isSparOpponent(@Nullable LivingEntity other) {
+        return other != null && this.sparOpponentUuid != null && this.sparOpponentUuid.equals(other.getUUID());
+    }
+
+    public void startSpar(UUID opponentUuid, BlockPos arenaPos) {
+        this.sparOpponentUuid = opponentUuid;
+        this.sparArenaPos = arenaPos.immutable();
+        this.setSitting(false);
+        this.getNavigation().stop();
+    }
+
+    public void clearSparState() {
+        if (this.sparOpponentUuid != null && this.getTarget() != null
+                && this.sparOpponentUuid.equals(this.getTarget().getUUID())) {
+            this.setTarget(null);
+        }
+        this.sparOpponentUuid = null;
+        this.sparArenaPos = null;
+    }
+
     @Override
     public boolean canAttack(LivingEntity target) {
+        if (this.isSparring()) {
+            return PetSparringService.isSparringEnabled()
+                    && this.isTamed()
+                    && !this.isVehicle()
+                    && this.isSparOpponent(target)
+                    && target.isAlive()
+                    && super.canAttack(target);
+        }
         PetStance stance = this.getStance();
         return this.isTamed()
                 && !this.isVehicle()
@@ -386,7 +432,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     }
 
     public boolean canFollow() {
-        return this.isTamed() && !this.isVehicle() && !this.isHoldingPosition();
+        return this.isTamed() && !this.isVehicle() && !this.isHoldingPosition() && !this.isSparring();
     }
 
     public boolean isTooFarFromOwner() {
@@ -450,8 +496,9 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
             if (this.signatureCooldownTicks > 0) {
                 this.signatureCooldownTicks--;
             }
-            if (this.getTarget() != null && (!this.isTamed() || this.isHoldingPosition()
-                    || this.getStance() == PetStance.PASSIVE || !this.canAttack(this.getTarget()))) {
+            if (this.getTarget() != null && (!this.isTamed()
+                    || (!this.isSparring() && (this.isHoldingPosition() || this.getStance() == PetStance.PASSIVE))
+                    || !this.canAttack(this.getTarget()))) {
                 this.setTarget(null);
             }
             if (this.tickCount % 10 == 0 && this.getServer() != null && this.isTamed()) {
@@ -483,6 +530,12 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     @Override
     protected void actuallyHurt(DamageSource damageSource, float damageAmount) {
         super.actuallyHurt(damageSource, damageAmount);
+        if (!this.level().isClientSide && this.isSparring() && this.getHealth() <= 0.0F
+                && PetSparringService.isSparringProtectionEnabled()) {
+            this.setHealth(1.0F);
+            PetSparringService.onSparPetKnockedOut((ServerLevel) this.level(), this);
+            return;
+        }
         if (!this.level().isClientSide && this.getHealth() <= 0.0F && this.shouldFaintInsteadOfDie(damageSource)) {
             this.setHealth(1.0F);
             PetService.faintPet(this);
@@ -491,6 +544,11 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
     @Override
     public void die(DamageSource source) {
+        if (!this.level().isClientSide && this.isSparring() && PetSparringService.isSparringProtectionEnabled()) {
+            this.setHealth(1.0F);
+            PetSparringService.onSparPetKnockedOut((ServerLevel) this.level(), this);
+            return;
+        }
         if (!this.level().isClientSide && this.shouldFaintInsteadOfDie(source)) {
             this.setHealth(1.0F);
             PetService.faintPet(this);
@@ -588,6 +646,12 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
         @Override
         public boolean canUse() {
+            if (this.pet.isSparring()) {
+                return PetSparringService.isSparringEnabled()
+                        && this.pet.isTamed()
+                        && !this.pet.isVehicle()
+                        && super.canUse();
+            }
             return this.pet.isTamed() && !this.pet.isHoldingPosition()
                     && this.pet.getStance() != PetStance.PASSIVE
                     && !this.pet.isTooFarFromOwner() && super.canUse();
@@ -595,6 +659,12 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
         @Override
         public boolean canContinueToUse() {
+            if (this.pet.isSparring()) {
+                return PetSparringService.isSparringEnabled()
+                        && this.pet.isTamed()
+                        && !this.pet.isVehicle()
+                        && super.canContinueToUse();
+            }
             return this.pet.isTamed() && !this.pet.isHoldingPosition()
                     && this.pet.getStance() != PetStance.PASSIVE
                     && !this.pet.isTooFarFromOwner() && super.canContinueToUse();

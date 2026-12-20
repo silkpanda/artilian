@@ -107,9 +107,25 @@ public final class PetService {
         return !(candidate instanceof Creeper) && isValidBattleTarget(owner, candidate);
     }
 
+    /**
+     * Combat target gate for a specific pet: allows normal kid-safe battle targets, plus the
+     * registered opponent during an active Pet Battle Arena friendly spar.
+     */
+    public static boolean isValidCombatTargetForPet(ArtilianPetEntity pet, LivingEntity candidate) {
+        if (isValidBattleTarget(pet.getOwnerInLevel(), candidate)) {
+            return true;
+        }
+        return PetSparringService.isSparringEnabled()
+                && pet.isSparring()
+                && pet.isSparOpponent(candidate)
+                && candidate instanceof ArtilianPetEntity other
+                && other.isAlive()
+                && other.isSparOpponent(pet);
+    }
+
     /** Executes an elemental melee hit with type effectiveness, particles, and signature perk. */
     public static boolean performElementalAttack(ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
-        if (!isValidBattleTarget(pet.getOwnerInLevel(), target)) {
+        if (!isValidCombatTargetForPet(pet, target)) {
             return false;
         }
         PetElement attackElement = pet.attackElementAgainst(target);
@@ -120,6 +136,7 @@ public final class PetService {
         float evolvedMultiplier = pet.isEvolved() ? PetEvolution.EVOLVED_DAMAGE_MULTIPLIER : 1.0F;
         float finalDamage = Math.max(1.0F, baseDamage * multiplier * synergyMultiplier * bondMultiplier * evolvedMultiplier);
 
+        boolean wasSparring = pet.isSparring() && target instanceof ArtilianPetEntity;
         boolean hit = target.hurt(level.damageSources().mobAttack(pet), finalDamage);
         if (!hit) {
             return false;
@@ -150,7 +167,7 @@ public final class PetService {
             }
         }
         PetElementalSynergies.applyOnHitSynergies(pet, target, level);
-        if (owner != null) {
+        if (owner != null && !wasSparring) {
             int xpGain = PetProgression.XP_PER_HIT + (!target.isAlive() ? PetProgression.XP_PER_KILL : 0);
             int friendshipGain = !target.isAlive() ? PetProgression.FRIENDSHIP_PER_KILL : 0;
             awardProgression(owner, pet, xpGain, friendshipGain);
@@ -704,7 +721,7 @@ public final class PetService {
     }
 
     @Nullable
-    private static Player findOwnerPlayer(ServerLevel level, ArtilianPetEntity pet) {
+    static Player findOwnerPlayer(ServerLevel level, ArtilianPetEntity pet) {
         Optional<UUID> ownerId = pet.getOwnerId();
         if (ownerId.isEmpty()) {
             return null;

@@ -198,13 +198,15 @@ public class ArtilianBlockTagsProvider extends BlockTagsProvider {
                 ArtilianBlocks.PRIMAL_BASALT.get(),
                 ArtilianBlocks.PRIMAL_BASALT_STAIRS.get(),
                 ArtilianBlocks.PRIMAL_BASALT_SLAB.get(),
-                ArtilianBlocks.PRIMAL_BASALT_WALL.get()
+                ArtilianBlocks.PRIMAL_BASALT_WALL.get(),
+                ArtilianBlocks.PET_BATTLE_ARENA.get()
         );
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 ArtilianBlocks.PRIMAL_BASALT.get(),
                 ArtilianBlocks.PRIMAL_BASALT_STAIRS.get(),
                 ArtilianBlocks.PRIMAL_BASALT_SLAB.get(),
-                ArtilianBlocks.PRIMAL_BASALT_WALL.get()
+                ArtilianBlocks.PRIMAL_BASALT_WALL.get(),
+                ArtilianBlocks.PET_BATTLE_ARENA.get()
         );
         tag(BlockTags.STAIRS).add(ArtilianBlocks.PRIMAL_BASALT_STAIRS.get());
         tag(BlockTags.SLABS).add(ArtilianBlocks.PRIMAL_BASALT_SLAB.get());

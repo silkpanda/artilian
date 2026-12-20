@@ -870,5 +870,19 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("quest.artilian.jungle_explorers.desc", "Visit Steve's Dragon Jungle dimension");
         this.add("quest.artilian.dragon_caretaker.title", "Dragon Caretaker");
         this.add("quest.artilian.dragon_caretaker.desc", "Hatch a Dragon Egg or feed a Dragonling");
+
+        // Phase 8 Stage 4: Pet Battle Arena & Friendly Sparring
+        this.addBlock(ArtilianBlocks.PET_BATTLE_ARENA, "Pet Battle Arena");
+        this.add("message.artilian.arena.disabled", "Pet Battle Arena sparring is currently disabled.");
+        this.add("message.artilian.arena.spectator", "Spectators cannot enter the Pet Battle Arena.");
+        this.add("message.artilian.arena.no_pet", "Bring a tamed pet near the Pet Battle Arena to enter!");
+        this.add("message.artilian.arena.already_registered", "Your pet is already waiting in Corner A for a challenger!");
+        this.add("message.artilian.arena.busy", "A friendly spar is already underway in this arena!");
+        this.add("message.artilian.arena.corner_a_ready", "%s is ready in Corner A! Waiting for a challenger...");
+        this.add("message.artilian.arena.countdown_start", "Friendly Spar starting: %s vs %s!");
+        this.add("message.artilian.arena.start", "Spar Begin! %s vs %s — have fun!");
+        this.add("message.artilian.arena.winner", "%s (%s) won the friendly spar! Both pets healed to full!");
+        this.add("message.artilian.arena.cancelled", "Friendly spar ended safely — all pets healed to full!");
+        this.add("message.artilian.arena.timeout", "Time's up! Friendly spar ended in a draw — all pets healed!");
     }
 }

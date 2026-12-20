@@ -302,6 +302,18 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .define('B', Items.BLAZE_POWDER)
                 .unlockedBy("has_dragon_scale", has(ArtilianItems.DRAGON_SCALE.get()))
                 .save(output);
+
+        // Phase 8 Stage 4: Pet Battle Arena
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.PET_BATTLE_ARENA_ITEM.get())
+                .pattern("SCS")
+                .pattern("BTB")
+                .pattern("BBB")
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('B', net.minecraft.world.level.block.Blocks.STONE_BRICKS)
+                .define('T', ArtilianItems.BIOME_TREAT.get())
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
     }
 
     private static void slateStonecutting(RecipeOutput output, ItemLike result, ItemLike base, int count) {
