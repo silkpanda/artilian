@@ -14,8 +14,18 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         this.basicItem(ArtilianItems.CHESTER_WHISTLE.get());
+        this.basicItem(ArtilianItems.CHESTER_POUCH_UPGRADE.get());
+        this.basicItem(ArtilianItems.CHESTER_MAGNET_CHARM.get());
+        this.basicItem(ArtilianItems.CHESTER_EXPLORER_HAT.get());
+        this.basicItem(ArtilianItems.CHESTER_CROWN.get());
+        this.basicItem(ArtilianItems.CHESTER_WIZARD_HAT.get());
+        this.basicItem(ArtilianItems.CHESTER_STARLIGHT_PAINT.get());
+        this.basicItem(ArtilianItems.CHESTER_DRAGONSCALE_PAINT.get());
         this.basicItem(ArtilianItems.FIELD_GUIDE.get());
         this.basicItem(ArtilianItems.PET_WHISTLE.get());
+        this.basicItem(ArtilianItems.EVOLUTION_SHARD.get());
+        this.basicItem(ArtilianItems.EVOLUTION_STONE.get());
+        this.basicItem(ArtilianItems.DRAGON_SADDLE.get());
         this.withExistingParent("chester_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.basicItem(ArtilianItems.BIOME_TREAT.get());
         this.basicItem(ArtilianItems.ADVENTURE_BADGE.get());
@@ -126,6 +136,11 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.handheldItem(ArtilianItems.ZEPHYR_DASH_WAND.get());
         this.handheldItem(ArtilianItems.PRISM_NOVA_STAFF.get());
         this.handheldItem(ArtilianItems.BRIMSTONE_METEOR_STAFF.get());
+        this.basicItem(ArtilianItems.MANA_CRYSTAL.get());
+        this.handheldItem(ArtilianItems.FROST_BLOSSOM_STAFF.get());
+        this.handheldItem(ArtilianItems.BUBBLE_BOUNCE_WAND.get());
+        this.handheldItem(ArtilianItems.STARFALL_LANTERN_STAFF.get());
+        this.handheldItem(ArtilianItems.STARLIGHT_VORTEX_STAFF.get());
 
         this.basicItem(ArtilianItems.CRYSTAL_CANOPY_DOOR_ITEM.get());
         this.basicItem(ArtilianItems.EMBERWOOD_DOOR_ITEM.get());

@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 18 illustrated pages
- * covering Phases 1-6). Uses {@link Supplier} for item references so static initialization never
+ * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 21 illustrated pages
+ * covering Phases 1-8). Uses {@link Supplier} for item references so static initialization never
  * touches {@code DeferredItem.get()} before registries bind.
  */
 public final class FieldGuideContent {
@@ -115,7 +115,15 @@ public final class FieldGuideContent {
                                     ArtilianItems.PRISMLING_SPAWN_EGG::get,
                                     ArtilianItems.EMBER_DRAKE_SPAWN_EGG::get,
                                     ArtilianItems.FLURRYWING_SPAWN_EGG::get,
-                                    ArtilianItems.ZAPKIN_SPAWN_EGG::get))
+                                    ArtilianItems.ZAPKIN_SPAWN_EGG::get)),
+                            page("pet_leveling_evolution", List.of(
+                                    ArtilianItems.BIOME_TREAT::get,
+                                    ArtilianItems.EVOLUTION_SHARD::get,
+                                    ArtilianItems.EVOLUTION_STONE::get)),
+                            page("pet_battle_arena", List.of(
+                                    ArtilianItems.PET_BATTLE_ARENA_ITEM::get,
+                                    ArtilianItems.CAPTURE_CRYSTAL::get,
+                                    ArtilianItems.PET_WHISTLE::get))
                     )),
             new GuideChapter(
                     "bosses",
@@ -162,7 +170,12 @@ public final class FieldGuideContent {
                                     ArtilianItems.PRIMAL_DRAGON_CREST::get,
                                     ArtilianItems.SOVEREIGNS_EMBER_HEART::get,
                                     ArtilianItems.TWIN_STAR_CORE::get,
-                                    ArtilianItems.TWIN_STAR_BLADE::get))
+                                    ArtilianItems.TWIN_STAR_BLADE::get)),
+                            page("rideable_dragon_mounts", List.of(
+                                    ArtilianItems.DRAGON_SADDLE::get,
+                                    ArtilianItems.CANOPY_DRAGONLING_SPAWN_EGG::get,
+                                    ArtilianItems.AMBER_DRAGONLING_SPAWN_EGG::get,
+                                    ArtilianItems.STORM_DRAGONLING_SPAWN_EGG::get))
                     ))
     );
 

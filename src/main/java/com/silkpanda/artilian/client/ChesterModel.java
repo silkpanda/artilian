@@ -2,6 +2,7 @@ package com.silkpanda.artilian.client;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.chester.ChesterEntity;
+import com.silkpanda.artilian.chester.ChesterHat;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.cache.object.GeoBone;
@@ -9,7 +10,9 @@ import software.bernie.geckolib.model.GeoModel;
 
 public class ChesterModel extends GeoModel<ChesterEntity> {
     private static final ResourceLocation MODEL = ArtilianMod.id("geo/entity/chester.geo.json");
-    private static final ResourceLocation TEXTURE = ArtilianMod.id("textures/entity/chester.png");
+    private static final ResourceLocation TEXTURE_OAK = ArtilianMod.id("textures/entity/chester.png");
+    private static final ResourceLocation TEXTURE_STARLIGHT = ArtilianMod.id("textures/entity/chester_starlight.png");
+    private static final ResourceLocation TEXTURE_DRAGONSCALE = ArtilianMod.id("textures/entity/chester_dragonscale.png");
     private static final ResourceLocation ANIMATIONS = ArtilianMod.id("animations/entity/chester.animation.json");
 
     /**
@@ -28,7 +31,14 @@ public class ChesterModel extends GeoModel<ChesterEntity> {
 
     @Override
     public ResourceLocation getTextureResource(ChesterEntity chester) {
-        return chester.isAsleep() ? VANILLA_CHEST_TEXTURE : TEXTURE;
+        if (chester.isAsleep()) {
+            return VANILLA_CHEST_TEXTURE;
+        }
+        return switch (chester.getTheme()) {
+            case OAK -> TEXTURE_OAK;
+            case STARLIGHT -> TEXTURE_STARLIGHT;
+            case DRAGONSCALE -> TEXTURE_DRAGONSCALE;
+        };
     }
 
     @Override
@@ -36,7 +46,7 @@ public class ChesterModel extends GeoModel<ChesterEntity> {
         return ANIMATIONS;
     }
 
-    /** Asleep, Chester has no eyes, teeth, tongue, or feet: what is left is a plain chest. */
+    /** Asleep, Chester has no eyes, teeth, tongue, feet, or hats: what is left is a plain chest. */
     @Override
     public void setCustomAnimations(ChesterEntity chester, long instanceId, AnimationState<ChesterEntity> state) {
         super.setCustomAnimations(chester, instanceId, state);
@@ -45,6 +55,11 @@ public class ChesterModel extends GeoModel<ChesterEntity> {
         this.getBone("feet").ifPresent(bone -> hide(bone, asleep));
         this.getBone("awake_extras").ifPresent(bone -> hide(bone, asleep));
         this.getBone("teeth_upper").ifPresent(bone -> hide(bone, asleep));
+
+        ChesterHat hat = chester.getHat();
+        this.getBone("hat_explorer").ifPresent(bone -> hide(bone, asleep || hat != ChesterHat.EXPLORER));
+        this.getBone("hat_crown").ifPresent(bone -> hide(bone, asleep || hat != ChesterHat.CROWN));
+        this.getBone("hat_wizard").ifPresent(bone -> hide(bone, asleep || hat != ChesterHat.WIZARD));
     }
 
     private static void hide(GeoBone bone, boolean hidden) {

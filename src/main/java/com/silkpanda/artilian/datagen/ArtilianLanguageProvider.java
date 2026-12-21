@@ -24,9 +24,34 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("message.artilian.chester.sleeping", "Chester is sleeping. Shh!");
         this.add("message.artilian.chester.awake", "Chester is awake!");
         this.add("message.artilian.chester.lost", "Chester got lost! Blow your Chester Whistle to call him back.");
+        this.add("message.artilian.chester.upgrades_disabled", "Chester upgrades are currently disabled.");
+        this.add("message.artilian.chester.pouch_upgraded", "Chester's Pouch expanded to 54 slots!");
+        this.add("message.artilian.chester.pouch_already_upgraded", "Chester already has the 54-slot Pouch Upgrade!");
+        this.add("message.artilian.chester.magnet_installed", "Chester Magnet Charm installed and ON!");
+        this.add("message.artilian.chester.magnet_on", "Chester Pickup Magnet: ON");
+        this.add("message.artilian.chester.magnet_off", "Chester Pickup Magnet: OFF");
+        this.add("message.artilian.chester.hat_equipped", "Chester put on: %s");
+        this.add("message.artilian.chester.hat_removed", "Chester took off his hat.");
+        this.add("message.artilian.chester.theme_applied", "Chester painted: %s");
+        this.add("chester_hat.artilian.none", "No Hat");
+        this.add("chester_theme.artilian.oak", "Classic Oak");
 
         this.addItem(ArtilianItems.CHESTER_WHISTLE, "Chester Whistle");
-        this.add("item.artilian.chester_whistle.tooltip", "Calls Chester");
+        this.add("item.artilian.chester_whistle.tooltip", "Calls Chester (Shift+Right-Click Chester with Magnet installed to toggle)");
+        this.addItem(ArtilianItems.CHESTER_POUCH_UPGRADE, "Chester Pouch Upgrade");
+        this.add("tooltip.artilian.chester_pouch_upgrade", "Right-Click your Chester to expand storage from 27 to 54 slots");
+        this.addItem(ArtilianItems.CHESTER_MAGNET_CHARM, "Chester Magnet Charm");
+        this.add("tooltip.artilian.chester_magnet_charm", "Right-Click your Chester to install/toggle automatic item pickup");
+        this.addItem(ArtilianItems.CHESTER_EXPLORER_HAT, "Chester Explorer Hat");
+        this.add("tooltip.artilian.chester_explorer_hat", "Right-Click your Chester to equip or remove an Explorer Hat");
+        this.addItem(ArtilianItems.CHESTER_CROWN, "Chester Royal Crown");
+        this.add("tooltip.artilian.chester_crown", "Right-Click your Chester to equip or remove a Royal Crown");
+        this.addItem(ArtilianItems.CHESTER_WIZARD_HAT, "Chester Wizard Hat");
+        this.add("tooltip.artilian.chester_wizard_hat", "Right-Click your Chester to equip or remove a Wizard Hat");
+        this.addItem(ArtilianItems.CHESTER_STARLIGHT_PAINT, "Starlight Chester Paint");
+        this.add("tooltip.artilian.chester_starlight_paint", "Right-Click your Chester to toggle Starlight Slate paint");
+        this.addItem(ArtilianItems.CHESTER_DRAGONSCALE_PAINT, "Dragonscale Chester Paint");
+        this.add("tooltip.artilian.chester_dragonscale_paint", "Right-Click your Chester to toggle Dragonscale paint");
         this.addItem(ArtilianItems.CHESTER_SPAWN_EGG, "Chester Spawn Egg");
 
         this.addBlock(ArtilianBlocks.SUNSTEEL_ORE, "Sunsteel Ore");
@@ -131,6 +156,18 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("item.artilian.prism_nova_staff.tooltip", "40 Mana — Radiant starlight shockwave!");
         this.addItem(ArtilianItems.BRIMSTONE_METEOR_STAFF, "Brimstone Meteor Staff");
         this.add("item.artilian.brimstone_meteor_staff.tooltip", "45 Mana — Calls a safe fiery meteor!");
+        this.addItem(ArtilianItems.MANA_CRYSTAL, "Mana Crystal");
+        this.add("item.artilian.mana_crystal.tooltip", "+%s Max Mana permanently (up to %s crystals / %s max)");
+        this.addItem(ArtilianItems.FROST_BLOSSOM_STAFF, "Frost Blossom Staff");
+        this.add("item.artilian.frost_blossom_staff.tooltip", "25 Mana — Chills and slows foes in a frost ring!");
+        this.addItem(ArtilianItems.BUBBLE_BOUNCE_WAND, "Bubble Bounce Wand");
+        this.add("item.artilian.bubble_bounce_wand.tooltip", "20 Mana — Floats foes & boosts allies' jump!");
+        this.addItem(ArtilianItems.STARFALL_LANTERN_STAFF, "Starfall Lantern Staff");
+        this.add("item.artilian.starfall_lantern_staff.tooltip", "35 Mana — Drops starbeams & lights the night!");
+        this.addItem(ArtilianItems.STARLIGHT_VORTEX_STAFF, "Starlight Vortex Staff");
+        this.add("item.artilian.starlight_vortex_staff.tooltip", "40 Mana — Pulls foes into a swirling starlight vortex!");
+        this.add("message.artilian.mana_crystal.upgraded", "Max Mana increased to %s! (%s/%s Mana Crystals)");
+        this.add("message.artilian.mana_crystal.maxed", "Your Mana pool is already at maximum (%s)!");
         this.add("message.artilian.mana.not_enough", "Need %s Mana (have %s)");
         this.add("hud.artilian.mana", "%s / %s");
         this.add("hud.artilian.armor_set.sunsteel", "Sunsteel %s/4");
@@ -276,6 +313,49 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("tooltip.artilian.crystal.fainted", "Resting safely — Hold Biome Treat to wake (%s)");
         this.add("tooltip.artilian.crystal.progression", "Lv. %s (%s/%s XP) • Bond: %s/100 (%s)");
         this.add("tooltip.artilian.crystal.progression_max", "Lv. %s (MAX) • Bond: %s/100 (%s)");
+        this.add("tooltip.artilian.crystal.evolved", "★ Evolved Form");
+        this.add("tooltip.artilian.crystal.ready_to_evolve", "Ready to evolve with an Evolution Stone!");
+        this.add("tooltip.artilian.crystal.adult_mount", "★ Rideable Adult Dragon Mount");
+        this.add("tooltip.artilian.crystal.ready_to_mount", "Ready to saddle with a Dragon Saddle!");
+        this.add("item.artilian.evolution_shard", "Evolution Shard");
+        this.add("item.artilian.evolution_stone", "Evolution Stone");
+        this.add("item.artilian.evolution_stone.tooltip", "Evolves eligible Level 10+ Devoted pets into their Evolved Form");
+        this.add("item.artilian.dragon_saddle", "Dragon Saddle");
+        this.add("item.artilian.dragon_saddle.tooltip", "Grows an eligible Level 8+ Bonded (40+) dragonling into a rideable adult mount");
+        this.add("item.artilian.dragon_saddle.controls", "Fly: Space to climb, C to descend, Shift to dismount safely");
+        this.add("key.categories.artilian", "Adventures in Artilian");
+        this.add("key.artilian.dragon_descend", "Dragon Mount Descend");
+        this.add("entity.artilian.canopy_dragonling.adult", "Canopy Sky-Wyvern");
+        this.add("entity.artilian.amber_dragonling.adult", "Amber Flame-Wyvern");
+        this.add("entity.artilian.storm_dragonling.adult", "Storm Sky-Dragon");
+        this.add("message.artilian.dragon_saddle.dragons_only", "Dragon Saddles only fit hatched Canopy, Amber, or Storm dragonlings!");
+        this.add("message.artilian.dragon_mount.disabled", "Dragon mounting is currently disabled.");
+        this.add("message.artilian.dragon_mount.must_be_tamed", "Capture and tame %s with a Capture Crystal first!");
+        this.add("message.artilian.dragon_mount.already_grown", "%s is already a saddled adult dragon mount!");
+        this.add("message.artilian.dragon_mount.requirements", "%s needs Level %s+ and Friendship %s+ (Bonded) to grow!");
+        this.add("message.artilian.dragon_mount.grown", "🐉 %s grew into a rideable %s! Right-click to fly!");
+        this.add("message.artilian.dragon_mount.controls", "Space: Climb • C: Descend • Shift: Safe Dismount");
+        this.add("entity.artilian.crystal_fox.evolved", "Prismtail Fox");
+        this.add("entity.artilian.ember_drake.evolved", "Solarwing Drake");
+        this.add("entity.artilian.galecorn.evolved", "Tempestcorn");
+        this.add("entity.artilian.cinder_crag.evolved", "Magma Titan");
+        this.add("entity.artilian.zaphox.evolved", "Voltphox");
+        this.add("entity.artilian.peepkin.evolved", "Starweaver");
+        this.add("entity.artilian.sunbeam.evolved", "Solarchon");
+        this.add("entity.artilian.blinky.evolved", "Stargazer");
+        this.add("entity.artilian.viner.evolved", "Tidebloom");
+        this.add("entity.artilian.prismling.evolved", "Prismarch");
+        this.add("entity.artilian.flurrywing.evolved", "Glaciara");
+        this.add("entity.artilian.frogduck.evolved", "Tidequack");
+        this.add("entity.artilian.zapkin.evolved", "Voltkin");
+        this.add("entity.artilian.shadow_wisp.evolved", "Umbrax");
+        this.add("entity.artilian.fangwing.evolved", "Dreadwing");
+        this.add("message.artilian.evolution.must_be_tamed", "Tame %s with a Capture Crystal before evolving it!");
+        this.add("message.artilian.evolution.not_supported", "%s doesn't have an Evolved Form yet!");
+        this.add("message.artilian.evolution.already_evolved", "%s has already reached its Evolved Form!");
+        this.add("message.artilian.evolution.requirements", "%s needs Level %s+ and Friendship %s+ (Devoted) to evolve!");
+        this.add("message.artilian.evolution.disabled", "Pet evolution is currently disabled.");
+        this.add("message.artilian.evolution.success", "✨ %s evolved into %s!");
         this.add("tooltip.artilian.pet.bond.buddy", "Buddy");
         this.add("tooltip.artilian.pet.bond.trusted", "Trusted");
         this.add("tooltip.artilian.pet.bond.devoted", "Devoted");
@@ -533,6 +613,20 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.pet_synergies.b3", "Prismling counts as a wildcard element to complete any team combo!");
         this.add("guide.artilian.page.pet_synergies.tip", "Bring 2 different elemental pets in co-op for constant team buffs.");
 
+        this.add("guide.artilian.page.pet_leveling_evolution.title", "Pet Leveling & Evolution");
+        this.add("guide.artilian.page.pet_leveling_evolution.summary", "Train your pets from Level 1 to 20 and evolve them into mighty forms!");
+        this.add("guide.artilian.page.pet_leveling_evolution.b1", "Pets gain XP from battles and Biome Treats, plus Friendship from treats and petting.");
+        this.add("guide.artilian.page.pet_leveling_evolution.b2", "At Level 10+ and Devoted bond (50+), use an Evolution Stone to evolve!");
+        this.add("guide.artilian.page.pet_leveling_evolution.b3", "All 15 non-dragon pets have glowing evolved forms with stronger stats and skills.");
+        this.add("guide.artilian.page.pet_leveling_evolution.tip", "Craft Evolution Shards into an Evolution Stone with a Starlight Crystal.");
+
+        this.add("guide.artilian.page.pet_battle_arena.title", "Pet Battle Arena");
+        this.add("guide.artilian.page.pet_battle_arena.summary", "Challenge your co-op friends to safe, friendly pet sparring matches!");
+        this.add("guide.artilian.page.pet_battle_arena.b1", "Place a Pet Battle Arena and have two players Right-Click to enter their pets.");
+        this.add("guide.artilian.page.pet_battle_arena.b2", "Sparring never faints pets or triggers crystal cooldowns—both heal to full HP!");
+        this.add("guide.artilian.page.pet_battle_arena.b3", "Both pets earn bonus XP and Friendship after every friendly duel.");
+        this.add("guide.artilian.page.pet_battle_arena.tip", "Shift + Right-Click the Arena anytime to cancel a match and heal both pets.");
+
         // Chapter 6: Bosses
         this.add("guide.artilian.page.crystal_colossus.title", "Crystal Colossus");
         this.add("guide.artilian.page.crystal_colossus.summary", "A towering stone-and-prism guardian summoned with a Colossus Heart.");
@@ -577,6 +671,13 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.embercrown_twin_star.b2", "Combine Sovereign's Ember Heart + All-Seer's Lens into Twin-Star Core.");
         this.add("guide.artilian.page.embercrown_twin_star.b3", "Craft Twin-Star Blade, Staff, Tools, and Armor for co-op mastery!");
         this.add("guide.artilian.page.embercrown_twin_star.tip", "Twin-Star Harmony links Alex & Steve's teams for the grand finale!");
+
+        this.add("guide.artilian.page.rideable_dragon_mounts.title", "Rideable Dragon Mounts");
+        this.add("guide.artilian.page.rideable_dragon_mounts.summary", "Grow hatched dragonlings into giant flying mounts you can ride together!");
+        this.add("guide.artilian.page.rideable_dragon_mounts.b1", "Raise a Canopy, Amber, or Storm Dragonling to Level 8+ and Bonded (40+).");
+        this.add("guide.artilian.page.rideable_dragon_mounts.b2", "Right-Click with a Dragon Saddle to grow it into a saddled adult dragon.");
+        this.add("guide.artilian.page.rideable_dragon_mounts.b3", "Press Space to climb, C to descend, and Shift to dismount with safe Slow Falling.");
+        this.add("guide.artilian.page.rideable_dragon_mounts.tip", "Storm flies fastest, Amber grants Fire Resistance, and Canopy glides smoothly!");
 
         // Phase 7 Stage 2: Co-op Player Locator Bar
         this.add("hud.artilian.locator.distance_m", "%sm");
@@ -827,5 +928,19 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("quest.artilian.jungle_explorers.desc", "Visit Steve's Dragon Jungle dimension");
         this.add("quest.artilian.dragon_caretaker.title", "Dragon Caretaker");
         this.add("quest.artilian.dragon_caretaker.desc", "Hatch a Dragon Egg or feed a Dragonling");
+
+        // Phase 8 Stage 4: Pet Battle Arena & Friendly Sparring
+        this.addBlock(ArtilianBlocks.PET_BATTLE_ARENA, "Pet Battle Arena");
+        this.add("message.artilian.arena.disabled", "Pet Battle Arena sparring is currently disabled.");
+        this.add("message.artilian.arena.spectator", "Spectators cannot enter the Pet Battle Arena.");
+        this.add("message.artilian.arena.no_pet", "Bring a tamed pet near the Pet Battle Arena to enter!");
+        this.add("message.artilian.arena.already_registered", "Your pet is already waiting in Corner A for a challenger!");
+        this.add("message.artilian.arena.busy", "A friendly spar is already underway in this arena!");
+        this.add("message.artilian.arena.corner_a_ready", "%s is ready in Corner A! Waiting for a challenger...");
+        this.add("message.artilian.arena.countdown_start", "Friendly Spar starting: %s vs %s!");
+        this.add("message.artilian.arena.start", "Spar Begin! %s vs %s — have fun!");
+        this.add("message.artilian.arena.winner", "%s (%s) won the friendly spar! Both pets healed to full!");
+        this.add("message.artilian.arena.cancelled", "Friendly spar ended safely — all pets healed to full!");
+        this.add("message.artilian.arena.timeout", "Time's up! Friendly spar ended in a draw — all pets healed!");
     }
 }

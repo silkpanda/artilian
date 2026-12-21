@@ -5,6 +5,7 @@ import com.silkpanda.artilian.boss.BossAltarBlock;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
 import com.silkpanda.artilian.dragon.DragonEggBlock;
+import com.silkpanda.artilian.pet.PetBattleArenaBlock;
 import com.silkpanda.artilian.quest.QuestBoardBlock;
 import com.silkpanda.artilian.tnt.ArtilianTntBlock;
 import com.silkpanda.artilian.tnt.TntVariant;
@@ -423,6 +424,15 @@ public class ArtilianBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.5F)
                     .sound(SoundType.WOOD)));
+
+    public static final DeferredBlock<PetBattleArenaBlock> PET_BATTLE_ARENA = BLOCKS.register("pet_battle_arena",
+            () -> new PetBattleArenaBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F, 6.0F)
+                    .sound(SoundType.STONE)
+                    .lightLevel(state -> 10)));
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);
