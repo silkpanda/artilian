@@ -680,8 +680,8 @@ public class PetRosterGameTests {
                 ArtilianBiomes.CRYSTAL_CANOPY_WOODS)) {
             boolean rareSpawn = biomes.getHolderOrThrow(key).value().getMobSettings()
                     .getMobs(MobCategory.CREATURE).unwrap().stream()
-                    .anyMatch(d -> d.type == prismType && d.getWeight().asInt() == 1 && d.maxCount == 1);
-            helper.assertTrue(rareSpawn, "Prismling must be a rare (weight 1, single) spawn in " + key.location());
+                    .anyMatch(d -> d.type == prismType && d.getWeight().asInt() == 5 && d.minCount == 1 && d.maxCount == 2);
+            helper.assertTrue(rareSpawn, "Prismling must be a rare (weight 5, group 1-2) spawn in " + key.location());
         }
 
         BlockPos spawnPos = helper.absolutePos(new BlockPos(7, 2, 7));
@@ -826,8 +826,8 @@ public class PetRosterGameTests {
         Registry<Biome> biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
         boolean inHighlands = biomes.getHolderOrThrow(ArtilianBiomes.STARLIGHT_HIGHLANDS).value().getMobSettings()
                 .getMobs(MobCategory.CREATURE).unwrap().stream()
-                .anyMatch(d -> d.type == flurryType && d.getWeight().asInt() == 4 && d.minCount == 1 && d.maxCount == 2);
-        helper.assertTrue(inHighlands, "Flurrywing must spawn in Starlight Highlands (weight 4, group 1-2)");
+                .anyMatch(d -> d.type == flurryType && d.getWeight().asInt() == 12 && d.minCount == 1 && d.maxCount == 3);
+        helper.assertTrue(inHighlands, "Flurrywing must spawn in Starlight Highlands (weight 12, group 1-3)");
         for (var key : List.of(ArtilianBiomes.EMBERBLOOM_MEADOWS, ArtilianBiomes.CRYSTAL_CANOPY_WOODS)) {
             boolean elsewhere = biomes.getHolderOrThrow(key).value().getMobSettings()
                     .getMobs(MobCategory.CREATURE).unwrap().stream().anyMatch(d -> d.type == flurryType);
@@ -987,8 +987,8 @@ public class PetRosterGameTests {
         Registry<Biome> biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
         boolean inEmberbloom = biomes.getHolderOrThrow(ArtilianBiomes.EMBERBLOOM_MEADOWS).value().getMobSettings()
                 .getMobs(MobCategory.CREATURE).unwrap().stream()
-                .anyMatch(d -> d.type == sunbeamType && d.getWeight().asInt() == 1 && d.minCount == 1 && d.maxCount == 1);
-        helper.assertTrue(inEmberbloom, "Emberbloom Meadows must include Sunbeam at weight 1, group 1");
+                .anyMatch(d -> d.type == sunbeamType && d.getWeight().asInt() == 5 && d.minCount == 1 && d.maxCount == 2);
+        helper.assertTrue(inEmberbloom, "Emberbloom Meadows must include Sunbeam at weight 5, group 1-2");
         for (var key : List.of(ArtilianBiomes.STARLIGHT_HIGHLANDS, ArtilianBiomes.CRYSTAL_CANOPY_WOODS)) {
             boolean elsewhere = biomes.getHolderOrThrow(key).value().getMobSettings()
                     .getMobs(MobCategory.CREATURE).unwrap().stream().anyMatch(d -> d.type == sunbeamType);
