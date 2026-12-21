@@ -7,6 +7,7 @@ import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.mana.ManaSyncPayload;
 import com.silkpanda.artilian.mech.MechActionPayload;
 import com.silkpanda.artilian.mech.MechHangarSyncPayload;
+import com.silkpanda.artilian.mech.MechPilotInputPayload;
 import com.silkpanda.artilian.pet.DragonMountInputPayload;
 import com.silkpanda.artilian.progression.ProgressionSyncPayload;
 import com.silkpanda.artilian.quest.QuestActionPayload;
@@ -104,6 +105,10 @@ public class ArtilianMod {
                 MechActionPayload.TYPE,
                 MechActionPayload.STREAM_CODEC,
                 MechActionPayload::handleOnServer);
+        registrar.playToServer(
+                MechPilotInputPayload.TYPE,
+                MechPilotInputPayload.STREAM_CODEC,
+                MechPilotInputPayload::handleOnServer);
     }
 
     public static ResourceLocation id(String path) {

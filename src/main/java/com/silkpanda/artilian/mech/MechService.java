@@ -13,6 +13,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -143,19 +144,37 @@ public final class MechService {
     }
 
     public static void emergencyFold(ArtilianMechEntity mech) {
+        mech.setEmergencyEjecting(true);
+        for (Entity passenger : List.copyOf(mech.getPassengers())) {
+            MechMobility.applySafeEjectProtection(mech, passenger, true);
+        }
+
         MinecraftServer server = mech.getServer();
         UUID ownerUuid = mech.getOwnerUuid();
         if (server != null && ownerUuid != null) {
-            ServerPlayer owner = server.getPlayerList().getPlayer(ownerUuid);
+            Player owner = server.getPlayerList().getPlayer(ownerUuid);
+            if (owner == null) {
+                for (ServerLevel level : server.getAllLevels()) {
+                    owner = level.getPlayerByUUID(ownerUuid);
+                    if (owner != null) {
+                        break;
+                    }
+                }
+            }
             if (owner != null) {
                 MechHangarData hangar = getHangar(owner);
                 mech.writeToLoadout(hangar.getLoadout());
-                hangar.getLoadout().setIntegrity(1.0F);
+                float recovered = Math.max(1.0F, Math.round(
+                        hangar.getLoadout().getMaxIntegrity() * MechMobility.EMERGENCY_RECOVER_INTEGRITY_RATIO));
+                hangar.getLoadout().setIntegrity(recovered);
                 hangar.setAssembled(true);
                 hangar.setDeployed(false);
                 hangar.setActiveEntityUuid(null);
                 hangar.setActiveDimensionId(null);
-                syncToPlayer(owner);
+                if (owner instanceof ServerPlayer serverOwner) {
+                    syncToPlayer(serverOwner);
+                    serverOwner.displayClientMessage(Component.translatable("message.artilian.mech.emergency_eject"), false);
+                }
             }
         }
         mech.ejectPassengers();

@@ -109,6 +109,7 @@ public final class ArtilianClient {
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, ArtilianMod.id("mana_bar"), ManaHudOverlay::render);
         event.registerAbove(VanillaGuiLayers.HOTBAR, ArtilianMod.id("armor_set_badge"), ArmorSetHudOverlay::render);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ArtilianMod.id("mech_cockpit_hud"), MechCockpitHudOverlay::render);
         event.registerAbove(
                 VanillaGuiLayers.BOSS_OVERLAY,
                 ArtilianMod.id("player_locator_bar"),
@@ -123,6 +124,7 @@ public final class ArtilianClient {
     @SubscribeEvent
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(DragonMountClientEvents.KEY_DRAGON_DESCEND);
+        event.register(MechPilotClientEvents.KEY_MECH_DESCEND);
     }
 
     @SubscribeEvent

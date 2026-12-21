@@ -16,7 +16,7 @@ public final class MechModuleCatalog {
         SLOT_MODULES.put(MechSlot.CHASSIS, List.of("sunsteel_mk1"));
         SLOT_MODULES.put(MechSlot.LEFT_ARM, List.of("standard_fist"));
         SLOT_MODULES.put(MechSlot.RIGHT_ARM, List.of("standard_fist"));
-        SLOT_MODULES.put(MechSlot.LEGS, List.of("standard_legs"));
+        SLOT_MODULES.put(MechSlot.LEGS, List.of("standard_legs", "stomp_striders", "hover_jets", "aqua_treads"));
         SLOT_MODULES.put(MechSlot.POWER_CORE, List.of("sunsteel_core"));
         SLOT_MODULES.put(MechSlot.PAINT, List.of("sunsteel_gold", "starlight_teal", "arcane_slate"));
     }

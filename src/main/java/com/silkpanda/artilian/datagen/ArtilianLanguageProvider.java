@@ -1041,5 +1041,18 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("message.artilian.mech.already_deployed", "Your Mech Suit is already deployed!");
         this.add("message.artilian.mech.owner_only", "Only this Mech's owner can fold or customize it.");
         this.add("message.artilian.mech.locked", "This Mech Suit is locked to its owner.");
+
+        // Phase 10 Stage 2: Kid-Friendly Piloting, Safe Eject & Mobility Modules
+        this.add("mech_module.artilian.stomp_striders", "Stomp Striders");
+        this.add("mech_module.artilian.hover_jets", "Hover Jets");
+        this.add("mech_module.artilian.aqua_treads", "Aqua Treads");
+        this.add("key.artilian.mech_descend", "Mech Descend / Dive");
+        this.add("hud.artilian.mech.integrity", "Integrity: %s / %s");
+        this.add("hud.artilian.mech.energy", "Energy: %s / %s");
+        this.add("hud.artilian.mech.status_hover", "HOVER");
+        this.add("hud.artilian.mech.status_aqua", "AQUA");
+        this.add("hud.artilian.mech.status_stomp", "STOMP");
+        this.add("message.artilian.mech.emergency_eject",
+                "Emergency Shutdown! Safely ejected \u2014 Mech returned to Recall Beacon with all parts intact.");
     }
 }

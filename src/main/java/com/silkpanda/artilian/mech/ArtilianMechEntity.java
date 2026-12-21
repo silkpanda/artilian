@@ -1,21 +1,28 @@
 package com.silkpanda.artilian.mech;
 
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -64,14 +71,24 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
             SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> DOCKED =
             SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> ENERGY =
+            SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> MAX_ENERGY =
+            SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> HOVERING =
+            SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.BOOLEAN);
 
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.artilian_mech.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.artilian_mech.walk");
     private static final RawAnimation DOCKED_ANIM = RawAnimation.begin().thenLoop("animation.artilian_mech.docked");
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-    private float energy = MechLoadout.DEFAULT_MAX_ENERGY;
-    private float maxEnergy = MechLoadout.DEFAULT_MAX_ENERGY;
+    private boolean pilotJump;
+    private boolean pilotDescend;
+    private boolean pilotBoost;
+    private boolean emergencyEjecting;
+    private int stompCooldownTicks;
+    private double trackedAirborneFall;
 
     public ArtilianMechEntity(EntityType<? extends ArtilianMechEntity> type, Level level) {
         super(type, level);
@@ -100,6 +117,9 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         builder.define(POWER_CORE_ID, MechSlot.POWER_CORE.defaultModuleId());
         builder.define(PAINT_ID, MechSlot.PAINT.defaultModuleId());
         builder.define(DOCKED, false);
+        builder.define(ENERGY, MechLoadout.DEFAULT_MAX_ENERGY);
+        builder.define(MAX_ENERGY, MechLoadout.DEFAULT_MAX_ENERGY);
+        builder.define(HOVERING, false);
     }
 
     @Nullable
@@ -144,6 +164,56 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         this.entityData.set(DOCKED, docked);
     }
 
+    public float getEnergy() {
+        return this.entityData.get(ENERGY);
+    }
+
+    public void setEnergy(float energy) {
+        this.entityData.set(ENERGY, Math.max(0.0F, Math.min(getMaxEnergy(), energy)));
+    }
+
+    public float getMaxEnergy() {
+        return this.entityData.get(MAX_ENERGY);
+    }
+
+    public void setMaxEnergy(float maxEnergy) {
+        float clamped = Math.max(1.0F, maxEnergy);
+        this.entityData.set(MAX_ENERGY, clamped);
+        if (getEnergy() > clamped) {
+            this.entityData.set(ENERGY, clamped);
+        }
+    }
+
+    public boolean consumeEnergy(float amount) {
+        if (amount <= 0.0F) {
+            return true;
+        }
+        float current = getEnergy();
+        if (current < amount) {
+            return false;
+        }
+        setEnergy(current - amount);
+        return true;
+    }
+
+    public boolean isHovering() {
+        return this.entityData.get(HOVERING);
+    }
+
+    public void setHovering(boolean hovering) {
+        this.entityData.set(HOVERING, hovering);
+    }
+
+    public void setPilotControls(boolean jump, boolean descend, boolean boost) {
+        this.pilotJump = jump;
+        this.pilotDescend = descend;
+        this.pilotBoost = boost;
+    }
+
+    public void setEmergencyEjecting(boolean emergencyEjecting) {
+        this.emergencyEjecting = emergencyEjecting;
+    }
+
     public String getModule(MechSlot slot) {
         return switch (slot) {
             case CHASSIS -> this.entityData.get(CHASSIS_ID);
@@ -167,9 +237,17 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         if (maxHpAttr != null) {
             maxHpAttr.setBaseValue(loadout.getMaxIntegrity());
         }
+        var stepAttr = this.getAttribute(Attributes.STEP_HEIGHT);
+        if (stepAttr != null) {
+            stepAttr.setBaseValue(MechMobility.stepHeightFor(loadout.getModule(MechSlot.LEGS)));
+        }
+        var speedAttr = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speedAttr != null) {
+            speedAttr.setBaseValue(MechMobility.groundSpeedFor(loadout.getModule(MechSlot.LEGS)));
+        }
         this.setHealth(Math.max(1.0F, Math.min(loadout.getMaxIntegrity(), loadout.getIntegrity())));
-        this.maxEnergy = loadout.getMaxEnergy();
-        this.energy = Math.max(0.0F, Math.min(this.maxEnergy, loadout.getEnergy()));
+        setMaxEnergy(loadout.getMaxEnergy());
+        setEnergy(loadout.getEnergy());
     }
 
     public void writeToLoadout(MechLoadout loadout) {
@@ -179,8 +257,8 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         }
         loadout.setMaxIntegrity(this.getMaxHealth());
         loadout.setIntegrity(this.getHealth());
-        loadout.setMaxEnergy(this.maxEnergy);
-        loadout.setEnergy(this.energy);
+        loadout.setMaxEnergy(getMaxEnergy());
+        loadout.setEnergy(getEnergy());
     }
 
     public boolean canPilot(@Nullable Player player) {
@@ -236,6 +314,171 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
     }
 
     @Override
+    public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+        this.fallDistance = 0.0F;
+        return false;
+    }
+
+    @Override
+    public void tickRidden(Player rider, Vec3 travelVector) {
+        super.tickRidden(rider, travelVector);
+        this.setRot(rider.getYRot(), rider.getXRot() * 0.35F);
+        this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
+        rider.fallDistance = 0.0F;
+
+        if (!this.level().isClientSide
+                && MechMobility.isMobilityModulesEnabled()
+                && MechMobility.LEGS_AQUA_TREADS.equals(getModule(MechSlot.LEGS))
+                && isSubmergedOrInWater()) {
+            rider.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 60, 0, true, false, true));
+        }
+    }
+
+    private boolean isSubmergedOrInWater() {
+        return this.isInWater()
+                || this.isUnderWater()
+                || this.level().getFluidState(this.blockPosition()).is(FluidTags.WATER);
+    }
+
+    @Override
+    protected Vec3 getRiddenInput(Player rider, Vec3 travelVector) {
+        float strafe = rider.xxa * 0.55F;
+        float forward = rider.zza;
+        if (forward <= 0.0F) {
+            forward *= 0.5F;
+        }
+        return new Vec3(strafe, 0.0, forward);
+    }
+
+    @Override
+    public void travel(Vec3 travelVector) {
+        if (this.isAlive() && this.isVehicle() && this.getControllingPassenger() instanceof Player rider) {
+            String legs = getModule(MechSlot.LEGS);
+            boolean mobilityOn = MechMobility.isMobilityModulesEnabled();
+            float yawRad = rider.getYRot() * Mth.DEG_TO_RAD;
+            double sin = Mth.sin(yawRad);
+            double cos = Mth.cos(yawRad);
+            double forward = travelVector.z;
+            double strafe = travelVector.x;
+
+            double speed;
+            double vy;
+
+            if (mobilityOn && MechMobility.LEGS_HOVER_JETS.equals(legs)) {
+                if (this.pilotJump && getEnergy() >= MechMobility.HOVER_CLIMB_ENERGY_COST) {
+                    this.setNoGravity(true);
+                    setHovering(true);
+                    consumeEnergy(MechMobility.HOVER_CLIMB_ENERGY_COST);
+                    vy = MechMobility.HOVER_CLIMB_SPEED;
+                    speed = MechMobility.HOVER_HORIZONTAL_SPEED;
+                } else if (!this.onGround() && this.pilotDescend && getEnergy() >= MechMobility.HOVER_DESCEND_ENERGY_COST) {
+                    this.setNoGravity(true);
+                    setHovering(true);
+                    consumeEnergy(MechMobility.HOVER_DESCEND_ENERGY_COST);
+                    vy = MechMobility.HOVER_DESCEND_SPEED;
+                    speed = MechMobility.HOVER_HORIZONTAL_SPEED;
+                } else if (!this.onGround() && getEnergy() >= MechMobility.HOVER_HOLD_ENERGY_COST) {
+                    this.setNoGravity(true);
+                    setHovering(true);
+                    consumeEnergy(MechMobility.HOVER_HOLD_ENERGY_COST);
+                    vy = 0.0;
+                    speed = MechMobility.HOVER_HORIZONTAL_SPEED;
+                } else if (!this.onGround()) {
+                    this.setNoGravity(false);
+                    setHovering(false);
+                    vy = Math.max(this.getDeltaMovement().y - 0.04, MechMobility.SAFE_GLIDE_FALL_SPEED);
+                    speed = MechMobility.GROUND_SPEED_HOVER;
+                } else {
+                    this.setNoGravity(false);
+                    setHovering(false);
+                    vy = -0.04;
+                    speed = MechMobility.GROUND_SPEED_HOVER;
+                }
+                if (isHovering() && this.level() instanceof ServerLevel sl && this.tickCount % 2 == 0) {
+                    sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,
+                            this.getX(), this.getY() + 1.8, this.getZ(),
+                            3, 0.45, 0.15, 0.45, 0.02);
+                    sl.sendParticles(ParticleTypes.CLOUD,
+                            this.getX(), this.getY() + 1.2, this.getZ(),
+                            2, 0.4, 0.1, 0.4, 0.02);
+                }
+            } else if (mobilityOn && MechMobility.LEGS_AQUA_TREADS.equals(legs)
+                    && isSubmergedOrInWater()) {
+                this.setNoGravity(false);
+                setHovering(false);
+                speed = MechMobility.WATER_SPEED_AQUA;
+                vy = this.pilotJump ? 0.28 : (this.pilotDescend ? -0.18 : 0.04);
+                if (this.level() instanceof ServerLevel sl && this.tickCount % 3 == 0 && (forward != 0.0 || strafe != 0.0)) {
+                    sl.sendParticles(ParticleTypes.SPLASH,
+                            this.getX(), this.getY() + 0.5, this.getZ(),
+                            5, 0.8, 0.2, 0.8, 0.05);
+                }
+            } else {
+                this.setNoGravity(false);
+                setHovering(false);
+                speed = MechMobility.groundSpeedFor(legs);
+                if (this.pilotJump && this.onGround()) {
+                    vy = (mobilityOn && MechMobility.LEGS_STOMP_STRIDERS.equals(legs)) ? 0.64 : 0.58;
+                } else if (!this.onGround()) {
+                    vy = Math.max(this.getDeltaMovement().y - 0.08, -0.78);
+                } else {
+                    vy = -0.04;
+                }
+            }
+
+            double vx = (strafe * cos - forward * sin) * speed;
+            double vz = (forward * cos + strafe * sin) * speed;
+            this.setDeltaMovement(vx, vy, vz);
+            this.move(MoverType.SELF, this.getDeltaMovement());
+            this.calculateEntityAnimation(false);
+
+            if (!this.onGround() && vy < 0.0) {
+                this.trackedAirborneFall += -vy;
+            } else if (this.onGround()) {
+                if (this.trackedAirborneFall >= MechMobility.STOMP_MIN_FALL
+                        && this.stompCooldownTicks <= 0
+                        && MechMobility.LEGS_STOMP_STRIDERS.equals(legs)) {
+                    if (MechMobility.triggerStompShockwave(this, rider)) {
+                        this.stompCooldownTicks = MechMobility.STOMP_COOLDOWN_TICKS;
+                    }
+                }
+                this.trackedAirborneFall = 0.0;
+            }
+            return;
+        }
+
+        if (this.isNoGravity()) {
+            this.setNoGravity(false);
+        }
+        if (isHovering()) {
+            setHovering(false);
+        }
+        super.travel(travelVector);
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.stompCooldownTicks > 0) {
+            this.stompCooldownTicks--;
+        }
+        if (!this.level().isClientSide && !isHovering() && getEnergy() < getMaxEnergy()) {
+            setEnergy(getEnergy() + MechMobility.ENERGY_REGEN_PER_TICK);
+        }
+    }
+
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        this.pilotJump = false;
+        this.pilotDescend = false;
+        this.pilotBoost = false;
+        if (!this.emergencyEjecting) {
+            MechMobility.applySafeEjectProtection(this, passenger, false);
+        }
+    }
+
+    @Override
     public boolean isInvulnerableTo(DamageSource source) {
         if (source.is(DamageTypeTags.IS_DROWNING)
                 || source.is(DamageTypes.IN_WALL)
@@ -287,8 +530,8 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         for (MechSlot slot : MechSlot.values()) {
             tag.putString("Slot_" + slot.id(), getModule(slot));
         }
-        tag.putFloat("Energy", this.energy);
-        tag.putFloat("MaxEnergy", this.maxEnergy);
+        tag.putFloat("Energy", getEnergy());
+        tag.putFloat("MaxEnergy", getMaxEnergy());
     }
 
     @Override
@@ -315,8 +558,18 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         this.entityData.set(LEGS_ID, temp.getModule(MechSlot.LEGS));
         this.entityData.set(POWER_CORE_ID, temp.getModule(MechSlot.POWER_CORE));
         this.entityData.set(PAINT_ID, temp.getModule(MechSlot.PAINT));
-        this.maxEnergy = tag.contains("MaxEnergy") ? Math.max(1.0F, tag.getFloat("MaxEnergy")) : MechLoadout.DEFAULT_MAX_ENERGY;
-        this.energy = tag.contains("Energy") ? Math.max(0.0F, Math.min(this.maxEnergy, tag.getFloat("Energy"))) : this.maxEnergy;
+        float loadedMaxEnergy = tag.contains("MaxEnergy") ? Math.max(1.0F, tag.getFloat("MaxEnergy")) : MechLoadout.DEFAULT_MAX_ENERGY;
+        float loadedEnergy = tag.contains("Energy") ? Math.max(0.0F, Math.min(loadedMaxEnergy, tag.getFloat("Energy"))) : loadedMaxEnergy;
+        setMaxEnergy(loadedMaxEnergy);
+        setEnergy(loadedEnergy);
+        var stepAttr = this.getAttribute(Attributes.STEP_HEIGHT);
+        if (stepAttr != null) {
+            stepAttr.setBaseValue(MechMobility.stepHeightFor(temp.getModule(MechSlot.LEGS)));
+        }
+        var speedAttr = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speedAttr != null) {
+            speedAttr.setBaseValue(MechMobility.groundSpeedFor(temp.getModule(MechSlot.LEGS)));
+        }
     }
 
     @Override
