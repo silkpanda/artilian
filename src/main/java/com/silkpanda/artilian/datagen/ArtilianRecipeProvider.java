@@ -399,6 +399,53 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
                 .save(output);
 
+        // Phase 10 Stage 4: Material Chassis Tier Upgrade Kits
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.STARLIGHT_MECH_UPGRADE.get())
+                .pattern("CSC")
+                .pattern("GRG")
+                .pattern("CSC")
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('G', Items.IRON_INGOT)
+                .define('R', Items.REDSTONE)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.PRISMATIC_MECH_UPGRADE.get())
+                .pattern("PBP")
+                .pattern("CRC")
+                .pattern("SSS")
+                .define('P', ArtilianItems.PRISM_CORE.get())
+                .define('B', ArtilianItems.STARLIGHT_CRYSTAL_BLOCK_ITEM.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('R', Items.REDSTONE)
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .unlockedBy("has_prism_core", has(ArtilianItems.PRISM_CORE.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.DRAGONSCALE_MECH_UPGRADE.get())
+                .pattern("DDD")
+                .pattern("BRB")
+                .pattern("SBS")
+                .define('D', ArtilianItems.DRAGON_SCALE.get())
+                .define('B', ArtilianItems.BRIMSTONE_DOUBLOON.get())
+                .define('R', Items.REDSTONE_BLOCK)
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .unlockedBy("has_dragon_scale", has(ArtilianItems.DRAGON_SCALE.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.TWIN_STAR_MECH_UPGRADE.get())
+                .pattern("LTL")
+                .pattern("HRH")
+                .pattern("DDD")
+                .define('T', ArtilianItems.TWIN_STAR_CORE.get())
+                .define('L', ArtilianItems.ALL_SEERS_LENS.get())
+                .define('H', ArtilianItems.SOVEREIGNS_EMBER_HEART.get())
+                .define('R', ArtilianItems.STARLIGHT_CRYSTAL_BLOCK_ITEM.get())
+                .define('D', ArtilianItems.DRAGON_SCALE.get())
+                .unlockedBy("has_twin_star_core", has(ArtilianItems.TWIN_STAR_CORE.get()))
+                .save(output);
+
         // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.TROPHY_PEDESTAL_ITEM.get())
                 .pattern(" G ")

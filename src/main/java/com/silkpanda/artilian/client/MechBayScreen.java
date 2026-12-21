@@ -102,7 +102,17 @@ public class MechBayScreen extends Screen {
                 continue;
             }
             String moduleId = MechHangarClientCache.getModule(slots[i]);
-            btn.setMessage(Component.translatable(MechModuleCatalog.displayKey(moduleId)));
+            Component label = Component.translatable(MechModuleCatalog.displayKey(moduleId));
+            if (slots[i] == MechSlot.CHASSIS || slots[i] == MechSlot.POWER_CORE) {
+                List<String> all = MechModuleCatalog.modulesForSlot(slots[i]);
+                long unlockedCount = all.stream()
+                        .filter(id -> MechHangarClientCache.getUnlockedModules().contains(id))
+                        .count();
+                if (unlockedCount < all.size()) {
+                    label = label.copy().append(" (" + unlockedCount + "/" + all.size() + ")");
+                }
+            }
+            btn.setMessage(label);
         }
         if (this.coopButton != null) {
             this.coopButton.setMessage(Component.translatable(
@@ -136,7 +146,9 @@ public class MechBayScreen extends Screen {
                 this.font,
                 Component.translatable("gui.artilian.mech_bay.subtitle",
                         Math.round(MechHangarClientCache.getIntegrity()),
-                        Math.round(MechHangarClientCache.getMaxIntegrity())),
+                        Math.round(MechHangarClientCache.getMaxIntegrity()),
+                        Math.round(MechHangarClientCache.getEnergy()),
+                        Math.round(MechHangarClientCache.getMaxEnergy())),
                 left + 14,
                 top + 23,
                 COLOR_TEAL);

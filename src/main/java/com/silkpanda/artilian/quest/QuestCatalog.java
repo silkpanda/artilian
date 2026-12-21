@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Authoritative catalog of all 12 repeatable kid-friendly Co-op Quest Board bounties.
+ * Authoritative catalog of all 14 repeatable kid-friendly Co-op Quest Board bounties.
  */
 public final class QuestCatalog {
     private static final List<QuestDefinition> ALL = List.of(
@@ -123,7 +123,25 @@ public final class QuestCatalog {
                     ArtilianItems.AMBER_WYVERN_EGG_ITEM::get,
                     List.of(
                             new QuestReward(ArtilianItems.BIOME_TREAT::get, 6),
-                            new QuestReward(ArtilianItems.CAPTURE_CRYSTAL::get, 2)))
+                            new QuestReward(ArtilianItems.CAPTURE_CRYSTAL::get, 2))),
+            new QuestDefinition(
+                    ArtilianMod.id("mech_test_drive"),
+                    QuestCategory.COMBAT,
+                    QuestObjectiveType.MECH_ARM_STRIKES,
+                    6,
+                    ArtilianItems.MECH_RECALL_BEACON::get,
+                    List.of(
+                            new QuestReward(ArtilianItems.BIOME_TREAT::get, 4),
+                            new QuestReward(ArtilianItems.ADVENTURE_BADGE::get, 1))),
+            new QuestDefinition(
+                    ArtilianMod.id("copilot_patrol"),
+                    QuestCategory.PET_CARE,
+                    QuestObjectiveType.MECH_COPILOT_TEAMUP,
+                    2,
+                    ArtilianItems.MECH_BAY_ITEM::get,
+                    List.of(
+                            new QuestReward(ArtilianItems.BIOME_TREAT::get, 5),
+                            new QuestReward(ArtilianItems.CAPTURE_CRYSTAL::get, 1)))
     );
 
     private static final Map<ResourceLocation, QuestDefinition> BY_ID;

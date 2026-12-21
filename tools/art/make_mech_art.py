@@ -103,6 +103,255 @@ FROST_RAMP = [
 ]
 FROST_GLOW = (140, 226, 255, 255)
 
+# Six bespoke Mech Livery palettes (each with 6-7 stop ramps for strict shading lint)
+LIVERY_PALETTES: dict[str, dict] = {
+    "artilian_mech": {
+        "slate": SLATE_RAMP,
+        "gunmetal": GUNMETAL_RAMP,
+        "gold": GOLD_RAMP,
+        "teal": TEAL_RAMP,
+        "teal_glow": TEAL_GLOW,
+        "teal_bright": TEAL_BRIGHT,
+        "gold_edge": GOLD_EDGE,
+        "hazard_dark": HAZARD_DARK,
+        "hazard_gold": HAZARD_GOLD,
+        "ember": EMBER_RAMP,
+        "ember_glow": EMBER_GLOW,
+        "frost": FROST_RAMP,
+        "frost_glow": FROST_GLOW,
+    },
+    "artilian_mech_starlight_teal": {
+        # Deep Astral Navy + Dark Steel + Starlight Silver-Teal trim + Bright Cyan-Star glow
+        "slate": [
+            (12, 22, 42, 255),
+            (18, 34, 62, 255),
+            (26, 50, 86, 255),
+            (38, 68, 112, 255),
+            (54, 92, 142, 255),
+            (74, 120, 174, 255),
+            (102, 152, 206, 255),
+        ],
+        "gunmetal": [
+            (12, 18, 28, 255),
+            (20, 28, 42, 255),
+            (32, 44, 62, 255),
+            (48, 62, 84, 255),
+            (68, 86, 112, 255),
+            (92, 114, 142, 255),
+        ],
+        "gold": [
+            (32, 92, 108, 255),
+            (52, 126, 144, 255),
+            (78, 162, 180, 255),
+            (114, 194, 210, 255),
+            (156, 222, 232, 255),
+            (198, 240, 246, 255),
+            (226, 250, 255, 255),
+        ],
+        "teal": [
+            (10, 56, 112, 255),
+            (24, 98, 172, 255),
+            (44, 144, 224, 255),
+            (71, 184, 255, 255),
+            (142, 218, 255, 255),
+            (214, 248, 255, 255),
+        ],
+        "teal_glow": (71, 184, 255, 255),
+        "teal_bright": (214, 248, 255, 255),
+        "gold_edge": (198, 244, 252, 255),
+        "hazard_dark": (14, 24, 40, 255),
+        "hazard_gold": (94, 204, 232, 255),
+        "ember": EMBER_RAMP,
+        "ember_glow": EMBER_GLOW,
+        "frost": FROST_RAMP,
+        "frost_glow": FROST_GLOW,
+    },
+    "artilian_mech_arcane_slate": {
+        # Midnight Violet-Slate + Shadow Charcoal + Amethyst Bronze trim + Arcane Violet glow
+        "slate": [
+            (22, 16, 36, 255),
+            (34, 25, 52, 255),
+            (48, 36, 72, 255),
+            (66, 50, 96, 255),
+            (88, 68, 122, 255),
+            (114, 90, 150, 255),
+            (142, 116, 178, 255),
+        ],
+        "gunmetal": [
+            (14, 12, 18, 255),
+            (24, 20, 30, 255),
+            (36, 31, 44, 255),
+            (52, 46, 62, 255),
+            (72, 64, 84, 255),
+            (94, 86, 108, 255),
+        ],
+        "gold": [
+            (72, 42, 86, 255),
+            (102, 62, 118, 255),
+            (134, 84, 150, 255),
+            (168, 112, 182, 255),
+            (198, 144, 208, 255),
+            (224, 180, 230, 255),
+            (244, 214, 248, 255),
+        ],
+        "teal": [
+            (58, 20, 120, 255),
+            (88, 38, 174, 255),
+            (124, 62, 224, 255),
+            (156, 92, 255, 255),
+            (196, 150, 255, 255),
+            (229, 204, 255, 255),
+        ],
+        "teal_glow": (156, 92, 255, 255),
+        "teal_bright": (229, 204, 255, 255),
+        "gold_edge": (232, 188, 242, 255),
+        "hazard_dark": (18, 14, 26, 255),
+        "hazard_gold": (182, 122, 232, 255),
+        "ember": EMBER_RAMP,
+        "ember_glow": EMBER_GLOW,
+        "frost": FROST_RAMP,
+        "frost_glow": FROST_GLOW,
+    },
+    "artilian_mech_eye_realm": {
+        # Deep Ocular Plum + Void Obsidian + Twilight Magenta trim (#D946EF) + Pupil Glow Cyan (#7DF9FF)
+        "slate": [
+            (28, 12, 34, 255),
+            (44, 18, 52, 255),
+            (62, 26, 74, 255),
+            (84, 38, 98, 255),
+            (110, 52, 126, 255),
+            (138, 70, 156, 255),
+            (168, 94, 188, 255),
+        ],
+        "gunmetal": [
+            (12, 10, 18, 255),
+            (20, 16, 30, 255),
+            (32, 26, 46, 255),
+            (46, 38, 64, 255),
+            (64, 54, 86, 255),
+            (86, 74, 110, 255),
+        ],
+        "gold": [
+            (98, 16, 118, 255),
+            (136, 26, 158, 255),
+            (176, 42, 198, 255),
+            (217, 70, 239, 255),
+            (234, 114, 248, 255),
+            (246, 166, 254, 255),
+            (255, 214, 255, 255),
+        ],
+        "teal": [
+            (16, 86, 108, 255),
+            (32, 138, 166, 255),
+            (62, 196, 222, 255),
+            (125, 249, 255, 255),
+            (178, 252, 255, 255),
+            (224, 255, 255, 255),
+        ],
+        "teal_glow": (125, 249, 255, 255),
+        "teal_bright": (224, 255, 255, 255),
+        "gold_edge": (250, 182, 255, 255),
+        "hazard_dark": (20, 10, 26, 255),
+        "hazard_gold": (217, 70, 239, 255),
+        "ember": EMBER_RAMP,
+        "ember_glow": EMBER_GLOW,
+        "frost": FROST_RAMP,
+        "frost_glow": FROST_GLOW,
+    },
+    "artilian_mech_dragon_jungle": {
+        # Deep Canopy Jade + Primal Basalt + Ember Amber trim (#F97316) + Canopy Emerald glow (#22C55E)
+        "slate": [
+            (10, 28, 20, 255),
+            (16, 44, 30, 255),
+            (24, 62, 42, 255),
+            (36, 84, 56, 255),
+            (50, 108, 72, 255),
+            (68, 134, 90, 255),
+            (92, 164, 112, 255),
+        ],
+        "gunmetal": [
+            (16, 15, 14, 255),
+            (26, 25, 23, 255),
+            (40, 38, 34, 255),
+            (56, 54, 48, 255),
+            (74, 72, 64, 255),
+            (96, 92, 82, 255),
+        ],
+        "gold": [
+            (116, 40, 8, 255),
+            (158, 58, 12, 255),
+            (204, 84, 16, 255),
+            (249, 115, 22, 255),
+            (255, 152, 60, 255),
+            (255, 190, 112, 255),
+            (255, 224, 168, 255),
+        ],
+        "teal": [
+            (12, 72, 34, 255),
+            (18, 114, 54, 255),
+            (26, 158, 74, 255),
+            (34, 197, 94, 255),
+            (98, 232, 142, 255),
+            (155, 255, 184, 255),
+        ],
+        "teal_glow": (34, 197, 94, 255),
+        "teal_bright": (155, 255, 184, 255),
+        "gold_edge": (255, 202, 128, 255),
+        "hazard_dark": (18, 22, 16, 255),
+        "hazard_gold": (249, 115, 22, 255),
+        "ember": EMBER_RAMP,
+        "ember_glow": EMBER_GLOW,
+        "frost": FROST_RAMP,
+        "frost_glow": FROST_GLOW,
+    },
+    "artilian_mech_twin_star_royal": {
+        # Celestial Indigo + Forged Star-Iron + Radiant Twin-Gold trim + Dual Solar-Gold glow
+        "slate": [
+            (16, 18, 44, 255),
+            (26, 30, 68, 255),
+            (38, 44, 94, 255),
+            (54, 62, 124, 255),
+            (74, 84, 154, 255),
+            (98, 110, 186, 255),
+            (128, 140, 218, 255),
+        ],
+        "gunmetal": [
+            (16, 18, 26, 255),
+            (26, 30, 42, 255),
+            (40, 46, 62, 255),
+            (58, 66, 86, 255),
+            (80, 90, 114, 255),
+            (108, 118, 146, 255),
+        ],
+        "gold": [
+            (132, 86, 12, 255),
+            (174, 120, 20, 255),
+            (214, 158, 32, 255),
+            (244, 192, 54, 255),
+            (255, 218, 92, 255),
+            (255, 238, 148, 255),
+            (255, 250, 208, 255),
+        ],
+        "teal": [
+            (142, 100, 12, 255),
+            (194, 144, 26, 255),
+            (236, 188, 52, 255),
+            (255, 224, 102, 255),
+            (255, 240, 164, 255),
+            (255, 249, 214, 255),
+        ],
+        "teal_glow": (255, 224, 102, 255),
+        "teal_bright": (255, 249, 214, 255),
+        "gold_edge": (255, 244, 180, 255),
+        "hazard_dark": (18, 20, 42, 255),
+        "hazard_gold": (255, 224, 102, 255),
+        "ember": EMBER_RAMP,
+        "ember_glow": EMBER_GLOW,
+        "frost": FROST_RAMP,
+        "frost_glow": FROST_GLOW,
+    },
+}
+
 
 class UvPacker:
     """Shelf packer guaranteeing non-overlapping box-UV rects inside 512x1024."""
@@ -192,7 +441,15 @@ def _paint_cutout_shape(
     d: int,
     shape: str,
     mirror_x: bool,
+    pal: dict,
 ) -> None:
+    slate = pal["slate"]
+    gunmetal = pal["gunmetal"]
+    gold = pal["gold"]
+    teal_glow = pal["teal_glow"]
+    teal_bright = pal["teal_bright"]
+    gold_edge = pal["gold_edge"]
+
     f = box_faces(u, v, w, h, d)
     faces_to_paint = ["front", "back"] if d == 0 else ["east", "west"]
     for fname in faces_to_paint:
@@ -214,62 +471,62 @@ def _paint_cutout_shape(
                     thickness = 0.24 * (1.0 - 0.45 * dx)
                     if abs((1.0 - ty) - (1.0 - curve_y)) <= thickness:
                         if dx < 0.16 and ty > 0.52:
-                            color = TEAL_BRIGHT
+                            color = teal_bright
                             is_glow = True
                         elif (1.0 - ty) > (1.0 - curve_y):
-                            color = GOLD_RAMP[5]
+                            color = gold[5]
                         else:
-                            color = GOLD_RAMP[2]
+                            color = gold[2]
 
                 elif shape == "ear_fin":
                     min_x = 0.15 + 0.45 * (1.0 - ty)
                     max_x = 0.92 - 0.15 * ((1.0 - ty) ** 2)
                     if min_x <= tx <= max_x and ty >= 0.08:
                         if abs(tx - (min_x + 0.12)) < 0.12:
-                            color = TEAL_GLOW
+                            color = teal_glow
                             is_glow = True
                         elif tx > max_x - 0.16:
-                            color = GOLD_RAMP[5]
+                            color = gold[5]
                         else:
-                            color = SLATE_RAMP[3]
+                            color = slate[3]
 
                 elif shape == "shield_binder":
                     # Swept curved shoulder wing-binder on left pauldron
                     arc = 0.88 * math.sin(tx * math.pi * 0.85)
                     if (1.0 - ty) <= arc and tx >= 0.06:
                         if abs((1.0 - ty) - arc * 0.62) < 0.13:
-                            color = TEAL_GLOW
+                            color = teal_glow
                             is_glow = True
                         elif (1.0 - ty) > arc - 0.16:
-                            color = GOLD_EDGE
+                            color = gold_edge
                         else:
-                            color = SLATE_RAMP[3]
+                            color = slate[3]
 
                 elif shape == "radar_mast":
                     # Titanfall-style comms mast & angled sensor array on right shoulder
                     if 0.36 <= tx <= 0.54 and ty >= 0.05:
-                        color = GUNMETAL_RAMP[4] if tx < 0.45 else GOLD_RAMP[4]
+                        color = gunmetal[4] if tx < 0.45 else gold[4]
                     if 0.15 <= ty <= 0.34 and 0.15 <= tx <= 0.88:
-                        color = SLATE_RAMP[4] if (lx + ly) % 2 == 0 else GOLD_RAMP[3]
+                        color = slate[4] if (lx + ly) % 2 == 0 else gold[3]
                     if ty < 0.14 and 0.30 <= tx <= 0.60:
-                        color = TEAL_BRIGHT
+                        color = teal_bright
                         is_glow = True
 
                 elif shape == "thruster_wing":
-                    # Swept aerodynamic Jaeger wing with scalloped trailing edge + teal energy vein
+                    # Swept aerodynamic Jaeger wing with scalloped trailing edge + energy vein
                     leading = 0.08 + 0.58 * (1.0 - ty)
                     scallop = 0.07 * math.sin(ty * math.pi * 3.0)
                     trailing = 0.96 - 0.16 * (ty ** 1.3) + scallop
                     if leading <= tx <= trailing:
                         if abs(tx - (leading + 0.16)) < 0.09:
-                            color = TEAL_BRIGHT
+                            color = teal_bright
                             is_glow = True
                         elif tx < leading + 0.09:
-                            color = GOLD_RAMP[5]
+                            color = gold[5]
                         elif tx > trailing - 0.09:
-                            color = SLATE_RAMP[5]
+                            color = slate[5]
                         else:
-                            color = SLATE_RAMP[2]
+                            color = slate[2]
 
                 if color is not None:
                     put_px(tex, rx + lx, ry + ly, color)
@@ -287,26 +544,36 @@ def _apply_mechanical_detail(
     d: int,
     material: str,
     detail: str,
+    pal: dict,
 ) -> None:
     """Add rich panel seams, hazard stripes, radiator vents, conduits, and circular turbines."""
+    slate = pal["slate"]
+    gunmetal = pal["gunmetal"]
+    gold = pal["gold"]
+    teal = pal["teal"]
+    teal_glow = pal["teal_glow"]
+    teal_bright = pal["teal_bright"]
+    hazard_dark = pal["hazard_dark"]
+    hazard_gold = pal["hazard_gold"]
+
     f = box_faces(u, v, w, h, d)
 
-    # Panelized seam lines + subtle teal conduit on large armor surfaces
+    # Panelized seam lines + subtle emissive conduit on large armor surfaces
     if material in ("slate", "gold") and detail == "panel":
         for fname in ("front", "east", "west", "back"):
             rx, ry, rw, rh = f[fname]
             if rw >= 8 and rh >= 10:
                 for lx in range(1, rw - 1):
-                    put_px(tex, rx + lx, ry + 3, SLATE_RAMP[0])
-                    put_px(tex, rx + lx, ry + rh - 4, SLATE_RAMP[0])
+                    put_px(tex, rx + lx, ry + 3, slate[0])
+                    put_px(tex, rx + lx, ry + rh - 4, slate[0])
                 for ly in range(3, rh - 3):
-                    put_px(tex, rx + rw // 2, ry + ly, SLATE_RAMP[0])
+                    put_px(tex, rx + rw // 2, ry + ly, slate[0])
             if fname == "front" and rw >= 6 and rh >= 12:
                 cx = rx + rw // 2
                 for ly in range(4, rh - 4):
                     if ly % 3 != 0:
-                        put_px(tex, cx, ry + ly, TEAL_GLOW)
-                        put_px(glow_img, cx, ry + ly, TEAL_GLOW)
+                        put_px(tex, cx, ry + ly, teal_glow)
+                        put_px(glow_img, cx, ry + ly, teal_glow)
 
     if detail == "hazard":
         for fname in ("front", "east", "west"):
@@ -315,7 +582,7 @@ def _apply_mechanical_detail(
                 stripe_y0 = ry + max(0, rh - 3)
                 for ly in range(stripe_y0, ry + rh):
                     for lx in range(rw):
-                        c = HAZARD_GOLD if ((lx + ly) // 2) % 2 == 0 else HAZARD_DARK
+                        c = hazard_gold if ((lx + ly) // 2) % 2 == 0 else hazard_dark
                         put_px(tex, rx + lx, ly, c)
 
     elif detail == "vents":
@@ -323,25 +590,25 @@ def _apply_mechanical_detail(
         for ly in range(1, rh - 1):
             for lx in range(1, rw - 1):
                 if ly % 2 == 0:
-                    put_px(tex, rx + lx, ry + ly, GUNMETAL_RAMP[0])
+                    put_px(tex, rx + lx, ry + ly, gunmetal[0])
                 else:
-                    put_px(tex, rx + lx, ry + ly, TEAL_GLOW if (lx % 3 == 1) else SLATE_RAMP[4])
+                    put_px(tex, rx + lx, ry + ly, teal_glow if (lx % 3 == 1) else slate[4])
                     if lx % 3 == 1:
-                        put_px(glow_img, rx + lx, ry + ly, TEAL_GLOW)
+                        put_px(glow_img, rx + lx, ry + ly, teal_glow)
 
     elif detail == "visor":
         rx, ry, rw, rh = f["front"]
         for ly in range(rh):
             for lx in range(rw):
                 if ly == 0 or ly == rh - 1 or lx == 0 or lx == rw - 1:
-                    put_px(tex, rx + lx, ry + ly, GUNMETAL_RAMP[1])
+                    put_px(tex, rx + lx, ry + ly, gunmetal[1])
                     put_px(glow_img, rx + lx, ry + ly, (0, 0, 0, 0))
                 elif 2 <= lx + ly <= 4 or (rw - 5 <= lx - ly + rh <= rw - 3):
-                    put_px(tex, rx + lx, ry + ly, TEAL_BRIGHT)
-                    put_px(glow_img, rx + lx, ry + ly, TEAL_BRIGHT)
+                    put_px(tex, rx + lx, ry + ly, teal_bright)
+                    put_px(glow_img, rx + lx, ry + ly, teal_bright)
                 elif ly % 4 == 2:
-                    put_px(tex, rx + lx, ry + ly, TEAL_RAMP[4])
-                    put_px(glow_img, rx + lx, ry + ly, TEAL_RAMP[4])
+                    put_px(tex, rx + lx, ry + ly, teal[4])
+                    put_px(glow_img, rx + lx, ry + ly, teal[4])
 
     elif detail == "turbine":
         rx, ry, rw, rh = f["front"]
@@ -353,17 +620,17 @@ def _apply_mechanical_detail(
                 dist = math.hypot(dx, dy)
                 angle = math.atan2(dy, dx)
                 if dist > max_r:
-                    put_px(tex, rx + lx, ry + ly, GOLD_RAMP[3])
+                    put_px(tex, rx + lx, ry + ly, gold[3])
                     put_px(glow_img, rx + lx, ry + ly, (0, 0, 0, 0))
                 elif dist > max_r * 0.72:
-                    put_px(tex, rx + lx, ry + ly, GUNMETAL_RAMP[1])
+                    put_px(tex, rx + lx, ry + ly, gunmetal[1])
                     put_px(glow_img, rx + lx, ry + ly, (0, 0, 0, 0))
                 elif dist < max_r * 0.28 or math.sin(angle * 4.0) > 0.1:
-                    put_px(tex, rx + lx, ry + ly, TEAL_BRIGHT)
-                    put_px(glow_img, rx + lx, ry + ly, TEAL_BRIGHT)
+                    put_px(tex, rx + lx, ry + ly, teal_bright)
+                    put_px(glow_img, rx + lx, ry + ly, teal_bright)
                 else:
-                    put_px(tex, rx + lx, ry + ly, TEAL_RAMP[1])
-                    put_px(glow_img, rx + lx, ry + ly, TEAL_RAMP[2])
+                    put_px(tex, rx + lx, ry + ly, teal[1])
+                    put_px(glow_img, rx + lx, ry + ly, teal[2])
 
     elif detail == "perch_pad":
         rx, ry, rw, rh = f["top"]
@@ -373,14 +640,61 @@ def _apply_mechanical_detail(
             for lx in range(rw):
                 dist = math.hypot(lx - cx, ly - cy)
                 if abs(dist - max_r * 0.85) < 1.2 or dist < max_r * 0.28:
-                    put_px(tex, rx + lx, ry + ly, TEAL_BRIGHT)
-                    put_px(glow_img, rx + lx, ry + ly, TEAL_BRIGHT)
+                    put_px(tex, rx + lx, ry + ly, teal_bright)
+                    put_px(glow_img, rx + lx, ry + ly, teal_bright)
                 else:
-                    put_px(tex, rx + lx, ry + ly, SLATE_RAMP[2])
+                    put_px(tex, rx + lx, ry + ly, slate[2])
                     put_px(glow_img, rx + lx, ry + ly, (0, 0, 0, 0))
 
 
-def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
+def paint_mech_textures(paint_ops: list[tuple], palette: dict) -> tuple[Image.Image, Image.Image]:
+    tex = Image.new("RGBA", (512, 1024), (0, 0, 0, 0))
+    glow_img = Image.new("RGBA", (512, 1024), (0, 0, 0, 0))
+
+    slate = palette["slate"]
+    gunmetal = palette["gunmetal"]
+    gold = palette["gold"]
+    teal = palette["teal"]
+    teal_bright = palette["teal_bright"]
+    gold_edge = palette["gold_edge"]
+    ember = palette["ember"]
+    ember_glow = palette["ember_glow"]
+    frost = palette["frost"]
+    frost_glow = palette["frost_glow"]
+
+    for op in paint_ops:
+        if op[0] == "cutout":
+            _, u, v, w, h, d, shape, mirror_x, _, _ = op
+            _paint_cutout_shape(tex, glow_img, u, v, w, h, d, shape, mirror_x, palette)
+            continue
+
+        _, u, v, w, h, d, material, is_glow, detail, seed = op
+        if material == "slate":
+            paint_forged_metal(tex, u, v, w, h, d, slate, rivet_color=gold[4], trim_color=gold[3], seed=seed)
+        elif material == "gunmetal":
+            paint_forged_metal(tex, u, v, w, h, d, gunmetal, rivet_color=slate[-1], seed=seed)
+        elif material == "gold":
+            paint_forged_metal(tex, u, v, w, h, d, gold, rivet_color=gold[-1], trim_color=slate[1], seed=seed)
+        elif material == "teal":
+            paint_faceted_crystal(tex, u, v, w, h, d, teal, vein_color=teal_bright, seed=seed)
+            if is_glow:
+                paint_faceted_crystal(glow_img, u, v, w, h, d, teal[2:], vein_color=teal_bright, seed=seed)
+        elif material == "ember":
+            paint_forged_metal(tex, u, v, w, h, d, ember, rivet_color=gold[-1], trim_color=ember_glow, seed=seed)
+            if is_glow:
+                paint_faceted_crystal(glow_img, u, v, w, h, d, ember[2:], vein_color=gold_edge, seed=seed)
+        elif material == "frost":
+            paint_forged_metal(tex, u, v, w, h, d, frost, rivet_color=frost[-1], trim_color=frost_glow, seed=seed)
+            if is_glow:
+                paint_faceted_crystal(glow_img, u, v, w, h, d, frost[2:], vein_color=frost[-1], seed=seed)
+
+        if detail:
+            _apply_mechanical_detail(tex, glow_img, u, v, w, h, d, material, detail, palette)
+
+    return tex, glow_img
+
+
+def build_mech_geo_and_textures() -> tuple[dict, list[tuple]]:
     packer = UvPacker(512, 1024)
     paint_ops: list[tuple] = []
     bones: list[dict] = []
@@ -637,40 +951,7 @@ def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
     }
 
     assert_uv_layout_clean(geo, (512, 1024))
-
-    tex = Image.new("RGBA", (512, 1024), (0, 0, 0, 0))
-    glow_img = Image.new("RGBA", (512, 1024), (0, 0, 0, 0))
-
-    for op in paint_ops:
-        if op[0] == "cutout":
-            _, u, v, w, h, d, shape, mirror_x, _, _ = op
-            _paint_cutout_shape(tex, glow_img, u, v, w, h, d, shape, mirror_x)
-            continue
-
-        _, u, v, w, h, d, material, is_glow, detail, seed = op
-        if material == "slate":
-            paint_forged_metal(tex, u, v, w, h, d, SLATE_RAMP, rivet_color=GOLD_RAMP[4], trim_color=GOLD_RAMP[3], seed=seed)
-        elif material == "gunmetal":
-            paint_forged_metal(tex, u, v, w, h, d, GUNMETAL_RAMP, rivet_color=SLATE_RAMP[-1], seed=seed)
-        elif material == "gold":
-            paint_forged_metal(tex, u, v, w, h, d, GOLD_RAMP, rivet_color=GOLD_RAMP[-1], trim_color=SLATE_RAMP[1], seed=seed)
-        elif material == "teal":
-            paint_faceted_crystal(tex, u, v, w, h, d, TEAL_RAMP, vein_color=TEAL_BRIGHT, seed=seed)
-            if is_glow:
-                paint_faceted_crystal(glow_img, u, v, w, h, d, TEAL_RAMP[2:], vein_color=TEAL_BRIGHT, seed=seed)
-        elif material == "ember":
-            paint_forged_metal(tex, u, v, w, h, d, EMBER_RAMP, rivet_color=GOLD_RAMP[-1], trim_color=EMBER_GLOW, seed=seed)
-            if is_glow:
-                paint_faceted_crystal(glow_img, u, v, w, h, d, EMBER_RAMP[2:], vein_color=GOLD_EDGE, seed=seed)
-        elif material == "frost":
-            paint_forged_metal(tex, u, v, w, h, d, FROST_RAMP, rivet_color=FROST_RAMP[-1], trim_color=FROST_GLOW, seed=seed)
-            if is_glow:
-                paint_faceted_crystal(glow_img, u, v, w, h, d, FROST_RAMP[2:], vein_color=FROST_RAMP[-1], seed=seed)
-
-        if detail:
-            _apply_mechanical_detail(tex, glow_img, u, v, w, h, d, material, detail)
-
-    return geo, tex, glow_img
+    return geo, paint_ops
 
 
 def build_mech_animations() -> dict:
@@ -771,26 +1052,90 @@ def make_recall_beacon_texture(item_dir: Path) -> None:
     img.save(item_dir / "mech_recall_beacon.png")
 
 
+def make_mech_upgrade_textures(item_dir: Path) -> None:
+    """Create 4 crisp 16x16 armored core / blueprint upgrade kit icons."""
+    item_dir.mkdir(parents=True, exist_ok=True)
+    specs = {
+        "starlight_mech_upgrade": (
+            (18, 34, 62, 255),
+            (54, 92, 142, 255),
+            (114, 194, 210, 255),
+            (71, 184, 255, 255),
+            (214, 248, 255, 255),
+        ),
+        "prismatic_mech_upgrade": (
+            (44, 18, 52, 255),
+            (84, 38, 98, 255),
+            (217, 70, 239, 255),
+            (125, 249, 255, 255),
+            (224, 255, 255, 255),
+        ),
+        "dragonscale_mech_upgrade": (
+            (16, 44, 30, 255),
+            (36, 84, 56, 255),
+            (249, 115, 22, 255),
+            (34, 197, 94, 255),
+            (255, 224, 168, 255),
+        ),
+        "twin_star_mech_upgrade": (
+            (26, 30, 68, 255),
+            (74, 84, 154, 255),
+            (244, 192, 54, 255),
+            (255, 224, 102, 255),
+            (255, 250, 224, 255),
+        ),
+    }
+
+    for name, (dark, body, trim, core, glint) in specs.items():
+        img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        # Outer armored module silhouette (chamfered octagonal core plate)
+        fill_rect(img, (3, 2, 10, 12), dark)
+        fill_rect(img, (2, 3, 12, 10), dark)
+        fill_rect(img, (3, 3, 10, 10), body)
+        # Trim bevel & corner rivets
+        for x in range(4, 12):
+            put_px(img, x, 2, trim)
+            put_px(img, x, 13, dark)
+        for y in range(4, 12):
+            put_px(img, 2, y, trim)
+            put_px(img, 13, y, dark)
+        for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)):
+            put_px(img, x, y, trim)
+        # Glowing upward chevron & reactor core diamond
+        fill_rect(img, (6, 5, 4, 6), core)
+        fill_rect(img, (5, 6, 6, 4), core)
+        fill_rect(img, (7, 7, 2, 2), glint)
+        # Top energy pins
+        for px in (5, 7, 8, 10):
+            put_px(img, px, 1, trim if px in (5, 10) else glint)
+        # Bottom connector pins
+        for px in (5, 10):
+            put_px(img, px, 14, trim)
+        img.save(item_dir / f"{name}.png")
+
+
 def main() -> None:
-    geo, tex, glow = build_mech_geo_and_textures()
+    geo, paint_ops = build_mech_geo_and_textures()
     anims = build_mech_animations()
 
     geo_path = ASSETS / "geo" / "entity" / "artilian_mech.geo.json"
-    tex_path = ASSETS / "textures" / "entity" / "artilian_mech.png"
-    glow_path = ASSETS / "textures" / "entity" / "artilian_mech_glowmask.png"
     anim_path = ASSETS / "animations" / "entity" / "artilian_mech.animation.json"
-
-    for p in (geo_path, tex_path, glow_path, anim_path):
+    tex_dir = ASSETS / "textures" / "entity"
+    for p in (geo_path, anim_path, tex_dir / "artilian_mech.png"):
         p.parent.mkdir(parents=True, exist_ok=True)
 
     geo_path.write_text(json.dumps(geo, indent=2) + "\n", encoding="utf-8")
-    tex.save(tex_path)
-    glow.save(glow_path)
     anim_path.write_text(json.dumps(anims, indent=2) + "\n", encoding="utf-8")
+
+    for livery_name, palette in LIVERY_PALETTES.items():
+        tex, glow = paint_mech_textures(paint_ops, palette)
+        tex.save(tex_dir / f"{livery_name}.png")
+        glow.save(tex_dir / f"{livery_name}_glowmask.png")
 
     make_16x16_block_textures(ASSETS / "textures" / "block")
     make_recall_beacon_texture(ASSETS / "textures" / "item")
-    print("Generated Blended Jaeger x Titanfall x Heroic artilian_mech (144u = 9.0 blocks, 512x512).")
+    make_mech_upgrade_textures(ASSETS / "textures" / "item")
+    print(f"Generated artilian_mech.geo.json, {len(LIVERY_PALETTES)} livery sheets + glowmasks, and 4 upgrade icons.")
 
 
 if __name__ == "__main__":

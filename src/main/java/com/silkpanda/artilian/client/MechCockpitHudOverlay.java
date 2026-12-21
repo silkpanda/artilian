@@ -4,6 +4,8 @@ import com.silkpanda.artilian.mech.ArtilianMechEntity;
 import com.silkpanda.artilian.mech.MechMobility;
 import com.silkpanda.artilian.mech.MechModuleCatalog;
 import com.silkpanda.artilian.mech.MechSlot;
+import com.silkpanda.artilian.mech.MechTiers;
+import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -18,7 +20,7 @@ import net.minecraft.util.Mth;
  */
 public final class MechCockpitHudOverlay {
     private static final int PANEL_WIDTH = 156;
-    private static final int PANEL_HEIGHT = 64;
+    private static final int PANEL_HEIGHT = 76;
 
     private static final int COLOR_PANEL_BG = 0xEE2B2338;
     private static final int COLOR_TRACK_BG = 0xFF3A2F4D;
@@ -56,9 +58,10 @@ public final class MechCockpitHudOverlay {
         graphics.fill(x + PANEL_WIDTH - 2, y + PANEL_HEIGHT - 2, x + PANEL_WIDTH, y + PANEL_HEIGHT, COLOR_RIVET);
 
         Font font = mc.font;
+        String chassisId = mech.getModule(MechSlot.CHASSIS);
         String legsId = mech.getModule(MechSlot.LEGS);
-        Component legsName = Component.translatable(MechModuleCatalog.displayKey(legsId));
-        graphics.drawString(font, legsName, x + 6, y + 4, COLOR_TEXT, true);
+        Component chassisName = Component.translatable(MechModuleCatalog.displayKey(chassisId));
+        graphics.drawString(font, chassisName, x + 6, y + 4, MechTiers.accentColorFor(chassisId), true);
 
         String badgeKey = switch (legsId) {
             case MechMobility.LEGS_HOVER_JETS -> "hud.artilian.mech.status_hover";
@@ -104,6 +107,18 @@ public final class MechCockpitHudOverlay {
                 barX, y + 43, COLOR_TEXT, true);
         graphics.drawString(font, Component.translatable("hud.artilian.mech.right_arm", rightArmName),
                 barX, y + 53, 0xFFB4A9C8, true);
+
+        // Shoulder Pet Co-Pilot status row
+        ArtilianPetEntity coPilot = mech.getCoPilotPet();
+        if (coPilot != null) {
+            graphics.drawString(font,
+                    Component.translatable("hud.artilian.mech.copilot_active", coPilot.getDisplayName()),
+                    barX, y + 64, 0xFF38D9C0, true);
+        } else {
+            graphics.drawString(font,
+                    Component.translatable("hud.artilian.mech.copilot_empty"),
+                    barX, y + 64, 0xFFB4A9C8, true);
+        }
     }
 
     private static void drawBar(

@@ -1,12 +1,18 @@
 package com.silkpanda.artilian.mech;
 
+import com.silkpanda.artilian.progression.ProgressionService;
 import com.silkpanda.artilian.registry.ArtilianAttachments;
 import com.silkpanda.artilian.registry.ArtilianEntities;
+import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -119,6 +125,7 @@ public final class MechService {
         hangar.setActiveEntityUuid(mech.getUUID());
         hangar.setActiveDimensionId(level.dimension().location());
         hangar.setLastDeployedPos(BlockPos.containing(pos));
+        ProgressionService.onMechDeployed(player);
         syncToPlayer(player);
         player.displayClientMessage(Component.translatable("message.artilian.mech.deployed"), true);
         return mech;
@@ -193,6 +200,7 @@ public final class MechService {
             return false;
         }
         hangar.getLoadout().setModule(slot, moduleId);
+        hangar.getLoadout().recalculateStats();
         hangar.setAssembled(true);
 
         MinecraftServer server = player.getServer();
@@ -204,6 +212,55 @@ public final class MechService {
             }
         }
         syncToPlayer(player);
+        return true;
+    }
+
+    public static boolean tryUnlockTier(ServerPlayer player, String chassisId, String powerCoreId, boolean autoEquip) {
+        if (player.isSpectator()) {
+            return false;
+        }
+        if (!MechModuleCatalog.isValidForSlot(MechSlot.CHASSIS, chassisId)
+                || !MechModuleCatalog.isValidForSlot(MechSlot.POWER_CORE, powerCoreId)) {
+            return false;
+        }
+        MechHangarData hangar = getHangar(player);
+        if (hangar.isUnlocked(chassisId) && hangar.isUnlocked(powerCoreId)) {
+            player.displayClientMessage(Component.translatable("message.artilian.mech.tier_already_unlocked"), true);
+            return false;
+        }
+
+        hangar.unlockModule(chassisId);
+        hangar.unlockModule(powerCoreId);
+        hangar.setAssembled(true);
+
+        if (autoEquip) {
+            hangar.getLoadout().setModule(MechSlot.CHASSIS, chassisId);
+            hangar.getLoadout().setModule(MechSlot.POWER_CORE, powerCoreId);
+            hangar.getLoadout().recalculateStats();
+            hangar.getLoadout().setIntegrity(hangar.getLoadout().getMaxIntegrity());
+            hangar.getLoadout().setEnergy(hangar.getLoadout().getMaxEnergy());
+
+            MinecraftServer server = player.getServer();
+            if (server != null) {
+                ArtilianMechEntity active = findActiveMech(
+                        server, hangar.getActiveEntityUuid(), hangar.getMechId(), player.getUUID());
+                if (active != null && canCustomizeOrDock(player, active)) {
+                    active.applyLoadout(hangar.getLoadout());
+                }
+            }
+        }
+
+        ServerLevel level = player.serverLevel();
+        ArtilianVfx.playSound(level, player.getX(), player.getY() + 1.0, player.getZ(),
+                ArtilianSounds.CHESTER_UPGRADE.get(), SoundEvents.PLAYER_LEVELUP,
+                SoundSource.PLAYERS, 0.9F, 1.15F);
+        ArtilianVfx.spawnSpiral(level, ArtilianParticles.TROPHY_GLINT.get(), player.position(), 1.5, 2.2, 20);
+
+        ProgressionService.onMechTierUnlocked(player, chassisId);
+        syncToPlayer(player);
+        player.displayClientMessage(Component.translatable(
+                "message.artilian.mech.tier_unlocked",
+                Component.translatable(MechModuleCatalog.displayKey(chassisId))), true);
         return true;
     }
 

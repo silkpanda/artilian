@@ -284,7 +284,12 @@ def render_angle(
 def preview_target(target: str, out_path: Path | None = None, only_bones: set[str] | None = None) -> Path:
     if target.startswith("entity/"):
         name = target.split("/", 1)[1]
-        geo_name = "dragon_rig" if name in ("canopy_wyvern",) else name
+        if name in ("canopy_wyvern",):
+            geo_name = "dragon_rig"
+        elif name.startswith("artilian_mech_"):
+            geo_name = "artilian_mech"
+        else:
+            geo_name = name
         geo_path = ASSETS / "geo" / "entity" / f"{geo_name}.geo.json"
         tex_path = ASSETS / "textures" / "entity" / f"{name}.png"
     elif target.startswith("armor/"):

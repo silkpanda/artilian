@@ -40,6 +40,8 @@ import com.silkpanda.artilian.gear.TwinStarShovelItem;
 import com.silkpanda.artilian.gear.TwinStarStaffItem;
 import com.silkpanda.artilian.guide.FieldGuideItem;
 import com.silkpanda.artilian.mech.MechRecallBeaconItem;
+import com.silkpanda.artilian.mech.MechTiers;
+import com.silkpanda.artilian.mech.MechUpgradeItem;
 import com.silkpanda.artilian.mana.ArtilianWandItem;
 import com.silkpanda.artilian.mana.ManaCrystalItem;
 import com.silkpanda.artilian.mana.WandSpell;
@@ -719,6 +721,32 @@ public class ArtilianItems {
             ITEMS.registerSimpleBlockItem("mech_bay", ArtilianBlocks.MECH_BAY);
     public static final DeferredItem<MechRecallBeaconItem> MECH_RECALL_BEACON = ITEMS.register("mech_recall_beacon",
             () -> new MechRecallBeaconItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
+    // Phase 10 Stage 4: Material Chassis Tier Upgrade Kits
+    public static final DeferredItem<MechUpgradeItem> STARLIGHT_MECH_UPGRADE = ITEMS.register("starlight_mech_upgrade",
+            () -> new MechUpgradeItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON),
+                    MechTiers.CHASSIS_STARLIGHT,
+                    MechTiers.CORE_STARLIGHT,
+                    "tooltip.artilian.starlight_mech_upgrade"));
+    public static final DeferredItem<MechUpgradeItem> PRISMATIC_MECH_UPGRADE = ITEMS.register("prismatic_mech_upgrade",
+            () -> new MechUpgradeItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE),
+                    MechTiers.CHASSIS_PRISMATIC,
+                    MechTiers.CORE_PRISMATIC,
+                    "tooltip.artilian.prismatic_mech_upgrade"));
+    public static final DeferredItem<MechUpgradeItem> DRAGONSCALE_MECH_UPGRADE = ITEMS.register("dragonscale_mech_upgrade",
+            () -> new MechUpgradeItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE),
+                    MechTiers.CHASSIS_DRAGONSCALE,
+                    MechTiers.CORE_DRAGONSCALE,
+                    "tooltip.artilian.dragonscale_mech_upgrade"));
+    public static final DeferredItem<MechUpgradeItem> TWIN_STAR_MECH_UPGRADE = ITEMS.register("twin_star_mech_upgrade",
+            () -> new MechUpgradeItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.EPIC),
+                    MechTiers.CHASSIS_TWIN_STAR,
+                    MechTiers.CORE_TWIN_STAR,
+                    "tooltip.artilian.twin_star_mech_upgrade"));
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);

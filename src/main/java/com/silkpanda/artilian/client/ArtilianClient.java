@@ -127,6 +127,7 @@ public final class ArtilianClient {
         event.register(MechPilotClientEvents.KEY_MECH_DESCEND);
         event.register(MechPilotClientEvents.KEY_MECH_LEFT_ARM);
         event.register(MechPilotClientEvents.KEY_MECH_RIGHT_ARM);
+        event.register(MechPilotClientEvents.KEY_MECH_COPILOT);
     }
 
     @SubscribeEvent

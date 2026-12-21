@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "artilian:dragon_scale"
+    },
+    "H": {
+      "item": "artilian:sovereigns_ember_heart"
+    },
+    "L": {
+      "item": "artilian:all_seers_lens"
+    },
+    "R": {
+      "item": "artilian:starlight_crystal_block"
+    },
+    "T": {
+      "item": "artilian:twin_star_core"
+    }
+  },
+  "pattern": [
+    "LTL",
+    "HRH",
+    "DDD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:twin_star_mech_upgrade"
+  }
+}

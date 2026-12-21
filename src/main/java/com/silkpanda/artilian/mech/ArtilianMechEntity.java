@@ -1,5 +1,7 @@
 package com.silkpanda.artilian.mech;
 
+import com.silkpanda.artilian.pet.ArtilianPetEntity;
+import com.silkpanda.artilian.pet.PetWhistleItem;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -27,6 +29,7 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -265,21 +268,30 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         this.entityData.set(LEGS_ID, loadout.getModule(MechSlot.LEGS));
         this.entityData.set(POWER_CORE_ID, loadout.getModule(MechSlot.POWER_CORE));
         this.entityData.set(PAINT_ID, loadout.getModule(MechSlot.PAINT));
+        String chassisId = loadout.getModule(MechSlot.CHASSIS);
+        String legsId = loadout.getModule(MechSlot.LEGS);
+        String coreId = loadout.getModule(MechSlot.POWER_CORE);
+        float maxHp = MechTiers.maxIntegrityFor(chassisId);
         var maxHpAttr = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHpAttr != null) {
-            maxHpAttr.setBaseValue(loadout.getMaxIntegrity());
+            maxHpAttr.setBaseValue(maxHp);
+        }
+        var armorAttr = this.getAttribute(Attributes.ARMOR);
+        if (armorAttr != null) {
+            armorAttr.setBaseValue(MechTiers.armorFor(chassisId));
         }
         var stepAttr = this.getAttribute(Attributes.STEP_HEIGHT);
         if (stepAttr != null) {
-            stepAttr.setBaseValue(MechMobility.stepHeightFor(loadout.getModule(MechSlot.LEGS)));
+            stepAttr.setBaseValue(MechMobility.stepHeightFor(legsId));
         }
         var speedAttr = this.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speedAttr != null) {
-            speedAttr.setBaseValue(MechMobility.groundSpeedFor(loadout.getModule(MechSlot.LEGS)));
+            speedAttr.setBaseValue(MechMobility.groundSpeedFor(legsId) * MechTiers.speedMultiplierFor(chassisId));
         }
-        this.setHealth(Math.max(1.0F, Math.min(loadout.getMaxIntegrity(), loadout.getIntegrity())));
-        setMaxEnergy(loadout.getMaxEnergy());
-        setEnergy(loadout.getEnergy());
+        this.setHealth(Math.max(1.0F, Math.min(maxHp, loadout.getIntegrity())));
+        float maxEn = MechTiers.maxEnergyFor(coreId);
+        setMaxEnergy(maxEn);
+        setEnergy(Math.min(maxEn, loadout.getEnergy()));
     }
 
     public void writeToLoadout(MechLoadout loadout) {
@@ -301,6 +313,41 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         return MechService.canCustomizeOrDock(player, this);
     }
 
+    @Nullable
+    public Player getPilot() {
+        for (Entity passenger : this.getPassengers()) {
+            if (passenger instanceof Player player && canPilot(player)) {
+                return player;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    public ArtilianPetEntity getCoPilotPet() {
+        for (Entity passenger : this.getPassengers()) {
+            if (passenger instanceof ArtilianPetEntity pet) {
+                return pet;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        if (passenger instanceof Player player) {
+            return getPilot() == null && canPilot(player);
+        }
+        if (passenger instanceof ArtilianPetEntity pet) {
+            return MechCoPilotService.isCoPilotEnabled()
+                    && getCoPilotPet() == null
+                    && pet.isTamed()
+                    && !pet.isSparring()
+                    && !pet.isVehicle();
+        }
+        return false;
+    }
+
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (player.isSpectator()) {
@@ -308,6 +355,36 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         }
         if (hand != InteractionHand.MAIN_HAND) {
             return InteractionResult.PASS;
+        }
+        ItemStack held = player.getItemInHand(hand);
+        if (held.getItem() instanceof MechUpgradeItem upgrade) {
+            if (this.level().isClientSide) {
+                return canCustomizeOrDock(player) ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+            }
+            if (!(player instanceof ServerPlayer serverPlayer)) {
+                return InteractionResult.PASS;
+            }
+            if (!canCustomizeOrDock(player)) {
+                player.displayClientMessage(Component.translatable("message.artilian.mech.owner_only"), true);
+                return InteractionResult.FAIL;
+            }
+            if (MechService.tryUnlockTier(serverPlayer, upgrade.getChassisId(), upgrade.getPowerCoreId(), true)
+                    && !player.getAbilities().instabuild) {
+                held.shrink(1);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (held.getItem() instanceof PetWhistleItem) {
+            if (this.level().isClientSide) {
+                return canPilot(player) ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+            }
+            if (!(player instanceof ServerPlayer serverPlayer)) {
+                return InteractionResult.PASS;
+            }
+            boolean ok = getCoPilotPet() != null
+                    ? MechCoPilotService.tryDismountCoPilot(serverPlayer, this)
+                    : MechCoPilotService.tryBoardNearestPet(serverPlayer, this);
+            return ok ? InteractionResult.SUCCESS : InteractionResult.FAIL;
         }
         if (this.level().isClientSide) {
             return canPilot(player) ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
@@ -326,7 +403,7 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
             player.displayClientMessage(Component.translatable("message.artilian.mech.locked"), true);
             return InteractionResult.FAIL;
         }
-        if (this.getPassengers().isEmpty()) {
+        if (this.getPilot() == null) {
             player.startRiding(this);
             return InteractionResult.SUCCESS;
         }
@@ -336,11 +413,16 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
     @Override
     @Nullable
     public LivingEntity getControllingPassenger() {
-        return this.getFirstPassenger() instanceof Player player && canPilot(player) ? player : null;
+        return getPilot();
     }
 
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity entity, EntityDimensions dimensions, float partialTick) {
+        if (entity instanceof ArtilianPetEntity) {
+            // Right-shoulder Pet Co-Pilot perch in local model coords, manually rotated by body yaw.
+            float yaw = Mth.rotLerp(partialTick, this.yBodyRotO, this.yBodyRot);
+            return new Vec3(-2.06, 7.75, 0.0).yRot(-yaw * Mth.DEG_TO_RAD);
+        }
         // Seat the pilot inside the giant chest cockpit (~5.6 blocks up on a 9.0-block mech).
         return new Vec3(0.0, 5.6, 0.0);
     }
@@ -458,6 +540,7 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
                 }
             }
 
+            speed *= MechTiers.speedMultiplierFor(getModule(MechSlot.CHASSIS));
             double vx = (strafe * cos - forward * sin) * speed;
             double vz = (forward * cos + strafe * sin) * speed;
             this.setDeltaMovement(vx, vy, vz);
@@ -509,19 +592,39 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
             }
         }
         if (!this.level().isClientSide && !isHovering() && getEnergy() < getMaxEnergy()) {
-            setEnergy(getEnergy() + MechMobility.ENERGY_REGEN_PER_TICK);
+            setEnergy(getEnergy() + MechTiers.energyRegenFor(getModule(MechSlot.POWER_CORE)));
+        }
+        if (!this.level().isClientSide && this.tickCount % 20 == 0) {
+            Player pilot = getPilot();
+            MechTiers.tickTierPassives(this, pilot);
+            ArtilianPetEntity coPilot = getCoPilotPet();
+            if (coPilot != null && coPilot.isAlive()) {
+                coPilot.fallDistance = 0.0F;
+                coPilot.setYRot(this.getYRot());
+                coPilot.yBodyRot = this.yBodyRot;
+                if (pilot instanceof ServerPlayer serverPilot) {
+                    MechCoPilotService.tickAutonomousAssist(this, serverPilot, coPilot);
+                }
+            }
         }
     }
 
     @Override
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
-        this.pilotJump = false;
-        this.pilotDescend = false;
-        this.pilotBoost = false;
+        if (passenger instanceof Player) {
+            this.pilotJump = false;
+            this.pilotDescend = false;
+            this.pilotBoost = false;
+        }
         if (!this.emergencyEjecting) {
             MechMobility.applySafeEjectProtection(this, passenger, false);
         }
+    }
+
+    @Override
+    public boolean fireImmune() {
+        return MechTiers.isFireImmuneChassis(getModule(MechSlot.CHASSIS));
     }
 
     @Override
@@ -530,6 +633,9 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
                 || source.is(DamageTypes.IN_WALL)
                 || source.is(DamageTypes.SWEET_BERRY_BUSH)
                 || source.is(DamageTypes.CACTUS)) {
+            return true;
+        }
+        if (source.is(DamageTypeTags.IS_FIRE) && MechTiers.isFireImmuneChassis(getModule(MechSlot.CHASSIS))) {
             return true;
         }
         return super.isInvulnerableTo(source);
@@ -604,17 +710,30 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         this.entityData.set(LEGS_ID, temp.getModule(MechSlot.LEGS));
         this.entityData.set(POWER_CORE_ID, temp.getModule(MechSlot.POWER_CORE));
         this.entityData.set(PAINT_ID, temp.getModule(MechSlot.PAINT));
-        float loadedMaxEnergy = tag.contains("MaxEnergy") ? Math.max(1.0F, tag.getFloat("MaxEnergy")) : MechLoadout.DEFAULT_MAX_ENERGY;
+        String chassisId = temp.getModule(MechSlot.CHASSIS);
+        String legsId = temp.getModule(MechSlot.LEGS);
+        String coreId = temp.getModule(MechSlot.POWER_CORE);
+        float tierMaxHp = MechTiers.maxIntegrityFor(chassisId);
+        var maxHpAttr = this.getAttribute(Attributes.MAX_HEALTH);
+        if (maxHpAttr != null) {
+            maxHpAttr.setBaseValue(tierMaxHp);
+        }
+        var armorAttr = this.getAttribute(Attributes.ARMOR);
+        if (armorAttr != null) {
+            armorAttr.setBaseValue(MechTiers.armorFor(chassisId));
+        }
+        float tierMaxEn = MechTiers.maxEnergyFor(coreId);
+        float loadedMaxEnergy = tag.contains("MaxEnergy") ? Math.max(tierMaxEn, tag.getFloat("MaxEnergy")) : tierMaxEn;
         float loadedEnergy = tag.contains("Energy") ? Math.max(0.0F, Math.min(loadedMaxEnergy, tag.getFloat("Energy"))) : loadedMaxEnergy;
         setMaxEnergy(loadedMaxEnergy);
         setEnergy(loadedEnergy);
         var stepAttr = this.getAttribute(Attributes.STEP_HEIGHT);
         if (stepAttr != null) {
-            stepAttr.setBaseValue(MechMobility.stepHeightFor(temp.getModule(MechSlot.LEGS)));
+            stepAttr.setBaseValue(MechMobility.stepHeightFor(legsId));
         }
         var speedAttr = this.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speedAttr != null) {
-            speedAttr.setBaseValue(MechMobility.groundSpeedFor(temp.getModule(MechSlot.LEGS)));
+            speedAttr.setBaseValue(MechMobility.groundSpeedFor(legsId) * MechTiers.speedMultiplierFor(chassisId));
         }
     }
 

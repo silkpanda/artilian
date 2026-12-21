@@ -32,7 +32,22 @@ public final class MechLoadout {
     public void setModule(MechSlot slot, String moduleId) {
         if (MechModuleCatalog.isValidForSlot(slot, moduleId)) {
             slots.put(slot, moduleId);
+            if (slot == MechSlot.CHASSIS || slot == MechSlot.POWER_CORE) {
+                recalculateStats();
+            }
         }
+    }
+
+    public void recalculateStats() {
+        float nextMaxHp = MechTiers.maxIntegrityFor(getModule(MechSlot.CHASSIS));
+        float hpRatio = maxIntegrity > 0.0F ? integrity / maxIntegrity : 1.0F;
+        maxIntegrity = nextMaxHp;
+        integrity = integrity <= 0.0F ? 0.0F : Math.max(1.0F, Math.min(nextMaxHp, Math.round(hpRatio * nextMaxHp)));
+
+        float nextMaxEn = MechTiers.maxEnergyFor(getModule(MechSlot.POWER_CORE));
+        float enRatio = maxEnergy > 0.0F ? energy / maxEnergy : 1.0F;
+        maxEnergy = nextMaxEn;
+        energy = Math.max(0.0F, Math.min(nextMaxEn, enRatio * nextMaxEn));
     }
 
     public boolean isCoopShared() {
@@ -111,9 +126,11 @@ public final class MechLoadout {
             }
         }
         coopShared = tag.getBoolean("CoopShared");
-        maxIntegrity = tag.contains("MaxIntegrity") ? Math.max(1.0F, tag.getFloat("MaxIntegrity")) : DEFAULT_MAX_INTEGRITY;
+        float tierMaxHp = MechTiers.maxIntegrityFor(getModule(MechSlot.CHASSIS));
+        maxIntegrity = tag.contains("MaxIntegrity") ? Math.max(tierMaxHp, tag.getFloat("MaxIntegrity")) : tierMaxHp;
         integrity = tag.contains("Integrity") ? Math.max(0.0F, Math.min(maxIntegrity, tag.getFloat("Integrity"))) : maxIntegrity;
-        maxEnergy = tag.contains("MaxEnergy") ? Math.max(1.0F, tag.getFloat("MaxEnergy")) : DEFAULT_MAX_ENERGY;
+        float tierMaxEn = MechTiers.maxEnergyFor(getModule(MechSlot.POWER_CORE));
+        maxEnergy = tag.contains("MaxEnergy") ? Math.max(tierMaxEn, tag.getFloat("MaxEnergy")) : tierMaxEn;
         energy = tag.contains("Energy") ? Math.max(0.0F, Math.min(maxEnergy, tag.getFloat("Energy"))) : maxEnergy;
     }
 }

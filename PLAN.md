@@ -10,8 +10,8 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 10 Stage 3 (`1.4.3` Swappable Arm Modules — Combat, Mining & Co-op Utility)** complete on `phase-10-stage-3-mech-arms` (`366/366` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.4.3.jar` built). Phase 8 (`adventures-in-artilian-1.3.0.jar`) deployed to CurseForge `mods/`. |
-| **Next** | Start **Phase 10 Stage 4 (`1.4.4` Material Chassis Tiers, Liveries & Pet Co-Pilot Perch)**, or open PRs for `phase-8-stage-5-checkpoint`, `phase-9-stage-1-chester-upgrades`, `phase-9-stage-2-magic-expansion`, `phase-9-stage-3-base-decor`, `phase-9-stage-4-soundscape-vfx`, `phase-10-stage-1-mech-assembly-bay`, `phase-10-stage-2-mech-piloting-mobility`, and `phase-10-stage-3-mech-arms`. |
+| **In progress** | **Phase 10 Stage 4 (`1.4.4` Material Chassis Tiers, Liveries & Pet Co-Pilot Perch)** complete on `phase-10-stage-4-mech-tiers-copilot` (`372/372` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.4.4.jar` built). Phase 8 (`adventures-in-artilian-1.3.0.jar`) deployed to CurseForge `mods/`. |
+| **Next** | Start **Phase 10 Stage 5 (`1.5.0` Phase 10 Art Pass, Co-op Mech Playtest & `1.5.0` Checkpoint)**, or open PRs for `phase-8-stage-5-checkpoint`, `phase-9-stage-1-chester-upgrades`, `phase-9-stage-2-magic-expansion`, `phase-9-stage-3-base-decor`, `phase-9-stage-4-soundscape-vfx`, `phase-10-stage-1-mech-assembly-bay`, `phase-10-stage-2-mech-piloting-mobility`, `phase-10-stage-3-mech-arms`, and `phase-10-stage-4-mech-tiers-copilot`. |
 | **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.3.0` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, Pet Leveling/Bond progression, Pet Evolution, Rideable Adult Dragon Mounts, and Pet Battle Arena (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
 | **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `phase-8-stage-3-dragon-mounts` (`1.2.3`), `phase-8-stage-4-pet-battle-arena` (`1.2.4`), `phase-8-stage-5-checkpoint` (`1.3.0`), `phase-9-stage-1-chester-upgrades` (`1.3.1`), `phase-9-stage-2-magic-expansion` (`1.3.2`), `phase-9-stage-3-base-decor` (`1.3.3`), `phase-9-stage-4-soundscape-vfx` (`1.4.0`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
@@ -1537,7 +1537,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | 1 | `1.4.1` | Mech Assembly Bay & Modular Frame Core | Placeable `MechBayBlock` + assembly UI, modular slots (Chassis, Left Arm, Right Arm, Legs/Thrusters, Power Core, Paint), player-bound `MechHangarData` (`copyOnDeath()`), one-click `Mech Recall Beacon` fold/deploy anywhere, Pass-1 Art-Gate GeckoLib mech (`512×512` + `_glowmask.png`, `9.0` blocks tall, v3-grade sculpted plates & curved cutout fins/wings), owner-only & anti-dupe security (`P10-01`) | ✅ Complete |
 | 2 | `1.4.2` | Kid-Friendly Piloting, Safe Eject & Mobility Modules | Giant-scale `2.5`–`3.0`-block step height, auto-zoomed 3rd-person piloting camera, cockpit HUD (Integrity/Energy bar non-overlapping with Boss/Locator/Mana HUD), non-lethal shutdown & safe eject (`Slow Falling`, returns to Recall Beacon with zero lost parts, `P10-02`), plus swappable `Stomp Striders`, `Hover Jets`, and `Aqua Treads` | ✅ Complete |
 | 3 | `1.4.3` | Swappable Arm Modules — Combat, Mining & Co-op Utility | Visually rendered left/right arms (`Sunsteel Shield Arm`, `Starlight Plasma Cannon`, `Prismatic Drill Arm`, `Grapple/Magnet Claw`, `Dragonfire/Frost Blaster`) with strict `KidSafeTargets` filtering, `BlockEntity` protection, and configurable terrain-mining safety (`P10-03`) | ✅ Complete |
-| 4 | `1.4.4` | Material Chassis Tiers, Liveries & Pet Co-Pilot Perch | Upgrade tiers (`Sunsteel Mk.I` → `Starlight Mk.II` → `Prismatic Mk.III` → `Dragonscale Mk.IV` → `Twin-Star Mk.V`), Eye Realm & Dragon Jungle paint liveries, shoulder Pet Co-Pilot perch (active pet rides and triggers signature abilities), plus Field Guide, Advancement & Quest Board integration | ⏹ Planned |
+| 4 | `1.4.4` | Material Chassis Tiers, Liveries & Pet Co-Pilot Perch | Upgrade tiers (`Sunsteel Mk.I` → `Starlight Mk.II` → `Prismatic Mk.III` → `Dragonscale Mk.IV` → `Twin-Star Mk.V`), Eye Realm & Dragon Jungle paint liveries, shoulder Pet Co-Pilot perch (active pet rides and triggers signature abilities), plus Field Guide, Advancement & Quest Board integration | ✅ Complete |
 | 5 | `1.5.0` | Phase 10 Art Pass, Co-op Mech Playtest & `1.5.0` Checkpoint | `lint_art.py --strict` across all modular chassis/arms/legs & glowmasks, custom stomp/jet/latch SFX & VFX, dual-mech LAN co-op playtest, and `adventures-in-artilian-1.5.0.jar` | ⏹ Planned |
 
 - **Key Invariants & Security Gates (`P10-01`–`P10-03`):**
@@ -1603,6 +1603,27 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Security Gate:** `P10-03` logged as `FIXED` in `security/FINDINGS.md` (`KidSafeTargets` filtering including befriended pets, `allowMechTerrainMining` default `false`, `BlockEntity` protection, `ItemEntity#getTarget()` anti-hijack, and server-side pilot validation).
 - **Evidence & Done When:** `qa/evidence/previews/artilian_mech_arms.png` inspected; `python tools/art/lint_art.py --strict`, `./gradlew runData`, `./gradlew build`, and `./gradlew runGameTestServer` (`366/366` green) all passed; `adventures-in-artilian-1.4.3.jar` built.
 
+#### Phase 10 — Stage 4 (`1.4.4`): Material Chassis Tiers, Liveries & Pet Co-Pilot Perch
+
+- **Status:** ✅ Complete (`phase-10-stage-4-mech-tiers-copilot`, `372/372` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.4.4.jar` built)
+- **Art Brief (`6` bespoke `512×1024` liveries + `_glowmask.png` & `4` upgrade kit icons):**
+  - Refactored `tools/art/make_mech_art.py` to paint 6 full `512×1024` livery sheets + matching `_glowmask.png` files over the clean non-overlapping `artilian_mech.geo.json` layout: `sunsteel_gold` (`artilian_mech`), `starlight_teal` (Astral Navy + Cyan-Star glow), `arcane_slate` (Midnight Violet + Arcane Violet glow), `eye_realm` (Ocular Plum + Twilight Magenta trim + Pupil Cyan glow), `dragon_jungle` (Canopy Jade + Ember Amber trim + Emerald glow), and `twin_star_royal` (Celestial Indigo + Twin-Gold trim + Dual Solar-Gold glow).
+  - Created 4 crisp `16×16` RGBA upgrade core module icons (`starlight_mech_upgrade`, `prismatic_mech_upgrade`, `dragonscale_mech_upgrade`, `twin_star_mech_upgrade`) and extended `lint_art.py --strict` + `preview_geo.py` to validate and preview all livery variants (`qa/evidence/previews/artilian_mech_eye_realm.png`, `artilian_mech_dragon_jungle.png`, `artilian_mech_twin_star_royal.png`).
+- **Why & Decisions:**
+  - `MechTiers` scales chassis integrity (`200` → `500`), armor (`14` → `24`), speed multiplier (`1.00×` → `1.20×`), arm damage multiplier (`1.00×` → `1.65×`), fire immunity (`Dragonscale Mk.IV` & `Twin-Star Mk.V` via `ArtilianMechEntity#fireImmune()`), core energy (`100` → `260`), regen (`0.45` → `1.10`), and passive effects (Night Vision, Fire Resistance, auto-repair, Speed).
+  - `MechModuleCatalog` locks `Mk.II`–`Mk.V` chassis and cores until unlocked via crafted `MechUpgradeItem` kits (`MechService#tryUnlockTier`), while keeping all 6 liveries, arm modules, and legs available immediately.
+  - `MechCoPilotService` + `MechCoPilotPayload` (`[C]` keybind, `[X]+[C]` dismount) seat a tamed pet on the yaw-rotated right-shoulder perch (`(-2.06, 7.75, 0.0)`), separate `getPilot()` from `getCoPilotPet()`, fire kid-safe `PetSignatureAbilities` with `+8` Mech energy synergy, and preserve both pilot and Co-Pilot safely on emergency eject (`Slow Falling` + `Resistance`, zero fainting).
+  - Integrated into Field Guide (`gear` chapter `24` → `26` pages, keeping 8 sidebar tabs), Advancements (`20` → `23`: `mech_engineer`, `copilot_buddies`, `twin_star_titan`), and Co-op Quest Board (`12` → `14`: `mech_test_drive`, `copilot_patrol`).
+- **Tests & Red-proofs (`MechTiersLiveriesCoPilotGameTests` — `6` new tests, `372/372` total):**
+  - `chassisTiersAndPowerCoresScaleStatsArmorEnergyAndArmDamage` (red-proof #1: flipped `MechTiers#isTierScalingEnabled()` to `false` → `2` tests failed, exit 2 → restored green)
+  - `lockedChassisTiersRejectForgedEquipAndUpgradeKitUnlocksPersistAcrossDeath`
+  - `petCoPilotPerchBoardsTriggersKidSafeSignatureAndSurvivesEmergencyEject` (red-proof #2: flipped `MechCoPilotService#isCoPilotEnabled()` to `false` → `3` tests failed, exit 3 → restored green)
+  - `p10_04_petCoPilotEnforcesOwnerOnlyBoardingDismountSpectatorGateAndSparProtection` (red-proof #3: bypassed `pet.isOwner(player)` in `MechCoPilotService#canBoardPet` → `EXPLOITED P10-04: Non-owner boarded Alex's pet onto Steve's mech`, exit 1 → restored green)
+  - `allSixLiveriesHaveTexturesGlowmasksLangAndUpgradeRecipesExist`
+  - `phase10FieldGuideAdvancementsAndQuestBoardIntegrationWorks`
+- **Security Gate:** `P10-04` logged as `FIXED` in `security/FINDINGS.md` (owner-only Pet Co-Pilot boarding/dismount, spectator gate on perches & tier unlocks, non-owner upgrade kit block, sparring pet exclusion, and `KidSafeTargets` exclusion for `ArtilianMechEntity`).
+- **Evidence & Done When:** `qa/evidence/previews/artilian_mech_eye_realm.png`, `qa/evidence/previews/artilian_mech_dragon_jungle.png`, and `qa/evidence/previews/artilian_mech_twin_star_royal.png` inspected; `python tools/art/lint_art.py --strict`, `./gradlew runData`, `./gradlew build`, and `./gradlew runGameTestServer` (`372/372` green) all passed; `adventures-in-artilian-1.4.4.jar` built.
+
 ### Phase 11: Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale (`1.5.1` → `2.0.0`)
 
 - **Goal:** Deliver a third signature dimension chosen with Alex & Steve, culminating in the `2.0.0` Grand Finale.
@@ -1617,9 +1638,9 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 ---
 
-## Security Gates Summary (`P1-01`–`P9-03`)
+## Security Gates Summary (`P1-01`–`P10-04`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`366/366`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`372/372`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
@@ -1640,6 +1661,7 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P10-01` | Phase 10 Stage 1 | Mech owner-only piloting/docking/customization (`coopShared` toggle), spectator gate, anti-duplication deploy & Mech Bay hopper immunity | `MechAssemblyBayGameTests` | `security/FINDINGS.md` |
 | `P10-02` | Phase 10 Stage 2 | Non-lethal Mech shutdown, safe eject (`Slow Falling` + `Resistance`, zero lost parts) & `KidSafeTargets` Stomp Striders shockwave | `MechPilotingMobilityGameTests` | `security/FINDINGS.md` |
 | `P10-03` | Phase 10 Stage 3 | Mech Arm Modules `KidSafeTargets` filtering, `allowMechTerrainMining` default `false`, `BlockEntity` protection & `ItemEntity` anti-hijack | `MechArmModulesGameTests` | `security/FINDINGS.md` |
+| `P10-04` | Phase 10 Stage 4 | Pet Co-Pilot owner-only boarding/dismount, spectator gate, non-owner upgrade kit block, sparring pet exclusion & `KidSafeTargets` Mech protection | `MechTiersLiveriesCoPilotGameTests` | `security/FINDINGS.md` |
 
 ---
 

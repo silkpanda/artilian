@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "artilian:starlight_crystal_block"
+    },
+    "C": {
+      "item": "artilian:starlight_crystal"
+    },
+    "P": {
+      "item": "artilian:prism_core"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "artilian:sunsteel_ingot"
+    }
+  },
+  "pattern": [
+    "PBP",
+    "CRC",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:prismatic_mech_upgrade"
+  }
+}

@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
-/** Datagen provider for the 20-milestone Artilian advancement tree. */
+/** Datagen provider for the 23-milestone Artilian advancement tree. */
 public final class ArtilianAdvancementProvider extends AdvancementProvider {
 
     public ArtilianAdvancementProvider(
@@ -338,7 +338,7 @@ public final class ArtilianAdvancementProvider extends AdvancementProvider {
                     .addCriterion("has_ember_heart", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.SOVEREIGNS_EMBER_HEART.get()))
                     .save(saver, ArtilianAdvancements.SOVEREIGN_SLAYER, existingFileHelper);
 
-            Advancement.Builder.advancement()
+            AdvancementHolder twinStarLegend = Advancement.Builder.advancement()
                     .parent(sovereignSlayer)
                     .display(
                             ArtilianItems.TWIN_STAR_CORE.get(),
@@ -356,6 +356,54 @@ public final class ArtilianAdvancementProvider extends AdvancementProvider {
                     .addCriterion("has_staff", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.TWIN_STAR_STAFF.get()))
                     .addCriterion("has_chestplate", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.TWIN_STAR_CHESTPLATE.get()))
                     .save(saver, ArtilianAdvancements.TWIN_STAR_LEGEND, existingFileHelper);
+
+            AdvancementHolder mechEngineer = Advancement.Builder.advancement()
+                    .parent(sunsteelForger)
+                    .display(
+                            ArtilianItems.MECH_BAY_ITEM.get(),
+                            title(ArtilianAdvancements.MECH_ENGINEER),
+                            desc(ArtilianAdvancements.MECH_ENGINEER),
+                            null,
+                            AdvancementType.TASK,
+                            true,
+                            true,
+                            false)
+                    .requirements(AdvancementRequirements.Strategy.OR)
+                    .addCriterion("has_mech_bay", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.MECH_BAY_ITEM.get()))
+                    .addCriterion("has_recall_beacon", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.MECH_RECALL_BEACON.get()))
+                    .addCriterion("deployed_mech", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                    .save(saver, ArtilianAdvancements.MECH_ENGINEER, existingFileHelper);
+
+            Advancement.Builder.advancement()
+                    .parent(mechEngineer)
+                    .display(
+                            ArtilianItems.PET_WHISTLE.get(),
+                            title(ArtilianAdvancements.COPILOT_BUDDIES),
+                            desc(ArtilianAdvancements.COPILOT_BUDDIES),
+                            null,
+                            AdvancementType.GOAL,
+                            true,
+                            true,
+                            false)
+                    .addCriterion("board_copilot", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                    .save(saver, ArtilianAdvancements.COPILOT_BUDDIES, existingFileHelper);
+
+            Advancement.Builder.advancement()
+                    .parent(twinStarLegend)
+                    .display(
+                            ArtilianItems.TWIN_STAR_MECH_UPGRADE.get(),
+                            title(ArtilianAdvancements.TWIN_STAR_TITAN),
+                            desc(ArtilianAdvancements.TWIN_STAR_TITAN),
+                            null,
+                            AdvancementType.CHALLENGE,
+                            true,
+                            true,
+                            false)
+                    .rewards(AdvancementRewards.Builder.experience(200))
+                    .requirements(AdvancementRequirements.Strategy.OR)
+                    .addCriterion("has_twin_star_upgrade", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.TWIN_STAR_MECH_UPGRADE.get()))
+                    .addCriterion("unlock_mk5", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
+                    .save(saver, ArtilianAdvancements.TWIN_STAR_TITAN, existingFileHelper);
         }
 
         private static AdvancementHolder itemTask(

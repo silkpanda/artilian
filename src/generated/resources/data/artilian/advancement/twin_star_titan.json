@@ -1,0 +1,41 @@
+{
+  "parent": "artilian:twin_star_legend",
+  "criteria": {
+    "has_twin_star_upgrade": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:twin_star_mech_upgrade"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "unlock_mk5": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.twin_star_titan.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "artilian:twin_star_mech_upgrade"
+    },
+    "title": {
+      "translate": "advancement.artilian.twin_star_titan.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_twin_star_upgrade",
+      "unlock_mk5"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  },
+  "sends_telemetry_event": true
+}

@@ -343,4 +343,18 @@ public final class QuestBoardService {
             recordProgress(server, QuestObjectiveType.VISIT_DRAGON_JUNGLE, 1, player);
         }
     }
+
+    public static void onMechArmOrCoPilotStrike(ServerPlayer player) {
+        MinecraftServer server = player.getServer();
+        if (server != null) {
+            recordProgress(server, QuestObjectiveType.MECH_ARM_STRIKES, 1, player);
+        }
+    }
+
+    public static void onMechCoPilotAction(ServerPlayer player) {
+        MinecraftServer server = player.getServer();
+        if (server != null) {
+            recordProgress(server, QuestObjectiveType.MECH_COPILOT_TEAMUP, 1, player);
+        }
+    }
 }

@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.progression;
 
 import com.silkpanda.artilian.gear.ArtilianArmorItem;
+import com.silkpanda.artilian.mech.MechTiers;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import net.minecraft.advancements.AdvancementHolder;
@@ -114,6 +115,20 @@ public final class ProgressionService {
                 grantMilestone(player, ArtilianAdvancements.ARMOR_SET_HERO);
                 return;
             }
+        }
+    }
+
+    public static void onMechDeployed(ServerPlayer player) {
+        grantMilestone(player, ArtilianAdvancements.MECH_ENGINEER);
+    }
+
+    public static void onMechCoPilotBoarded(ServerPlayer player) {
+        grantMilestone(player, ArtilianAdvancements.COPILOT_BUDDIES);
+    }
+
+    public static void onMechTierUnlocked(ServerPlayer player, String chassisId) {
+        if (MechTiers.CHASSIS_TWIN_STAR.equals(chassisId)) {
+            grantMilestone(player, ArtilianAdvancements.TWIN_STAR_TITAN);
         }
     }
 }

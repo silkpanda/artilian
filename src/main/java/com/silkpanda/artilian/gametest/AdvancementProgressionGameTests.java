@@ -44,7 +44,7 @@ public class AdvancementProgressionGameTests {
     @GameTest(template = "empty")
     public static void allTwentyAdvancementsLoadWithValidLangKeysAndParentChain(GameTestHelper helper) {
         List<Milestone> milestones = ArtilianAdvancements.all();
-        helper.assertTrue(milestones.size() == 20, "Expected 20 Artilian milestones, found " + milestones.size());
+        helper.assertTrue(milestones.size() == 23, "Expected 23 Artilian milestones, found " + milestones.size());
 
         ServerAdvancementManager manager = helper.getLevel().getServer().getAdvancements();
         JsonObject lang;
@@ -143,7 +143,7 @@ public class AdvancementProgressionGameTests {
 
         ProgressionSnapshot initial = ProgressionService.collectSnapshot(player);
         helper.assertTrue(initial.completedCount() == 0, "Expected 0 completed initially, got " + initial.completedCount());
-        helper.assertTrue(initial.totalCount() == 20, "Expected totalCount 20, got " + initial.totalCount());
+        helper.assertTrue(initial.totalCount() == 23, "Expected totalCount 23, got " + initial.totalCount());
         helper.assertTrue(ArtilianAdvancements.ROOT.equals(initial.nextSuggestedId()),
                 "Expected ROOT as initial nextSuggestedId, got " + initial.nextSuggestedId());
 
@@ -161,7 +161,7 @@ public class AdvancementProgressionGameTests {
             ProgressionService.grantMilestone(player, milestone.id());
         }
         ProgressionSnapshot done = ProgressionService.collectSnapshot(player);
-        helper.assertTrue(done.completedCount() == 20, "Expected 20 completed, got " + done.completedCount());
+        helper.assertTrue(done.completedCount() == 23, "Expected 23 completed, got " + done.completedCount());
         helper.assertTrue(done.nextSuggestedId() == null, "Expected null nextSuggestedId when all complete");
         helper.succeed();
     }

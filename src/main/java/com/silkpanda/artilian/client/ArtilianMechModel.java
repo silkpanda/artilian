@@ -4,13 +4,17 @@ import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.mech.ArtilianMechEntity;
 import com.silkpanda.artilian.mech.MechArmModules;
 import com.silkpanda.artilian.mech.MechSlot;
+import com.silkpanda.artilian.mech.MechTiers;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
 
+import java.util.Map;
+
 /**
- * GeckoLib model for the 9.0-block-tall {@link ArtilianMechEntity} with swappable 3D arm attachments.
+ * GeckoLib model for the 9.0-block-tall {@link ArtilianMechEntity} with swappable 3D arm attachments
+ * and 6 bespoke livery texture sheets (with matching {@code _glowmask.png} files).
  */
 public class ArtilianMechModel extends GeoModel<ArtilianMechEntity> {
     private static final ResourceLocation MODEL =
@@ -20,6 +24,14 @@ public class ArtilianMechModel extends GeoModel<ArtilianMechEntity> {
     private static final ResourceLocation ANIMATIONS =
             ArtilianMod.id("animations/entity/artilian_mech.animation.json");
 
+    private static final Map<String, ResourceLocation> LIVERY_TEXTURES = Map.of(
+            MechTiers.PAINT_SUNSTEEL_GOLD, TEXTURE,
+            MechTiers.PAINT_STARLIGHT_TEAL, ArtilianMod.id("textures/entity/artilian_mech_starlight_teal.png"),
+            MechTiers.PAINT_ARCANE_SLATE, ArtilianMod.id("textures/entity/artilian_mech_arcane_slate.png"),
+            MechTiers.PAINT_EYE_REALM, ArtilianMod.id("textures/entity/artilian_mech_eye_realm.png"),
+            MechTiers.PAINT_DRAGON_JUNGLE, ArtilianMod.id("textures/entity/artilian_mech_dragon_jungle.png"),
+            MechTiers.PAINT_TWIN_STAR_ROYAL, ArtilianMod.id("textures/entity/artilian_mech_twin_star_royal.png"));
+
     @Override
     public ResourceLocation getModelResource(ArtilianMechEntity animatable) {
         return MODEL;
@@ -27,7 +39,7 @@ public class ArtilianMechModel extends GeoModel<ArtilianMechEntity> {
 
     @Override
     public ResourceLocation getTextureResource(ArtilianMechEntity animatable) {
-        return TEXTURE;
+        return LIVERY_TEXTURES.getOrDefault(animatable.getModule(MechSlot.PAINT), TEXTURE);
     }
 
     @Override

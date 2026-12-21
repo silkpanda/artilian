@@ -432,7 +432,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
     }
 
     public boolean canFollow() {
-        return this.isTamed() && !this.isVehicle() && !this.isHoldingPosition() && !this.isSparring();
+        return this.isTamed() && !this.isVehicle() && !this.isPassenger() && !this.isHoldingPosition() && !this.isSparring();
     }
 
     public boolean isTooFarFromOwner() {
@@ -652,7 +652,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
                         && !this.pet.isVehicle()
                         && super.canUse();
             }
-            return this.pet.isTamed() && !this.pet.isHoldingPosition()
+            return this.pet.isTamed() && !this.pet.isPassenger() && !this.pet.isHoldingPosition()
                     && this.pet.getStance() != PetStance.PASSIVE
                     && !this.pet.isTooFarFromOwner() && super.canUse();
         }
@@ -665,7 +665,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
                         && !this.pet.isVehicle()
                         && super.canContinueToUse();
             }
-            return this.pet.isTamed() && !this.pet.isHoldingPosition()
+            return this.pet.isTamed() && !this.pet.isPassenger() && !this.pet.isHoldingPosition()
                     && this.pet.getStance() != PetStance.PASSIVE
                     && !this.pet.isTooFarFromOwner() && super.canContinueToUse();
         }
@@ -686,7 +686,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
         @Override
         public boolean canUse() {
-            if (!this.pet.isTamed() || this.pet.isHoldingPosition() || this.pet.getStance() == PetStance.PASSIVE) {
+            if (!this.pet.isTamed() || this.pet.isPassenger() || this.pet.isHoldingPosition() || this.pet.getStance() == PetStance.PASSIVE) {
                 return false;
             }
             Player owner = this.pet.getOwnerInLevel();
@@ -727,7 +727,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
         @Override
         public boolean canUse() {
-            if (!this.pet.isTamed() || this.pet.isHoldingPosition() || this.pet.getStance() == PetStance.PASSIVE) {
+            if (!this.pet.isTamed() || this.pet.isPassenger() || this.pet.isHoldingPosition() || this.pet.getStance() == PetStance.PASSIVE) {
                 return false;
             }
             Player owner = this.pet.getOwnerInLevel();
@@ -767,7 +767,7 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
 
         @Override
         public boolean canUse() {
-            if (!this.pet.isTamed() || this.pet.isHoldingPosition() || this.pet.getStance() == PetStance.PASSIVE) {
+            if (!this.pet.isTamed() || this.pet.isPassenger() || this.pet.isHoldingPosition() || this.pet.getStance() == PetStance.PASSIVE) {
                 return false;
             }
             return super.canUse();

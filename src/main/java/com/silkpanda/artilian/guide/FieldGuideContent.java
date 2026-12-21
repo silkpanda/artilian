@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 24 illustrated pages
- * covering Phases 1-9). Uses {@link Supplier} for item references so static initialization never
+ * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 26 illustrated pages
+ * covering Phases 1-10). Uses {@link Supplier} for item references so static initialization never
  * touches {@code DeferredItem.get()} before registries bind.
  */
 public final class FieldGuideContent {
@@ -74,7 +74,17 @@ public final class FieldGuideContent {
                                     ArtilianItems.SUNSTEEL_CHESTPLATE::get,
                                     ArtilianItems.STARLIGHT_CHESTPLATE::get,
                                     ArtilianItems.PRISMATIC_CHESTPLATE::get,
-                                    ArtilianItems.TWIN_STAR_CHESTPLATE::get))
+                                    ArtilianItems.TWIN_STAR_CHESTPLATE::get)),
+                            page("mech_assembly_piloting", List.of(
+                                    ArtilianItems.MECH_BAY_ITEM::get,
+                                    ArtilianItems.MECH_RECALL_BEACON::get,
+                                    ArtilianItems.SUNSTEEL_BLOCK_ITEM::get,
+                                    ArtilianItems.STARLIGHT_CRYSTAL::get)),
+                            page("mech_tiers_copilot", List.of(
+                                    ArtilianItems.STARLIGHT_MECH_UPGRADE::get,
+                                    ArtilianItems.PRISMATIC_MECH_UPGRADE::get,
+                                    ArtilianItems.DRAGONSCALE_MECH_UPGRADE::get,
+                                    ArtilianItems.TWIN_STAR_MECH_UPGRADE::get))
                     )),
             new GuideChapter(
                     "magic",

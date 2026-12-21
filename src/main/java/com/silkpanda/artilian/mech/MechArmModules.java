@@ -2,6 +2,7 @@ package com.silkpanda.artilian.mech;
 
 import com.silkpanda.artilian.config.ArtilianConfig;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
+import com.silkpanda.artilian.quest.QuestBoardService;
 import com.silkpanda.artilian.registry.ArtilianParticles;
 import com.silkpanda.artilian.registry.ArtilianSounds;
 import com.silkpanda.artilian.safety.KidSafeTargets;
@@ -104,6 +105,7 @@ public final class MechArmModules {
         if (fired) {
             mech.setArmCooldownTicks(rightArm, cooldownTicksFor(moduleId));
             mech.triggerArmSwing(rightArm);
+            QuestBoardService.onMechArmOrCoPilotStrike(pilot);
         }
         return fired;
     }
@@ -127,11 +129,12 @@ public final class MechArmModules {
         Vec3 center = mech.position().add(0.0, 2.5, 0.0).add(forward.scale(3.2));
         AABB box = new AABB(center, center).inflate(3.4);
 
+        float dmgMult = MechTiers.armDamageMultiplierFor(mech.getModule(MechSlot.CHASSIS));
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, box)) {
             if (target == mech || !KidSafeTargets.isValidOffensiveTarget(pilot, target)) {
                 continue;
             }
-            target.hurt(level.damageSources().playerAttack(pilot), 8.0F);
+            target.hurt(level.damageSources().playerAttack(pilot), 8.0F * dmgMult);
             target.knockback(0.95, -forward.x, -forward.z);
         }
 
@@ -204,8 +207,9 @@ public final class MechArmModules {
             }
         }
 
+        float dmgMult = MechTiers.armDamageMultiplierFor(mech.getModule(MechSlot.CHASSIS));
         if (primaryHit != null) {
-            primaryHit.hurt(level.damageSources().indirectMagic(mech, pilot), 14.0F);
+            primaryHit.hurt(level.damageSources().indirectMagic(mech, pilot), 14.0F * dmgMult);
             primaryHit.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
             primaryHit.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 0));
         }
@@ -215,7 +219,7 @@ public final class MechArmModules {
             if (nearby == mech || nearby == primaryHit || !KidSafeTargets.isValidOffensiveTarget(pilot, nearby)) {
                 continue;
             }
-            nearby.hurt(level.damageSources().indirectMagic(mech, pilot), 7.0F);
+            nearby.hurt(level.damageSources().indirectMagic(mech, pilot), 7.0F * dmgMult);
             nearby.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
         }
 
@@ -236,11 +240,12 @@ public final class MechArmModules {
         Vec3 meleeCenter = mech.position().add(0.0, 2.5, 0.0).add(forward.scale(3.2));
         AABB meleeBox = new AABB(meleeCenter, meleeCenter).inflate(3.3);
 
+        float dmgMult = MechTiers.armDamageMultiplierFor(mech.getModule(MechSlot.CHASSIS));
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, meleeBox)) {
             if (target == mech || !KidSafeTargets.isValidOffensiveTarget(pilot, target)) {
                 continue;
             }
-            target.hurt(level.damageSources().playerAttack(pilot), 10.0F);
+            target.hurt(level.damageSources().playerAttack(pilot), 10.0F * dmgMult);
         }
 
         Vec3 origin = cockpitOrigin(mech);
@@ -332,7 +337,8 @@ public final class MechArmModules {
         }
 
         if (yanked != null) {
-            yanked.hurt(level.damageSources().playerAttack(pilot), 6.0F);
+            float dmgMult = MechTiers.armDamageMultiplierFor(mech.getModule(MechSlot.CHASSIS));
+            yanked.hurt(level.damageSources().playerAttack(pilot), 6.0F * dmgMult);
             yanked.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
             Vec3 toMech = mech.position().add(0.0, 1.5, 0.0).subtract(yanked.position());
             if (toMech.lengthSqr() > 1.0E-4) {
@@ -363,6 +369,7 @@ public final class MechArmModules {
         Vec3 forward = pilot.getLookAngle().normalize();
         AABB coneBox = mech.getBoundingBox().inflate(14.0);
 
+        float dmgMult = MechTiers.armDamageMultiplierFor(mech.getModule(MechSlot.CHASSIS));
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, coneBox)) {
             if (target == mech || !KidSafeTargets.isValidOffensiveTarget(pilot, target)) {
                 continue;
@@ -377,12 +384,12 @@ public final class MechArmModules {
             }
             if (rightArm) {
                 // Frost mode (right arm)
-                target.hurt(level.damageSources().freeze(), 11.0F);
+                target.hurt(level.damageSources().freeze(), 11.0F * dmgMult);
                 target.setTicksFrozen(Math.max(target.getTicksFrozen(), 160));
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2));
             } else {
                 // Dragonfire mode (left arm)
-                target.hurt(level.damageSources().inFire(), 11.0F);
+                target.hurt(level.damageSources().inFire(), 11.0F * dmgMult);
                 target.igniteForSeconds(4.0F);
             }
         }

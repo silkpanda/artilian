@@ -156,6 +156,10 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.basicItem(ArtilianItems.EYE_LANTERN_ITEM.get());
         this.basicItem(ArtilianItems.DRAGON_LANTERN_ITEM.get());
         this.basicItem(ArtilianItems.MECH_RECALL_BEACON.get());
+        this.basicItem(ArtilianItems.STARLIGHT_MECH_UPGRADE.get());
+        this.basicItem(ArtilianItems.PRISMATIC_MECH_UPGRADE.get());
+        this.basicItem(ArtilianItems.DRAGONSCALE_MECH_UPGRADE.get());
+        this.basicItem(ArtilianItems.TWIN_STAR_MECH_UPGRADE.get());
     }
 
     private void flatBlockItem(String name) {

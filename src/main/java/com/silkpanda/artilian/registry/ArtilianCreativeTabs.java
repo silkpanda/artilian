@@ -219,6 +219,10 @@ public class ArtilianCreativeTabs {
                         output.accept(ArtilianItems.DRAGON_LANTERN_ITEM.get());
                         output.accept(ArtilianItems.MECH_BAY_ITEM.get());
                         output.accept(ArtilianItems.MECH_RECALL_BEACON.get());
+                        output.accept(ArtilianItems.STARLIGHT_MECH_UPGRADE.get());
+                        output.accept(ArtilianItems.PRISMATIC_MECH_UPGRADE.get());
+                        output.accept(ArtilianItems.DRAGONSCALE_MECH_UPGRADE.get());
+                        output.accept(ArtilianItems.TWIN_STAR_MECH_UPGRADE.get());
                     })
                     .build());
 

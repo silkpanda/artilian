@@ -1018,7 +1018,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("tooltip.artilian.mech_recall_beacon",
                 "One-click deploy or fold your 9-block-tall Mech Suit anywhere!");
         this.add("gui.artilian.mech_bay.title", "Mech Assembly Bay");
-        this.add("gui.artilian.mech_bay.subtitle", "9.0 Blocks Tall  |  Integrity: %s / %s");
+        this.add("gui.artilian.mech_bay.subtitle", "9.0 Blocks  |  HP: %s/%s  |  EN: %s/%s");
         this.add("gui.artilian.mech_bay.slot.chassis", "Chassis");
         this.add("gui.artilian.mech_bay.slot.left_arm", "Left Arm");
         this.add("gui.artilian.mech_bay.slot.right_arm", "Right Arm");
@@ -1067,5 +1067,80 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("hud.artilian.mech.right_arm", "[R] %s");
         this.add("message.artilian.mech.drill_mining_disabled",
                 "Prismatic Drill terrain mining is off (kid-safe default).");
+
+        // Phase 10 Stage 4: Material Chassis Tiers, Liveries & Pet Co-Pilot Perch
+        this.addItem(ArtilianItems.STARLIGHT_MECH_UPGRADE, "Starlight Mk.II Upgrade Kit");
+        this.addItem(ArtilianItems.PRISMATIC_MECH_UPGRADE, "Prismatic Mk.III Upgrade Kit");
+        this.addItem(ArtilianItems.DRAGONSCALE_MECH_UPGRADE, "Dragonscale Mk.IV Upgrade Kit");
+        this.addItem(ArtilianItems.TWIN_STAR_MECH_UPGRADE, "Twin-Star Mk.V Upgrade Kit");
+        this.add("tooltip.artilian.starlight_mech_upgrade", "Unlocks 260 HP, 135 EN, Night Vision & +15% arm power.");
+        this.add("tooltip.artilian.prismatic_mech_upgrade", "Unlocks 320 HP, 170 EN, auto-repair & +30% arm power.");
+        this.add("tooltip.artilian.dragonscale_mech_upgrade", "Unlocks 400 HP, 210 EN, fire immunity & +45% arm power.");
+        this.add("tooltip.artilian.twin_star_mech_upgrade", "Unlocks 500 HP, 260 EN, Speed, regen & +65% arm power.");
+        this.add("tooltip.artilian.mech_upgrade.hint", "Right-click to unlock & install into your Mech Hangar.");
+
+        this.add("mech_module.artilian.starlight_mk2", "Starlight Mk.II");
+        this.add("mech_module.artilian.prismatic_mk3", "Prismatic Mk.III");
+        this.add("mech_module.artilian.dragonscale_mk4", "Dragonscale Mk.IV");
+        this.add("mech_module.artilian.twin_star_mk5", "Twin-Star Mk.V");
+        this.add("mech_module.artilian.starlight_core", "Starlight Core");
+        this.add("mech_module.artilian.prismatic_core", "Prismatic Core");
+        this.add("mech_module.artilian.dragonscale_core", "Dragonscale Core");
+        this.add("mech_module.artilian.twin_star_core", "Twin-Star Core");
+        this.add("mech_module.artilian.eye_realm", "Eye Realm");
+        this.add("mech_module.artilian.dragon_jungle", "Dragon Jungle");
+        this.add("mech_module.artilian.twin_star_royal", "Twin-Star Royal");
+
+        this.add("key.artilian.mech_copilot", "Mech Pet Co-Pilot / Signature");
+        this.add("hud.artilian.mech.copilot_active", "[C] Co-Pilot: %s");
+        this.add("hud.artilian.mech.copilot_empty", "[C] Call Pet Co-Pilot");
+
+        this.add("message.artilian.mech.tier_unlocked", "Unlocked & installed %s!");
+        this.add("message.artilian.mech.tier_already_unlocked", "That Mech Chassis tier is already unlocked!");
+        this.add("message.artilian.mech.copilot_boarded", "%s hopped onto your Mech shoulder perch!");
+        this.add("message.artilian.mech.copilot_dismounted", "%s hopped down safely!");
+        this.add("message.artilian.mech.copilot_none_nearby", "Bring one of your tamed pets nearby to co-pilot!");
+        this.add("message.artilian.mech.copilot_not_yours", "Only that pet's owner can board or dismount it!");
+        this.add("message.artilian.mech.copilot_no_target", "No hostile targets nearby for your Co-Pilot!");
+        this.add("message.artilian.mech.copilot_cooldown", "Your Co-Pilot's signature ability is recharging!");
+
+        this.add("guide.artilian.page.mech_assembly_piloting.title", "Mech Bay & Piloting");
+        this.add("guide.artilian.page.mech_assembly_piloting.summary",
+                "Build a 9-block-tall Mech Suit at the Mech Assembly Bay and deploy it anywhere!");
+        this.add("guide.artilian.page.mech_assembly_piloting.b1",
+                "Use the Mech Recall Beacon for one-click deploy or fold with zero lost parts.");
+        this.add("guide.artilian.page.mech_assembly_piloting.b2",
+                "Swap Stomp Striders, Hover Jets, or Aqua Treads plus 5 awesome arm modules.");
+        this.add("guide.artilian.page.mech_assembly_piloting.b3",
+                "Press [R] and [F] to fire your Left and Right Arms; [X] descends on Hover Jets.");
+        this.add("guide.artilian.page.mech_assembly_piloting.tip",
+                "Emergency shutdown always ejects you safely with Slow Falling and folds your Mech!");
+
+        this.add("guide.artilian.page.mech_tiers_copilot.title", "Mech Tiers & Co-Pilot");
+        this.add("guide.artilian.page.mech_tiers_copilot.summary",
+                "Upgrade from Sunsteel Mk.I to Twin-Star Mk.V and bring a tamed pet on your shoulder!");
+        this.add("guide.artilian.page.mech_tiers_copilot.b1",
+                "Craft Upgrade Kits to unlock up to 500 HP, 260 EN, fire immunity & regen.");
+        this.add("guide.artilian.page.mech_tiers_copilot.b2",
+                "Pick from 6 bespoke liveries including Eye Realm, Dragon Jungle & Twin-Star Royal.");
+        this.add("guide.artilian.page.mech_tiers_copilot.b3",
+                "Press [C] in the cockpit to call your tamed pet onto the shoulder perch!");
+        this.add("guide.artilian.page.mech_tiers_copilot.tip",
+                "Press [X] + [C] to let your Co-Pilot hop down safely with Slow Falling!");
+
+        this.add("advancement.artilian.mech_engineer.title", "Mech Engineer");
+        this.add("advancement.artilian.mech_engineer.description", "Build a Mech Bay, Recall Beacon, or deploy your giant Mech Suit.");
+        this.add("progression.artilian.hint.mech_engineer", "Craft a Mech Assembly Bay or Mech Recall Beacon!");
+        this.add("advancement.artilian.copilot_buddies.title", "Co-Pilot Buddies");
+        this.add("advancement.artilian.copilot_buddies.description", "Seat one of your tamed pets on your Mech's shoulder perch.");
+        this.add("progression.artilian.hint.copilot_buddies", "Press [C] inside your Mech near a tamed pet!");
+        this.add("advancement.artilian.twin_star_titan.title", "Twin-Star Titan");
+        this.add("advancement.artilian.twin_star_titan.description", "Unlock the legendary Twin-Star Mk.V Mech Chassis.");
+        this.add("progression.artilian.hint.twin_star_titan", "Craft and use a Twin-Star Mk.V Upgrade Kit!");
+
+        this.add("quest.artilian.mech_test_drive.title", "Mech Test Drive");
+        this.add("quest.artilian.mech_test_drive.desc", "Fire Mech arms or Co-Pilot strikes 6 times");
+        this.add("quest.artilian.copilot_patrol.title", "Co-Pilot Patrol");
+        this.add("quest.artilian.copilot_patrol.desc", "Team up with a perched Pet Co-Pilot 2 times");
     }
 }
