@@ -378,50 +378,56 @@ def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
         bones.append(bone)
         return bone, cubes
 
-    # Root & Sculpted Pelvis (y=56..72): exposed hip joint drums + angled codpiece + hip skirts
+    # Root & Sculpted Pelvis (y=56..72): solid pelvic chassis + hip joint drums + angled codpiece + hip skirts
     make_bone("root", [0, 0, 0])
     _, pelvis_cubes = make_bone("pelvis", [0, 62, 0], parent="root")
-    add_cube(pelvis_cubes, paint_ops, packer, [-12, 59, -7], [24, 10, 14], "gunmetal", seed=10)
-    add_cube(pelvis_cubes, paint_ops, packer, [-6, 54, -12], [12, 16, 6], "gold", rotation=[-14, 0, 0], detail="hazard", seed=11)
-    add_cube(pelvis_cubes, paint_ops, packer, [-20, 56, -8], [7, 13, 16], "slate", rotation=[0, 0, 22], detail="panel", seed=12)
-    add_cube(pelvis_cubes, paint_ops, packer, [13, 56, -8], [7, 13, 16], "slate", rotation=[0, 0, -22], detail="panel", seed=13)
+    add_cube(pelvis_cubes, paint_ops, packer, [-14, 56, -9], [28, 13, 18], "slate", detail="panel", seed=9)
+    add_cube(pelvis_cubes, paint_ops, packer, [-18, 57, -5], [36, 8, 10], "gunmetal", seed=10)
+    add_cube(pelvis_cubes, paint_ops, packer, [-6, 53, -13], [12, 16, 6], "gold", rotation=[-14, 0, 0], detail="hazard", seed=11)
+    add_cube(pelvis_cubes, paint_ops, packer, [-21, 56, -8], [7, 13, 16], "slate", rotation=[0, 0, 22], detail="panel", seed=12)
+    add_cube(pelvis_cubes, paint_ops, packer, [14, 56, -8], [7, 13, 16], "slate", rotation=[0, 0, -22], detail="panel", seed=13)
 
-    # Torso (y=68..124): Narrow exposed-piston waist -> massive forward-jutting Jaeger chest -> hunched collars
+    # Torso (y=66..124): Anchored waist pistons -> lower-sternum turbine housing -> Jaeger chest -> dorsal pylons
     _, torso_cubes = make_bone("torso", [0, 70, 0], parent="pelvis")
-    # Narrow mechanical waist spine + 4 exposed hydraulic pistons
-    add_cube(torso_cubes, paint_ops, packer, [-10, 68, -8], [20, 14, 16], "gunmetal", seed=20)
-    add_cube(torso_cubes, paint_ops, packer, [-15, 69, -6], [4, 14, 4], "gold", rotation=[0, 0, -14], seed=21)
-    add_cube(torso_cubes, paint_ops, packer, [11, 69, -6], [4, 14, 4], "gold", rotation=[0, 0, 14], seed=22)
-    add_cube(torso_cubes, paint_ops, packer, [-15, 69, 2], [4, 14, 4], "gold", rotation=[0, 0, -14], seed=23)
-    add_cube(torso_cubes, paint_ops, packer, [11, 69, 2], [4, 14, 4], "gold", rotation=[0, 0, 14], seed=24)
+    # Narrow mechanical waist spine + 4 anchored hydraulic pistons (pelvis y=66 -> chest y=83)
+    add_cube(torso_cubes, paint_ops, packer, [-10, 67, -8], [20, 16, 16], "gunmetal", seed=20)
+    add_cube(torso_cubes, paint_ops, packer, [-15, 66, -7], [4, 17, 4], "gold", rotation=[0, 0, -14], seed=21)
+    add_cube(torso_cubes, paint_ops, packer, [11, 66, -7], [4, 17, 4], "gold", rotation=[0, 0, 14], seed=22)
+    add_cube(torso_cubes, paint_ops, packer, [-15, 66, 3], [4, 17, 4], "gold", rotation=[0, 0, -14], seed=23)
+    add_cube(torso_cubes, paint_ops, packer, [11, 66, 3], [4, 17, 4], "gold", rotation=[0, 0, 14], seed=24)
+
+    # Solid lower-sternum housing behind the circular Arc-Turbine & chest vents
+    add_cube(torso_cubes, paint_ops, packer, [-18, 71, -13], [36, 13, 12], "slate", detail="panel", seed=240)
 
     # Massive inverted-triangle upper chest
     add_cube(torso_cubes, paint_ops, packer, [-22, 82, -13], [44, 34, 26], "slate", detail="panel", seed=25)
     # Forward-jutting angled pec/clavicle armor slabs
     add_cube(torso_cubes, paint_ops, packer, [-25, 90, -18], [14, 24, 7], "gold", rotation=[12, 20, 0], detail="panel", seed=26)
     add_cube(torso_cubes, paint_ops, packer, [11, 90, -18], [14, 24, 7], "gold", rotation=[12, -20, 0], detail="panel", seed=27)
-    # Hunched Jaeger collar cowls flanking the recessed head
-    add_cube(torso_cubes, paint_ops, packer, [-20, 114, -12], [11, 10, 22], "slate", rotation=[0, 0, -16], detail="hazard", seed=28)
-    add_cube(torso_cubes, paint_ops, packer, [9, 114, -12], [11, 10, 22], "slate", rotation=[0, 0, 16], detail="hazard", seed=29)
+    # Hunched Jaeger collar cowls flaring outward with clean negative space around head
+    add_cube(torso_cubes, paint_ops, packer, [-22, 114, -12], [11, 10, 22], "slate", rotation=[0, 0, -16], detail="hazard", seed=28)
+    add_cube(torso_cubes, paint_ops, packer, [11, 114, -12], [11, 10, 22], "slate", rotation=[0, 0, 16], detail="hazard", seed=29)
     # Chamfered cockpit brow & chin + recessed glowing panoramic visor + circular Arc-Turbine + chest vents
     add_cube(torso_cubes, paint_ops, packer, [-12, 110, -19], [24, 6, 8], "slate", rotation=[-18, 0, 0], seed=30)
     add_cube(torso_cubes, paint_ops, packer, [-10, 86, -18], [20, 4, 6], "gunmetal", rotation=[16, 0, 0], seed=31)
     add_cube(torso_cubes, paint_ops, packer, [-9, 91, -16], [18, 17, 3], "teal", glow=True, detail="visor", seed=32)
     add_cube(torso_cubes, paint_ops, packer, [-6, 72, -16], [12, 12, 4], "teal", glow=True, detail="turbine", seed=33)
-    add_cube(torso_cubes, paint_ops, packer, [-19, 75, -14], [10, 10, 3], "slate", glow=True, detail="vents", seed=34)
-    add_cube(torso_cubes, paint_ops, packer, [9, 75, -14], [10, 10, 3], "slate", glow=True, detail="vents", seed=35)
+    add_cube(torso_cubes, paint_ops, packer, [-19, 75, -15], [10, 10, 3], "slate", glow=True, detail="vents", seed=34)
+    add_cube(torso_cubes, paint_ops, packer, [9, 75, -15], [10, 10, 3], "slate", glow=True, detail="vents", seed=35)
 
-    # Dorsal twin angled cooling stacks + glowing exhausts + huge swept thruster wings
+    # Dorsal twin angled cooling stacks + thruster pylons + glowing exhausts + wide swept wings
     add_cube(torso_cubes, paint_ops, packer, [-21, 82, 12], [14, 30, 11], "gunmetal", rotation=[16, -8, 0], detail="vents", seed=36)
     add_cube(torso_cubes, paint_ops, packer, [7, 82, 12], [14, 30, 11], "gunmetal", rotation=[16, 8, 0], detail="vents", seed=37)
+    add_cube(torso_cubes, paint_ops, packer, [-22, 92, 17], [6, 16, 6], "gold", rotation=[12, -8, 0], seed=370)
+    add_cube(torso_cubes, paint_ops, packer, [16, 92, 17], [6, 16, 6], "gold", rotation=[12, 8, 0], seed=371)
     add_cube(torso_cubes, paint_ops, packer, [-18, 76, 15], [9, 5, 7], "teal", glow=True, rotation=[16, -8, 0], seed=38)
     add_cube(torso_cubes, paint_ops, packer, [9, 76, 15], [9, 5, 7], "teal", glow=True, rotation=[16, 8, 0], seed=39)
-    add_cutout_plane(torso_cubes, paint_ops, packer, [-52, 84, 18], [32, 40, 0], "thruster_wing",
-                     rotation=[12, 24, -14], pivot=[-20, 98, 18], mirror_x=True)
-    add_cutout_plane(torso_cubes, paint_ops, packer, [20, 84, 18], [32, 40, 0], "thruster_wing",
-                     rotation=[12, -24, 14], pivot=[20, 98, 18], mirror_x=False)
+    add_cutout_plane(torso_cubes, paint_ops, packer, [-54, 86, 22], [32, 40, 0], "thruster_wing",
+                     rotation=[12, 22, -12], pivot=[-22, 98, 22], mirror_x=True)
+    add_cutout_plane(torso_cubes, paint_ops, packer, [22, 86, 22], [32, 40, 0], "thruster_wing",
+                     rotation=[12, -22, 12], pivot=[22, 98, 22], mirror_x=False)
 
-    # Compact Armored Conning-Tower Head (nested deep between hunched collars, y=116..144)
+    # Compact Armored Conning-Tower Head (nested between flared collars, clear v_crest & ear drums, y=116..144)
     _, head_cubes = make_bone("head", [0, 118, 0], parent="torso")
     add_cube(head_cubes, paint_ops, packer, [-5, 114, -5], [10, 6, 10], "gunmetal", seed=40)
     add_cube(head_cubes, paint_ops, packer, [-8, 119, -8], [16, 14, 16], "slate", seed=41)
@@ -430,15 +436,18 @@ def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
     add_cube(head_cubes, paint_ops, packer, [-10, 120, -9], [4, 9, 9], "slate", rotation=[0, 18, 0], seed=44)
     add_cube(head_cubes, paint_ops, packer, [6, 120, -9], [4, 9, 9], "slate", rotation=[0, -18, 0], seed=45)
     add_cube(head_cubes, paint_ops, packer, [-6, 124, -9], [12, 4, 2], "teal", glow=True, seed=46)
-    add_cutout_plane(head_cubes, paint_ops, packer, [-14, 131, -9], [28, 13, 0], "v_crest",
-                     rotation=[-12, 0, 0], pivot=[0, 133, -9])
-    add_cutout_plane(head_cubes, paint_ops, packer, [-9, 122, -4], [0, 13, 11], "ear_fin",
-                     rotation=[0, 0, -16], pivot=[-8, 124, 2], mirror_x=True)
-    add_cutout_plane(head_cubes, paint_ops, packer, [9, 122, -4], [0, 13, 11], "ear_fin",
-                     rotation=[0, 0, 16], pivot=[8, 124, 2], mirror_x=False)
+    add_cube(head_cubes, paint_ops, packer, [-11, 123, -3], [3, 6, 6], "gunmetal", seed=460)
+    add_cube(head_cubes, paint_ops, packer, [8, 123, -3], [3, 6, 6], "gunmetal", seed=461)
+    add_cutout_plane(head_cubes, paint_ops, packer, [-14, 131, -10.2], [28, 13, 0], "v_crest",
+                     rotation=[-12, 0, 0], pivot=[0, 133, -10.2])
+    add_cutout_plane(head_cubes, paint_ops, packer, [-11.5, 122, -4], [0, 13, 11], "ear_fin",
+                     rotation=[0, 0, -16], pivot=[-10.5, 124, 2], mirror_x=True)
+    add_cutout_plane(head_cubes, paint_ops, packer, [11.5, 122, -4], [0, 13, 11], "ear_fin",
+                     rotation=[0, 0, 16], pivot=[10.5, 124, 2], mirror_x=False)
 
-    # Right-Shoulder Pet Co-Pilot Tactical Cradle + Radar Mast (asymmetric Titanfall anchor)
+    # Right-Shoulder Pet Co-Pilot Tactical Cradle + Cantilevered Strut + Radar Mast
     _, perch_cubes = make_bone("pet_perch", [-32, 122, 0], parent="torso")
+    add_cube(perch_cubes, paint_ops, packer, [-38, 115, -6], [19, 6, 12], "gunmetal", seed=465)
     add_cube(perch_cubes, paint_ops, packer, [-40, 120, -7], [14, 3, 14], "gold", detail="hazard", seed=47)
     add_cube(perch_cubes, paint_ops, packer, [-38, 120, -9], [10, 3, 18], "gold", seed=48)
     add_cube(perch_cubes, paint_ops, packer, [-42, 120, -5], [18, 3, 10], "gold", seed=49)
@@ -446,67 +455,80 @@ def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
     add_cutout_plane(perch_cubes, paint_ops, packer, [-42, 122, 2], [12, 20, 0], "radar_mast",
                      rotation=[-8, 10, -8], pivot=[-36, 122, 2])
 
-    # Left Arm (Heavy Shield Pauldron + Curved Wing Binder + Bent Brawler Forearm + Articulated Claw)
+    # Left Arm (Heavy Shield Pauldron + Wing Bracket + Elbow Drum/Rod + Bent Forearm + Wrist/Claw)
     _, l_arm = make_bone("left_arm", [24, 110, 0], parent="torso", rotation=[10, 0, -14])
     add_cube(l_arm, paint_ops, packer, [19, 104, -7], [8, 10, 14], "gunmetal", seed=51)
     add_cube(l_arm, paint_ops, packer, [22, 103, -11], [19, 16, 22], "gold", rotation=[0, 0, 20], detail="hazard", seed=52)
     add_cube(l_arm, paint_ops, packer, [25, 116, -9], [13, 6, 18], "slate", rotation=[0, 0, 12], detail="panel", seed=53)
-    add_cutout_plane(l_arm, paint_ops, packer, [27, 116, 0], [18, 16, 0], "shield_binder",
-                     rotation=[0, 0, 16], pivot=[28, 116, 0], mirror_x=False)
+    add_cube(l_arm, paint_ops, packer, [27, 120, -3], [10, 3, 6], "gunmetal", seed=530)
+    add_cutout_plane(l_arm, paint_ops, packer, [27, 121, 0], [18, 16, 0], "shield_binder",
+                     rotation=[0, 0, 16], pivot=[28, 121, 0], mirror_x=False)
     add_cube(l_arm, paint_ops, packer, [25, 84, -6], [10, 21, 12], "gunmetal", seed=54)
+    add_cube(l_arm, paint_ops, packer, [26, 80, -5], [8, 8, 10], "gunmetal", seed=540)
     _, l_forearm = make_bone("left_forearm", [30, 84, 0], parent="left_arm", rotation=[-28, 0, 0])
+    add_cube(l_forearm, paint_ops, packer, [28, 76, 4], [4, 12, 4], "gold", rotation=[14, 0, 0], seed=541)
     add_cube(l_forearm, paint_ops, packer, [23, 57, -8], [14, 27, 16], "slate", detail="panel", seed=55)
     add_cube(l_forearm, paint_ops, packer, [35, 59, -7], [5, 24, 14], "gold", rotation=[0, 0, -8], detail="hazard", seed=56)
     add_cube(l_forearm, paint_ops, packer, [38, 63, -2], [2, 14, 4], "teal", glow=True, seed=57)
-    add_cube(l_forearm, paint_ops, packer, [24, 48, -6], [11, 9, 12], "gunmetal", seed=58)
-    add_cube(l_forearm, paint_ops, packer, [21, 45, -6], [4, 7, 4], "gold", rotation=[0, 0, 24], seed=59)
-    add_cube(l_forearm, paint_ops, packer, [26, 42, -5], [8, 7, 10], "slate", rotation=[20, 0, 0], seed=60)
+    add_cube(l_forearm, paint_ops, packer, [25, 54, -5], [10, 4, 10], "gunmetal", seed=570)
+    add_cube(l_forearm, paint_ops, packer, [24, 47, -6], [11, 8, 12], "gunmetal", seed=58)
+    add_cube(l_forearm, paint_ops, packer, [21, 44, -6], [4, 7, 4], "gold", rotation=[0, 0, 24], seed=59)
+    add_cube(l_forearm, paint_ops, packer, [26, 41, -5], [8, 7, 10], "slate", rotation=[-22, 0, 0], seed=60)
 
-    # Right Arm (Compact Armored Pauldron under Perch + Bent Brawler Forearm + Articulated Claw)
+    # Right Arm (Compact Pauldron clear of Perch + Elbow Drum/Rod + Bent Forearm + Wrist/Claw)
     _, r_arm = make_bone("right_arm", [-24, 110, 0], parent="torso", rotation=[10, 0, 14])
     add_cube(r_arm, paint_ops, packer, [-27, 104, -7], [8, 10, 14], "gunmetal", seed=61)
-    add_cube(r_arm, paint_ops, packer, [-39, 102, -10], [16, 14, 20], "slate", rotation=[0, 0, -16], detail="hazard", seed=62)
+    add_cube(r_arm, paint_ops, packer, [-39, 101, -10], [16, 13, 20], "slate", rotation=[0, 0, -16], detail="hazard", seed=62)
     add_cube(r_arm, paint_ops, packer, [-35, 84, -6], [10, 21, 12], "gunmetal", seed=63)
+    add_cube(r_arm, paint_ops, packer, [-34, 80, -5], [8, 8, 10], "gunmetal", seed=630)
     _, r_forearm = make_bone("right_forearm", [-30, 84, 0], parent="right_arm", rotation=[-28, 0, 0])
+    add_cube(r_forearm, paint_ops, packer, [-32, 76, 4], [4, 12, 4], "gold", rotation=[14, 0, 0], seed=631)
     add_cube(r_forearm, paint_ops, packer, [-37, 57, -8], [14, 27, 16], "slate", detail="panel", seed=64)
     add_cube(r_forearm, paint_ops, packer, [-40, 59, -7], [5, 24, 14], "gold", rotation=[0, 0, 8], detail="hazard", seed=65)
     add_cube(r_forearm, paint_ops, packer, [-40, 63, -2], [2, 14, 4], "teal", glow=True, seed=66)
-    add_cube(r_forearm, paint_ops, packer, [-35, 48, -6], [11, 9, 12], "gunmetal", seed=67)
-    add_cube(r_forearm, paint_ops, packer, [-25, 45, -6], [4, 7, 4], "gold", rotation=[0, 0, -24], seed=68)
-    add_cube(r_forearm, paint_ops, packer, [-34, 42, -5], [8, 7, 10], "slate", rotation=[20, 0, 0], seed=69)
+    add_cube(r_forearm, paint_ops, packer, [-35, 54, -5], [10, 4, 10], "gunmetal", seed=660)
+    add_cube(r_forearm, paint_ops, packer, [-35, 47, -6], [11, 8, 12], "gunmetal", seed=67)
+    add_cube(r_forearm, paint_ops, packer, [-25, 44, -6], [4, 7, 4], "gold", rotation=[0, 0, -24], seed=68)
+    add_cube(r_forearm, paint_ops, packer, [-34, 41, -5], [8, 7, 10], "slate", rotation=[-22, 0, 0], seed=69)
 
-    # Left Leg, Shin & Splayed 3-Claw Foot (athletic wide bent-knee stance)
+    # Left Leg, Knee Drum, Shin, Ankle Pistons & Splayed 3-Claw Foot
     _, l_leg = make_bone("left_leg", [15, 60, 0], parent="pelvis", rotation=[-12, 8, -6])
     add_cube(l_leg, paint_ops, packer, [10, 54, -5], [10, 9, 10], "gunmetal", seed=70)
     add_cube(l_leg, paint_ops, packer, [8, 32, -8], [14, 26, 16], "slate", detail="panel", seed=71)
     add_cube(l_leg, paint_ops, packer, [20, 35, -6], [5, 20, 12], "gold", rotation=[0, 0, -8], detail="hazard", seed=72)
+    add_cube(l_leg, paint_ops, packer, [10, 28, -5], [10, 8, 10], "gunmetal", seed=720)
     _, l_shin = make_bone("left_shin", [15, 32, 0], parent="left_leg", rotation=[16, 0, 0])
-    add_cube(l_shin, paint_ops, packer, [7, 7, -9], [16, 25, 18], "slate", detail="panel", seed=73)
+    add_cube(l_shin, paint_ops, packer, [7, 8, -9], [16, 24, 18], "slate", detail="panel", seed=73)
     add_cube(l_shin, paint_ops, packer, [9, 25, -12], [12, 11, 5], "gold", rotation=[-16, 0, 0], detail="hazard", seed=74)
     add_cube(l_shin, paint_ops, packer, [11, 29, -13], [8, 3, 2], "teal", glow=True, rotation=[-16, 0, 0], seed=75)
     add_cube(l_shin, paint_ops, packer, [11, 10, 8], [8, 17, 6], "gunmetal", rotation=[-12, 0, 0], seed=76)
+    add_cube(l_shin, paint_ops, packer, [11, 4, -5], [8, 7, 10], "gunmetal", seed=760)
+    add_cube(l_shin, paint_ops, packer, [13, 4, -8], [4, 7, 3], "gold", seed=761)
     _, l_foot = make_bone("left_foot", [15, 6, 0], parent="left_shin", rotation=[-4, -8, 6])
     add_cube(l_foot, paint_ops, packer, [8, 2, -9], [14, 6, 18], "gunmetal", seed=77)
     add_cube(l_foot, paint_ops, packer, [11, 0, -17], [8, 5, 11], "slate", detail="panel", seed=78)
-    add_cube(l_foot, paint_ops, packer, [5, 0, -15], [5, 4, 10], "gold", rotation=[0, 18, 0], seed=79)
-    add_cube(l_foot, paint_ops, packer, [20, 0, -15], [5, 4, 10], "gold", rotation=[0, -18, 0], seed=80)
+    add_cube(l_foot, paint_ops, packer, [5, 0, -15], [5, 4, 10], "gold", rotation=[0, 20, 0], seed=79)
+    add_cube(l_foot, paint_ops, packer, [20, 0, -15], [5, 4, 10], "gold", rotation=[0, -20, 0], seed=80)
     add_cube(l_foot, paint_ops, packer, [11, 0, 6], [8, 5, 8], "gunmetal", seed=81)
 
-    # Right Leg, Shin & Splayed 3-Claw Foot
+    # Right Leg, Knee Drum, Shin, Ankle Pistons & Splayed 3-Claw Foot
     _, r_leg = make_bone("right_leg", [-15, 60, 0], parent="pelvis", rotation=[-12, -8, 6])
     add_cube(r_leg, paint_ops, packer, [-20, 54, -5], [10, 9, 10], "gunmetal", seed=82)
     add_cube(r_leg, paint_ops, packer, [-22, 32, -8], [14, 26, 16], "slate", detail="panel", seed=83)
     add_cube(r_leg, paint_ops, packer, [-25, 35, -6], [5, 20, 12], "gold", rotation=[0, 0, 8], detail="hazard", seed=84)
+    add_cube(r_leg, paint_ops, packer, [-20, 28, -5], [10, 8, 10], "gunmetal", seed=840)
     _, r_shin = make_bone("right_shin", [-15, 32, 0], parent="right_leg", rotation=[16, 0, 0])
-    add_cube(r_shin, paint_ops, packer, [-23, 7, -9], [16, 25, 18], "slate", detail="panel", seed=85)
+    add_cube(r_shin, paint_ops, packer, [-23, 8, -9], [16, 24, 18], "slate", detail="panel", seed=85)
     add_cube(r_shin, paint_ops, packer, [-21, 25, -12], [12, 11, 5], "gold", rotation=[-16, 0, 0], detail="hazard", seed=86)
     add_cube(r_shin, paint_ops, packer, [-19, 29, -13], [8, 3, 2], "teal", glow=True, rotation=[-16, 0, 0], seed=87)
     add_cube(r_shin, paint_ops, packer, [-19, 10, 8], [8, 17, 6], "gunmetal", rotation=[-12, 0, 0], seed=88)
+    add_cube(r_shin, paint_ops, packer, [-19, 4, -5], [8, 7, 10], "gunmetal", seed=880)
+    add_cube(r_shin, paint_ops, packer, [-17, 4, -8], [4, 7, 3], "gold", seed=881)
     _, r_foot = make_bone("right_foot", [-15, 6, 0], parent="right_shin", rotation=[-4, 8, -6])
     add_cube(r_foot, paint_ops, packer, [-22, 2, -9], [14, 6, 18], "gunmetal", seed=89)
     add_cube(r_foot, paint_ops, packer, [-19, 0, -17], [8, 5, 11], "slate", detail="panel", seed=90)
-    add_cube(r_foot, paint_ops, packer, [-25, 0, -15], [5, 4, 10], "gold", rotation=[0, 18, 0], seed=91)
-    add_cube(r_foot, paint_ops, packer, [-10, 0, -15], [5, 4, 10], "gold", rotation=[0, -18, 0], seed=92)
+    add_cube(r_foot, paint_ops, packer, [-25, 0, -15], [5, 4, 10], "gold", rotation=[0, 20, 0], seed=91)
+    add_cube(r_foot, paint_ops, packer, [-10, 0, -15], [5, 4, 10], "gold", rotation=[0, -20, 0], seed=92)
     add_cube(r_foot, paint_ops, packer, [-19, 0, 6], [8, 5, 8], "gunmetal", seed=93)
 
     geo = {

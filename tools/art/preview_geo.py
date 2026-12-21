@@ -83,7 +83,7 @@ def _normalize_per_face_entry(entry: dict) -> tuple[tuple[int, int, int, int], b
     return rect, (su < 0), (sv < 0)
 
 
-def _cube_quads(geo: dict, tex_size: tuple[int, int]):
+def _cube_quads(geo: dict, tex_size: tuple[int, int], only_bones: set[str] | None = None):
     desc = geo.get("minecraft:geometry", [{}])[0].get("description", {})
     uv_w = float(desc.get("texture_width", tex_size[0]) or tex_size[0])
     uv_h = float(desc.get("texture_height", tex_size[1]) or tex_size[1])
@@ -93,6 +93,8 @@ def _cube_quads(geo: dict, tex_size: tuple[int, int]):
     bones = _build_bone_map(geo)
     quads = []
     for bname, bone in bones.items():
+        if only_bones is not None and bname not in only_bones:
+            continue
         for cube in bone.get("cubes", []):
             ox, oy, oz = cube["origin"]
             sx, sy, sz = cube["size"]
@@ -279,7 +281,7 @@ def render_angle(
     return panel
 
 
-def preview_target(target: str, out_path: Path | None = None) -> Path:
+def preview_target(target: str, out_path: Path | None = None, only_bones: set[str] | None = None) -> Path:
     if target.startswith("entity/"):
         name = target.split("/", 1)[1]
         geo_name = "dragon_rig" if name in ("canopy_wyvern",) else name
@@ -299,7 +301,7 @@ def preview_target(target: str, out_path: Path | None = None) -> Path:
     if glow is not None and glow.size != tex.size:
         glow = None
 
-    quads = _cube_quads(geo, tex.size)
+    quads = _cube_quads(geo, tex.size, only_bones=only_bones)
 
     angles = [
         ("Front", 0, -10),
@@ -326,8 +328,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Render 4-angle textured 3D contact sheets for GeckoLib models.")
     parser.add_argument("target", nargs="?", help="Model target like entity/crystal_colossus or armor/prismatic_armor")
     parser.add_argument("--out", type=Path, default=None, help="Output PNG path")
+    parser.add_argument("--bones", type=str, default=None, help="Comma-separated bone names to isolate")
     parser.add_argument("--phase3", action="store_true", help="Render previews for all Phase 3 models")
     args = parser.parse_args()
+
+    only_bones = {b.strip() for b in args.bones.split(",") if b.strip()} if args.bones else None
 
     targets = (
         ["entity/training_golem", "entity/crystal_colossus", "entity/captain_brimstone", "armor/prismatic_armor"]
@@ -338,7 +343,7 @@ def main() -> int:
         parser.error("Provide a target (e.g. entity/crystal_colossus) or --phase3")
 
     for t in targets:
-        out = preview_target(t, args.out if len(targets) == 1 else None)
+        out = preview_target(t, args.out if len(targets) == 1 else None, only_bones=only_bones)
         print(f"Rendered {t} -> {out}")
     return 0
 
