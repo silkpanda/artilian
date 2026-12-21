@@ -2,6 +2,11 @@ package com.silkpanda.artilian.registry;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.boss.BossAltarBlock;
+import com.silkpanda.artilian.decor.BiomeLanternBlock;
+import com.silkpanda.artilian.decor.DisplayRackBlock;
+import com.silkpanda.artilian.decor.PetBedBlock;
+import com.silkpanda.artilian.decor.PetPerchBlock;
+import com.silkpanda.artilian.decor.TrophyPedestalBlock;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
 import com.silkpanda.artilian.dragon.DragonEggBlock;
@@ -433,6 +438,69 @@ public class ArtilianBlocks {
                     .strength(3.5F, 6.0F)
                     .sound(SoundType.STONE)
                     .lightLevel(state -> 10)));
+
+    // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+    public static final DeferredBlock<TrophyPedestalBlock> TROPHY_PEDESTAL = BLOCKS.register("trophy_pedestal",
+            () -> new TrophyPedestalBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(TrophyPedestalBlock.OCCUPIED) ? 12 : 4)));
+
+    public static final DeferredBlock<PetBedBlock> PET_BED = BLOCKS.register("pet_bed",
+            () -> new PetBedBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(1.5F, 3.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
+    public static final DeferredBlock<PetPerchBlock> PET_PERCH = BLOCKS.register("pet_perch",
+            () -> new PetPerchBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(1.8F, 3.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
+    public static final DeferredBlock<DisplayRackBlock> DISPLAY_RACK = BLOCKS.register("display_rack",
+            () -> new DisplayRackBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F, 3.5F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
+    public static final DeferredBlock<BiomeLanternBlock> CRYSTAL_LANTERN = BLOCKS.register("crystal_lantern",
+            () -> new BiomeLanternBlock(
+                    BiomeLanternBlock.BiomeLanternVariant.CRYSTAL,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
+                            .mapColor(MapColor.COLOR_CYAN)
+                            .lightLevel(state -> 15)));
+
+    public static final DeferredBlock<BiomeLanternBlock> EMBER_LANTERN = BLOCKS.register("ember_lantern",
+            () -> new BiomeLanternBlock(
+                    BiomeLanternBlock.BiomeLanternVariant.EMBER,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
+                            .mapColor(MapColor.COLOR_ORANGE)
+                            .lightLevel(state -> 15)));
+
+    public static final DeferredBlock<BiomeLanternBlock> EYE_LANTERN = BLOCKS.register("eye_lantern",
+            () -> new BiomeLanternBlock(
+                    BiomeLanternBlock.BiomeLanternVariant.EYE,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
+                            .mapColor(MapColor.COLOR_MAGENTA)
+                            .lightLevel(state -> 15)));
+
+    public static final DeferredBlock<BiomeLanternBlock> DRAGON_LANTERN = BLOCKS.register("dragon_lantern",
+            () -> new BiomeLanternBlock(
+                    BiomeLanternBlock.BiomeLanternVariant.DRAGON,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
+                            .mapColor(MapColor.EMERALD)
+                            .lightLevel(state -> 15)));
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);

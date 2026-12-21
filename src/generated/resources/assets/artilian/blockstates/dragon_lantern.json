@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "artilian:block/dragon_lantern"
+    },
+    "hanging=true": {
+      "model": "artilian:block/dragon_lantern_hanging"
+    }
+  }
+}

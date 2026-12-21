@@ -151,6 +151,10 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         flatBlockItem("ember_bloom");
         flatBlockItem("starlight_blossom");
         this.basicItem(ArtilianItems.GAZING_EYE.get());
+        this.basicItem(ArtilianItems.CRYSTAL_LANTERN_ITEM.get());
+        this.basicItem(ArtilianItems.EMBER_LANTERN_ITEM.get());
+        this.basicItem(ArtilianItems.EYE_LANTERN_ITEM.get());
+        this.basicItem(ArtilianItems.DRAGON_LANTERN_ITEM.get());
     }
 
     private void flatBlockItem(String name) {

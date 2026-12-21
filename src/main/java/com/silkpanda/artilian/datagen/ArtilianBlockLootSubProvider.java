@@ -119,6 +119,16 @@ public class ArtilianBlockLootSubProvider extends BlockLootSubProvider {
 
         // Phase 8 Stage 4: Pet Battle Arena
         dropSelf(ArtilianBlocks.PET_BATTLE_ARENA.get());
+
+        // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+        dropSelf(ArtilianBlocks.TROPHY_PEDESTAL.get());
+        dropSelf(ArtilianBlocks.PET_BED.get());
+        dropSelf(ArtilianBlocks.PET_PERCH.get());
+        dropSelf(ArtilianBlocks.DISPLAY_RACK.get());
+        dropSelf(ArtilianBlocks.CRYSTAL_LANTERN.get());
+        dropSelf(ArtilianBlocks.EMBER_LANTERN.get());
+        dropSelf(ArtilianBlocks.EYE_LANTERN.get());
+        dropSelf(ArtilianBlocks.DRAGON_LANTERN.get());
     }
 
     @Override

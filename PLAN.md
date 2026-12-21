@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 9 Stage 2 (`1.3.2` Magic Expansion & New Staves)** complete on `phase-9-stage-2-magic-expansion` (`344/344` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.3.2.jar` built). Phase 8 (`adventures-in-artilian-1.3.0.jar`) deployed to CurseForge `mods/`. |
-| **Next** | Start **Phase 9 Stage 3 (`1.3.3` Co-op Base Decor & Trophy Displays)**, or open PRs for `phase-8-stage-5-checkpoint`, `phase-9-stage-1-chester-upgrades`, and `phase-9-stage-2-magic-expansion`. |
+| **In progress** | **Phase 9 Stage 3 (`1.3.3` Co-op Base Decor & Trophy Displays)** complete on `phase-9-stage-3-base-decor` (`349/349` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.3.3.jar` built). Phase 8 (`adventures-in-artilian-1.3.0.jar`) deployed to CurseForge `mods/`. |
+| **Next** | Start **Phase 9 Stage 4 (`1.4.0` Custom Soundscape, VFX Pass & `1.4.0` Checkpoint)**, or open PRs for `phase-8-stage-5-checkpoint`, `phase-9-stage-1-chester-upgrades`, `phase-9-stage-2-magic-expansion`, and `phase-9-stage-3-base-decor`. |
 | **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.3.0` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, Pet Leveling/Bond progression, Pet Evolution, Rideable Adult Dragon Mounts, and Pet Battle Arena (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `phase-8-stage-3-dragon-mounts` (`1.2.3`), `phase-8-stage-4-pet-battle-arena` (`1.2.4`), `phase-8-stage-5-checkpoint` (`1.3.0`), `phase-9-stage-1-chester-upgrades` (`1.3.1`), `phase-9-stage-2-magic-expansion` (`1.3.2`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `phase-8-stage-3-dragon-mounts` (`1.2.3`), `phase-8-stage-4-pet-battle-arena` (`1.2.4`), `phase-8-stage-5-checkpoint` (`1.3.0`), `phase-9-stage-1-chester-upgrades` (`1.3.1`), `phase-9-stage-2-magic-expansion` (`1.3.2`), `phase-9-stage-3-base-decor` (`1.3.3`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -33,7 +33,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
 | Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | ✅ Complete (`1.2.0`) |
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ✅ Complete (`1.3.0`) |
-| 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | 🚧 In progress (`1.3.2`) |
+| 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | 🚧 In progress (`1.3.3`) |
 | 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | ⏹ Planned |
 | 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | ⏹ Planned |
 
@@ -1431,7 +1431,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 |---|---|---|---|---|
 | 1 | `1.3.1` | Chester Upgrades & Cosmetics | Expandable pouches (`27` → `54` slots), optional pickup magnet, craftable Chester hats/themes while keeping sleeping disguise & `P1-01`–`P1-06` / `P9-01` owner-only security | ✅ Complete (`1.3.1`) |
 | 2 | `1.3.2` | Magic Expansion & New Staves | Mana Crystal max-mana upgrades + 4 new playful `KidSafeTargets`-safe spells/staves & HUD polish | ✅ Complete (`1.3.2`) |
-| 3 | `1.3.3` | Co-op Base Decor & Trophy Displays | Boss trophy pedestals, pet beds/perches, biome lanterns, weapon/armor racks | ⏹ Planned |
+| 3 | `1.3.3` | Co-op Base Decor & Trophy Displays | Boss trophy pedestals, pet beds/perches, biome lanterns, weapon/armor racks | ✅ Complete (`1.3.3`) |
 | 4 | `1.4.0` | Custom Soundscape, VFX Pass & `1.4.0` Checkpoint | Custom spell/pet/boss sound & particle polish and `1.4.0` CurseForge JAR | ⏹ Planned |
 
 #### Phase 9 — Stage 1: Chester Upgrades & Cosmetics (`1.3.1`)
@@ -1479,6 +1479,31 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Security Gate:** `P9-02` (`HELD` in `security/FINDINGS.md`: all 4 new staves enforce `KidSafeTargets.isValidOffensiveTarget` and zero block griefing).
 - **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`344/344` green), `adventures-in-artilian-1.3.2.jar` built; live `./gradlew runClient` check pending family playtest.
 
+#### Phase 9 — Stage 3: Co-op Base Decor & Trophy Displays (`1.3.3`)
+- [x] **Complete (`349/349` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `P9-03` HELD, `1.3.3` JAR Built)**
+- **Art Brief (`16×16` Textures in `tools/art/make_base_decor_art.py` & Sculpted Non-Boxy 3D Block Models):**
+  - Generated 6–8 stop shaded `DESIGN.md`-palette textures for `trophy_pedestal_{top,side,bottom}.png`, `pet_bed_{top,side,bottom}.png`, `pet_perch_{top,side}.png`, `display_rack_{wood,trim}.png`, and 4 biome lanterns (`crystal_lantern.png`, `ember_lantern.png`, `eye_lantern.png`, `dragon_lantern.png` in vanilla `template_lantern` UV layout + matching `16×16` item icons).
+  - Authored sculpted non-boxy 3D block models (`trophy_pedestal.json`, `pet_bed.json`, `pet_perch.json`, `display_rack.json`) with stepped plinths, rimmed cushions, elevated crossbars, and twin-post armor/weapon frames.
+- **Why & Decisions:**
+  1. **Boss Trophy Pedestal (`TrophyPedestalBlock`, `TrophyPedestalBlockEntity`, `TrophyPedestalRenderer`):** Displays `BossTrophyItem` or `AdventureBadgeItem` floating/spinning above the plinth (`OCCUPIED` toggles light `4` → `12`, themed particles every `40`t), supports clean swap and single-drop `onRemove`, and exposes zero `Container`/`IItemHandler` capabilities.
+  2. **Pet Bed & Pet Perch (`PetBedBlock`, `PetPerchBlock`, `PetRestBlockEntity`):** Assigns the nearest owner-tamed non-sparring pet within `8` blocks, gently places it in `PetStance.HOLD`, heals `+2.0F` every `40`t (+`1` affinity every `200`t), enforces owner-only release (`P9-03`), and safely returns the pet to `PetStance.GUARD` on owner click or block break.
+  3. **4 Biome Lanterns (`BiomeLanternBlock`):** `Crystal Lantern`, `Ember Lantern`, `Eye Lantern`, and `Dragon Lantern` extend `LanternBlock` with standing/hanging cutout models, full light level `15`, and subtle biome-matched `animateTick` particles.
+  4. **Weapon & Armor Display Rack (`DisplayRackBlock`, `DisplayRackBlockEntity`, `DisplayRackRenderer`):** Stores 1 weapon/wand/tool (slot `0`) + 4 armor pieces (`HEAD`/`CHEST`/`LEGS`/`FEET` in slots `1..4`), supports `Shift + Right-Click` quick-swap armor with the player's worn slots, and exposes zero `Container`/`IItemHandler` capabilities.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Art & Sculpted 3D Models | `phase-9-stage-3-base-decor` | `make_base_decor_art.py`, 18 block/item textures, `trophy_pedestal.json`, `pet_bed.json`, `pet_perch.json`, `display_rack.json`. |
+  | 2 Decor Blocks, BlockEntities & Renderers | `phase-9-stage-3-base-decor` | `BaseDecorService`, `TrophyPedestalBlock/Entity`, `PetBedBlock`, `PetPerchBlock`, `PetRestBlockEntity`, `BiomeLanternBlock`, `DisplayRackBlock/Entity`, `TrophyPedestalRenderer`, `DisplayRackRenderer`, `ArtilianClient`. |
+  | 3 Registries & Datagen | `phase-9-stage-3-base-decor` | `ArtilianBlocks`, `ArtilianBlockEntities`, `ArtilianItems`, `ArtilianCreativeTabs`, `BlockState`, `ItemModel`, `BlockLoot`, `BlockTags`, `Recipe`, `Language` providers, `./gradlew runData`. |
+  | 4 GameTests, Red-Proofs, `P9-03` & `1.3.3` Build | `phase-9-stage-3-base-decor` | `BaseDecorGameTests` (`5` new tests, `349/349` green), `security/FINDINGS.md` (`P9-03` HELD), `mod_version=1.3.3` (`adventures-in-artilian-1.3.3.jar`). |
+
+- **Tests & Red-proofs (`BaseDecorGameTests`, `349/349` green):**
+  - Red-proof #1: returned `false` in `BaseDecorService.isDecorInteractionsEnabled()` → `4` `BaseDecorGameTests` failed (exit 4) → restored green.
+  - Red-proof #2 (`P9-03`): bypassed `assignedOwnerUuid` owner check in `PetRestBlockEntity#handleInteract` → `p9_03_baseDecorEnforcesHopperImmunitySpectatorGateBreakIntegrityAndPetOwnerProtection` failed (exit 1) → restored green.
+- **Security Gate:** `P9-03` (`HELD` in `security/FINDINGS.md`: hopper/capability immunity on Trophy Pedestal & Display Rack, spectator rejection, exact-once item drop on break, and owner-only Pet Bed/Perch release).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`349/349` green), `adventures-in-artilian-1.3.3.jar` built; live `./gradlew runClient` check pending family playtest.
+
 ### Phase 10: Pilotable Buildable Mech Suits (`1.4.1` → `1.5.0`)
 
 - **Goal:** Let Alex & Steve design, assemble, customize, and pilot modular GeckoLib mech suits—with kid-safe non-lethal shutdown, player-bound persistence, and a pet co-pilot perch—ready to bring into the `2.0` dimension.
@@ -1510,9 +1535,9 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 ---
 
-## Security Gates Summary (`P1-01`–`P9-02`)
+## Security Gates Summary (`P1-01`–`P9-03`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`344/344`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`349/349`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
@@ -1529,6 +1554,7 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P8-01` | Phase 8 Stage 4 | Pet Battle Arena non-lethal sparring knockout, zero faint/crystal cooldown, auto-heal & bystander isolation | `PetBattleArenaGameTests` | `security/FINDINGS.md` |
 | `P9-01` | Phase 9 Stage 1 | Chester upgrades/cosmetics/magnet owner-only gate & `ItemEntity#getTarget()` isolation | `ChesterUpgradesGameTests` | `security/FINDINGS.md` |
 | `P9-02` | Phase 9 Stage 2 | New Phase 9 staves/wands `KidSafeTargets` (including befriended pets) & zero block griefing | `MagicExpansionGameTests` | `security/FINDINGS.md` |
+| `P9-03` | Phase 9 Stage 3 | Base decor hopper/capability immunity, spectator gate, break drop integrity & pet rest owner-only release | `BaseDecorGameTests` | `security/FINDINGS.md` |
 
 ---
 

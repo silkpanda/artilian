@@ -20,6 +20,11 @@
     "artilian:primal_basalt_stairs",
     "artilian:primal_basalt_slab",
     "artilian:primal_basalt_wall",
-    "artilian:pet_battle_arena"
+    "artilian:pet_battle_arena",
+    "artilian:trophy_pedestal",
+    "artilian:crystal_lantern",
+    "artilian:ember_lantern",
+    "artilian:eye_lantern",
+    "artilian:dragon_lantern"
   ]
 }

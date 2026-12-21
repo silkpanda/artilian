@@ -695,6 +695,24 @@ public class ArtilianItems {
     public static final DeferredItem<BlockItem> PET_BATTLE_ARENA_ITEM =
             ITEMS.registerSimpleBlockItem("pet_battle_arena", ArtilianBlocks.PET_BATTLE_ARENA);
 
+    // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+    public static final DeferredItem<BlockItem> TROPHY_PEDESTAL_ITEM =
+            ITEMS.registerSimpleBlockItem("trophy_pedestal", ArtilianBlocks.TROPHY_PEDESTAL);
+    public static final DeferredItem<BlockItem> PET_BED_ITEM =
+            ITEMS.registerSimpleBlockItem("pet_bed", ArtilianBlocks.PET_BED);
+    public static final DeferredItem<BlockItem> PET_PERCH_ITEM =
+            ITEMS.registerSimpleBlockItem("pet_perch", ArtilianBlocks.PET_PERCH);
+    public static final DeferredItem<BlockItem> DISPLAY_RACK_ITEM =
+            ITEMS.registerSimpleBlockItem("display_rack", ArtilianBlocks.DISPLAY_RACK);
+    public static final DeferredItem<BlockItem> CRYSTAL_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("crystal_lantern", ArtilianBlocks.CRYSTAL_LANTERN);
+    public static final DeferredItem<BlockItem> EMBER_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("ember_lantern", ArtilianBlocks.EMBER_LANTERN);
+    public static final DeferredItem<BlockItem> EYE_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("eye_lantern", ArtilianBlocks.EYE_LANTERN);
+    public static final DeferredItem<BlockItem> DRAGON_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("dragon_lantern", ArtilianBlocks.DRAGON_LANTERN);
+
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
     }

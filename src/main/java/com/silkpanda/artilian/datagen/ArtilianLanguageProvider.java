@@ -942,5 +942,23 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("message.artilian.arena.winner", "%s (%s) won the friendly spar! Both pets healed to full!");
         this.add("message.artilian.arena.cancelled", "Friendly spar ended safely — all pets healed to full!");
         this.add("message.artilian.arena.timeout", "Time's up! Friendly spar ended in a draw — all pets healed!");
+
+        // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+        this.addBlock(ArtilianBlocks.TROPHY_PEDESTAL, "Trophy Pedestal");
+        this.addBlock(ArtilianBlocks.PET_BED, "Pet Bed");
+        this.addBlock(ArtilianBlocks.PET_PERCH, "Pet Perch");
+        this.addBlock(ArtilianBlocks.DISPLAY_RACK, "Display Rack");
+        this.addBlock(ArtilianBlocks.CRYSTAL_LANTERN, "Crystal Lantern");
+        this.addBlock(ArtilianBlocks.EMBER_LANTERN, "Ember Lantern");
+        this.addBlock(ArtilianBlocks.EYE_LANTERN, "Eye Lantern");
+        this.addBlock(ArtilianBlocks.DRAGON_LANTERN, "Dragon Lantern");
+        this.add("message.artilian.decor.disabled", "Base decor interactions are currently disabled.");
+        this.add("message.artilian.decor.spectator", "Spectators cannot interact with base displays.");
+        this.add("message.artilian.trophy_pedestal.only_trophies", "Place a Boss Trophy or Adventure Badge on the pedestal!");
+        this.add("message.artilian.pet_rest.no_pet", "Bring one of your tamed pets nearby to rest here!");
+        this.add("message.artilian.pet_rest.assigned", "%s is now resting peacefully!");
+        this.add("message.artilian.pet_rest.released", "%s is ready to adventure again!");
+        this.add("message.artilian.pet_rest.not_yours", "That resting pet belongs to another player!");
+        this.add("message.artilian.display_rack.invalid_item", "Place a weapon, wand, tool, or armor piece on the rack!");
     }
 }

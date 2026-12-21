@@ -209,6 +209,14 @@ public class ArtilianCreativeTabs {
                         output.accept(ArtilianItems.TWIN_STAR_CHESTPLATE.get());
                         output.accept(ArtilianItems.TWIN_STAR_LEGGINGS.get());
                         output.accept(ArtilianItems.TWIN_STAR_BOOTS.get());
+                        output.accept(ArtilianItems.TROPHY_PEDESTAL_ITEM.get());
+                        output.accept(ArtilianItems.PET_BED_ITEM.get());
+                        output.accept(ArtilianItems.PET_PERCH_ITEM.get());
+                        output.accept(ArtilianItems.DISPLAY_RACK_ITEM.get());
+                        output.accept(ArtilianItems.CRYSTAL_LANTERN_ITEM.get());
+                        output.accept(ArtilianItems.EMBER_LANTERN_ITEM.get());
+                        output.accept(ArtilianItems.EYE_LANTERN_ITEM.get());
+                        output.accept(ArtilianItems.DRAGON_LANTERN_ITEM.get());
                     })
                     .build());
 

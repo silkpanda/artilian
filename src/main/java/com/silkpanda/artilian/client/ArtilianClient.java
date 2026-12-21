@@ -9,6 +9,7 @@ import com.silkpanda.artilian.pet.CaptureCrystalItem;
 import com.silkpanda.artilian.progression.ProgressionSyncPayload;
 import com.silkpanda.artilian.quest.QuestBoardBlock;
 import com.silkpanda.artilian.quest.QuestBoardSyncPayload;
+import com.silkpanda.artilian.registry.ArtilianBlockEntities;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.client.renderer.entity.TntRenderer;
@@ -93,6 +94,8 @@ public final class ArtilianClient {
         event.registerEntityRenderer(ArtilianEntities.STORM_DRAGONLING.get(),
                 ctx -> new PetDragonRenderer<>(ctx, "storm_dragonling"));
         event.registerEntityRenderer(ArtilianEntities.EMBERCROWN_SOVEREIGN.get(), EmbercrownSovereignRenderer::new);
+        event.registerBlockEntityRenderer(ArtilianBlockEntities.TROPHY_PEDESTAL.get(), TrophyPedestalRenderer::new);
+        event.registerBlockEntityRenderer(ArtilianBlockEntities.DISPLAY_RACK.get(), DisplayRackRenderer::new);
     }
 
     @SubscribeEvent

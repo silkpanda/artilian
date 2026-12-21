@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "artilian:block/pet_perch",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "artilian:block/pet_perch"
+    },
+    "facing=south": {
+      "model": "artilian:block/pet_perch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "artilian:block/pet_perch",
+      "y": 270
+    }
+  }
+}

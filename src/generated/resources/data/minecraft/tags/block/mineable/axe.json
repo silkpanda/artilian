@@ -24,6 +24,9 @@
     "artilian:dragonwood_planks",
     "artilian:dragonwood_stairs",
     "artilian:dragonwood_slab",
-    "artilian:quest_board"
+    "artilian:quest_board",
+    "artilian:pet_bed",
+    "artilian:pet_perch",
+    "artilian:display_rack"
   ]
 }

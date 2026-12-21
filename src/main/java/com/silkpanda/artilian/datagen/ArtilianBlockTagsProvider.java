@@ -233,5 +233,19 @@ public class ArtilianBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.PLANKS).add(ArtilianBlocks.DRAGONWOOD_PLANKS.get());
         tag(BlockTags.LEAVES).add(ArtilianBlocks.DRAGONWOOD_LEAVES.get());
         tag(BlockTags.SAPLINGS).add(ArtilianBlocks.DRAGONWOOD_SAPLING.get());
+
+        // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+                ArtilianBlocks.TROPHY_PEDESTAL.get(),
+                ArtilianBlocks.CRYSTAL_LANTERN.get(),
+                ArtilianBlocks.EMBER_LANTERN.get(),
+                ArtilianBlocks.EYE_LANTERN.get(),
+                ArtilianBlocks.DRAGON_LANTERN.get()
+        );
+        tag(BlockTags.MINEABLE_WITH_AXE).add(
+                ArtilianBlocks.PET_BED.get(),
+                ArtilianBlocks.PET_PERCH.get(),
+                ArtilianBlocks.DISPLAY_RACK.get()
+        );
     }
 }

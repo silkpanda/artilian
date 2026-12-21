@@ -374,6 +374,83 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .define('T', ArtilianItems.BIOME_TREAT.get())
                 .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
                 .save(output);
+
+        // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.TROPHY_PEDESTAL_ITEM.get())
+                .pattern(" G ")
+                .pattern(" S ")
+                .pattern("LLL")
+                .define('G', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('S', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('L', ArtilianItems.STARLIGHT_SLATE_ITEM.get())
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.PET_BED_ITEM.get())
+                .pattern("W W")
+                .pattern("WCW")
+                .pattern("PPP")
+                .define('W', ItemTags.WOOL)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('P', ArtilianItems.EMBERWOOD_PLANKS_ITEM.get())
+                .unlockedBy("has_emberwood_planks", has(ArtilianItems.EMBERWOOD_PLANKS_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.PET_PERCH_ITEM.get())
+                .pattern("PSP")
+                .pattern(" G ")
+                .pattern(" P ")
+                .define('P', ArtilianItems.CRYSTAL_CANOPY_PLANKS_ITEM.get())
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('G', Items.STICK)
+                .unlockedBy("has_crystal_canopy_planks", has(ArtilianItems.CRYSTAL_CANOPY_PLANKS_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.DISPLAY_RACK_ITEM.get())
+                .pattern("SGS")
+                .pattern("P P")
+                .pattern("PPP")
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('G', Items.STICK)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.CRYSTAL_LANTERN_ITEM.get())
+                .pattern("NNN")
+                .pattern("NBN")
+                .pattern("NNN")
+                .define('N', Items.IRON_NUGGET)
+                .define('B', ArtilianItems.CRYSTAL_BLOOM_ITEM.get())
+                .unlockedBy("has_crystal_bloom", has(ArtilianItems.CRYSTAL_BLOOM_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.EMBER_LANTERN_ITEM.get())
+                .pattern("NNN")
+                .pattern("NBN")
+                .pattern("NNN")
+                .define('N', Items.IRON_NUGGET)
+                .define('B', ArtilianItems.EMBER_BLOOM_ITEM.get())
+                .unlockedBy("has_ember_bloom", has(ArtilianItems.EMBER_BLOOM_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.EYE_LANTERN_ITEM.get())
+                .pattern("NNN")
+                .pattern("NBN")
+                .pattern("NNN")
+                .define('N', Items.IRON_NUGGET)
+                .define('B', ArtilianItems.BLINKING_EYE_BLOCK_ITEM.get())
+                .unlockedBy("has_blinking_eye_block", has(ArtilianItems.BLINKING_EYE_BLOCK_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.DRAGON_LANTERN_ITEM.get())
+                .pattern("NNN")
+                .pattern("NBN")
+                .pattern("NNN")
+                .define('N', Items.GOLD_NUGGET)
+                .define('B', ArtilianItems.AMBER_MOSS_ITEM.get())
+                .unlockedBy("has_amber_moss", has(ArtilianItems.AMBER_MOSS_ITEM.get()))
+                .save(output);
     }
 
     private static void slateStonecutting(RecipeOutput output, ItemLike result, ItemLike base, int count) {

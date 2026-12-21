@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.datagen;
 
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.decor.BiomeLanternBlock;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -154,6 +156,40 @@ public class ArtilianBlockStateProvider extends BlockStateProvider {
                 modLoc("block/pet_battle_arena_side"),
                 modLoc("block/pet_battle_arena_bottom"),
                 modLoc("block/pet_battle_arena_top")));
+
+        // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+        var trophyPedestalModel = models().getExistingFile(modLoc("block/trophy_pedestal"));
+        horizontalBlock(ArtilianBlocks.TROPHY_PEDESTAL.get(), trophyPedestalModel);
+        simpleBlockItem(ArtilianBlocks.TROPHY_PEDESTAL.get(), trophyPedestalModel);
+
+        var petBedModel = models().getExistingFile(modLoc("block/pet_bed"));
+        horizontalBlock(ArtilianBlocks.PET_BED.get(), petBedModel);
+        simpleBlockItem(ArtilianBlocks.PET_BED.get(), petBedModel);
+
+        var petPerchModel = models().getExistingFile(modLoc("block/pet_perch"));
+        horizontalBlock(ArtilianBlocks.PET_PERCH.get(), petPerchModel);
+        simpleBlockItem(ArtilianBlocks.PET_PERCH.get(), petPerchModel);
+
+        var displayRackModel = models().getExistingFile(modLoc("block/display_rack"));
+        horizontalBlock(ArtilianBlocks.DISPLAY_RACK.get(), displayRackModel);
+        simpleBlockItem(ArtilianBlocks.DISPLAY_RACK.get(), displayRackModel);
+
+        biomeLanternBlock(ArtilianBlocks.CRYSTAL_LANTERN, "crystal_lantern");
+        biomeLanternBlock(ArtilianBlocks.EMBER_LANTERN, "ember_lantern");
+        biomeLanternBlock(ArtilianBlocks.EYE_LANTERN, "eye_lantern");
+        biomeLanternBlock(ArtilianBlocks.DRAGON_LANTERN, "dragon_lantern");
+    }
+
+    private void biomeLanternBlock(DeferredBlock<BiomeLanternBlock> block, String name) {
+        var standing = models().withExistingParent(name, mcLoc("block/template_lantern"))
+                .texture("lantern", modLoc("block/" + name))
+                .renderType("cutout");
+        var hanging = models().withExistingParent(name + "_hanging", mcLoc("block/template_hanging_lantern"))
+                .texture("lantern", modLoc("block/" + name))
+                .renderType("cutout");
+        getVariantBuilder(block.get())
+                .partialState().with(LanternBlock.HANGING, false).modelForState().modelFile(standing).addModel()
+                .partialState().with(LanternBlock.HANGING, true).modelForState().modelFile(hanging).addModel();
     }
 
     private void dragonEggBlock(Block block, String name) {
