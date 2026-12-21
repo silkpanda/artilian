@@ -125,6 +125,8 @@ public final class ArtilianClient {
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(DragonMountClientEvents.KEY_DRAGON_DESCEND);
         event.register(MechPilotClientEvents.KEY_MECH_DESCEND);
+        event.register(MechPilotClientEvents.KEY_MECH_LEFT_ARM);
+        event.register(MechPilotClientEvents.KEY_MECH_RIGHT_ARM);
     }
 
     @SubscribeEvent

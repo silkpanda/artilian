@@ -77,6 +77,10 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
             SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> HOVERING =
             SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> LEFT_ARM_SWING =
+            SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> RIGHT_ARM_SWING =
+            SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.INT);
 
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.artilian_mech.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.artilian_mech.walk");
@@ -88,6 +92,8 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
     private boolean pilotBoost;
     private boolean emergencyEjecting;
     private int stompCooldownTicks;
+    private int leftArmCooldownTicks;
+    private int rightArmCooldownTicks;
     private double trackedAirborneFall;
 
     public ArtilianMechEntity(EntityType<? extends ArtilianMechEntity> type, Level level) {
@@ -120,6 +126,8 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         builder.define(ENERGY, MechLoadout.DEFAULT_MAX_ENERGY);
         builder.define(MAX_ENERGY, MechLoadout.DEFAULT_MAX_ENERGY);
         builder.define(HOVERING, false);
+        builder.define(LEFT_ARM_SWING, 0);
+        builder.define(RIGHT_ARM_SWING, 0);
     }
 
     @Nullable
@@ -202,6 +210,30 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
 
     public void setHovering(boolean hovering) {
         this.entityData.set(HOVERING, hovering);
+    }
+
+    public int getLeftArmSwingTicks() {
+        return this.entityData.get(LEFT_ARM_SWING);
+    }
+
+    public int getRightArmSwingTicks() {
+        return this.entityData.get(RIGHT_ARM_SWING);
+    }
+
+    public void triggerArmSwing(boolean rightArm) {
+        this.entityData.set(rightArm ? RIGHT_ARM_SWING : LEFT_ARM_SWING, 10);
+    }
+
+    public int getArmCooldownTicks(boolean rightArm) {
+        return rightArm ? this.rightArmCooldownTicks : this.leftArmCooldownTicks;
+    }
+
+    public void setArmCooldownTicks(boolean rightArm, int ticks) {
+        if (rightArm) {
+            this.rightArmCooldownTicks = Math.max(0, ticks);
+        } else {
+            this.leftArmCooldownTicks = Math.max(0, ticks);
+        }
     }
 
     public void setPilotControls(boolean jump, boolean descend, boolean boost) {
@@ -461,6 +493,20 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
         super.aiStep();
         if (this.stompCooldownTicks > 0) {
             this.stompCooldownTicks--;
+        }
+        if (this.leftArmCooldownTicks > 0) {
+            this.leftArmCooldownTicks--;
+        }
+        if (this.rightArmCooldownTicks > 0) {
+            this.rightArmCooldownTicks--;
+        }
+        if (!this.level().isClientSide) {
+            if (getLeftArmSwingTicks() > 0) {
+                this.entityData.set(LEFT_ARM_SWING, getLeftArmSwingTicks() - 1);
+            }
+            if (getRightArmSwingTicks() > 0) {
+                this.entityData.set(RIGHT_ARM_SWING, getRightArmSwingTicks() - 1);
+            }
         }
         if (!this.level().isClientSide && !isHovering() && getEnergy() < getMaxEnergy()) {
             setEnergy(getEnergy() + MechMobility.ENERGY_REGEN_PER_TICK);

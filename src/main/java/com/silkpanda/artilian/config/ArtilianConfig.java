@@ -11,6 +11,7 @@ public final class ArtilianConfig {
     public static final ModConfigSpec.BooleanValue ALLOW_DESTRUCTIVE_CUSTOM_TNT;
     public static final ModConfigSpec.BooleanValue ENABLE_PLAYER_LOCATOR;
     public static final ModConfigSpec.BooleanValue HIDE_SNEAKING_PLAYERS_ON_LOCATOR;
+    public static final ModConfigSpec.BooleanValue ALLOW_MECH_TERRAIN_MINING;
 
     @Nullable
     private static volatile Boolean testOverride;
@@ -18,6 +19,8 @@ public final class ArtilianConfig {
     private static volatile Boolean playerLocatorTestOverride;
     @Nullable
     private static volatile Boolean hideSneakingTestOverride;
+    @Nullable
+    private static volatile Boolean mechTerrainMiningTestOverride;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -34,6 +37,12 @@ public final class ArtilianConfig {
         HIDE_SNEAKING_PLAYERS_ON_LOCATOR = builder
                 .comment("When true, sneaking players are hidden from the co-op player locator bar (useful for hide-and-seek).")
                 .define("hideSneakingPlayersOnLocator", false);
+        builder.pop();
+
+        builder.push("mech");
+        ALLOW_MECH_TERRAIN_MINING = builder
+                .comment("When false (the kid-safe default), the Mech Prismatic Drill Arm never breaks blocks in the world.")
+                .define("allowMechTerrainMining", false);
         builder.pop();
 
         COMMON_SPEC = builder.build();
@@ -97,5 +106,25 @@ public final class ArtilianConfig {
      */
     public static void setHideSneakingTestOverride(@Nullable Boolean override) {
         hideSneakingTestOverride = override;
+    }
+
+    /**
+     * Returns whether the Mech Prismatic Drill Arm may break terrain blocks.
+     * Defaults to {@code false} until explicitly enabled in config.
+     */
+    public static boolean isMechTerrainMiningAllowed() {
+        Boolean override = mechTerrainMiningTestOverride;
+        if (override != null) {
+            return override;
+        }
+        return COMMON_SPEC.isLoaded() && ALLOW_MECH_TERRAIN_MINING.getAsBoolean();
+    }
+
+    /**
+     * Overrides {@link #isMechTerrainMiningAllowed()} deterministically inside tests. Always reset to
+     * {@code null} in a {@code finally} block.
+     */
+    public static void setMechTerrainMiningTestOverride(@Nullable Boolean override) {
+        mechTerrainMiningTestOverride = override;
     }
 }

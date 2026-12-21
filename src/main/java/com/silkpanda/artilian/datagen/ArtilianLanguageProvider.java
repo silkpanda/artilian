@@ -1054,5 +1054,18 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("hud.artilian.mech.status_stomp", "STOMP");
         this.add("message.artilian.mech.emergency_eject",
                 "Emergency Shutdown! Safely ejected \u2014 Mech returned to Recall Beacon with all parts intact.");
+
+        // Phase 10 Stage 3: Swappable Arm Modules
+        this.add("mech_module.artilian.sunsteel_shield_arm", "Sunsteel Shield Arm");
+        this.add("mech_module.artilian.starlight_plasma_cannon", "Starlight Plasma Cannon");
+        this.add("mech_module.artilian.prismatic_drill_arm", "Prismatic Drill Arm");
+        this.add("mech_module.artilian.grapple_magnet_claw", "Grapple / Magnet Claw");
+        this.add("mech_module.artilian.dragonfire_frost_blaster", "Dragonfire / Frost Blaster");
+        this.add("key.artilian.mech_left_arm", "Fire Mech Left Arm");
+        this.add("key.artilian.mech_right_arm", "Fire Mech Right Arm");
+        this.add("hud.artilian.mech.left_arm", "[L] %s");
+        this.add("hud.artilian.mech.right_arm", "[R] %s");
+        this.add("message.artilian.mech.drill_mining_disabled",
+                "Prismatic Drill terrain mining is off (kid-safe default).");
     }
 }

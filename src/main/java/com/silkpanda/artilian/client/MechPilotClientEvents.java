@@ -3,6 +3,7 @@ package com.silkpanda.artilian.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.mech.ArtilianMechEntity;
+import com.silkpanda.artilian.mech.MechArmFirePayload;
 import com.silkpanda.artilian.mech.MechPilotInputPayload;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
@@ -26,6 +27,16 @@ public final class MechPilotClientEvents {
             "key.artilian.mech_descend",
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_X,
+            "key.categories.artilian");
+    public static final KeyMapping KEY_MECH_LEFT_ARM = new KeyMapping(
+            "key.artilian.mech_left_arm",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_R,
+            "key.categories.artilian");
+    public static final KeyMapping KEY_MECH_RIGHT_ARM = new KeyMapping(
+            "key.artilian.mech_right_arm",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_F,
             "key.categories.artilian");
 
     public static final float MECH_CAMERA_DISTANCE = 14.5F;
@@ -67,6 +78,12 @@ public final class MechPilotClientEvents {
                 lastDescend = descend;
                 lastBoost = boost;
                 PacketDistributor.sendToServer(new MechPilotInputPayload(id, jump, descend, boost));
+            }
+            while (KEY_MECH_LEFT_ARM.consumeClick()) {
+                PacketDistributor.sendToServer(new MechArmFirePayload(id, false));
+            }
+            while (KEY_MECH_RIGHT_ARM.consumeClick()) {
+                PacketDistributor.sendToServer(new MechArmFirePayload(id, true));
             }
         } else if (wasPiloting) {
             if (previousCameraType != null && mc.options.getCameraType() == CameraType.THIRD_PERSON_BACK) {

@@ -17,8 +17,8 @@ import net.minecraft.util.Mth;
  * without overlapping Boss/Locator bars, Hotbar, or Mana/ArmorSet overlays.
  */
 public final class MechCockpitHudOverlay {
-    private static final int PANEL_WIDTH = 140;
-    private static final int PANEL_HEIGHT = 44;
+    private static final int PANEL_WIDTH = 156;
+    private static final int PANEL_HEIGHT = 64;
 
     private static final int COLOR_PANEL_BG = 0xEE2B2338;
     private static final int COLOR_TRACK_BG = 0xFF3A2F4D;
@@ -96,6 +96,14 @@ public final class MechCockpitHudOverlay {
         drawBar(graphics, font, barX, enY, barW, 11, enRatio, ENERGY_START, ENERGY_END,
                 Component.translatable("hud.artilian.mech.energy",
                         Math.round(mech.getEnergy()), Math.round(maxEn)));
+
+        // Equipped Left & Right Arm Modules
+        Component leftArmName = Component.translatable(MechModuleCatalog.displayKey(mech.getModule(MechSlot.LEFT_ARM)));
+        Component rightArmName = Component.translatable(MechModuleCatalog.displayKey(mech.getModule(MechSlot.RIGHT_ARM)));
+        graphics.drawString(font, Component.translatable("hud.artilian.mech.left_arm", leftArmName),
+                barX, y + 43, COLOR_TEXT, true);
+        graphics.drawString(font, Component.translatable("hud.artilian.mech.right_arm", rightArmName),
+                barX, y + 53, 0xFFB4A9C8, true);
     }
 
     private static void drawBar(

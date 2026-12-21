@@ -13,9 +13,16 @@ public final class MechModuleCatalog {
     private static final Map<MechSlot, List<String>> SLOT_MODULES = new EnumMap<>(MechSlot.class);
 
     static {
+        List<String> armModules = List.of(
+                "standard_fist",
+                "sunsteel_shield_arm",
+                "starlight_plasma_cannon",
+                "prismatic_drill_arm",
+                "grapple_magnet_claw",
+                "dragonfire_frost_blaster");
         SLOT_MODULES.put(MechSlot.CHASSIS, List.of("sunsteel_mk1"));
-        SLOT_MODULES.put(MechSlot.LEFT_ARM, List.of("standard_fist"));
-        SLOT_MODULES.put(MechSlot.RIGHT_ARM, List.of("standard_fist"));
+        SLOT_MODULES.put(MechSlot.LEFT_ARM, armModules);
+        SLOT_MODULES.put(MechSlot.RIGHT_ARM, armModules);
         SLOT_MODULES.put(MechSlot.LEGS, List.of("standard_legs", "stomp_striders", "hover_jets", "aqua_treads"));
         SLOT_MODULES.put(MechSlot.POWER_CORE, List.of("sunsteel_core"));
         SLOT_MODULES.put(MechSlot.PAINT, List.of("sunsteel_gold", "starlight_teal", "arcane_slate"));

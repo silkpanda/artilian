@@ -81,11 +81,33 @@ GOLD_EDGE = (255, 216, 134, 255)
 HAZARD_DARK = (20, 20, 26, 255)
 HAZARD_GOLD = (242, 172, 38, 255)
 
+# Dragonfire Ember ramp (6-stop) for Dragonfire/Frost Blaster upper barrel
+EMBER_RAMP = [
+    (78, 18, 12, 255),
+    (122, 30, 16, 255),
+    (170, 52, 20, 255),
+    (216, 86, 28, 255),
+    (248, 132, 44, 255),
+    (255, 196, 102, 255),
+]
+EMBER_GLOW = (255, 138, 48, 255)
+
+# Frost Ice ramp (6-stop) for Dragonfire/Frost Blaster lower barrel
+FROST_RAMP = [
+    (18, 56, 98, 255),
+    (32, 92, 146, 255),
+    (54, 136, 196, 255),
+    (96, 186, 236, 255),
+    (154, 224, 252, 255),
+    (220, 248, 255, 255),
+]
+FROST_GLOW = (140, 226, 255, 255)
+
 
 class UvPacker:
-    """Shelf packer guaranteeing non-overlapping box-UV rects inside 512x512."""
+    """Shelf packer guaranteeing non-overlapping box-UV rects inside 512x1024."""
 
-    def __init__(self, width: int = 512, height: int = 512) -> None:
+    def __init__(self, width: int = 512, height: int = 1024) -> None:
         self.width = width
         self.height = height
         self.x = 0
@@ -359,7 +381,7 @@ def _apply_mechanical_detail(
 
 
 def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
-    packer = UvPacker(512, 512)
+    packer = UvPacker(512, 1024)
     paint_ops: list[tuple] = []
     bones: list[dict] = []
 
@@ -471,11 +493,44 @@ def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
     add_cube(l_forearm, paint_ops, packer, [35, 59, -7], [5, 24, 14], "gold", rotation=[0, 0, -8], detail="hazard", seed=56)
     add_cube(l_forearm, paint_ops, packer, [38, 63, -2], [2, 14, 4], "teal", glow=True, seed=57)
     add_cube(l_forearm, paint_ops, packer, [25, 54, -5], [10, 4, 10], "gunmetal", seed=570)
-    add_cube(l_forearm, paint_ops, packer, [24, 47, -6], [11, 8, 12], "gunmetal", seed=58)
-    add_cube(l_forearm, paint_ops, packer, [21, 44, -6], [4, 7, 4], "gold", rotation=[0, 0, 24], seed=59)
-    add_cube(l_forearm, paint_ops, packer, [26, 41, -5], [8, 7, 10], "slate", rotation=[-22, 0, 0], seed=60)
 
-    # Right Arm (Compact Pauldron clear of Perch + Elbow Drum/Rod + Bent Forearm + Wrist/Claw)
+    # Left Arm Swappable Modules (child bones under left_forearm; model toggles visibility)
+    _, l_fist = make_bone("left_arm_standard_fist", [30, 54, 0], parent="left_forearm")
+    add_cube(l_fist, paint_ops, packer, [24, 47, -6], [11, 8, 12], "gunmetal", seed=58)
+    add_cube(l_fist, paint_ops, packer, [21, 44, -6], [4, 7, 4], "gold", rotation=[0, 0, 24], seed=59)
+    add_cube(l_fist, paint_ops, packer, [26, 41, -5], [8, 7, 10], "slate", rotation=[-22, 0, 0], seed=60)
+
+    _, l_shield = make_bone("left_arm_sunsteel_shield_arm", [34, 68, 0], parent="left_forearm")
+    add_cube(l_shield, paint_ops, packer, [36, 52, -13], [4, 34, 26], "slate", detail="panel", seed=581)
+    add_cube(l_shield, paint_ops, packer, [39, 50, -11], [4, 38, 22], "gold", detail="hazard", seed=582)
+    add_cube(l_shield, paint_ops, packer, [42, 61, -6], [3, 16, 12], "teal", glow=True, detail="turbine", seed=583)
+
+    _, l_plasma = make_bone("left_arm_starlight_plasma_cannon", [30, 54, 0], parent="left_forearm")
+    add_cube(l_plasma, paint_ops, packer, [24, 44, -7], [12, 12, 14], "gunmetal", seed=584)
+    add_cube(l_plasma, paint_ops, packer, [22, 34, -9], [16, 12, 6], "gold", rotation=[-10, 0, 0], detail="hazard", seed=585)
+    add_cube(l_plasma, paint_ops, packer, [25, 22, -5], [10, 22, 10], "slate", detail="panel", seed=586)
+    add_cube(l_plasma, paint_ops, packer, [27, 16, -3], [6, 8, 6], "teal", glow=True, seed=587)
+
+    _, l_drill = make_bone("left_arm_prismatic_drill_arm", [30, 54, 0], parent="left_forearm")
+    add_cube(l_drill, paint_ops, packer, [24, 46, -6], [12, 8, 12], "gunmetal", seed=588)
+    add_cube(l_drill, paint_ops, packer, [23, 38, -7], [14, 8, 14], "gold", detail="hazard", seed=589)
+    add_cube(l_drill, paint_ops, packer, [25, 28, -5], [10, 10, 10], "teal", glow=True, rotation=[0, 22, 0], seed=590)
+    add_cube(l_drill, paint_ops, packer, [27, 18, -3], [6, 10, 6], "teal", glow=True, rotation=[0, 45, 0], seed=591)
+
+    _, l_grapple = make_bone("left_arm_grapple_magnet_claw", [30, 54, 0], parent="left_forearm")
+    add_cube(l_grapple, paint_ops, packer, [24, 45, -6], [12, 9, 12], "gunmetal", seed=592)
+    add_cube(l_grapple, paint_ops, packer, [26, 38, -4], [8, 7, 8], "teal", glow=True, seed=593)
+    add_cube(l_grapple, paint_ops, packer, [21, 30, -8], [4, 12, 4], "gold", rotation=[-18, 0, 18], seed=594)
+    add_cube(l_grapple, paint_ops, packer, [35, 30, -8], [4, 12, 4], "gold", rotation=[-18, 0, -18], seed=595)
+    add_cube(l_grapple, paint_ops, packer, [28, 29, 4], [4, 12, 4], "gold", rotation=[20, 0, 0], seed=596)
+
+    _, l_blaster = make_bone("left_arm_dragonfire_frost_blaster", [30, 54, 0], parent="left_forearm")
+    add_cube(l_blaster, paint_ops, packer, [23, 44, -8], [14, 10, 16], "gunmetal", seed=597)
+    add_cube(l_blaster, paint_ops, packer, [24, 24, -8], [12, 20, 7], "ember", glow=True, detail="vents", seed=598)
+    add_cube(l_blaster, paint_ops, packer, [24, 26, 1], [12, 18, 7], "frost", glow=True, detail="vents", seed=599)
+    add_cube(l_blaster, paint_ops, packer, [26, 20, -6], [8, 5, 12], "gold", detail="hazard", seed=600)
+
+    # Right Arm (Compact Pauldron clear of Perch + Elbow Drum/Rod + Bent Forearm + Swappable Modules)
     _, r_arm = make_bone("right_arm", [-24, 110, 0], parent="torso", rotation=[10, 0, 14])
     add_cube(r_arm, paint_ops, packer, [-27, 104, -7], [8, 10, 14], "gunmetal", seed=61)
     add_cube(r_arm, paint_ops, packer, [-39, 101, -10], [16, 13, 20], "slate", rotation=[0, 0, -16], detail="hazard", seed=62)
@@ -487,9 +542,42 @@ def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
     add_cube(r_forearm, paint_ops, packer, [-40, 59, -7], [5, 24, 14], "gold", rotation=[0, 0, 8], detail="hazard", seed=65)
     add_cube(r_forearm, paint_ops, packer, [-40, 63, -2], [2, 14, 4], "teal", glow=True, seed=66)
     add_cube(r_forearm, paint_ops, packer, [-35, 54, -5], [10, 4, 10], "gunmetal", seed=660)
-    add_cube(r_forearm, paint_ops, packer, [-35, 47, -6], [11, 8, 12], "gunmetal", seed=67)
-    add_cube(r_forearm, paint_ops, packer, [-25, 44, -6], [4, 7, 4], "gold", rotation=[0, 0, -24], seed=68)
-    add_cube(r_forearm, paint_ops, packer, [-34, 41, -5], [8, 7, 10], "slate", rotation=[-22, 0, 0], seed=69)
+
+    # Right Arm Swappable Modules (child bones under right_forearm; model toggles visibility)
+    _, r_fist = make_bone("right_arm_standard_fist", [-30, 54, 0], parent="right_forearm")
+    add_cube(r_fist, paint_ops, packer, [-35, 47, -6], [11, 8, 12], "gunmetal", seed=67)
+    add_cube(r_fist, paint_ops, packer, [-25, 44, -6], [4, 7, 4], "gold", rotation=[0, 0, -24], seed=68)
+    add_cube(r_fist, paint_ops, packer, [-34, 41, -5], [8, 7, 10], "slate", rotation=[-22, 0, 0], seed=69)
+
+    _, r_shield = make_bone("right_arm_sunsteel_shield_arm", [-34, 68, 0], parent="right_forearm")
+    add_cube(r_shield, paint_ops, packer, [-40, 52, -13], [4, 34, 26], "slate", detail="panel", seed=681)
+    add_cube(r_shield, paint_ops, packer, [-43, 50, -11], [4, 38, 22], "gold", detail="hazard", seed=682)
+    add_cube(r_shield, paint_ops, packer, [-45, 61, -6], [3, 16, 12], "teal", glow=True, detail="turbine", seed=683)
+
+    _, r_plasma = make_bone("right_arm_starlight_plasma_cannon", [-30, 54, 0], parent="right_forearm")
+    add_cube(r_plasma, paint_ops, packer, [-36, 44, -7], [12, 12, 14], "gunmetal", seed=684)
+    add_cube(r_plasma, paint_ops, packer, [-38, 34, -9], [16, 12, 6], "gold", rotation=[-10, 0, 0], detail="hazard", seed=685)
+    add_cube(r_plasma, paint_ops, packer, [-35, 22, -5], [10, 22, 10], "slate", detail="panel", seed=686)
+    add_cube(r_plasma, paint_ops, packer, [-33, 16, -3], [6, 8, 6], "teal", glow=True, seed=687)
+
+    _, r_drill = make_bone("right_arm_prismatic_drill_arm", [-30, 54, 0], parent="right_forearm")
+    add_cube(r_drill, paint_ops, packer, [-36, 46, -6], [12, 8, 12], "gunmetal", seed=688)
+    add_cube(r_drill, paint_ops, packer, [-37, 38, -7], [14, 8, 14], "gold", detail="hazard", seed=689)
+    add_cube(r_drill, paint_ops, packer, [-35, 28, -5], [10, 10, 10], "teal", glow=True, rotation=[0, -22, 0], seed=690)
+    add_cube(r_drill, paint_ops, packer, [-33, 18, -3], [6, 10, 6], "teal", glow=True, rotation=[0, -45, 0], seed=691)
+
+    _, r_grapple = make_bone("right_arm_grapple_magnet_claw", [-30, 54, 0], parent="right_forearm")
+    add_cube(r_grapple, paint_ops, packer, [-36, 45, -6], [12, 9, 12], "gunmetal", seed=692)
+    add_cube(r_grapple, paint_ops, packer, [-34, 38, -4], [8, 7, 8], "teal", glow=True, seed=693)
+    add_cube(r_grapple, paint_ops, packer, [-25, 30, -8], [4, 12, 4], "gold", rotation=[-18, 0, -18], seed=694)
+    add_cube(r_grapple, paint_ops, packer, [-39, 30, -8], [4, 12, 4], "gold", rotation=[-18, 0, 18], seed=695)
+    add_cube(r_grapple, paint_ops, packer, [-32, 29, 4], [4, 12, 4], "gold", rotation=[20, 0, 0], seed=696)
+
+    _, r_blaster = make_bone("right_arm_dragonfire_frost_blaster", [-30, 54, 0], parent="right_forearm")
+    add_cube(r_blaster, paint_ops, packer, [-37, 44, -8], [14, 10, 16], "gunmetal", seed=697)
+    add_cube(r_blaster, paint_ops, packer, [-36, 24, -8], [12, 20, 7], "ember", glow=True, detail="vents", seed=698)
+    add_cube(r_blaster, paint_ops, packer, [-36, 26, 1], [12, 18, 7], "frost", glow=True, detail="vents", seed=699)
+    add_cube(r_blaster, paint_ops, packer, [-34, 20, -6], [8, 5, 12], "gold", detail="hazard", seed=700)
 
     # Left Leg, Knee Drum, Shin, Ankle Pistons & Splayed 3-Claw Foot
     _, l_leg = make_bone("left_leg", [15, 60, 0], parent="pelvis", rotation=[-12, 8, -6])
@@ -538,7 +626,7 @@ def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
                 "description": {
                     "identifier": "geometry.artilian_mech",
                     "texture_width": 512,
-                    "texture_height": 512,
+                    "texture_height": 1024,
                     "visible_bounds_width": 8.5,
                     "visible_bounds_height": 10.5,
                     "visible_bounds_offset": [0, 4.5, 0],
@@ -548,10 +636,10 @@ def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
         ],
     }
 
-    assert_uv_layout_clean(geo, (512, 512))
+    assert_uv_layout_clean(geo, (512, 1024))
 
-    tex = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
-    glow_img = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    tex = Image.new("RGBA", (512, 1024), (0, 0, 0, 0))
+    glow_img = Image.new("RGBA", (512, 1024), (0, 0, 0, 0))
 
     for op in paint_ops:
         if op[0] == "cutout":
@@ -570,6 +658,14 @@ def build_mech_geo_and_textures() -> tuple[dict, Image.Image, Image.Image]:
             paint_faceted_crystal(tex, u, v, w, h, d, TEAL_RAMP, vein_color=TEAL_BRIGHT, seed=seed)
             if is_glow:
                 paint_faceted_crystal(glow_img, u, v, w, h, d, TEAL_RAMP[2:], vein_color=TEAL_BRIGHT, seed=seed)
+        elif material == "ember":
+            paint_forged_metal(tex, u, v, w, h, d, EMBER_RAMP, rivet_color=GOLD_RAMP[-1], trim_color=EMBER_GLOW, seed=seed)
+            if is_glow:
+                paint_faceted_crystal(glow_img, u, v, w, h, d, EMBER_RAMP[2:], vein_color=GOLD_EDGE, seed=seed)
+        elif material == "frost":
+            paint_forged_metal(tex, u, v, w, h, d, FROST_RAMP, rivet_color=FROST_RAMP[-1], trim_color=FROST_GLOW, seed=seed)
+            if is_glow:
+                paint_faceted_crystal(glow_img, u, v, w, h, d, FROST_RAMP[2:], vein_color=FROST_RAMP[-1], seed=seed)
 
         if detail:
             _apply_mechanical_detail(tex, glow_img, u, v, w, h, d, material, detail)

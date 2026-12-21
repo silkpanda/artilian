@@ -2,11 +2,15 @@ package com.silkpanda.artilian.client;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.mech.ArtilianMechEntity;
+import com.silkpanda.artilian.mech.MechArmModules;
+import com.silkpanda.artilian.mech.MechSlot;
 import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
 
 /**
- * GeckoLib model for the 9.0-block-tall {@link ArtilianMechEntity}.
+ * GeckoLib model for the 9.0-block-tall {@link ArtilianMechEntity} with swappable 3D arm attachments.
  */
 public class ArtilianMechModel extends GeoModel<ArtilianMechEntity> {
     private static final ResourceLocation MODEL =
@@ -29,5 +33,37 @@ public class ArtilianMechModel extends GeoModel<ArtilianMechEntity> {
     @Override
     public ResourceLocation getAnimationResource(ArtilianMechEntity animatable) {
         return ANIMATIONS;
+    }
+
+    @Override
+    public void setCustomAnimations(ArtilianMechEntity mech, long instanceId, AnimationState<ArtilianMechEntity> state) {
+        super.setCustomAnimations(mech, instanceId, state);
+
+        String leftArm = mech.getModule(MechSlot.LEFT_ARM);
+        String rightArm = mech.getModule(MechSlot.RIGHT_ARM);
+        for (String moduleId : MechArmModules.ALL_ARM_MODULES) {
+            boolean showLeft = moduleId.equals(leftArm);
+            this.getBone("left_arm_" + moduleId).ifPresent(bone -> hide(bone, !showLeft));
+
+            boolean showRight = moduleId.equals(rightArm);
+            this.getBone("right_arm_" + moduleId).ifPresent(bone -> hide(bone, !showRight));
+        }
+
+        int leftSwing = mech.getLeftArmSwingTicks();
+        if (leftSwing > 0) {
+            float kick = (float) Math.sin((leftSwing / 10.0) * Math.PI) * 0.55F;
+            this.getBone("left_forearm").ifPresent(bone -> bone.setRotX(bone.getRotX() - kick));
+        }
+
+        int rightSwing = mech.getRightArmSwingTicks();
+        if (rightSwing > 0) {
+            float kick = (float) Math.sin((rightSwing / 10.0) * Math.PI) * 0.55F;
+            this.getBone("right_forearm").ifPresent(bone -> bone.setRotX(bone.getRotX() - kick));
+        }
+    }
+
+    private static void hide(GeoBone bone, boolean hidden) {
+        bone.setHidden(hidden);
+        bone.setChildrenHidden(hidden);
     }
 }
