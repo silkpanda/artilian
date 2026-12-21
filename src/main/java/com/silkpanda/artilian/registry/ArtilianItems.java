@@ -186,6 +186,9 @@ public class ArtilianItems {
     public static final DeferredItem<DeferredSpawnEggItem> BLINKY_SPAWN_EGG =
             ITEMS.register("blinky_spawn_egg", () -> new DeferredSpawnEggItem(
                     ArtilianEntities.BLINKY, 0x3C305E, 0x7DF9FF, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> STARLIGHT_STAR_BRIGHT_SPAWN_EGG =
+            ITEMS.register("starlight_star_bright_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.STARLIGHT_STAR_BRIGHT, 0x4EB8FF, 0x222A5C, new Item.Properties()));
 
     // Blocks
     public static final DeferredItem<BlockItem> SUNSTEEL_ORE_ITEM =

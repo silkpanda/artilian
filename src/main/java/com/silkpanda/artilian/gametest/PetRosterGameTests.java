@@ -15,6 +15,7 @@ import com.silkpanda.artilian.pet.PrismlingEntity;
 import com.silkpanda.artilian.pet.PetElement;
 import com.silkpanda.artilian.pet.ShadowWispEntity;
 import com.silkpanda.artilian.pet.SolarwingEntity;
+import com.silkpanda.artilian.pet.StarlightStarBrightEntity;
 import com.silkpanda.artilian.pet.SunbeamEntity;
 import com.silkpanda.artilian.pet.VinerEntity;
 import com.silkpanda.artilian.pet.ZapkinEntity;
@@ -1805,6 +1806,122 @@ public class PetRosterGameTests {
 
         stray.discard();
         solarwing.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena")
+    public static void starlightStarBrightIdentitySpawnAndCapture(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = ChesterTestSupport.playerInTestArea(helper, "StarlightStarBrightRoster");
+
+        StarlightStarBrightEntity wild = ArtilianEntities.STARLIGHT_STAR_BRIGHT.get().create(level);
+        helper.assertTrue(wild != null
+                        && wild.getPrimaryElement() == PetElement.STARLIGHT
+                        && wild.getSecondaryElement().equals(Optional.of(PetElement.SHADOW)),
+                "Starlight Star Bright must be STARLIGHT / SHADOW dual-element");
+        helper.assertTrue(Math.abs(wild.getAttributeBaseValue(Attributes.MAX_HEALTH) - 26.0) < 0.01,
+                "Starlight Star Bright base MAX_HEALTH must be 26.0");
+        helper.assertTrue(Math.abs(wild.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) - 5.0) < 0.01,
+                "Starlight Star Bright base ATTACK_DAMAGE must be 5.0");
+
+        Registry<Biome> biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
+        Holder<Biome> highlands = biomes.getHolderOrThrow(ArtilianBiomes.STARLIGHT_HIGHLANDS);
+        Holder<Biome> eyeRealm = biomes.getHolderOrThrow(EyeRealmDimension.EYE_REALM_BIOME);
+        boolean inHighlands = highlands.value().getMobSettings().getMobs(MobCategory.CREATURE).unwrap()
+                .stream().anyMatch(d -> d.type == ArtilianEntities.STARLIGHT_STAR_BRIGHT.get());
+        boolean inEyeRealm = eyeRealm.value().getMobSettings().getMobs(MobCategory.CREATURE).unwrap()
+                .stream().anyMatch(d -> d.type == ArtilianEntities.STARLIGHT_STAR_BRIGHT.get());
+        helper.assertTrue(inHighlands && inEyeRealm,
+                "Starlight Star Bright must spawn in Starlight Highlands and The Eye Realm");
+
+        BlockPos spawnPos = helper.absolutePos(new BlockPos(7, 2, 7));
+        level.setBlockAndUpdate(spawnPos, Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(spawnPos.above(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(spawnPos.above(2), Blocks.AIR.defaultBlockState());
+
+        level.setBlockAndUpdate(spawnPos.below(), ArtilianBlocks.STARLIGHT_TURF.get().defaultBlockState());
+        helper.assertTrue(SpawnPlacements.checkSpawnRules(
+                        ArtilianEntities.STARLIGHT_STAR_BRIGHT.get(), level, MobSpawnType.NATURAL, spawnPos, level.random),
+                "Starlight Star Bright must be allowed to spawn on Starlight Turf");
+
+        level.setBlockAndUpdate(spawnPos.below(), ArtilianBlocks.EYE_TURF.get().defaultBlockState());
+        helper.assertTrue(SpawnPlacements.checkSpawnRules(
+                        ArtilianEntities.STARLIGHT_STAR_BRIGHT.get(), level, MobSpawnType.NATURAL, spawnPos, level.random),
+                "Starlight Star Bright must be allowed to spawn on Eye Turf");
+
+        level.setBlockAndUpdate(spawnPos.below(), ArtilianBlocks.GAZE_STONE.get().defaultBlockState());
+        helper.assertTrue(SpawnPlacements.checkSpawnRules(
+                        ArtilianEntities.STARLIGHT_STAR_BRIGHT.get(), level, MobSpawnType.NATURAL, spawnPos, level.random),
+                "Starlight Star Bright must be allowed to spawn on Gaze Stone");
+
+        level.setBlockAndUpdate(spawnPos.below(), Blocks.NETHERRACK.defaultBlockState());
+        helper.assertFalse(SpawnPlacements.checkSpawnRules(
+                        ArtilianEntities.STARLIGHT_STAR_BRIGHT.get(), level, MobSpawnType.NATURAL, spawnPos, level.random),
+                "Starlight Star Bright must not spawn on netherrack");
+
+        BlockPos pos = helper.absolutePos(new BlockPos(6, 1, 7));
+        wild.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0.0F, 0.0F);
+        level.addFreshEntity(wild);
+
+        ItemStack treats = new ItemStack(ArtilianItems.BIOME_TREAT.get(), 4);
+        player.setItemInHand(InteractionHand.MAIN_HAND, treats);
+        player.interactOn(wild, InteractionHand.MAIN_HAND);
+        player.interactOn(wild, InteractionHand.MAIN_HAND);
+        helper.assertTrue(wild.isBefriended(), "Two Biome Treats should befriend Starlight Star Bright");
+
+        ItemStack crystal = new ItemStack(ArtilianItems.CAPTURE_CRYSTAL.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, crystal);
+        player.interactOn(wild, InteractionHand.MAIN_HAND);
+        CapturedPetData data = crystal.get(ArtilianDataComponents.CAPTURED_PET.get());
+        helper.assertTrue(data != null
+                        && data.primaryElement() == PetElement.STARLIGHT
+                        && data.secondaryElement().equals(Optional.of(PetElement.SHADOW))
+                        && data.entityType().equals(ArtilianEntities.STARLIGHT_STAR_BRIGHT.getId()),
+                "Capture Crystal should store Starlight Star Bright identity and STARLIGHT/SHADOW elements");
+
+        crystal.use(level, player, InteractionHand.MAIN_HAND);
+        List<StarlightStarBrightEntity> summoned = level.getEntitiesOfClass(
+                StarlightStarBrightEntity.class, wild.getBoundingBox().inflate(10.0));
+        helper.assertTrue(summoned.size() == 1, "Capture Crystal must summon Starlight Star Bright");
+
+        StarlightStarBrightEntity active = summoned.get(0);
+        active.hurt(level.damageSources().mobAttack(active), 999.0F);
+        helper.assertFalse(active.isAlive(), "Fainted Starlight Star Bright should withdraw from the world");
+        CapturedPetData fainted = crystal.get(ArtilianDataComponents.CAPTURED_PET.get());
+        helper.assertTrue(fainted != null && fainted.fainted()
+                        && Math.abs(CaptureCrystalItem.getVisualState(crystal) - 0.25F) < 0.01F,
+                "Fainted Starlight Star Bright must safely return to its crystal in fainted state");
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "tnt_arena")
+    public static void starlightStarBrightSevenfoldGaze(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = ChesterTestSupport.playerInTestArea(helper, "StarlightStarBrightBattle");
+
+        StarlightStarBrightEntity pet = ArtilianEntities.STARLIGHT_STAR_BRIGHT.get().create(level);
+        BlockPos pos = helper.absolutePos(new BlockPos(6, 1, 7));
+        pet.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0.0F, 0.0F);
+        pet.setOwner(player);
+        pet.addAffinity(100);
+        level.addFreshEntity(pet);
+
+        Phantom phantom = EntityType.PHANTOM.create(level);
+        phantom.moveTo(pos.getX() + 1.2, pos.getY(), pos.getZ() + 0.5, 0.0F, 0.0F);
+        level.addFreshEntity(phantom);
+        float before = phantom.getHealth();
+        pet.doHurtTarget(phantom);
+        float damage = before - phantom.getHealth();
+        helper.assertTrue(damage >= 7.0F,
+                "Starlight Star Bright melee + Sevenfold Gaze bonus magic damage should deal >= 7.0, got " + damage);
+        helper.assertTrue(phantom.hasEffect(MobEffects.GLOWING),
+                "Sevenfold Starlight Gaze must apply Glowing");
+        helper.assertTrue(phantom.hasEffect(MobEffects.WEAKNESS),
+                "Sevenfold Starlight Gaze must apply Weakness");
+
+        phantom.discard();
+        pet.discard();
         helper.succeed();
     }
 }
