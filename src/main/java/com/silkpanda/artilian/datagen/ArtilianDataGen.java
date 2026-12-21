@@ -24,6 +24,7 @@ public class ArtilianDataGen {
         generator.addProvider(event.includeClient(), new ArtilianLanguageProvider(output));
         generator.addProvider(event.includeClient(), new ArtilianBlockStateProvider(output, existingFileHelper));
         generator.addProvider(event.includeClient(), new ArtilianItemModelProvider(output, existingFileHelper));
+        generator.addProvider(event.includeClient(), new ArtilianSoundDefinitionsProvider(output, existingFileHelper));
 
         generator.addProvider(event.includeServer(), new GameTestStructureProvider(output));
         generator.addProvider(event.includeServer(), new ArtilianStructureTemplateProvider(output));

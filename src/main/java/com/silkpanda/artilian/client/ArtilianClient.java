@@ -12,6 +12,7 @@ import com.silkpanda.artilian.quest.QuestBoardSyncPayload;
 import com.silkpanda.artilian.registry.ArtilianBlockEntities;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
+import com.silkpanda.artilian.registry.ArtilianParticles;
 import net.minecraft.client.renderer.entity.TntRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.neoforged.api.distmarker.Dist;
@@ -22,6 +23,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /** Client-only setup. Nothing outside this package may reference it. */
@@ -116,5 +118,12 @@ public final class ArtilianClient {
     @SubscribeEvent
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(DragonMountClientEvents.KEY_DRAGON_DESCEND);
+    }
+
+    @SubscribeEvent
+    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ArtilianParticles.STARLIGHT_SPARK.get(), ArtilianSparkleParticle.Provider::new);
+        event.registerSpriteSet(ArtilianParticles.FROST_PETAL.get(), ArtilianSparkleParticle.Provider::new);
+        event.registerSpriteSet(ArtilianParticles.TROPHY_GLINT.get(), ArtilianSparkleParticle.Provider::new);
     }
 }

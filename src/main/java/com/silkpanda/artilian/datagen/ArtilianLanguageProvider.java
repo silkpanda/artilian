@@ -960,5 +960,55 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("message.artilian.pet_rest.released", "%s is ready to adventure again!");
         this.add("message.artilian.pet_rest.not_yours", "That resting pet belongs to another player!");
         this.add("message.artilian.display_rack.invalid_item", "Place a weapon, wand, tool, or armor piece on the rack!");
+
+        // Phase 9 Stage 4: Custom Soundscape Subtitles & Field Guide Pages
+        this.add("subtitle.artilian.spell.mana_crystal_chime", "Mana Crystal resonates");
+        this.add("subtitle.artilian.spell.frost_blossom", "Frost Blossom blooms");
+        this.add("subtitle.artilian.spell.bubble_bounce", "Bubble Bounce pops");
+        this.add("subtitle.artilian.spell.starfall_lantern", "Starfall Lantern chimes");
+        this.add("subtitle.artilian.spell.starlight_vortex", "Starlight Vortex swirls");
+        this.add("subtitle.artilian.pet.capture", "Pet captured in crystal");
+        this.add("subtitle.artilian.pet.evolve", "Pet evolves");
+        this.add("subtitle.artilian.pet.spar_bell", "Arena spar bell rings");
+        this.add("subtitle.artilian.boss.telegraph_bell", "Boss warning bell tolls");
+        this.add("subtitle.artilian.boss.impact_boom", "Boss attack impacts");
+        this.add("subtitle.artilian.chester.upgrade", "Chester upgraded");
+        this.add("subtitle.artilian.decor.trophy_chime", "Trophy placed on pedestal");
+
+        this.add("guide.artilian.page.chester_upgrades.title", "Chester Upgrades & Hats");
+        this.add("guide.artilian.page.chester_upgrades.summary",
+                "Expand Chester from 27 to 54 slots, add an owner-only item magnet, and dress him up!");
+        this.add("guide.artilian.page.chester_upgrades.b1",
+                "Right-click Chester with a Chester Pouch Upgrade to unlock 54 storage slots.");
+        this.add("guide.artilian.page.chester_upgrades.b2",
+                "Install a Chester Magnet Charm so awake Chester vacuums nearby drops for you.");
+        this.add("guide.artilian.page.chester_upgrades.b3",
+                "Try Explorer Hat, Royal Crown, Wizard Hat, or Starlight/Dragonscale Paint!");
+        this.add("guide.artilian.page.chester_upgrades.tip",
+                "Chester always hides his hat and paint when asleep so his oak-chest disguise stays intact.");
+
+        this.add("guide.artilian.page.magic_expansion.title", "Mana Crystals & New Staves");
+        this.add("guide.artilian.page.magic_expansion.summary",
+                "Raise your max Mana to 200 with Mana Crystals and cast four playful co-op spells.");
+        this.add("guide.artilian.page.magic_expansion.b1",
+                "Use up to 5 Mana Crystals (+20 max Mana each) to reach 200 Mana and faster regen.");
+        this.add("guide.artilian.page.magic_expansion.b2",
+                "Frost Blossom Staff chills foes; Bubble Bounce Wand lifts foes and boosts allies.");
+        this.add("guide.artilian.page.magic_expansion.b3",
+                "Starfall Lantern Staff calls starbeams + Night Vision; Starlight Vortex pulls foes in.");
+        this.add("guide.artilian.page.magic_expansion.tip",
+                "Watch the Mana bar pips above your hotbar to track Mana Crystal upgrades and spell costs.");
+
+        this.add("guide.artilian.page.coop_base_decor.title", "Co-op Base Decor & Trophies");
+        this.add("guide.artilian.page.coop_base_decor.summary",
+                "Show off boss trophies, rest your pets, light up rooms, and rack your favorite gear.");
+        this.add("guide.artilian.page.coop_base_decor.b1",
+                "Trophy Pedestals spin and glow with Boss Trophies or Adventure Badges.");
+        this.add("guide.artilian.page.coop_base_decor.b2",
+                "Pet Beds & Perches let your tamed pets rest, heal up, and gain bonus friendship.");
+        this.add("guide.artilian.page.coop_base_decor.b3",
+                "Display Racks hold 1 weapon/wand + 4 armor pieces; Biome Lanterns give cozy light.");
+        this.add("guide.artilian.page.coop_base_decor.tip",
+                "Shift + Right-Click a Display Rack to quick-swap your worn armor with the rack!");
     }
 }

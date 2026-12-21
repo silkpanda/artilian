@@ -2,6 +2,9 @@ package com.silkpanda.artilian.decor;
 
 import com.silkpanda.artilian.registry.ArtilianBlockEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
+import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -73,13 +76,23 @@ public class TrophyPedestalBlockEntity extends BlockEntity {
                 }
             }
             this.syncState(level, true);
-            level.playSound(null, this.worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME,
+            ArtilianVfx.playSound(level,
+                    this.worldPosition.getX() + 0.5,
+                    this.worldPosition.getY() + 0.5,
+                    this.worldPosition.getZ() + 0.5,
+                    ArtilianSounds.DECOR_TROPHY_CHIME.get(),
+                    SoundEvents.AMETHYST_BLOCK_CHIME,
                     SoundSource.BLOCKS, 0.9F, 1.25F);
             level.sendParticles(ParticleTypes.END_ROD,
                     this.worldPosition.getX() + 0.5,
                     this.worldPosition.getY() + 1.15,
                     this.worldPosition.getZ() + 0.5,
                     10, 0.25, 0.2, 0.25, 0.02);
+            level.sendParticles(ArtilianParticles.TROPHY_GLINT.get(),
+                    this.worldPosition.getX() + 0.5,
+                    this.worldPosition.getY() + 1.2,
+                    this.worldPosition.getZ() + 0.5,
+                    8, 0.25, 0.2, 0.25, 0.02);
             return true;
         }
 
@@ -109,7 +122,9 @@ public class TrophyPedestalBlockEntity extends BlockEntity {
         }
         pedestal.tickCounter++;
         if (pedestal.tickCounter % 40 == 0) {
-            ParticleOptions particle = particleForTrophy(pedestal.displayedTrophy);
+            ParticleOptions particle = (pedestal.tickCounter % 80 == 0)
+                    ? ArtilianParticles.TROPHY_GLINT.get()
+                    : particleForTrophy(pedestal.displayedTrophy);
             serverLevel.sendParticles(particle,
                     pos.getX() + 0.5,
                     pos.getY() + 1.2,

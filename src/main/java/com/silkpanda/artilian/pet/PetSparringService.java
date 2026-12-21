@@ -1,5 +1,8 @@
 package com.silkpanda.artilian.pet;
 
+import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -81,8 +84,10 @@ public final class PetSparringService {
         Vec3 center = Vec3.atCenterOf(arenaPos);
         level.sendParticles(ParticleTypes.END_ROD, center.x, center.y + 0.8, center.z,
                 16, 1.2, 0.3, 1.2, 0.04);
-        level.playSound(null, center.x, center.y, center.z,
-                SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1.0F, 1.35F);
+        ArtilianVfx.spawnRing(level, ArtilianParticles.TROPHY_GLINT.get(), center, 2.0, 16, 0.6);
+        ArtilianVfx.playSound(level, center.x, center.y, center.z,
+                ArtilianSounds.PET_SPAR_BELL.get(), SoundEvents.NOTE_BLOCK_CHIME.value(),
+                SoundSource.BLOCKS, 1.0F, 1.35F);
 
         Component startMsg = Component.translatable("message.artilian.arena.start",
                 petA.getDisplayName(), petB.getDisplayName()).withStyle(ChatFormatting.AQUA);
@@ -124,8 +129,10 @@ public final class PetSparringService {
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, opponent.getX(), opponent.getY(0.8), opponent.getZ(),
                     12, 0.35, 0.35, 0.35, 0.04);
         }
-        level.playSound(null, fxPos.x, fxPos.y, fxPos.z,
-                SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 0.85F, 1.2F);
+        ArtilianVfx.spawnRing(level, ArtilianParticles.TROPHY_GLINT.get(), fxPos, 2.0, 16, 0.6);
+        ArtilianVfx.playSound(level, fxPos.x, fxPos.y, fxPos.z,
+                ArtilianSounds.PET_SPAR_BELL.get(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,
+                SoundSource.BLOCKS, 0.85F, 1.2F);
 
         if (opponent != null) {
             String winnerOwnerName = winnerOwner != null

@@ -17,6 +17,8 @@ import com.silkpanda.artilian.registry.ArtilianCreativeTabs;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
+import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
 import com.silkpanda.artilian.tnt.ArtilianTntBlock;
 import com.silkpanda.artilian.worldgen.ArtilianOverworldRegion;
 import com.silkpanda.artilian.worldgen.ArtilianSurfaceRules;
@@ -47,6 +49,8 @@ public class ArtilianMod {
         ArtilianCreativeTabs.register(modEventBus);
         ArtilianAttachments.register(modEventBus);
         ArtilianEntities.register(modEventBus);
+        ArtilianSounds.register(modEventBus);
+        ArtilianParticles.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         modEventBus.addListener(this::registerPayloads);
         LOGGER.info("Adventures in Artilian is loading");

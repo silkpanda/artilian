@@ -1,0 +1,74 @@
+{
+  "boss.impact_boom": {
+    "sounds": [
+      "artilian:boss/impact_boom"
+    ],
+    "subtitle": "subtitle.artilian.boss.impact_boom"
+  },
+  "boss.telegraph_bell": {
+    "sounds": [
+      "artilian:boss/telegraph_bell"
+    ],
+    "subtitle": "subtitle.artilian.boss.telegraph_bell"
+  },
+  "chester.upgrade": {
+    "sounds": [
+      "artilian:chester/chester_upgrade"
+    ],
+    "subtitle": "subtitle.artilian.chester.upgrade"
+  },
+  "decor.trophy_chime": {
+    "sounds": [
+      "artilian:decor/trophy_chime"
+    ],
+    "subtitle": "subtitle.artilian.decor.trophy_chime"
+  },
+  "pet.capture": {
+    "sounds": [
+      "artilian:pet/pet_capture"
+    ],
+    "subtitle": "subtitle.artilian.pet.capture"
+  },
+  "pet.evolve": {
+    "sounds": [
+      "artilian:pet/pet_evolve"
+    ],
+    "subtitle": "subtitle.artilian.pet.evolve"
+  },
+  "pet.spar_bell": {
+    "sounds": [
+      "artilian:pet/pet_spar_bell"
+    ],
+    "subtitle": "subtitle.artilian.pet.spar_bell"
+  },
+  "spell.bubble_bounce": {
+    "sounds": [
+      "artilian:spell/bubble_bounce"
+    ],
+    "subtitle": "subtitle.artilian.spell.bubble_bounce"
+  },
+  "spell.frost_blossom": {
+    "sounds": [
+      "artilian:spell/frost_blossom"
+    ],
+    "subtitle": "subtitle.artilian.spell.frost_blossom"
+  },
+  "spell.mana_crystal_chime": {
+    "sounds": [
+      "artilian:spell/mana_crystal_chime"
+    ],
+    "subtitle": "subtitle.artilian.spell.mana_crystal_chime"
+  },
+  "spell.starfall_lantern": {
+    "sounds": [
+      "artilian:spell/starfall_lantern"
+    ],
+    "subtitle": "subtitle.artilian.spell.starfall_lantern"
+  },
+  "spell.starlight_vortex": {
+    "sounds": [
+      "artilian:spell/starlight_vortex"
+    ],
+    "subtitle": "subtitle.artilian.spell.starlight_vortex"
+  }
+}

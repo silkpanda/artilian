@@ -1,10 +1,14 @@
 package com.silkpanda.artilian.chester;
 
+import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -132,10 +136,13 @@ public final class ChesterUpgrades {
     }
 
     private static void celebrate(ChesterEntity chester, net.minecraft.sounds.SoundEvent sound, float volume, float pitch) {
-        chester.playSound(sound, volume, pitch);
+        ArtilianVfx.playSound(chester.level(), chester.getX(), chester.getY(), chester.getZ(),
+                ArtilianSounds.CHESTER_UPGRADE.get(), sound, SoundSource.NEUTRAL, volume, pitch);
         if (chester.level() instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                     chester.getX(), chester.getY() + 0.85, chester.getZ(), 8, 0.3, 0.25, 0.3, 0.02);
+            serverLevel.sendParticles(ArtilianParticles.TROPHY_GLINT.get(),
+                    chester.getX(), chester.getY() + 0.9, chester.getZ(), 8, 0.3, 0.25, 0.3, 0.02);
         }
     }
 

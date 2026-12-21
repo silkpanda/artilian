@@ -1,7 +1,10 @@
 package com.silkpanda.artilian.mana;
 
 import com.silkpanda.artilian.chester.ChesterEntity;
+import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
 import com.silkpanda.artilian.safety.KidSafeTargets;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -90,8 +93,11 @@ public final class ManaService {
             serverLevel.sendParticles(ParticleTypes.ENCHANT,
                     player.getX(), player.getY(0.9), player.getZ(),
                     22, 0.6, 0.5, 0.6, 0.12);
-            serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.35F);
+            ArtilianVfx.spawnSpiral(serverLevel, ArtilianParticles.STARLIGHT_SPARK.get(),
+                    player.position(), 0.9, 1.8, 18);
+            ArtilianVfx.playSound(serverLevel, player.getX(), player.getY(), player.getZ(),
+                    ArtilianSounds.SPELL_MANA_CRYSTAL_CHIME.get(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                    SoundSource.PLAYERS, 1.0F, 1.35F);
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.65F, 1.4F);
         }
@@ -498,8 +504,10 @@ public final class ManaService {
                 level.sendParticles(ParticleTypes.END_ROD, px, caster.getY() + 0.5, pz, 1, 0.1, 0.15, 0.1, 0.02);
             }
         }
-        level.playSound(null, center.x, center.y, center.z,
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.45F);
+        ArtilianVfx.spawnRing(level, ArtilianParticles.FROST_PETAL.get(), center, FROST_BLOSSOM_RADIUS, 24, 0.55);
+        ArtilianVfx.playSound(level, center.x, center.y, center.z,
+                ArtilianSounds.SPELL_FROST_BLOSSOM.get(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS, 1.0F, 1.45F);
         level.playSound(null, center.x, center.y, center.z,
                 SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 0.85F, 1.15F);
     }
@@ -556,8 +564,10 @@ public final class ManaService {
         emitParticleLine(level, eye, impact, ParticleTypes.BUBBLE_POP, ParticleTypes.CLOUD, 16);
         level.sendParticles(ParticleTypes.BUBBLE_POP, impact.x, impact.y + 0.6, impact.z, 24, 1.4, 0.7, 1.4, 0.08);
         level.sendParticles(ParticleTypes.CLOUD, impact.x, impact.y + 0.4, impact.z, 14, 1.1, 0.4, 1.1, 0.05);
-        level.playSound(null, impact.x, impact.y, impact.z,
-                SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.PLAYERS, 1.15F, 1.2F);
+        ArtilianVfx.spawnRing(level, ArtilianParticles.STARLIGHT_SPARK.get(), impact, 2.2, 16, 0.5);
+        ArtilianVfx.playSound(level, impact.x, impact.y, impact.z,
+                ArtilianSounds.SPELL_BUBBLE_BOUNCE.get(), SoundEvents.BUBBLE_COLUMN_BUBBLE_POP,
+                SoundSource.PLAYERS, 1.15F, 1.2F);
         level.playSound(null, caster.getX(), caster.getY(), caster.getZ(),
                 SoundEvents.SLIME_JUMP, SoundSource.PLAYERS, 0.8F, 1.35F);
     }
@@ -599,8 +609,10 @@ public final class ManaService {
                     8, 0.35, 0.35, 0.35, 0.04);
         }
 
-        level.playSound(null, center.x, center.y, center.z,
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.1F, 1.3F);
+        ArtilianVfx.spawnRing(level, ArtilianParticles.TROPHY_GLINT.get(), center, 2.8, 16, 0.9);
+        ArtilianVfx.playSound(level, center.x, center.y, center.z,
+                ArtilianSounds.SPELL_STARFALL_LANTERN.get(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS, 1.1F, 1.3F);
         level.playSound(null, center.x, center.y, center.z,
                 SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9F, 1.25F);
     }
@@ -657,8 +669,10 @@ public final class ManaService {
                 level.sendParticles(ParticleTypes.END_ROD, px, vortexCenter.y + 0.8, pz, 1, 0.1, 0.1, 0.1, 0.02);
             }
         }
-        level.playSound(null, vortexCenter.x, vortexCenter.y, vortexCenter.z,
-                SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.85F, 1.25F);
+        ArtilianVfx.spawnSpiral(level, ArtilianParticles.STARLIGHT_SPARK.get(), vortexCenter, 2.4, 1.6, 20);
+        ArtilianVfx.playSound(level, vortexCenter.x, vortexCenter.y, vortexCenter.z,
+                ArtilianSounds.SPELL_STARLIGHT_VORTEX.get(), SoundEvents.ENDERMAN_TELEPORT,
+                SoundSource.PLAYERS, 0.85F, 1.25F);
         level.playSound(null, vortexCenter.x, vortexCenter.y, vortexCenter.z,
                 SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 0.95F);
     }

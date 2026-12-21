@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 21 illustrated pages
- * covering Phases 1-8). Uses {@link Supplier} for item references so static initialization never
+ * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 24 illustrated pages
+ * covering Phases 1-9). Uses {@link Supplier} for item references so static initialization never
  * touches {@code DeferredItem.get()} before registries bind.
  */
 public final class FieldGuideContent {
@@ -42,7 +42,17 @@ public final class FieldGuideContent {
                             page("kid_safe_rules", List.of(
                                     ArtilianItems.PARTY_TNT_ITEM::get,
                                     ArtilianItems.CAPTURE_CRYSTAL::get,
-                                    ArtilianItems.PET_WHISTLE::get))
+                                    ArtilianItems.PET_WHISTLE::get)),
+                            page("chester_upgrades", List.of(
+                                    ArtilianItems.CHESTER_POUCH_UPGRADE::get,
+                                    ArtilianItems.CHESTER_MAGNET_CHARM::get,
+                                    ArtilianItems.CHESTER_CROWN::get,
+                                    ArtilianItems.CHESTER_STARLIGHT_PAINT::get)),
+                            page("coop_base_decor", List.of(
+                                    ArtilianItems.TROPHY_PEDESTAL_ITEM::get,
+                                    ArtilianItems.PET_BED_ITEM::get,
+                                    ArtilianItems.DISPLAY_RACK_ITEM::get,
+                                    ArtilianItems.CRYSTAL_LANTERN_ITEM::get))
                     )),
             new GuideChapter(
                     "gear",
@@ -77,6 +87,11 @@ public final class FieldGuideContent {
                                     ArtilianItems.HEART_BLOOM_STAFF::get,
                                     ArtilianItems.ZEPHYR_DASH_WAND::get,
                                     ArtilianItems.PRISM_NOVA_STAFF::get)),
+                            page("magic_expansion", List.of(
+                                    ArtilianItems.MANA_CRYSTAL::get,
+                                    ArtilianItems.FROST_BLOSSOM_STAFF::get,
+                                    ArtilianItems.BUBBLE_BOUNCE_WAND::get,
+                                    ArtilianItems.STARLIGHT_VORTEX_STAFF::get)),
                             page("safe_tnts", List.of(
                                     ArtilianItems.PARTY_TNT_ITEM::get,
                                     ArtilianItems.BOUNCE_TNT_ITEM::get,

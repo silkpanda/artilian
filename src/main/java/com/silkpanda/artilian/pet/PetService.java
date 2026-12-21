@@ -6,7 +6,10 @@ import com.silkpanda.artilian.progression.ProgressionService;
 import com.silkpanda.artilian.quest.QuestBoardService;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
 import com.silkpanda.artilian.registry.ArtilianItems;
+import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
 import com.silkpanda.artilian.registry.ArtilianTags;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -273,8 +276,10 @@ public final class PetService {
                 18, 0.4, 0.45, 0.4, 0.12);
         serverLevel.sendParticles(pet.getPrimaryElement().particle(), pet.getX(), pet.getY(0.6), pet.getZ(),
                 20, 0.4, 0.4, 0.4, 0.06);
-        serverLevel.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
-                SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.85F, 1.15F);
+        ArtilianVfx.spawnSpiral(serverLevel, ArtilianParticles.TROPHY_GLINT.get(), pet.position(), 1.1, 1.8, 20);
+        ArtilianVfx.playSound(serverLevel, pet.getX(), pet.getY(), pet.getZ(),
+                ArtilianSounds.PET_EVOLVE.get(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,
+                SoundSource.PLAYERS, 0.85F, 1.15F);
         serverLevel.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
                 SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0F, 1.25F);
         player.displayClientMessage(Component.translatable("message.artilian.evolution.success",
@@ -414,8 +419,10 @@ public final class PetService {
                 18, 0.35, 0.4, 0.35, 0.05);
         pet.getSecondaryElement().ifPresent(sec -> serverLevel.sendParticles(
                 sec.particle(), pet.getX(), pet.getY(0.6), pet.getZ(), 10, 0.3, 0.3, 0.3, 0.04));
-        serverLevel.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
-                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.35F);
+        ArtilianVfx.spawnRing(serverLevel, ArtilianParticles.STARLIGHT_SPARK.get(), pet.position(), 0.9, 14, 0.5);
+        ArtilianVfx.playSound(serverLevel, pet.getX(), pet.getY(), pet.getZ(),
+                ArtilianSounds.PET_CAPTURE.get(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS, 1.0F, 1.35F);
         serverLevel.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
                 SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8F, 1.25F);
         player.displayClientMessage(Component.translatable("message.artilian.crystal.captured",

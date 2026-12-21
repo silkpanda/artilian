@@ -10,10 +10,10 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 9 Stage 3 (`1.3.3` Co-op Base Decor & Trophy Displays)** complete on `phase-9-stage-3-base-decor` (`349/349` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.3.3.jar` built). Phase 8 (`adventures-in-artilian-1.3.0.jar`) deployed to CurseForge `mods/`. |
-| **Next** | Start **Phase 9 Stage 4 (`1.4.0` Custom Soundscape, VFX Pass & `1.4.0` Checkpoint)**, or open PRs for `phase-8-stage-5-checkpoint`, `phase-9-stage-1-chester-upgrades`, `phase-9-stage-2-magic-expansion`, and `phase-9-stage-3-base-decor`. |
+| **In progress** | **Phase 9 Stage 4 (`1.4.0` Custom Soundscape, VFX Pass & `1.4.0` Checkpoint)** complete on `phase-9-stage-4-soundscape-vfx` (`351/351` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.4.0.jar` built). Phase 8 (`adventures-in-artilian-1.3.0.jar`) deployed to CurseForge `mods/`. |
+| **Next** | Start **Phase 10 Stage 1 (`1.4.1` Mech Assembly Bay & Modular Frame Core)**, or open PRs for `phase-8-stage-5-checkpoint`, `phase-9-stage-1-chester-upgrades`, `phase-9-stage-2-magic-expansion`, `phase-9-stage-3-base-decor`, and `phase-9-stage-4-soundscape-vfx`. |
 | **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.3.0` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, Pet Leveling/Bond progression, Pet Evolution, Rideable Adult Dragon Mounts, and Pet Battle Arena (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `phase-8-stage-3-dragon-mounts` (`1.2.3`), `phase-8-stage-4-pet-battle-arena` (`1.2.4`), `phase-8-stage-5-checkpoint` (`1.3.0`), `phase-9-stage-1-chester-upgrades` (`1.3.1`), `phase-9-stage-2-magic-expansion` (`1.3.2`), `phase-9-stage-3-base-decor` (`1.3.3`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
+| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `phase-8-stage-2-pet-evolution` (`1.2.2`), `phase-8-stage-3-dragon-mounts` (`1.2.3`), `phase-8-stage-4-pet-battle-arena` (`1.2.4`), `phase-8-stage-5-checkpoint` (`1.3.0`), `phase-9-stage-1-chester-upgrades` (`1.3.1`), `phase-9-stage-2-magic-expansion` (`1.3.2`), `phase-9-stage-3-base-decor` (`1.3.3`), `phase-9-stage-4-soundscape-vfx` (`1.4.0`), `pets/solarwing`, `pets/starlight-star-bright`, `plan/2026-12-03-buildable-mech-suits`. |
 | **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
@@ -33,7 +33,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
 | Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | ✅ Complete (`1.2.0`) |
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ✅ Complete (`1.3.0`) |
-| 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | 🚧 In progress (`1.3.3`) |
+| 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ✅ Complete (`1.4.0`) |
 | 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | ⏹ Planned |
 | 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | ⏹ Planned |
 
@@ -1432,7 +1432,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | 1 | `1.3.1` | Chester Upgrades & Cosmetics | Expandable pouches (`27` → `54` slots), optional pickup magnet, craftable Chester hats/themes while keeping sleeping disguise & `P1-01`–`P1-06` / `P9-01` owner-only security | ✅ Complete (`1.3.1`) |
 | 2 | `1.3.2` | Magic Expansion & New Staves | Mana Crystal max-mana upgrades + 4 new playful `KidSafeTargets`-safe spells/staves & HUD polish | ✅ Complete (`1.3.2`) |
 | 3 | `1.3.3` | Co-op Base Decor & Trophy Displays | Boss trophy pedestals, pet beds/perches, biome lanterns, weapon/armor racks | ✅ Complete (`1.3.3`) |
-| 4 | `1.4.0` | Custom Soundscape, VFX Pass & `1.4.0` Checkpoint | Custom spell/pet/boss sound & particle polish and `1.4.0` CurseForge JAR | ⏹ Planned |
+| 4 | `1.4.0` | Custom Soundscape, VFX Pass & `1.4.0` Checkpoint | Custom spell/pet/boss sound & particle polish and `1.4.0` CurseForge JAR | ✅ Complete (`1.4.0`) |
 
 #### Phase 9 — Stage 1: Chester Upgrades & Cosmetics (`1.3.1`)
 - [x] **Complete (`339/339` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `P9-01` HELD, `1.3.1` JAR Built)**
@@ -1504,6 +1504,29 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Security Gate:** `P9-03` (`HELD` in `security/FINDINGS.md`: hopper/capability immunity on Trophy Pedestal & Display Rack, spectator rejection, exact-once item drop on break, and owner-only Pet Bed/Perch release).
 - **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`349/349` green), `adventures-in-artilian-1.3.3.jar` built; live `./gradlew runClient` check pending family playtest.
 
+#### Phase 9 — Stage 4: Custom Soundscape, VFX Pass & `1.4.0` Checkpoint
+- [x] **Complete (`351/351` GameTests Green, `lint_art.py --strict` Clean, Red-Proof Confirmed, `1.4.0` JAR Built)**
+- **Art & Audio Brief:**
+  - Synthesized `12` mono `44.1 kHz` OGG Vorbis sound effects in `tools/audio/make_soundscape.py` (`<= 0.85` peak, smooth ADSR envelopes, zero clipping): 5 spell SFX (`spell/mana_crystal_chime`, `spell/frost_blossom`, `spell/bubble_bounce`, `spell/starfall_lantern`, `spell/starlight_vortex`), 3 pet SFX (`pet/pet_capture`, `pet/pet_evolve`, `pet/pet_spar_bell`), 2 boss SFX (`boss/telegraph_bell`, `boss/impact_boom`), `chester/chester_upgrade`, and `decor/trophy_chime`.
+  - Generated `3` animated `16×16` RGBA particle sprite families (`starlight_spark_0..2`, `frost_petal_0..2`, `trophy_glint_0..2`) via `tools/art/make_particle_art.py` + `particles/*.json` manifests.
+- **Why & Decisions:**
+  1. **Custom Soundscape & Particle Registries (`ArtilianSounds`, `ArtilianParticles`, `ArtilianSparkleParticle`):** Registered all 12 variable-range `SoundEvent`s, 3 `SimpleParticleType`s, fullbright `ArtilianSparkleParticle` client renderer, and `ArtilianSoundDefinitionsProvider` generating `sounds.json` with subtitles.
+  2. **Shared VFX Helper & System Wiring (`ArtilianVfx`):** Added `ArtilianVfx` (`isCustomSoundscapeEnabled`, `resolveSound`, `playSound`, `spawnRing`, `spawnSpiral`) and wired custom audio/particles into `ManaService`, `PetService`, `PetSparringService`, `BossTelegraphs`, `ArtilianBossEntity`, `ChesterUpgrades`, and `TrophyPedestalBlockEntity`.
+  3. **Field Guide Phase 9 Pages & `1.4.0` Checkpoint (`FieldGuideContent`, `Phase9SignOffGameTests`):** Expanded Field Guide from `21` to `24` pages (`chester_upgrades`, `magic_expansion`, `coop_base_decor`) and verified all 12 OGGs, 3 particle bundles, 20 Phase 9 recipes, and kid-safe defaults.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Soundscape & Particle Art | `phase-9-stage-4-soundscape-vfx` | `tools/audio/make_soundscape.py` (12 OGGs), `tools/art/make_particle_art.py` (9 PNGs + 3 JSON manifests). |
+  | 2 Registries, `ArtilianVfx` & System Wiring | `phase-9-stage-4-soundscape-vfx` | `ArtilianSounds`, `ArtilianParticles`, `ArtilianSparkleParticle`, `ArtilianVfx`, `ArtilianMod`, `ArtilianClient`, and wiring in `ManaService`, `PetService`, `PetSparringService`, `BossTelegraphs`, `ArtilianBossEntity`, `ChesterUpgrades`, `TrophyPedestalBlockEntity`. |
+  | 3 Datagen, Field Guide & `1.4.0` Checkpoint | `phase-9-stage-4-soundscape-vfx` | `ArtilianSoundDefinitionsProvider`, `FieldGuideContent` (`21` → `24` pages), `ArtilianLanguageProvider`, `Phase9SignOffGameTests` (`2` new tests, `351/351` green), red-proof confirmed, `mod_version=1.4.0` (`adventures-in-artilian-1.4.0.jar`). |
+
+- **Tests & Red-proofs (`Phase9SignOffGameTests`, `351/351` green):**
+  - `phase9SoundscapeParticlesRecipesAndArtAssetsComplete`
+  - `phase9SoundscapeWiringVfxAndCoopSafetyInvariantsHold` (red-proof: flipped `ArtilianVfx.isCustomSoundscapeEnabled()` to `false` → `phase9soundscapewiringvfxandcoopsafetyinvariantshold` failed, exit 1 → restored green)
+- **Security Gate:** `n/a` (audio, particle VFX, Field Guide pages, and checkpoint sign-off only; `P9-01`–`P9-03` and kid-safe defaults re-verified green).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`351/351` green), `adventures-in-artilian-1.4.0.jar` built; live `./gradlew runClient` check pending family playtest.
+
 ### Phase 10: Pilotable Buildable Mech Suits (`1.4.1` → `1.5.0`)
 
 - **Goal:** Let Alex & Steve design, assemble, customize, and pilot modular GeckoLib mech suits—with kid-safe non-lethal shutdown, player-bound persistence, and a pet co-pilot perch—ready to bring into the `2.0` dimension.
@@ -1537,7 +1560,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 ## Security Gates Summary (`P1-01`–`P9-03`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`349/349`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`351/351`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
