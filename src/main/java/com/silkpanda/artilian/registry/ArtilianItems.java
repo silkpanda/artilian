@@ -162,6 +162,9 @@ public class ArtilianItems {
     public static final DeferredItem<DeferredSpawnEggItem> VINER_SPAWN_EGG =
             ITEMS.register("viner_spawn_egg", () -> new DeferredSpawnEggItem(
                     ArtilianEntities.VINER, 0x2EA043, 0x38BDF8, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SOLARWING_SPAWN_EGG =
+            ITEMS.register("solarwing_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.SOLARWING, 0xFF9F38, 0xFDE047, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> PRISM_SENTINEL_SPAWN_EGG =
             ITEMS.register("prism_sentinel_spawn_egg", () -> new DeferredSpawnEggItem(
                     ArtilianEntities.PRISM_SENTINEL, 0x3A2F4D, 0x38D9C0, new Item.Properties()));

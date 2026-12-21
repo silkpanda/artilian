@@ -29,6 +29,7 @@ import com.silkpanda.artilian.pet.FrogduckEntity;
 import com.silkpanda.artilian.pet.GalecornEntity;
 import com.silkpanda.artilian.pet.PeepkinEntity;
 import com.silkpanda.artilian.pet.PrismlingEntity;
+import com.silkpanda.artilian.pet.SolarwingEntity;
 import com.silkpanda.artilian.pet.VinerEntity;
 import com.silkpanda.artilian.pet.ShadowWispEntity;
 import com.silkpanda.artilian.pet.StormDragonlingEntity;
@@ -175,6 +176,14 @@ public class ArtilianEntities {
                     .eyeHeight(1.05F)
                     .clientTrackingRange(8)
                     .build("viner"));
+
+    /** Solarwing: kid-drawn Sunsteel bat pet, Sunsteel / Air, Emberbloom Meadows & sunlit Overworld. */
+    public static final DeferredHolder<EntityType<?>, EntityType<SolarwingEntity>> SOLARWING =
+            ENTITY_TYPES.register("solarwing", () -> EntityType.Builder.of(SolarwingEntity::new, MobCategory.CREATURE)
+                    .sized(1.20F, 1.35F)
+                    .eyeHeight(0.95F)
+                    .clientTrackingRange(8)
+                    .build("solarwing"));
 
     /** Prism Sentinel: Crystal/Earth guardian of the Crystal Grove Shrine. */
     public static final DeferredHolder<EntityType<?>, EntityType<PrismSentinelEntity>> PRISM_SENTINEL =

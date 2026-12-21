@@ -69,6 +69,7 @@ public final class ArtilianClient {
         event.registerEntityRenderer(ArtilianEntities.ZAPKIN.get(), ZapkinRenderer::new);
         event.registerEntityRenderer(ArtilianEntities.FANGWING.get(), FangwingRenderer::new);
         event.registerEntityRenderer(ArtilianEntities.VINER.get(), VinerRenderer::new);
+        event.registerEntityRenderer(ArtilianEntities.SOLARWING.get(), SolarwingRenderer::new);
         event.registerEntityRenderer(ArtilianEntities.PRISM_SENTINEL.get(),
                 ctx -> new StructureEnemyRenderer<>(ctx, "prism_sentinel", 0.55F, true));
         event.registerEntityRenderer(ArtilianEntities.CINDER_RAIDER.get(),

@@ -119,6 +119,8 @@ public final class ArtilianWorldGen {
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ArtilianMod.id("add_fangwing_overworld"));
     public static final ResourceKey<BiomeModifier> ADD_VINER_OVERWORLD =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ArtilianMod.id("add_viner_overworld"));
+    public static final ResourceKey<BiomeModifier> ADD_SOLARWING_OVERWORLD =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ArtilianMod.id("add_solarwing_overworld"));
 
     public static void bootstrapConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         RuleTest stoneReplaceables = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
@@ -356,6 +358,12 @@ public final class ArtilianWorldGen {
         context.register(ADD_VINER_OVERWORLD, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                 biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
                 vinerSpawn));
+
+        MobSpawnSettings.SpawnerData solarwingSpawn =
+                new MobSpawnSettings.SpawnerData(ArtilianEntities.SOLARWING.get(), 4, 1, 2);
+        context.register(ADD_SOLARWING_OVERWORLD, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
+                solarwingSpawn));
     }
 
     private static List<PlacementModifier> orePlacement(int veinsPerChunk, PlacementModifier heightRange) {
