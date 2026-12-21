@@ -47,8 +47,8 @@ public class BestiaryGameTests {
     @GameTest(template = "empty")
     public static void allThirtyOneEntriesHaveValidEntitiesIconsElementsAndLangKeys(GameTestHelper helper) {
         List<BestiaryCatalog.Entry> entries = BestiaryCatalog.all();
-        helper.assertTrue(entries.size() == 31, "Expected 31 Bestiary entries, found " + entries.size());
-        helper.assertTrue(BestiaryCatalog.byCategory(BestiaryCategory.PETS).size() == 18, "Expected 18 pets");
+        helper.assertTrue(entries.size() == 33, "Expected 33 Bestiary entries, found " + entries.size());
+        helper.assertTrue(BestiaryCatalog.byCategory(BestiaryCategory.PETS).size() == 20, "Expected 20 pets");
         helper.assertTrue(BestiaryCatalog.byCategory(BestiaryCategory.MOBS).size() == 6, "Expected 6 mobs");
         helper.assertTrue(BestiaryCatalog.byCategory(BestiaryCategory.DRAGONS).size() == 3, "Expected 3 dragons");
         helper.assertTrue(BestiaryCatalog.byCategory(BestiaryCategory.BOSSES).size() == 4, "Expected 4 bosses");

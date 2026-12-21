@@ -149,15 +149,15 @@
       },
       {
         "type": "artilian:fangwing",
-        "maxCount": 2,
+        "maxCount": 3,
         "minCount": 1,
-        "weight": 5
+        "weight": 15
       },
       {
         "type": "artilian:starlight_star_bright",
-        "maxCount": 2,
+        "maxCount": 3,
         "minCount": 1,
-        "weight": 5
+        "weight": 15
       },
       {
         "type": "minecraft:goat",

@@ -53,7 +53,7 @@ public final class BestiaryCatalog {
     static {
         List<Entry> list = new ArrayList<>();
 
-        // Pets (18)
+        // Pets (20)
         list.add(pet("crystal_fox", ArtilianEntities.CRYSTAL_FOX, ArtilianItems.CRYSTAL_FOX_SPAWN_EGG,
                 PetElement.CRYSTAL, Optional.of(PetElement.NATURE), false, false));
         list.add(pet("shadow_wisp", ArtilianEntities.SHADOW_WISP, ArtilianItems.SHADOW_WISP_SPAWN_EGG,
@@ -82,6 +82,10 @@ public final class BestiaryCatalog {
                 PetElement.SHADOW, Optional.of(PetElement.AIR), false, false));
         list.add(pet("viner", ArtilianEntities.VINER, ArtilianItems.VINER_SPAWN_EGG,
                 PetElement.NATURE, Optional.of(PetElement.WATER), false, false));
+        list.add(pet("solarwing", ArtilianEntities.SOLARWING, ArtilianItems.SOLARWING_SPAWN_EGG,
+                PetElement.SUNSTEEL, Optional.of(PetElement.AIR), false, false));
+        list.add(pet("starlight_star_bright", ArtilianEntities.STARLIGHT_STAR_BRIGHT, ArtilianItems.STARLIGHT_STAR_BRIGHT_SPAWN_EGG,
+                PetElement.STARLIGHT, Optional.of(PetElement.SHADOW), false, false));
         list.add(pet("blinky", ArtilianEntities.BLINKY, ArtilianItems.BLINKY_SPAWN_EGG,
                 PetElement.STARLIGHT, Optional.of(PetElement.SHADOW), false, false));
         list.add(pet("canopy_dragonling", ArtilianEntities.CANOPY_DRAGONLING, ArtilianItems.CANOPY_DRAGONLING_SPAWN_EGG,

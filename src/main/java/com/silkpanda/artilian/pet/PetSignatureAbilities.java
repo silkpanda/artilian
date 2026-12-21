@@ -19,7 +19,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Species-specific combat signature abilities for all 18 Artilian pets.
+ * Species-specific combat signature abilities for all 20 Artilian pets.
  * Every AoE, chain, and knockback sub-target is strictly filtered through
  * {@link PetService#isValidBattleTarget(Player, LivingEntity)} with zero terrain griefing.
  */
@@ -70,6 +70,10 @@ public final class PetSignatureAbilities {
             triggerNightfangLunge(pet, target, level);
         } else if (pet instanceof VinerEntity) {
             triggerTidalVineSnare(pet, target, level, owner);
+        } else if (pet instanceof SolarwingEntity) {
+            triggerSolarScreech(pet, target, level, owner);
+        } else if (pet instanceof StarlightStarBrightEntity) {
+            triggerSevenfoldStarlightGaze(pet, target, level);
         } else {
             pet.attackElementAgainst(target).applySignatureEffect(pet, target, level);
         }
@@ -94,6 +98,8 @@ public final class PetSignatureAbilities {
         if (pet instanceof StormDragonlingEntity) return "signature.artilian.storm_dragonling";
         if (pet instanceof FangwingEntity) return "signature.artilian.fangwing";
         if (pet instanceof VinerEntity) return "signature.artilian.viner";
+        if (pet instanceof SolarwingEntity) return "signature.artilian.solarwing";
+        if (pet instanceof StarlightStarBrightEntity) return "signature.artilian.starlight_star_bright";
         return "signature.artilian.default";
     }
 
@@ -508,6 +514,35 @@ public final class PetSignatureAbilities {
             if (evolved) {
                 owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
             }
+        }
+    }
+
+    private static void triggerSolarScreech(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level, Player owner) {
+        spawnRing(level, ParticleTypes.FLAME, target.position().add(0, 0.8, 0), 2.8, 16);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.BLAZE_SHOOT, SoundSource.NEUTRAL, 0.85F, 1.35F);
+        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        target.igniteForSeconds(3.0F);
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 3)) {
+            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+            enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        }
+        pet.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 50, 0));
+    }
+
+    private static void triggerSevenfoldStarlightGaze(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        spawnRing(level, ParticleTypes.END_ROD, target.position().add(0, 1.0, 0), 3.0, 18);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.9F, 1.5F);
+        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
+        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 5.0, 3)) {
+            enemy.hurt(level.damageSources().magic(), 2.0F);
+            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+            enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
         }
     }
 

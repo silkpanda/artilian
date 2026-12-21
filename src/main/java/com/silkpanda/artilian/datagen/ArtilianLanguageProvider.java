@@ -817,7 +817,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("bestiary.artilian.category.dragons", "Dragons");
         this.add("bestiary.artilian.category.bosses", "Bosses");
 
-        // Pets (18)
+        // Pets (20)
         this.add("bestiary.artilian.habitat.crystal_fox", "Crystal Canopy Woods");
         this.add("bestiary.artilian.tip.crystal_fox", "Playful prism fox that bursts with Prism Shard Nova.");
         this.add("bestiary.artilian.habitat.shadow_wisp", "Starlight Highlands (Night)");
@@ -846,6 +846,10 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("bestiary.artilian.tip.fangwing", "Swooping purple bat friend with a swift Nightfang Lunge.");
         this.add("bestiary.artilian.habitat.viner", "Crystal Canopy Woods & rivers");
         this.add("bestiary.artilian.tip.viner", "Blossoming vine friend that snares threats with Tidal Vine.");
+        this.add("bestiary.artilian.habitat.solarwing", "Emberbloom Meadows & sunlit skies");
+        this.add("bestiary.artilian.tip.solarwing", "Copper-winged sunsteel bat bursting with a blinding Solar Screech.");
+        this.add("bestiary.artilian.habitat.starlight_star_bright", "Starlight Highlands & Alex's Eye Realm");
+        this.add("bestiary.artilian.tip.starlight_star_bright", "Three-eyed starry pal whose Sevenfold Gaze weakens foes.");
         this.add("bestiary.artilian.habitat.blinky", "Alex's Eye Realm");
         this.add("bestiary.artilian.tip.blinky", "Friendly floating eye pal firing harmless-to-allies Ocular Beams.");
         this.add("bestiary.artilian.habitat.canopy_dragonling", "Hatched from Canopy Dragon Eggs");
