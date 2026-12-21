@@ -155,6 +155,7 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.basicItem(ArtilianItems.EMBER_LANTERN_ITEM.get());
         this.basicItem(ArtilianItems.EYE_LANTERN_ITEM.get());
         this.basicItem(ArtilianItems.DRAGON_LANTERN_ITEM.get());
+        this.basicItem(ArtilianItems.MECH_RECALL_BEACON.get());
     }
 
     private void flatBlockItem(String name) {

@@ -375,6 +375,30 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
                 .save(output);
 
+        // Phase 10 Stage 1: Mech Assembly Bay & Recall Beacon
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.MECH_BAY_ITEM.get())
+                .pattern("GCG")
+                .pattern("IRI")
+                .pattern("BBB")
+                .define('G', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('I', Items.IRON_INGOT)
+                .define('R', Items.REDSTONE)
+                .define('B', ArtilianItems.SUNSTEEL_BLOCK_ITEM.get())
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.MECH_RECALL_BEACON.get())
+                .pattern(" C ")
+                .pattern("GRG")
+                .pattern(" I ")
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('G', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('R', Items.REDSTONE)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
         // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.TROPHY_PEDESTAL_ITEM.get())
                 .pattern(" G ")

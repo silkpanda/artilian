@@ -240,8 +240,10 @@ public class ArtilianBlockTagsProvider extends BlockTagsProvider {
                 ArtilianBlocks.CRYSTAL_LANTERN.get(),
                 ArtilianBlocks.EMBER_LANTERN.get(),
                 ArtilianBlocks.EYE_LANTERN.get(),
-                ArtilianBlocks.DRAGON_LANTERN.get()
+                ArtilianBlocks.DRAGON_LANTERN.get(),
+                ArtilianBlocks.MECH_BAY.get()
         );
+        tag(BlockTags.NEEDS_IRON_TOOL).add(ArtilianBlocks.MECH_BAY.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(
                 ArtilianBlocks.PET_BED.get(),
                 ArtilianBlocks.PET_PERCH.get(),

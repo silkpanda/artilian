@@ -39,6 +39,7 @@ import com.silkpanda.artilian.gear.TwinStarPickaxeItem;
 import com.silkpanda.artilian.gear.TwinStarShovelItem;
 import com.silkpanda.artilian.gear.TwinStarStaffItem;
 import com.silkpanda.artilian.guide.FieldGuideItem;
+import com.silkpanda.artilian.mech.MechRecallBeaconItem;
 import com.silkpanda.artilian.mana.ArtilianWandItem;
 import com.silkpanda.artilian.mana.ManaCrystalItem;
 import com.silkpanda.artilian.mana.WandSpell;
@@ -712,6 +713,12 @@ public class ArtilianItems {
             ITEMS.registerSimpleBlockItem("eye_lantern", ArtilianBlocks.EYE_LANTERN);
     public static final DeferredItem<BlockItem> DRAGON_LANTERN_ITEM =
             ITEMS.registerSimpleBlockItem("dragon_lantern", ArtilianBlocks.DRAGON_LANTERN);
+
+    // Phase 10 Stage 1: Mech Assembly Bay & Recall Beacon
+    public static final DeferredItem<BlockItem> MECH_BAY_ITEM =
+            ITEMS.registerSimpleBlockItem("mech_bay", ArtilianBlocks.MECH_BAY);
+    public static final DeferredItem<MechRecallBeaconItem> MECH_RECALL_BEACON = ITEMS.register("mech_recall_beacon",
+            () -> new MechRecallBeaconItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);

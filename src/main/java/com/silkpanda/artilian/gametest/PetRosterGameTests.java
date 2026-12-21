@@ -456,8 +456,9 @@ public class PetRosterGameTests {
         for (var holder : ArtilianEntities.ENTITY_TYPES.getEntries()) {
             EntityType<?> type = holder.get();
             if (type == ArtilianEntities.PRIMED_TNT.get()
-                    || type == ArtilianEntities.TRAINING_GOLEM.get()) {
-                // Primed TNT is not living; the Training Golem is a test-only boss with no spawn egg.
+                    || type == ArtilianEntities.TRAINING_GOLEM.get()
+                    || type == ArtilianEntities.ARTILIAN_MECH.get()) {
+                // Primed TNT is not living; Training Golem is test-only; Artilian Mech is built/deployed via Mech Bay & Recall Beacon.
                 continue;
             }
             helper.assertTrue(SpawnEggItem.byId(type) != null,

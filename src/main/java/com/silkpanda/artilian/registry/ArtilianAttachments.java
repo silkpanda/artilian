@@ -5,6 +5,7 @@ import com.silkpanda.artilian.bestiary.BestiaryData;
 import com.silkpanda.artilian.chester.ChesterData;
 import com.silkpanda.artilian.guide.FieldGuideData;
 import com.silkpanda.artilian.mana.ManaData;
+import com.silkpanda.artilian.mech.MechHangarData;
 import com.silkpanda.artilian.pet.PetRosterData;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -46,6 +47,12 @@ public class ArtilianAttachments {
     /** Per-player Bestiary & Pet-Dex discovery progress, preserved across death. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<BestiaryData>> BESTIARY =
             ATTACHMENT_TYPES.register("bestiary", () -> AttachmentType.serializable(BestiaryData::new)
+                    .copyOnDeath()
+                    .build());
+
+    /** Per-player Mech Hangar loadout & active entity reference, preserved across death. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<MechHangarData>> MECH_HANGAR =
+            ATTACHMENT_TYPES.register("mech_hangar", () -> AttachmentType.serializable(MechHangarData::new)
                     .copyOnDeath()
                     .build());
 

@@ -1010,5 +1010,36 @@ public class ArtilianLanguageProvider extends LanguageProvider {
                 "Display Racks hold 1 weapon/wand + 4 armor pieces; Biome Lanterns give cozy light.");
         this.add("guide.artilian.page.coop_base_decor.tip",
                 "Shift + Right-Click a Display Rack to quick-swap your worn armor with the rack!");
+
+        // Phase 10 Stage 1: Mech Assembly Bay & Giant Mech Suit
+        this.addBlock(ArtilianBlocks.MECH_BAY, "Mech Assembly Bay");
+        this.addItem(ArtilianItems.MECH_RECALL_BEACON, "Mech Recall Beacon");
+        this.add("entity.artilian.artilian_mech", "Artilian Mech Suit");
+        this.add("tooltip.artilian.mech_recall_beacon",
+                "One-click deploy or fold your 9-block-tall Mech Suit anywhere!");
+        this.add("gui.artilian.mech_bay.title", "Mech Assembly Bay");
+        this.add("gui.artilian.mech_bay.subtitle", "9.0 Blocks Tall  |  Integrity: %s / %s");
+        this.add("gui.artilian.mech_bay.slot.chassis", "Chassis");
+        this.add("gui.artilian.mech_bay.slot.left_arm", "Left Arm");
+        this.add("gui.artilian.mech_bay.slot.right_arm", "Right Arm");
+        this.add("gui.artilian.mech_bay.slot.legs", "Legs");
+        this.add("gui.artilian.mech_bay.slot.power_core", "Power Core");
+        this.add("gui.artilian.mech_bay.slot.paint", "Paint");
+        this.add("gui.artilian.mech_bay.coop_off", "Co-op Share: OFF");
+        this.add("gui.artilian.mech_bay.coop_on", "Co-op Share: ON");
+        this.add("gui.artilian.mech_bay.deploy", "Deploy Mech");
+        this.add("gui.artilian.mech_bay.fold", "Fold Mech");
+        this.add("mech_module.artilian.sunsteel_mk1", "Sunsteel Mk.I");
+        this.add("mech_module.artilian.standard_fist", "Standard Gauntlet");
+        this.add("mech_module.artilian.standard_legs", "Hydraulic Striders");
+        this.add("mech_module.artilian.sunsteel_core", "Sunsteel Core");
+        this.add("mech_module.artilian.sunsteel_gold", "Sunsteel Gold");
+        this.add("mech_module.artilian.starlight_teal", "Starlight Teal");
+        this.add("mech_module.artilian.arcane_slate", "Arcane Slate");
+        this.add("message.artilian.mech.deployed", "Mech Suit deployed!");
+        this.add("message.artilian.mech.folded", "Mech Suit folded into your Hangar.");
+        this.add("message.artilian.mech.already_deployed", "Your Mech Suit is already deployed!");
+        this.add("message.artilian.mech.owner_only", "Only this Mech's owner can fold or customize it.");
+        this.add("message.artilian.mech.locked", "This Mech Suit is locked to its owner.");
     }
 }

@@ -7,6 +7,7 @@ import com.silkpanda.artilian.decor.DisplayRackBlock;
 import com.silkpanda.artilian.decor.PetBedBlock;
 import com.silkpanda.artilian.decor.PetPerchBlock;
 import com.silkpanda.artilian.decor.TrophyPedestalBlock;
+import com.silkpanda.artilian.mech.MechBayBlock;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
 import com.silkpanda.artilian.dragon.DragonEggBlock;
@@ -501,6 +502,15 @@ public class ArtilianBlocks {
                     BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
                             .mapColor(MapColor.EMERALD)
                             .lightLevel(state -> 15)));
+
+    // Phase 10 Stage 1: Mech Assembly Bay
+    public static final DeferredBlock<MechBayBlock> MECH_BAY = BLOCKS.register("mech_bay",
+            () -> new MechBayBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5F, 8.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .lightLevel(state -> 6)));
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);

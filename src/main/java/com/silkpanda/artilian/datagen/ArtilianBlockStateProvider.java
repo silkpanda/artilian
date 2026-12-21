@@ -151,6 +151,15 @@ public class ArtilianBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ArtilianBlocks.QUEST_BOARD.get(), questBoardModel);
         simpleBlockItem(ArtilianBlocks.QUEST_BOARD.get(), questBoardModel);
 
+        var mechBayModel = models().orientable(
+                "mech_bay",
+                modLoc("block/mech_bay_side"),
+                modLoc("block/mech_bay_front"),
+                modLoc("block/mech_bay_top"))
+                .texture("bottom", modLoc("block/mech_bay_bottom"));
+        horizontalBlock(ArtilianBlocks.MECH_BAY.get(), mechBayModel);
+        simpleBlockItem(ArtilianBlocks.MECH_BAY.get(), mechBayModel);
+
         simpleBlockWithItem(ArtilianBlocks.PET_BATTLE_ARENA.get(), models().cubeBottomTop(
                 "pet_battle_arena",
                 modLoc("block/pet_battle_arena_side"),

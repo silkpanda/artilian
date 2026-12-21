@@ -129,6 +129,9 @@ public class ArtilianBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(ArtilianBlocks.EMBER_LANTERN.get());
         dropSelf(ArtilianBlocks.EYE_LANTERN.get());
         dropSelf(ArtilianBlocks.DRAGON_LANTERN.get());
+
+        // Phase 10 Stage 1: Mech Assembly Bay
+        dropSelf(ArtilianBlocks.MECH_BAY.get());
     }
 
     @Override

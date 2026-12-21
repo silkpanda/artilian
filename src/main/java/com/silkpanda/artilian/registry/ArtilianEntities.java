@@ -16,6 +16,7 @@ import com.silkpanda.artilian.enemy.LensGuardianEntity;
 import com.silkpanda.artilian.enemy.OculusSlimeEntity;
 import com.silkpanda.artilian.enemy.PeeperEntity;
 import com.silkpanda.artilian.enemy.PrismSentinelEntity;
+import com.silkpanda.artilian.mech.ArtilianMechEntity;
 import com.silkpanda.artilian.pet.AmberDragonlingEntity;
 import com.silkpanda.artilian.pet.BlinkyEntity;
 import com.silkpanda.artilian.pet.CanopyDragonlingEntity;
@@ -320,6 +321,15 @@ public class ArtilianEntities {
                     .fireImmune()
                     .clientTrackingRange(14)
                     .build("embercrown_sovereign"));
+
+    // Phase 10 Stage 1: Giant Buildable Mech Suit (9.0 blocks tall)
+    public static final DeferredHolder<EntityType<?>, EntityType<ArtilianMechEntity>> ARTILIAN_MECH =
+            ENTITY_TYPES.register("artilian_mech", () -> EntityType.Builder.of(ArtilianMechEntity::new, MobCategory.MISC)
+                    .sized(ArtilianMechEntity.TARGET_WIDTH_BLOCKS, ArtilianMechEntity.TARGET_HEIGHT_BLOCKS)
+                    .eyeHeight(7.4F)
+                    .fireImmune()
+                    .clientTrackingRange(16)
+                    .build("artilian_mech"));
 
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);

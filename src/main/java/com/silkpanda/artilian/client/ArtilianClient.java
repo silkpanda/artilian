@@ -5,6 +5,8 @@ import com.silkpanda.artilian.bestiary.BestiarySyncPayload;
 import com.silkpanda.artilian.dimension.EyeRealmDimension;
 import com.silkpanda.artilian.guide.FieldGuideItem;
 import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
+import com.silkpanda.artilian.mech.MechBayBlock;
+import com.silkpanda.artilian.mech.MechHangarSyncPayload;
 import com.silkpanda.artilian.pet.CaptureCrystalItem;
 import com.silkpanda.artilian.progression.ProgressionSyncPayload;
 import com.silkpanda.artilian.quest.QuestBoardBlock;
@@ -40,6 +42,8 @@ public final class ArtilianClient {
             BestiarySyncPayload.setClientHandler(BestiaryClientCache::update);
             QuestBoardBlock.setClientOpener(QuestBoardScreen::open);
             QuestBoardSyncPayload.setClientHandler(QuestBoardClientCache::update);
+            MechBayBlock.setClientOpener(MechBayScreen::open);
+            MechHangarSyncPayload.setClientHandler(MechHangarClientCache::update);
             ItemProperties.register(
                     ArtilianItems.CAPTURE_CRYSTAL.get(),
                     ArtilianMod.id("crystal_state"),
@@ -96,6 +100,7 @@ public final class ArtilianClient {
         event.registerEntityRenderer(ArtilianEntities.STORM_DRAGONLING.get(),
                 ctx -> new PetDragonRenderer<>(ctx, "storm_dragonling"));
         event.registerEntityRenderer(ArtilianEntities.EMBERCROWN_SOVEREIGN.get(), EmbercrownSovereignRenderer::new);
+        event.registerEntityRenderer(ArtilianEntities.ARTILIAN_MECH.get(), ArtilianMechRenderer::new);
         event.registerBlockEntityRenderer(ArtilianBlockEntities.TROPHY_PEDESTAL.get(), TrophyPedestalRenderer::new);
         event.registerBlockEntityRenderer(ArtilianBlockEntities.DISPLAY_RACK.get(), DisplayRackRenderer::new);
     }

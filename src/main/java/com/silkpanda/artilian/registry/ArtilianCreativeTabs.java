@@ -217,6 +217,8 @@ public class ArtilianCreativeTabs {
                         output.accept(ArtilianItems.EMBER_LANTERN_ITEM.get());
                         output.accept(ArtilianItems.EYE_LANTERN_ITEM.get());
                         output.accept(ArtilianItems.DRAGON_LANTERN_ITEM.get());
+                        output.accept(ArtilianItems.MECH_BAY_ITEM.get());
+                        output.accept(ArtilianItems.MECH_RECALL_BEACON.get());
                     })
                     .build());
 
