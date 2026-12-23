@@ -78,10 +78,6 @@ public class ChesterData implements INBTSerializable<CompoundTag> {
         this.magnetEnabled = true;
     }
 
-    public void setMagnetEnabled(boolean magnetEnabled) {
-        this.magnetEnabled = this.magnetInstalled && magnetEnabled;
-    }
-
     public boolean toggleMagnet() {
         if (!this.magnetInstalled) {
             return false;

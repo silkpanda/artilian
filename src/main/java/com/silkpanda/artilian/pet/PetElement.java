@@ -118,10 +118,6 @@ public enum PetElement implements StringRepresentable {
         return this.strongAgainst;
     }
 
-    public Set<PetElement> weakAgainst() {
-        return this.weakAgainst;
-    }
-
     public MutableComponent displayName() {
         return Component.translatable("element.artilian." + this.serializedName)
                 .withStyle(Style.EMPTY.withColor(this.colorRgb));

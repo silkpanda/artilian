@@ -27,10 +27,6 @@ public final class PlayerLocatorMath {
         return Mth.wrapDegrees(targetYaw - viewerYaw);
     }
 
-    public static double horizontalDistanceBlocks(double dx, double dz) {
-        return Math.hypot(dx, dz);
-    }
-
     public static double distance3DBlocks(double dx, double dy, double dz) {
         return Math.sqrt(dx * dx + dy * dy + dz * dz);
     }

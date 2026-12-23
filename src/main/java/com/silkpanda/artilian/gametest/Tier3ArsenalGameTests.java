@@ -3,6 +3,7 @@ package com.silkpanda.artilian.gametest;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.config.ArtilianConfig;
+import com.silkpanda.artilian.gear.ArmorSetBonuses;
 import com.silkpanda.artilian.gear.ArtilianArmorItem;
 import com.silkpanda.artilian.mana.ManaData;
 import com.silkpanda.artilian.registry.ArtilianEntities;
@@ -120,7 +121,7 @@ public class Tier3ArsenalGameTests {
         helper.assertTrue(ArtilianArmorItem.hasFullSet(player, "prismatic"),
                 "hasFullSet should return true when wearing all 4 Prismatic pieces");
 
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
         helper.assertTrue(player.hasEffect(MobEffects.FIRE_RESISTANCE),
                 "Full Prismatic armor set must grant Fire Resistance");
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);

@@ -201,12 +201,6 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         return this.cachedOwner.get();
     }
 
-    public void setOwnerRaw(UUID ownerUuid, String ownerName) {
-        this.entityData.set(OWNER_ID, Optional.of(ownerUuid));
-        this.ownerName = ownerName;
-        this.setPersistenceRequired();
-    }
-
     public String getOwnerName() {
         return this.ownerName;
     }
@@ -460,8 +454,9 @@ public abstract class ArtilianPetEntity extends PathfinderMob implements Element
         if (held.getItem() instanceof CaptureCrystalItem
                 || held.getItem() instanceof BiomeTreatItem
                 || held.getItem() instanceof EvolutionStoneItem
-                || held.getItem() instanceof DragonSaddleItem) {
-            // Let Item#interactLivingEntity handle capture, feeding, evolution, and saddling cleanly.
+                || held.getItem() instanceof DragonSaddleItem
+                || held.getItem() instanceof PetWhistleItem) {
+            // Let Item#interactLivingEntity handle capture, feeding, evolution, saddling, and stances cleanly.
             return InteractionResult.PASS;
         }
         if (this.level().isClientSide) {

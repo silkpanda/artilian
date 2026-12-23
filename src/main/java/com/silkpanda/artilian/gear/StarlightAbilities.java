@@ -1,6 +1,5 @@
 package com.silkpanda.artilian.gear;
 
-import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.mana.ManaService;
 import com.silkpanda.artilian.safety.KidSafeTargets;
 import net.minecraft.core.BlockPos;
@@ -13,10 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -32,7 +28,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
@@ -90,11 +85,10 @@ public final class StarlightAbilities {
     public static final float STAR_SEED_DAMAGE = 5.5F;
     public static final int STAR_ROW_LENGTH = 8;
 
-    private record PendingDropPull(ResourceKey<Level> dimension, UUID minerId, BlockPos pos, double radius) {}
-
     private record BouncePad(ResourceKey<Level> dimension, Vec3 center, long expiresAt) {}
 
-    private static final List<PendingDropPull> PENDING_DROP_PULLS = new ArrayList<>();
+    private static final DropPull DROP_PULL = new DropPull(0.22, 0.5, 0.25, 0.4, 0.25);
+    private static final MinedDropQueue MINED_DROPS = new MinedDropQueue();
     private static final List<BouncePad> ACTIVE_BOUNCE_PADS = new CopyOnWriteArrayList<>();
     private static final Map<UUID, Long> LAST_BOUNCE_TICK = new ConcurrentHashMap<>();
 
@@ -124,7 +118,7 @@ public final class StarlightAbilities {
             BlockPos footPos = BlockPos.containing(candidate.x, candidate.y, candidate.z);
             BlockPos headPos = BlockPos.containing(candidate.x, candidate.y + 1.0, candidate.z);
 
-            if (!isPassable(level, footPos) || !isPassable(level, headPos)) {
+            if (!AbilityTargets.isPassable(level, footPos) || !AbilityTargets.isPassable(level, headPos)) {
                 break;
             }
             safePos = candidate;
@@ -162,24 +156,15 @@ public final class StarlightAbilities {
         return true;
     }
 
-    private static boolean isPassable(ServerLevel level, BlockPos pos) {
-        if (!level.isInWorldBounds(pos)) {
-            return false;
-        }
-        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
-    }
-
     /** Starlight Pickaxe passive: mining ores grants Haste I (80t) and pulls ore drops within 6 blocks. */
     public static void onStarlitMining(ServerLevel level, LivingEntity miner, BlockState state, BlockPos pos) {
         if (!state.is(Tags.Blocks.ORES)) {
             return;
         }
         miner.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, STARLIT_MAGNET_HASTE_TICKS, 0));
-        pullNearbyDrops(level, miner, pos, STARLIT_MAGNET_PULL_RADIUS);
-        synchronized (PENDING_DROP_PULLS) {
-            PENDING_DROP_PULLS.add(new PendingDropPull(
-                    level.dimension(), miner.getUUID(), pos.immutable(), STARLIT_MAGNET_PULL_RADIUS));
-        }
+        DROP_PULL.pullNear(level, miner, pos, STARLIT_MAGNET_PULL_RADIUS);
+        BlockPos dropPos = pos.immutable();
+        MINED_DROPS.add(level, miner, m -> DROP_PULL.pullNear(level, m, dropPos, STARLIT_MAGNET_PULL_RADIUS));
         level.sendParticles(ParticleTypes.END_ROD,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
                 6, 0.25, 0.25, 0.25, 0.02);
@@ -313,11 +298,9 @@ public final class StarlightAbilities {
             return;
         }
         miner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, METEOR_SCOOP_SPEED_TICKS, 0));
-        pullNearbyDrops(level, miner, pos, METEOR_SCOOP_PULL_RADIUS);
-        synchronized (PENDING_DROP_PULLS) {
-            PENDING_DROP_PULLS.add(new PendingDropPull(
-                    level.dimension(), miner.getUUID(), pos.immutable(), METEOR_SCOOP_PULL_RADIUS));
-        }
+        DROP_PULL.pullNear(level, miner, pos, METEOR_SCOOP_PULL_RADIUS);
+        BlockPos dropPos = pos.immutable();
+        MINED_DROPS.add(level, miner, m -> DROP_PULL.pullNear(level, m, dropPos, METEOR_SCOOP_PULL_RADIUS));
         level.sendParticles(ParticleTypes.END_ROD,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
                 5, 0.25, 0.2, 0.25, 0.02);
@@ -363,7 +346,7 @@ public final class StarlightAbilities {
         List<LivingEntity> candidates = level.getEntitiesOfClass(
                 LivingEntity.class,
                 box,
-                entity -> entity.isAlive() && isBouncePadAlly(entity));
+                entity -> entity.isAlive() && AbilityTargets.isFriendlyAlly(entity));
         for (LivingEntity ally : candidates) {
             Long last = LAST_BOUNCE_TICK.get(ally.getUUID());
             if (last != null && gameTime - last < 15) {
@@ -380,16 +363,6 @@ public final class StarlightAbilities {
             level.playSound(null, ally.getX(), ally.getY(), ally.getZ(),
                     SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.75F, 1.6F);
         }
-    }
-
-    private static boolean isBouncePadAlly(LivingEntity entity) {
-        if (entity instanceof Player || entity instanceof ChesterEntity) {
-            return true;
-        }
-        if (entity instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) {
-            return true;
-        }
-        return entity instanceof TamableAnimal tamable && tamable.isTame();
     }
 
     /** True when the block is a crop, sapling, stem, berry bush, or farmland eligible for Star-Row Replant. */
@@ -438,7 +411,7 @@ public final class StarlightAbilities {
                             level, cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5, drop);
                     level.addFreshEntity(itemEntity);
                 }
-                pullNearbyDrops(level, player, cropPos, 10.0);
+                DROP_PULL.pullNear(level, player, cropPos, 10.0);
                 level.sendParticles(ParticleTypes.END_ROD,
                         cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
                         4, 0.2, 0.2, 0.2, 0.02);
@@ -575,50 +548,13 @@ public final class StarlightAbilities {
             triggerBouncePad(level, pad, gameTime);
         }
 
-        List<PendingDropPull> pulls = List.of();
-        synchronized (PENDING_DROP_PULLS) {
-            if (!PENDING_DROP_PULLS.isEmpty()) {
-                List<PendingDropPull> remaining = new ArrayList<>();
-                List<PendingDropPull> due = new ArrayList<>();
-                for (PendingDropPull pull : PENDING_DROP_PULLS) {
-                    if (pull.dimension().equals(dimension)) {
-                        due.add(pull);
-                    } else {
-                        remaining.add(pull);
-                    }
-                }
-                PENDING_DROP_PULLS.clear();
-                PENDING_DROP_PULLS.addAll(remaining);
-                pulls = due;
-            }
-        }
-        for (PendingDropPull pull : pulls) {
-            Entity entity = level.getEntity(pull.minerId());
-            if (entity instanceof LivingEntity miner && miner.isAlive()) {
-                pullNearbyDrops(level, miner, pull.pos(), pull.radius());
-            }
-        }
+        MINED_DROPS.run(level);
     }
 
-    private static void pullNearbyDrops(ServerLevel level, LivingEntity miner, BlockPos pos, double radius) {
-        Vec3 center = Vec3.atCenterOf(pos);
-        AABB box = new AABB(pos).inflate(radius);
-        double maxDistSqr = radius * radius;
-        List<ItemEntity> drops = level.getEntitiesOfClass(
-                ItemEntity.class,
-                box,
-                item -> item.isAlive() && item.position().distanceToSqr(center) <= maxDistSqr);
-
-        Vec3 target = miner.position().add(0.0, 0.5, 0.0);
-        for (ItemEntity drop : drops) {
-            Vec3 toMiner = target.subtract(drop.position());
-            double dist = toMiner.length();
-            if (dist > 0.05) {
-                Vec3 dir = toMiner.scale(1.0 / dist);
-                drop.setDeltaMovement(dir.scale(Math.min(0.5, Math.max(0.22, dist * 0.25))));
-                drop.setPos(drop.position().add(dir.scale(Math.min(0.4, dist * 0.25))));
-                drop.hasImpulse = true;
-            }
-        }
+    /** Forgets everything in flight when the server stops. */
+    static void clearState() {
+        ACTIVE_BOUNCE_PADS.clear();
+        LAST_BOUNCE_TICK.clear();
+        MINED_DROPS.clear();
     }
 }

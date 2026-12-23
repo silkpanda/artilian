@@ -36,10 +36,6 @@ public class BiomeLanternBlock extends LanternBlock {
         this.variant = variant;
     }
 
-    public BiomeLanternVariant getVariant() {
-        return this.variant;
-    }
-
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (random.nextFloat() < 0.2F) {

@@ -1,29 +1,28 @@
 package com.silkpanda.artilian.dimension;
 
-import com.silkpanda.artilian.registry.ArtilianBlocks;
-import com.silkpanda.artilian.registry.ArtilianTags;
-import net.minecraft.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import javax.annotation.Nullable;
 import java.util.Optional;
-import java.util.function.Predicate;
+import java.util.stream.Stream;
 
-/** Validates rectangular Primal Portal frames built from {@code artilian:primal_portal_frame}. */
-public class PrimalPortalShape {
-    public static final int MIN_WIDTH = 2;
-    public static final int MAX_WIDTH = 21;
-    public static final int MIN_HEIGHT = 3;
-    public static final int MAX_HEIGHT = 21;
-
-    private static final Predicate<BlockState> FRAME_PREDICATE =
-            state -> state.is(ArtilianTags.Blocks.PRIMAL_PORTAL_FRAME);
+/** Validates rectangular portal frames built from a frame block tag and filled with one portal block. */
+public class FramedPortalShape {
+    private static final int MIN_WIDTH = 2;
+    private static final int MAX_WIDTH = 21;
+    private static final int MIN_HEIGHT = 3;
+    private static final int MAX_HEIGHT = 21;
 
     private final LevelAccessor level;
     private final Direction.Axis axis;
+    private final TagKey<Block> frameTag;
+    private final Block portalBlock;
     private final Direction rightDir;
     private int numPortalBlocks;
     @Nullable
@@ -31,24 +30,21 @@ public class PrimalPortalShape {
     private int height;
     private final int width;
 
-    public static Optional<PrimalPortalShape> findEmptyPortalShape(
-            LevelAccessor level, BlockPos bottomLeft, Direction.Axis axis) {
-        return findPortalShape(level, bottomLeft, shape -> shape.isValid() && shape.numPortalBlocks == 0, axis);
-    }
-
-    public static Optional<PrimalPortalShape> findPortalShape(
-            LevelAccessor level, BlockPos pos, Predicate<PrimalPortalShape> filter, Direction.Axis axis) {
-        Optional<PrimalPortalShape> first = Optional.of(new PrimalPortalShape(level, pos, axis)).filter(filter);
-        if (first.isPresent()) {
-            return first;
-        }
+    public static Optional<FramedPortalShape> findEmptyPortalShape(
+            LevelAccessor level, BlockPos pos, Direction.Axis axis, TagKey<Block> frameTag, Block portalBlock) {
         Direction.Axis otherAxis = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
-        return Optional.of(new PrimalPortalShape(level, pos, otherAxis)).filter(filter);
+        return Stream.of(axis, otherAxis)
+                .map(candidate -> new FramedPortalShape(level, pos, candidate, frameTag, portalBlock))
+                .filter(shape -> shape.isValid() && shape.numPortalBlocks == 0)
+                .findFirst();
     }
 
-    public PrimalPortalShape(LevelAccessor level, BlockPos pos, Direction.Axis axis) {
+    public FramedPortalShape(
+            LevelAccessor level, BlockPos pos, Direction.Axis axis, TagKey<Block> frameTag, Block portalBlock) {
         this.level = level;
         this.axis = axis;
+        this.frameTag = frameTag;
+        this.portalBlock = portalBlock;
         this.rightDir = axis == Direction.Axis.X ? Direction.WEST : Direction.SOUTH;
         this.bottomLeft = this.calculateBottomLeft(pos);
         if (this.bottomLeft == null) {
@@ -86,13 +82,13 @@ public class PrimalPortalShape {
             cursor.set(pos).move(dir, i);
             BlockState state = this.level.getBlockState(cursor);
             if (!isEmpty(state)) {
-                if (FRAME_PREDICATE.test(state)) {
+                if (state.is(this.frameTag)) {
                     return i;
                 }
                 break;
             }
             BlockState below = this.level.getBlockState(cursor.move(Direction.DOWN));
-            if (!FRAME_PREDICATE.test(below)) {
+            if (!below.is(this.frameTag)) {
                 break;
             }
         }
@@ -108,7 +104,7 @@ public class PrimalPortalShape {
     private boolean hasTopFrame(BlockPos.MutableBlockPos cursor, int height) {
         for (int i = 0; i < this.width; i++) {
             cursor.set(this.bottomLeft).move(Direction.UP, height).move(this.rightDir, i);
-            if (!FRAME_PREDICATE.test(this.level.getBlockState(cursor))) {
+            if (!this.level.getBlockState(cursor).is(this.frameTag)) {
                 return false;
             }
         }
@@ -116,22 +112,22 @@ public class PrimalPortalShape {
     }
 
     private int getDistanceUntilTop(BlockPos.MutableBlockPos cursor) {
-        for (int h = 0; h < MAX_HEIGHT; h++) {
-            cursor.set(this.bottomLeft).move(Direction.UP, h).move(this.rightDir, -1);
-            if (!FRAME_PREDICATE.test(this.level.getBlockState(cursor))) {
-                return h;
+        for (int y = 0; y < MAX_HEIGHT; y++) {
+            cursor.set(this.bottomLeft).move(Direction.UP, y).move(this.rightDir, -1);
+            if (!this.level.getBlockState(cursor).is(this.frameTag)) {
+                return y;
             }
-            cursor.set(this.bottomLeft).move(Direction.UP, h).move(this.rightDir, this.width);
-            if (!FRAME_PREDICATE.test(this.level.getBlockState(cursor))) {
-                return h;
+            cursor.set(this.bottomLeft).move(Direction.UP, y).move(this.rightDir, this.width);
+            if (!this.level.getBlockState(cursor).is(this.frameTag)) {
+                return y;
             }
-            for (int w = 0; w < this.width; w++) {
-                cursor.set(this.bottomLeft).move(Direction.UP, h).move(this.rightDir, w);
+            for (int x = 0; x < this.width; x++) {
+                cursor.set(this.bottomLeft).move(Direction.UP, y).move(this.rightDir, x);
                 BlockState state = this.level.getBlockState(cursor);
                 if (!isEmpty(state)) {
-                    return h;
+                    return y;
                 }
-                if (state.is(ArtilianBlocks.PRIMAL_PORTAL.get())) {
+                if (state.is(this.portalBlock)) {
                     this.numPortalBlocks++;
                 }
             }
@@ -139,33 +135,27 @@ public class PrimalPortalShape {
         return MAX_HEIGHT;
     }
 
-    private static boolean isEmpty(BlockState state) {
-        return state.isAir() || state.is(ArtilianBlocks.PRIMAL_PORTAL.get());
+    private boolean isEmpty(BlockState state) {
+        return state.isAir() || state.is(this.portalBlock);
     }
 
     public boolean isValid() {
         return this.bottomLeft != null
-                && this.width >= MIN_WIDTH
-                && this.width <= MAX_WIDTH
-                && this.height >= MIN_HEIGHT
-                && this.height <= MAX_HEIGHT;
-    }
-
-    public void createPortalBlocks() {
-        BlockState portalState = ArtilianBlocks.PRIMAL_PORTAL.get()
-                .defaultBlockState()
-                .setValue(PrimalPortalBlock.AXIS, this.axis);
-        BlockPos.betweenClosed(
-                        this.bottomLeft,
-                        this.bottomLeft.relative(Direction.UP, this.height - 1).relative(this.rightDir, this.width - 1))
-                .forEach(pos -> this.level.setBlock(pos, portalState, 18));
+                && this.width >= MIN_WIDTH && this.width <= MAX_WIDTH
+                && this.height >= MIN_HEIGHT && this.height <= MAX_HEIGHT;
     }
 
     public boolean isComplete() {
         return this.isValid() && this.numPortalBlocks == this.width * this.height;
     }
 
-    public BlockUtil.FoundRectangle getRectangle() {
-        return new BlockUtil.FoundRectangle(this.bottomLeft, this.width, this.height);
+    public void createPortalBlocks() {
+        BlockState portalState = this.portalBlock
+                .defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_AXIS, this.axis);
+        BlockPos.betweenClosed(
+                this.bottomLeft,
+                this.bottomLeft.relative(Direction.UP, this.height - 1).relative(this.rightDir, this.width - 1)
+        ).forEach(pos -> this.level.setBlock(pos, portalState, 18));
     }
 }

@@ -1,7 +1,7 @@
 package com.silkpanda.artilian.mana;
 
 import com.silkpanda.artilian.ArtilianMod;
-import com.silkpanda.artilian.gear.ArtilianArmorItem;
+import com.silkpanda.artilian.gear.ArmorSetBonuses;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -26,7 +26,7 @@ public final class ManaEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        ArtilianArmorItem.applySetBonus(event.getEntity());
+        ArmorSetBonuses.tickPlayerArmor(event.getEntity());
     }
 
     @SubscribeEvent

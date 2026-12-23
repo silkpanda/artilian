@@ -130,11 +130,6 @@ public record CapturedPetData(
         return this.ownerUuid.equals(playerId);
     }
 
-    public CapturedPetData asSummoned(UUID entityUuid, float currentHealth, Optional<String> updatedName) {
-        return asSummoned(entityUuid, currentHealth, this.maxHealth, updatedName,
-                this.level, this.xp, this.friendship);
-    }
-
     public CapturedPetData asSummoned(
             UUID entityUuid,
             float currentHealth,
@@ -195,11 +190,6 @@ public record CapturedPetData(
                 updatedFriendship,
                 this.evolved
         );
-    }
-
-    public CapturedPetData asFainted(long readyAtTick, Optional<String> updatedName) {
-        return asFainted(readyAtTick, this.maxHealth, updatedName,
-                this.level, this.xp, this.friendship);
     }
 
     public CapturedPetData asFainted(

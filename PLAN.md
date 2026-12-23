@@ -6,15 +6,15 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-12-21 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-23 by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
 | **In progress** | **`release/1.4.5-all-features` (`adventures-in-artilian-1.4.5.jar`)** merged all unmerged feature branches (`phase-10-stage-4-mech-tiers-copilot`, `pets/increase-spawn-rates`, `pets/solarwing`, `pets/starlight-star-bright`) with Solarwing & Starlight Star Bright wired into Bestiary (`33` entries, `20` pets) and Pet Signature Abilities (`377/377` GameTests green, `lint_art.py --strict` clean), deployed to all family CurseForge `mods/`. |
 | **Next** | Family co-op playtest of `1.4.5` (Phase 9 home/magic/decor/audio, Phase 10 buildable mechs/tiers/co-pilot perch, Solarwing, Starlight Star Bright, and boosted pet spawn rates); start **Phase 10 Stage 5 (`1.5.0` Phase 10 Art Pass, Co-op Mech Playtest & Checkpoint)** and open/update PR to merge `release/1.4.5-all-features` into `main`. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.4.5` features (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
-| **Other work in flight** | `plan/2026-12-03-buildable-mech-suits` (docs); open PR #31 (`phase-9-stage-2-magic-expansion`) superseded by `release/1.4.5-all-features`. |
-| **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
+| **Waiting on the owner** | 0. `QA-13` (should pet signature hits really land? it makes pets stronger) and `QA-14` (should Quest Board "Next" protect a sibling's unclaimed reward?). 1. Family co-op playtest feedback on `1.0.6`–`1.4.5` features (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
+| **Other work in flight** | `cleanup/2026-12-23-tech-debt` (full code review: 9 bugs fixed with GameTests, duplicate and dead code removed, `388/388` green; not pushed). Phase 10 Stage 5 mech art and mobility, uncommitted in the main checkout. `plan/2026-12-03-buildable-mech-suits` (docs); open PR #31 (`phase-9-stage-2-magic-expansion`) superseded by `release/1.4.5-all-features`. |
+| **Loose ends** | `QA-11` (armor trails) needs a look in a real client. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
 
 ---
 

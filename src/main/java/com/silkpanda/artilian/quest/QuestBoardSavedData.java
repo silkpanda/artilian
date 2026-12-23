@@ -1,5 +1,6 @@
 package com.silkpanda.artilian.quest;
 
+import com.silkpanda.artilian.ArtilianMod;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -28,7 +29,6 @@ public class QuestBoardSavedData extends SavedData {
     private static final String KEY_TOTAL_COMPLETED = "TotalCompleted";
     private static final String KEY_LAST_REFRESH_TICK = "LastRefreshTick";
     private static final String KEY_SLOTS = "Slots";
-    private static final String KEY_SLOT_INDEX = "SlotIndex";
     private static final String KEY_INSTANCE_ID = "InstanceId";
     private static final String KEY_QUEST_ID = "QuestId";
     private static final String KEY_PROGRESS = "Progress";
@@ -183,7 +183,6 @@ public class QuestBoardSavedData extends SavedData {
         ListTag slotList = new ListTag();
         for (ActiveQuestSlot slot : this.slots) {
             CompoundTag entry = new CompoundTag();
-            entry.putInt(KEY_SLOT_INDEX, slot.slotIndex());
             entry.putLong(KEY_INSTANCE_ID, slot.instanceId());
             entry.putString(KEY_QUEST_ID, slot.questId().toString());
             entry.putInt(KEY_PROGRESS, slot.progress());
@@ -211,21 +210,20 @@ public class QuestBoardSavedData extends SavedData {
         ListTag slotList = tag.getList(KEY_SLOTS, Tag.TAG_COMPOUND);
         for (int i = 0; i < slotList.size() && i < SLOT_COUNT; i++) {
             CompoundTag entry = slotList.getCompound(i);
-            int slotIndex = entry.contains(KEY_SLOT_INDEX) ? entry.getInt(KEY_SLOT_INDEX) : i;
             long instanceId = Math.max(1L, entry.getLong(KEY_INSTANCE_ID));
             ResourceLocation questId = ResourceLocation.tryParse(entry.getString(KEY_QUEST_ID));
             int progress = Math.max(0, entry.getInt(KEY_PROGRESS));
-            if (questId != null && QuestCatalog.byId(questId) != null) {
-                ActiveQuestSlot slot = new ActiveQuestSlot(slotIndex, instanceId, questId, progress);
-                ListTag claimedList = entry.getList(KEY_CLAIMED_BY, Tag.TAG_STRING);
-                for (int c = 0; c < claimedList.size(); c++) {
-                    try {
-                        slot.claimedBy().add(UUID.fromString(claimedList.getString(c)));
-                    } catch (IllegalArgumentException ignored) {
-                    }
+            // A quest removed in an update keeps its place here; ensureInitialized() swaps it for a new one.
+            ActiveQuestSlot slot = new ActiveQuestSlot(
+                    i, instanceId, questId != null ? questId : ArtilianMod.id("unknown"), progress);
+            ListTag claimedList = entry.getList(KEY_CLAIMED_BY, Tag.TAG_STRING);
+            for (int c = 0; c < claimedList.size(); c++) {
+                try {
+                    slot.claimedBy().add(UUID.fromString(claimedList.getString(c)));
+                } catch (IllegalArgumentException ignored) {
                 }
-                data.slots.add(slot);
             }
+            data.slots.add(slot);
             if (instanceId >= data.nextInstanceId) {
                 data.nextInstanceId = instanceId + 1L;
             }

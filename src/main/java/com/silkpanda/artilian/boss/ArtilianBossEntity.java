@@ -114,18 +114,6 @@ public abstract class ArtilianBossEntity extends Monster implements GeoEntity, E
         this.bossEvent.setName(this.getDisplayName());
     }
 
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        // The range check below owns the boss bar; tracking is not the same as being in range.
-        super.startSeenByPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        // The range check below owns the boss bar; logging out is handled on the next update.
-        super.stopSeenByPlayer(player);
-    }
-
     /** True when the player is alive, non-spectating, in this level, and inside boss-bar range. */
     public boolean isInBossBarRange(ServerPlayer player) {
         return player.isAlive()
@@ -165,11 +153,6 @@ public abstract class ArtilianBossEntity extends Monster implements GeoEntity, E
 
     public boolean isTelegraphing() {
         return this.activeAttack != null;
-    }
-
-    @Nullable
-    public TelegraphedAttack getActiveAttack() {
-        return this.activeAttack;
     }
 
     public Vec3 getTelegraphCenter() {
@@ -390,5 +373,22 @@ public abstract class ArtilianBossEntity extends Monster implements GeoEntity, E
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.animCache;
+    }
+
+    /** Shoves {@code target} away from {@code center}; a target standing dead centre goes south. */
+    protected static void pushOutward(LivingEntity target, Vec3 center, double horizontalSpeed, double verticalSpeed) {
+        double dx = target.getX() - center.x;
+        double dz = target.getZ() - center.z;
+        double dist = Math.hypot(dx, dz);
+        if (dist < 1.0E-4) {
+            dx = 0.0;
+            dz = 1.0;
+        } else {
+            dx /= dist;
+            dz /= dist;
+        }
+        target.setDeltaMovement(target.getDeltaMovement().add(dx * horizontalSpeed, verticalSpeed, dz * horizontalSpeed));
+        target.hasImpulse = true;
+        target.hurtMarked = true;
     }
 }
