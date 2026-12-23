@@ -19,6 +19,8 @@ public final class ArtilianTags {
                 BlockTags.create(ArtilianMod.id("gazing_portal_frame"));
         public static final TagKey<Block> PRIMAL_PORTAL_FRAME =
                 BlockTags.create(ArtilianMod.id("primal_portal_frame"));
+        public static final TagKey<Block> THIRD_REALM_PORTAL_FRAME =
+                BlockTags.create(ArtilianMod.id("third_realm_portal_frame"));
 
         private Blocks() {}
     }

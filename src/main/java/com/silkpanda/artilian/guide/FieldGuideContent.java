@@ -196,6 +196,10 @@ public final class FieldGuideContent {
                                     ArtilianItems.SOVEREIGNS_EMBER_HEART::get,
                                     ArtilianItems.TWIN_STAR_CORE::get,
                                     ArtilianItems.TWIN_STAR_BLADE::get)),
+                            page("third_realm_portal", List.of(
+                                    ArtilianItems.GAZE_STONE_ITEM::get,
+                                    ArtilianItems.PRIMAL_BASALT_ITEM::get,
+                                    ArtilianItems.TWIN_STAR_CORE::get)),
                             page("rideable_dragon_mounts", List.of(
                                     ArtilianItems.DRAGON_SADDLE::get,
                                     ArtilianItems.CANOPY_DRAGONLING_SPAWN_EGG::get,

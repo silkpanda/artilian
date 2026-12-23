@@ -192,6 +192,10 @@ public class ArtilianBlockTagsProvider extends BlockTagsProvider {
                 net.minecraft.world.level.block.Blocks.OBSIDIAN,
                 net.minecraft.world.level.block.Blocks.CRYING_OBSIDIAN
         );
+        tag(ArtilianTags.Blocks.THIRD_REALM_PORTAL_FRAME).add(
+                ArtilianBlocks.GAZE_STONE.get(),
+                ArtilianBlocks.PRIMAL_BASALT.get()
+        );
 
         // Phase 5 Stage 2: Mega-Jungle Worldgen
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(

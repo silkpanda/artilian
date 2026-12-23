@@ -3,6 +3,7 @@ package com.silkpanda.artilian.registry;
 import com.silkpanda.artilian.boss.BossSummonItem;
 import com.silkpanda.artilian.boss.BossTrophyItem;
 import com.silkpanda.artilian.dimension.GazingEyeItem;
+import com.silkpanda.artilian.dimension.TwinStarCoreItem;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.chester.ChesterCosmeticItem;
 import com.silkpanda.artilian.chester.ChesterHat;
@@ -648,7 +649,7 @@ public class ArtilianItems {
 
     // Phase 5 Stage 9: Twin-Star Endgame Rewards
     public static final DeferredItem<BossTrophyItem> TWIN_STAR_CORE =
-            ITEMS.register("twin_star_core", () -> new BossTrophyItem(
+            ITEMS.register("twin_star_core", () -> new TwinStarCoreItem(
                     new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant(),
                     "item.artilian.twin_star_core.tooltip",
                     ChatFormatting.AQUA));

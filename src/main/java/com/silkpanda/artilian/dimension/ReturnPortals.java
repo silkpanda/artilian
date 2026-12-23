@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 import javax.annotation.Nullable;
 
-/** Finds or builds the far side of a Gazing or Primal Portal. */
+/** Finds or builds the far side of a {@link RealmPortalBlock}. */
 final class ReturnPortals {
     private ReturnPortals() {}
 
@@ -70,7 +70,7 @@ final class ReturnPortals {
 
     /**
      * Builds a {@code 5x5} landing pad and a {@code 4x5} portal at a safe open surface Y, so players never
-     * arrive in void or solid rock. Returns the portal's bottom interior block.
+     * arrive in void or solid rock. It is raised above any chest or other container in the way. Returns the portal's bottom interior block.
      */
     static BlockPos build(
             ServerLevel level,
@@ -80,9 +80,9 @@ final class ReturnPortals {
             BlockState frameState,
             BlockState portalState) {
         int safeY = findSafeSurfaceY(level, targetHint.getX(), targetHint.getZ());
-        BlockPos origin = new BlockPos(targetHint.getX(), safeY, targetHint.getZ());
+        BlockPos origin = aboveBlockEntities(level, new BlockPos(targetHint.getX(), safeY, targetHint.getZ()));
 
-        // 5x5 solid landing pad at safeY - 1
+        // 5x5 solid landing pad one block below the origin
         for (int px = -2; px <= 2; px++) {
             for (int pz = -2; pz <= 2; pz++) {
                 level.setBlock(origin.offset(px, -1, pz), padState, 3);
@@ -118,6 +118,17 @@ final class ReturnPortals {
         }
 
         return origin.above(1);
+    }
+
+    /** Raises {@code origin} until the pad and its air pocket replace no block entity, so no stored items are lost. */
+    private static BlockPos aboveBlockEntities(ServerLevel level, BlockPos origin) {
+        int maxY = level.getMaxBuildHeight() - 6;
+        BlockPos candidate = origin;
+        while (candidate.getY() < maxY && BlockPos.betweenClosedStream(candidate.offset(-2, -1, -2), candidate.offset(2, 4, 2))
+                .anyMatch(pos -> level.getBlockState(pos).hasBlockEntity())) {
+            candidate = candidate.above();
+        }
+        return candidate;
     }
 
     private static int findSafeSurfaceY(ServerLevel level, int x, int z) {

@@ -5,136 +5,23 @@ import com.silkpanda.artilian.registry.ArtilianTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Portal;
-import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.portal.DimensionTransition;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
-import java.util.Optional;
 
 /**
  * Bidirectional twilight portal linking the Overworld and {@code artilian:eye_realm}.
  */
-public class GazingPortalBlock extends Block implements Portal {
-    public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
-
-    protected static final VoxelShape X_AXIS_AABB = Block.box(0.0, 0.0, 6.0, 16.0, 16.0, 10.0);
-    protected static final VoxelShape Z_AXIS_AABB = Block.box(6.0, 0.0, 0.0, 10.0, 16.0, 16.0);
-
-    private static final int PORTAL_SEARCH_RADIUS = 64;
-
+public class GazingPortalBlock extends RealmPortalBlock {
     public GazingPortalBlock(Properties properties) {
-        super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(AXIS, Direction.Axis.X));
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AXIS);
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(AXIS) == Direction.Axis.Z ? Z_AXIS_AABB : X_AXIS_AABB;
+        super(properties, EyeRealmDimension.EYE_REALM_LEVEL, ArtilianTags.Blocks.GAZING_PORTAL_FRAME);
     }
 
     public static boolean trySpawnPortal(LevelAccessor level, BlockPos pos) {
-        Optional<FramedPortalShape> shape = FramedPortalShape.findEmptyPortalShape(
-                level, pos, Direction.Axis.X, ArtilianTags.Blocks.GAZING_PORTAL_FRAME, ArtilianBlocks.GAZING_PORTAL.get());
-        if (shape.isPresent()) {
-            shape.get().createPortalBlocks();
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    protected BlockState updateShape(
-            BlockState state,
-            Direction facing,
-            BlockState facingState,
-            LevelAccessor level,
-            BlockPos currentPos,
-            BlockPos facingPos) {
-        Direction.Axis facingAxis = facing.getAxis();
-        Direction.Axis portalAxis = state.getValue(AXIS);
-        boolean horizontalPerpendicular = portalAxis != facingAxis && facingAxis.isHorizontal();
-        if (!horizontalPerpendicular
-                && !facingState.is(this)
-                && !new FramedPortalShape(level, currentPos, portalAxis, ArtilianTags.Blocks.GAZING_PORTAL_FRAME, this).isComplete()) {
-            return Blocks.AIR.defaultBlockState();
-        }
-        return super.updateShape(state, facing, facingState, level, currentPos, facingPos);
-    }
-
-    @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (entity.canUsePortal(false)) {
-            entity.setAsInsidePortal(this, pos);
-        }
-    }
-
-    @Override
-    public int getPortalTransitionTime(ServerLevel level, Entity entity) {
-        if (entity instanceof Player player) {
-            return player.getAbilities().instabuild ? 1 : 40;
-        }
-        return 0;
-    }
-
-    @Override
-    public Portal.Transition getLocalTransition() {
-        return Portal.Transition.CONFUSION;
-    }
-
-    @Override
-    @Nullable
-    public DimensionTransition getPortalDestination(ServerLevel sourceLevel, Entity entity, BlockPos pos) {
-        ResourceKey<Level> targetKey = sourceLevel.dimension() == EyeRealmDimension.EYE_REALM_LEVEL
-                ? Level.OVERWORLD
-                : EyeRealmDimension.EYE_REALM_LEVEL;
-        ServerLevel targetLevel = sourceLevel.getServer().getLevel(targetKey);
-        if (targetLevel == null) {
-            return null;
-        }
-
-        Direction.Axis sourceAxis = sourceLevel.getBlockState(pos).getOptionalValue(AXIS).orElse(Direction.Axis.X);
-        BlockPos existing = findClosestPortal(targetLevel, pos, PORTAL_SEARCH_RADIUS);
-        BlockPos arrivalInterior = existing != null
-                ? existing
-                : createReturnPortalWithPlatform(targetLevel, pos, sourceAxis);
-
-        Vec3 arrivalPos = new Vec3(
-                arrivalInterior.getX() + 0.5,
-                arrivalInterior.getY(),
-                arrivalInterior.getZ() + 0.5);
-
-        return new DimensionTransition(
-                targetLevel,
-                arrivalPos,
-                entity.getDeltaMovement(),
-                entity.getYRot(),
-                entity.getXRot(),
-                DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET));
+        return ArtilianBlocks.GAZING_PORTAL.get().fillFrame(level, pos);
     }
 
     @Nullable
@@ -154,36 +41,12 @@ public class GazingPortalBlock extends Block implements Portal {
     }
 
     @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(100) == 0) {
-            level.playLocalSound(
-                    pos.getX() + 0.5,
-                    pos.getY() + 0.5,
-                    pos.getZ() + 0.5,
-                    SoundEvents.PORTAL_AMBIENT,
-                    SoundSource.BLOCKS,
-                    0.4F,
-                    random.nextFloat() * 0.4F + 0.9F,
-                    false);
-        }
-        for (int i = 0; i < 3; i++) {
-            double x = pos.getX() + random.nextDouble();
-            double y = pos.getY() + random.nextDouble();
-            double z = pos.getZ() + random.nextDouble();
-            double vx = (random.nextDouble() - 0.5) * 0.3;
-            double vy = (random.nextDouble() - 0.5) * 0.3;
-            double vz = (random.nextDouble() - 0.5) * 0.3;
-            level.addParticle(ParticleTypes.PORTAL, x, y, z, vx, vy, vz);
-        }
+    protected BlockPos buildReturnPortal(ServerLevel level, BlockPos hint, Direction.Axis axis) {
+        return createReturnPortalWithPlatform(level, hint, axis);
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
-        return switch (rotation) {
-            case COUNTERCLOCKWISE_90, CLOCKWISE_90 -> state.getValue(AXIS) == Direction.Axis.X
-                    ? state.setValue(AXIS, Direction.Axis.Z)
-                    : state.setValue(AXIS, Direction.Axis.X);
-            default -> state;
-        };
+    protected void addPortalParticle(Level level, RandomSource random, int index, double x, double y, double z) {
+        addParticle(level, random, ParticleTypes.PORTAL, x, y, z, 0.3);
     }
 }

@@ -139,7 +139,7 @@ public class FieldGuideGameTests {
                 }
             }
         }
-        helper.assertTrue(totalPages == 26, "Expected 26 Field Guide pages, found " + totalPages);
+        helper.assertTrue(totalPages == 27, "Expected 27 Field Guide pages, found " + totalPages);
         helper.succeed();
     }
 

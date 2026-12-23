@@ -10,7 +10,7 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
- * Authoritative catalog of all 23 Artilian progression milestones (advancements) spanning Phases 1-10
+ * Authoritative catalog of all 24 Artilian progression milestones (advancements) spanning Phases 1-11
  * and Pet Progression. Server- and client-safe: uses {@link Supplier} for item icons so static init
  * never touches {@code DeferredItem.get()} before registries bind.
  */
@@ -40,6 +40,7 @@ public final class ArtilianAdvancements {
     public static final ResourceLocation MECH_ENGINEER = ArtilianMod.id("mech_engineer");
     public static final ResourceLocation COPILOT_BUDDIES = ArtilianMod.id("copilot_buddies");
     public static final ResourceLocation TWIN_STAR_TITAN = ArtilianMod.id("twin_star_titan");
+    public static final ResourceLocation THIRD_REALM_TRAVELER = ArtilianMod.id("third_realm_traveler");
 
     public enum Category {
         STARTER("progression.artilian.category.starter", 0xFFFF9F38),
@@ -97,7 +98,8 @@ public final class ArtilianAdvancements {
             milestone(TWIN_STAR_LEGEND, Category.ENDGAME, ArtilianItems.TWIN_STAR_CORE::get),
             milestone(MECH_ENGINEER, Category.STARTER, ArtilianItems.MECH_BAY_ITEM::get),
             milestone(COPILOT_BUDDIES, Category.PETS, ArtilianItems.PET_WHISTLE::get),
-            milestone(TWIN_STAR_TITAN, Category.ENDGAME, ArtilianItems.TWIN_STAR_MECH_UPGRADE::get)
+            milestone(TWIN_STAR_TITAN, Category.ENDGAME, ArtilianItems.TWIN_STAR_MECH_UPGRADE::get),
+            milestone(THIRD_REALM_TRAVELER, Category.ENDGAME, ArtilianItems.GAZE_STONE_ITEM::get)
     );
 
     public static List<Milestone> all() {

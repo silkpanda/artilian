@@ -4,6 +4,7 @@ import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.decor.BiomeLanternBlock;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
+import com.silkpanda.artilian.dimension.ThirdRealmPortalBlock;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.core.Direction;
@@ -114,6 +115,9 @@ public class ArtilianBlockStateProvider extends BlockStateProvider {
 
         // Phase 5 Stage 1: Giant Dragon Jungle
         portalBlock(ArtilianBlocks.PRIMAL_PORTAL.get(), "primal_portal", PrimalPortalBlock.AXIS);
+
+        // Phase 11 Stage 1: Third Realm
+        portalBlock(ArtilianBlocks.THIRD_REALM_PORTAL.get(), "third_realm_portal", ThirdRealmPortalBlock.AXIS);
 
         // Phase 5 Stage 2: Mega-Jungle Worldgen
         turfBlock(ArtilianBlocks.JUNGLE_TURF, "jungle_turf", mcLoc("block/dirt"));

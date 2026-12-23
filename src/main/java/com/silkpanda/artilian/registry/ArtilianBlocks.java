@@ -10,6 +10,7 @@ import com.silkpanda.artilian.decor.TrophyPedestalBlock;
 import com.silkpanda.artilian.mech.MechBayBlock;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
+import com.silkpanda.artilian.dimension.ThirdRealmPortalBlock;
 import com.silkpanda.artilian.dragon.DragonEggBlock;
 import com.silkpanda.artilian.pet.PetBattleArenaBlock;
 import com.silkpanda.artilian.quest.QuestBoardBlock;
@@ -332,6 +333,17 @@ public class ArtilianBlocks {
     // Phase 5 Stage 1: Giant Dragon Jungle
     public static final DeferredBlock<PrimalPortalBlock> PRIMAL_PORTAL = BLOCKS.register("primal_portal",
             () -> new PrimalPortalBlock(BlockBehaviour.Properties.of()
+                    .noCollission()
+                    .randomTicks()
+                    .strength(-1.0F)
+                    .sound(SoundType.GLASS)
+                    .lightLevel(state -> 11)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .noLootTable()));
+
+    // Phase 11 Stage 1: Third Realm
+    public static final DeferredBlock<ThirdRealmPortalBlock> THIRD_REALM_PORTAL = BLOCKS.register("third_realm_portal",
+            () -> new ThirdRealmPortalBlock(BlockBehaviour.Properties.of()
                     .noCollission()
                     .randomTicks()
                     .strength(-1.0F)

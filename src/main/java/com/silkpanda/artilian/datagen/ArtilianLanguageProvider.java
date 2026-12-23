@@ -424,6 +424,9 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         // Phase 5 Stage 1: Giant Dragon Jungle
         this.addBlock(ArtilianBlocks.PRIMAL_PORTAL, "Primal Portal");
         this.add("biome.artilian.dragon_jungle", "Dragon Jungle");
+        this.addBlock(ArtilianBlocks.THIRD_REALM_PORTAL, "Third Realm Portal");
+        this.add("biome.artilian.third_realm", "The Third Realm");
+        this.add("tooltip.artilian.twin_star_core.portal", "Right-click a Gaze Stone and Primal Basalt portal frame to open the Third Realm!");
 
         // Phase 5 Stage 2: Mega-Jungle Worldgen
         this.add("biome.artilian.amber_volcanic_grove", "Amber Volcanic Grove");
@@ -676,6 +679,12 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.embercrown_twin_star.b2", "Combine Sovereign's Ember Heart + All-Seer's Lens into Twin-Star Core.");
         this.add("guide.artilian.page.embercrown_twin_star.b3", "Craft Twin-Star Blade, Staff, Tools, and Armor for co-op mastery!");
         this.add("guide.artilian.page.embercrown_twin_star.tip", "Twin-Star Harmony links Alex & Steve's teams for the grand finale!");
+        this.add("guide.artilian.page.third_realm_portal.title", "The Third Realm");
+        this.add("guide.artilian.page.third_realm_portal.summary", "Join a stone from each realm to open the way to a brand-new world.");
+        this.add("guide.artilian.page.third_realm_portal.b1", "Bring Gaze Stone from the Eye Realm and Primal Basalt from the Jungle.");
+        this.add("guide.artilian.page.third_realm_portal.b2", "Build a 4x5 portal frame from the two stones, in any mix.");
+        this.add("guide.artilian.page.third_realm_portal.b3", "Right-click inside the frame with a Twin-Star Core. You keep the Core!");
+        this.add("guide.artilian.page.third_realm_portal.tip", "It is quiet and empty for now. More of this world is on the way!");
 
         this.add("guide.artilian.page.rideable_dragon_mounts.title", "Rideable Dragon Mounts");
         this.add("guide.artilian.page.rideable_dragon_mounts.summary", "Grow hatched dragonlings into giant flying mounts you can ride together!");
@@ -692,6 +701,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("hud.artilian.locator.dim.the_end", "The End");
         this.add("hud.artilian.locator.dim.eye_realm", "Eye Realm");
         this.add("hud.artilian.locator.dim.dragon_jungle", "Dragon Jungle");
+        this.add("hud.artilian.locator.dim.third_realm", "Third Realm");
 
         // Phase 7 Stage 3: Advancement Tree & Field Guide Progression Tracker
         this.add("gui.artilian.field_guide.progress_tab", "Progress");
@@ -769,7 +779,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.dragon_jungle_traveler.title", "Dragon Jungle Explorer");
         this.add("advancement.artilian.dragon_jungle_traveler.description", "Step through a Primal Portal into Steve's Giant Dragon Jungle.");
-        this.add("progression.artilian.hint.dragon_jungle_traveler", "Light an Amber Moss / Dragonwood frame with Brimstone gear.");
+        this.add("progression.artilian.hint.dragon_jungle_traveler", "Throw a boss trophy into a lit Nether Portal.");
 
         this.add("advancement.artilian.dragon_hatcher.title", "Dragon Hatcher");
         this.add("advancement.artilian.dragon_hatcher.description", "Hatch a baby dragonling from a Dragon Egg.");
@@ -1152,6 +1162,9 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("advancement.artilian.twin_star_titan.title", "Twin-Star Titan");
         this.add("advancement.artilian.twin_star_titan.description", "Unlock the legendary Twin-Star Mk.V Mech Chassis.");
         this.add("progression.artilian.hint.twin_star_titan", "Craft and use a Twin-Star Mk.V Upgrade Kit!");
+        this.add("advancement.artilian.third_realm_traveler.title", "Third Realm Pathfinder");
+        this.add("advancement.artilian.third_realm_traveler.description", "Unite both realms and step through a Third Realm Portal.");
+        this.add("progression.artilian.hint.third_realm_traveler", "Light a Gaze Stone and Primal Basalt frame with a Twin-Star Core.");
 
         this.add("quest.artilian.mech_test_drive.title", "Mech Test Drive");
         this.add("quest.artilian.mech_test_drive.desc", "Fire Mech arms or Co-Pilot strikes 6 times");

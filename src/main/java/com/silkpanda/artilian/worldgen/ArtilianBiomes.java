@@ -3,6 +3,7 @@ package com.silkpanda.artilian.worldgen;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.dimension.DragonJungleDimension;
 import com.silkpanda.artilian.dimension.EyeRealmDimension;
+import com.silkpanda.artilian.dimension.ThirdRealmDimension;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.ParticleOptions;
@@ -46,6 +47,7 @@ public final class ArtilianBiomes {
         context.register(STARLIGHT_HIGHLANDS, buildStarlightHighlands(placedFeatures, worldCarvers));
         EyeRealmDimension.bootstrapBiome(context);
         DragonJungleDimension.bootstrapBiome(context);
+        ThirdRealmDimension.bootstrapBiome(context);
     }
 
     private static Biome buildCrystalCanopyWoods(

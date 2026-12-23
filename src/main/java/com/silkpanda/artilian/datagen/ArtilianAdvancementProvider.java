@@ -3,6 +3,7 @@ package com.silkpanda.artilian.datagen;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.dimension.DragonJungleDimension;
 import com.silkpanda.artilian.dimension.EyeRealmDimension;
+import com.silkpanda.artilian.dimension.ThirdRealmDimension;
 import com.silkpanda.artilian.progression.ArtilianAdvancements;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
@@ -404,6 +405,21 @@ public final class ArtilianAdvancementProvider extends AdvancementProvider {
                     .addCriterion("has_twin_star_upgrade", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.TWIN_STAR_MECH_UPGRADE.get()))
                     .addCriterion("unlock_mk5", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()))
                     .save(saver, ArtilianAdvancements.TWIN_STAR_TITAN, existingFileHelper);
+
+            Advancement.Builder.advancement()
+                    .parent(twinStarLegend)
+                    .display(
+                            ArtilianItems.GAZE_STONE_ITEM.get(),
+                            title(ArtilianAdvancements.THIRD_REALM_TRAVELER),
+                            desc(ArtilianAdvancements.THIRD_REALM_TRAVELER),
+                            null,
+                            AdvancementType.GOAL,
+                            true,
+                            true,
+                            false)
+                    .addCriterion("enter_third_realm", ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(
+                            ThirdRealmDimension.THIRD_REALM_LEVEL))
+                    .save(saver, ArtilianAdvancements.THIRD_REALM_TRAVELER, existingFileHelper);
         }
 
         private static AdvancementHolder itemTask(
