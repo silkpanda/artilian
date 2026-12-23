@@ -104,12 +104,12 @@ Template for an entry:
 - **Where:** `ArtilianMechEntity#travel`, `MechPilotClientEvents`. Minecraft moves a piloted vehicle on the pilot's own client and never calls `travel()` for it on the server. The key flags were set only on the server, and the energy, stomp and jet effects sat in `travel()` behind server checks, so each half waited on the other. The GameTests stayed green because they called `travel()` on the server directly.
 - **Fix:** The client entity now gets the key flags and `travel()` only moves the Mech. The server runs energy, hover state, stomp and effects in `tickPilotSystems`. The grapple launch is picked up on the pilot's client in `lerpMotion`. Covered by `serverAuthoritativeHoverRunsWithoutTravel`, `stompFiresFromServerTrackedFallWithoutTravel`, `jumpAndStompRoundTripThroughVehiclePackets` and `grappleLaunchIsSentToThePilotsClient`. Not covered by a test: the key press itself and the client side of `lerpMotion`.
 
-### QA-17 — Space and C probably do nothing on a rideable dragon — OPEN
+### QA-17 — Space and C do nothing on a rideable dragon — FIXED (Phase 11 Stage 1), needs a playtest
 - **Steps:** Ride an adult dragon and hold Space or C.
 - **Expected:** Climb or descend.
 - **Actual:** By reading the code, nothing: `DragonMountClientEvents` sends the flags only to the server, and `PetDragonEntity#travel` reads them on the client. Looking up or down while flying forward should still climb and dive. Not reproduced in game.
 - **Where:** `client/DragonMountClientEvents.java`, `pet/PetDragonEntity.java` (Phase 8 Stage 3).
-- **Fix:** Same shape as QA-16: also call `dragon.setFlightControls(...)` on the client entity.
+- **Fix:** Same shape as `QA-16`: the client event now also calls `dragon.setFlightControls(...)` on its own dragon. `climbHoverAndDescendRoundTripWithoutAFlyingKick` covers the flight, but not the key press itself, which has not been seen working in a real client.
 
 ### QA-18 — Two GameTests sometimes fail alongside an unrelated failure — OPEN
 - **Steps:** Run `./gradlew runGameTestServer` during the Phase 10 Stage 5 red-proofs (a control switched off on purpose).
@@ -139,3 +139,10 @@ Template for an entry:
 - **Actual:** It said "Light an Amber Moss / Dragonwood frame with Brimstone gear." That has never worked. The real way is to throw a boss trophy into a lit Nether Portal.
 - **Where:** `datagen/ArtilianLanguageProvider.java` (`progression.artilian.hint.dragon_jungle_traveler`)
 - **Fix:** The hint now reads "Throw a boss trophy into a lit Nether Portal." Text only, no test.
+
+### QA-22 — Hovering on a dragon kicks the rider from a dedicated server — FIXED (Phase 11 Stage 1)
+- **Steps:** On a server with `allow-flight=false`, ride an adult dragon and hover in open air for more than 4 seconds.
+- **Expected:** The dragon hovers.
+- **Actual:** Vanilla disconnects the rider ("kicked for floating a vehicle too long!"). Reproduced in a GameTest through the real packet handler. LAN worlds allow flight, so they were not affected.
+- **Where:** `pet/PetDragonEntity.java`: gravity was switched off only in `travel`, which the server never runs for a ridden dragon.
+- **Fix:** `tickRidden` now sets no-gravity on the server while the dragon is airborne. Test: `DragonMountGameTests.climbHoverAndDescendRoundTripWithoutAFlyingKick` (red-proven).

@@ -43,6 +43,10 @@ public final class DragonMountClientEvents {
             boolean ascend = mc.options.keyJump.isDown();
             boolean descend = KEY_DRAGON_DESCEND.isDown();
             int id = dragon.getId();
+            if (dragon.getControllingPassenger() == player) {
+                // This client moves the dragon, so its own copy needs the keys; the packet only tells the server.
+                dragon.setFlightControls(ascend, descend);
+            }
             if (id != lastEntityId || ascend != lastAscend || descend != lastDescend || player.tickCount % 4 == 0) {
                 lastEntityId = id;
                 lastAscend = ascend;

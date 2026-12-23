@@ -212,13 +212,18 @@ public abstract class PetDragonEntity extends ArtilianPetEntity {
     }
 
     @Override
-    protected void tickRidden(Player rider, Vec3 travelVector) {
+    public void tickRidden(Player rider, Vec3 travelVector) {
         super.tickRidden(rider, travelVector);
         this.setRot(rider.getYRot(), rider.getXRot() * 0.5F);
         this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
         rider.fallDistance = 0.0F;
         this.fallDistance = 0.0F;
 
+        if (!this.level().isClientSide) {
+            // Vanilla only calls travel() on the rider's client, and kicks a player whose vehicle floats
+            // while gravity applies, so the server has to switch gravity off itself.
+            this.setNoGravity(!this.onGround());
+        }
         if (!this.level().isClientSide && this.tickCount % 20 == 0) {
             if (this.getType() == ArtilianEntities.AMBER_DRAGONLING.get()) {
                 rider.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, false, false, true));

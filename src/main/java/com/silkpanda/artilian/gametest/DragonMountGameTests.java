@@ -15,6 +15,7 @@ import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ServerboundMoveVehiclePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -182,6 +183,69 @@ public class DragonMountGameTests {
         helper.assertTrue(alex.hasEffect(MobEffects.FIRE_RESISTANCE),
                 "Expected Amber Flame-Wyvern to grant Fire Resistance to rider");
         helper.succeed();
+    }
+
+    /**
+     * QA-17 and QA-22 regression: one dragon is flown by a "local" rider as that player's own client would
+     * fly it, and its positions reach the server's dragon through the real vehicle packet handler.
+     */
+    @GameTest(template = "empty")
+    public static void climbHoverAndDescendRoundTripWithoutAFlyingKick(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        helper.assertFalse(level.getServer().isFlightAllowed(), "This test needs a server that kicks for flying");
+        Vec3 ground = MechPilotingMobilityGameTests.buildArena(helper);
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexDragonTrip",
+                new Vec3(3.5, MechPilotingMobilityGameTests.ARENA_Y, 3.5));
+        CanopyDragonlingEntity serverDragon = spawnTamedDragon(helper, ArtilianEntities.CANOPY_DRAGONLING.get(), alex,
+                new Vec3(3.5, MechPilotingMobilityGameTests.ARENA_Y, 3.5));
+        serverDragon.setAdultMount(true);
+        helper.assertTrue(serverDragon.tryMount(alex), "Owner must mount the adult dragon");
+        helper.assertFalse(serverDragon.isControlledByLocalInstance(),
+                "The server must not be the side that moves a ridden dragon");
+
+        ServerPlayer localRider = MechPilotingMobilityGameTests.createLocalRider(level, alex);
+        CanopyDragonlingEntity clientDragon = ArtilianEntities.CANOPY_DRAGONLING.get().create(level);
+        clientDragon.setOwner(alex);
+        clientDragon.setPetId(UUID.randomUUID());
+        clientDragon.setAdultMount(true);
+        clientDragon.moveTo(ground.x, ground.y, ground.z, 0.0F, 0.0F);
+        helper.assertTrue(localRider.startRiding(clientDragon, true) && clientDragon.isControlledByLocalInstance(),
+                "The local rider must control the client-side copy");
+        MechPilotingMobilityGameTests.acknowledgeMount(alex);
+
+        fly(clientDragon, serverDragon, alex, 10, true, false);
+        double height = serverDragon.getY() - ground.y;
+        helper.assertTrue(height > 3.0, "Holding Space must lift the server's dragon, reached +" + height);
+
+        // Vanilla kicks after 80 floating ticks.
+        fly(clientDragon, serverDragon, alex, 120, false, false);
+        helper.assertTrue(alex.connection.getConnection().isConnected(),
+                "Hovering must not get the rider kicked for flying");
+        helper.assertTrue(Math.abs(serverDragon.getY() - ground.y - height) < 0.05,
+                "Letting go must hold altitude, now at +" + (serverDragon.getY() - ground.y));
+
+        fly(clientDragon, serverDragon, alex, 20, false, true);
+        helper.assertTrue(serverDragon.onGround() && Math.abs(serverDragon.getY() - ground.y) < 0.05,
+                "Holding C must land the dragon, now at +" + (serverDragon.getY() - ground.y));
+        helper.assertFalse(serverDragon.isNoGravity(), "Gravity must come back after landing");
+
+        localRider.stopRiding();
+        clientDragon.discard();
+        alex.stopRiding();
+        serverDragon.discard();
+        MechPilotingMobilityGameTests.clearArena(helper);
+        helper.succeed();
+    }
+
+    private static void fly(PetDragonEntity clientDragon, PetDragonEntity serverDragon, ServerPlayer rider,
+            int ticks, boolean ascend, boolean descend) {
+        for (int tick = 0; tick < ticks && rider.connection.getConnection().isConnected(); tick++) {
+            clientDragon.setFlightControls(ascend, descend);
+            clientDragon.travel(Vec3.ZERO);
+            rider.connection.handleMoveVehicle(new ServerboundMoveVehiclePacket(clientDragon));
+            serverDragon.tickRidden(rider, Vec3.ZERO);
+            rider.connection.tick();
+        }
     }
 
     @GameTest(template = "tnt_arena", timeoutTicks = 40)

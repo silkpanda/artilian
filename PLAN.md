@@ -10,9 +10,9 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 11 Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` (worktree `artilian-phase-11`). It contains Phase 10 Stage 5 (`1ea2dcb`) and the code review cleanup Stages 1 and 2 (`6a48f11`). The Third Realm, its portal and `P11-01` are built with a placeholder name and flat terrain; `405/405` GameTests green, round trip checked on a real server, `adventures-in-artilian-1.5.1.jar` built. **The theme is not chosen and nobody has looked at it in a client**, so the stage is not complete. Not pushed, no PR, not deployed. |
-| **Next** | 1. Family playtest of `1.5.1`: the two-player mech session still owed from `1.5.0` (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), then the Third Realm portal. 2. Push this branch and open one PR into `main` (carries all of Phases 8 to 11.1). 3. Once the theme is picked, rename the realm in `en_us` and plan Phase 11 Stage 2. 4. Fix `QA-17` (dragon climb and descend keys). |
-| **Waiting on the owner** | 1. **Alex & Steve's theme pick for the 3rd dimension.** Stage 2 cannot start without it. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
+| **In progress** | **Phase 11 Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` (worktree `artilian-phase-11`). It contains Phase 10 Stage 5 (`1ea2dcb`) and the code review cleanup Stages 1 and 2 (`6a48f11`). The Third Realm, its portal and `P11-01` are built with a placeholder name and flat terrain; dragon flight controls (`QA-17`, `QA-22`) are fixed in the same jar. `406/406` GameTests green, portal round trip checked on a real server, `adventures-in-artilian-1.5.1.jar` built. **The theme is not chosen and nobody has looked at it in a client**, so the stage is not complete. Not pushed, no PR, not deployed. |
+| **Next** | 1. Family playtest of `1.5.1`: the two-player mech session still owed from `1.5.0` (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the Third Realm portal. 2. Push this branch and open one PR into `main` (carries all of Phases 8 to 11.1). 3. Phase 11 Stage 2 is **on hold** (owner, 2026-12-23); Stages 3 and 4 wait with it because they need the theme too. |
+| **Waiting on the owner** | 1. **Alex & Steve's theme pick for the 3rd dimension**, no rush: the owner parked it on 2026-12-23. Stage 2 cannot start without it. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
 | **Other work in flight** | `cleanup/2026-12-23-tech-debt` (another session, may still be moving): merged here up to `6a48f11`. Its `QA-16` and `QA-17` are `QA-19` and `QA-20` on this branch, because Phase 10 Stage 5 used those numbers first. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
 | **Loose ends** | `QA-11`, `QA-19` and `QA-20` need a look in a real client. `QA-18` showed up once in 14 full runs of this stage. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in the main checkout left untouched. |
 
@@ -1652,7 +1652,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`405/405`) |
+| 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`406/406`) |
 | 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Custom terrain, glowing flora, hand-built 3D landmarks & loot | ⏹ Planned |
 | 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
 | 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
@@ -1660,7 +1660,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 #### Phase 11 — Stage 1 (`1.5.1`): Third Realm Dimension & Safe Portal Ritual
 
-- **Status:** 🔨 Built (`phase-11-stage-1-third-realm-portal`, `405/405` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.5.1.jar` built). Outstanding: the kids' theme and a look in a real client.
+- **Status:** 🔨 Built (`phase-11-stage-1-third-realm-portal`, `406/406` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.5.1.jar` built). Outstanding: the kids' theme and a look in a real client.
 - **What players get:** Build a portal frame from Gaze Stone (Eye Realm) and Primal Basalt (Dragon Jungle) in any mix, then right-click inside it with a Twin-Star Core. The Core is kept. It opens `artilian:third_realm`, a flat, bright, mob-free world for now. New Field Guide page, `Third Realm Pathfinder` advancement (24 milestones) and Player Locator label.
 - **Why & Decisions:**
   - No theme has been picked, so everything here works with any theme. The id `third_realm` is neutral and must not change once a world has used it; a theme changes the `en_us` names, colors and terrain.
@@ -1676,11 +1676,20 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Security Gate:** `P11-01` logged as `FIXED` in `security/FINDINGS.md`.
 - **Not checked:** nothing was seen in a client (portal look, sounds, sky, guide page layout), and no real player has walked through.
 
+##### Follow-up in `1.5.1`: dragon flight controls (`QA-17`, `QA-22`)
+
+- **What changed:** Space climbs and C descends on an adult dragon, and hovering no longer gets the rider kicked from a server.
+- **Why it broke:** Same cause as the mechs (`QA-16`). Vanilla moves a ridden dragon only on the rider's own client, but the keys were sent only to the server, and the server never switched gravity off.
+- **Test & red-proofs:** `DragonMountGameTests.climbHoverAndDescendRoundTripWithoutAFlyingKick` flies a dragon through the real vehicle packet handler.
+  - Server gravity switch off → `Hovering must not get the rider kicked for flying`, and the log shows vanilla's own kick → restored green.
+  - Climb speed set to 0 → this test and `kidFriendlyFlightAscendHoverDescendAndSpeciesSpeeds` failed → restored green.
+- **Not checked:** the line in `DragonMountClientEvents` that hands the keys to the client's dragon. GameTests cannot run client code, and `runClient` could not open a window (no monitor attached). It needs the playtest.
+
 ---
 
 ## Security Gates Summary (`P1-01`–`P11-01`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`405/405`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`406/406`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|

@@ -338,22 +338,7 @@ public class MechPilotingMobilityGameTests {
         ArtilianMechEntity serverMech = MechService.deployMech(alex, ground);
         helper.assertTrue(serverMech != null && alex.startRiding(serverMech, true), "Owner must deploy and mount Mech");
 
-        ServerPlayer localPilot = new ServerPlayer(
-                level.getServer(), level, alex.getGameProfile(), alex.clientInformation()) {
-            @Override
-            public boolean isLocalPlayer() {
-                return true;
-            }
-
-            @Override
-            public boolean isSpectator() {
-                return false;
-            }
-        };
-        Connection localConnection = new Connection(PacketFlow.SERVERBOUND);
-        new EmbeddedChannel(localConnection);
-        localPilot.connection = new ServerGamePacketListenerImpl(level.getServer(), localConnection, localPilot,
-                CommonListenerCookie.createInitial(alex.getGameProfile(), false));
+        ServerPlayer localPilot = createLocalRider(level, alex);
         ArtilianMechEntity clientMech = ArtilianEntities.ARTILIAN_MECH.get().create(level);
         helper.assertTrue(clientMech != null, "Client-side copy must create");
         clientMech.setOwnerUuid(alex.getUUID());
@@ -364,11 +349,7 @@ public class MechPilotingMobilityGameTests {
 
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(6, ARENA_Y, 3));
         float zombieHp = zombie.getHealth();
-        // Mounting teleports the player; the server ignores vehicle packets until the client acknowledges it.
-        for (int id = 1; id <= 16; id++) {
-            alex.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(id));
-        }
-        alex.connection.tick();
+        acknowledgeMount(alex);
         clientMech.travel(Vec3.ZERO);
 
         double peak = 0.0;
@@ -428,15 +409,44 @@ public class MechPilotingMobilityGameTests {
         });
     }
 
-    private static final int ARENA_Y = 21;
+    /** A stand-in for the rider's own client: vanilla lets it, and not the server, move what it rides. */
+    static ServerPlayer createLocalRider(ServerLevel level, ServerPlayer rider) {
+        ServerPlayer local = new ServerPlayer(
+                level.getServer(), level, rider.getGameProfile(), rider.clientInformation()) {
+            @Override
+            public boolean isLocalPlayer() {
+                return true;
+            }
+
+            @Override
+            public boolean isSpectator() {
+                return false;
+            }
+        };
+        Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(connection);
+        local.connection = new ServerGamePacketListenerImpl(level.getServer(), connection, local,
+                CommonListenerCookie.createInitial(rider.getGameProfile(), false));
+        return local;
+    }
+
+    /** Mounting teleports the player; the server ignores vehicle packets until the client acknowledges it. */
+    static void acknowledgeMount(ServerPlayer rider) {
+        for (int id = 1; id <= 16; id++) {
+            rider.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(id));
+        }
+        rider.connection.tick();
+    }
+
+    static final int ARENA_Y = 21;
 
     /** The empty template is a small barrier box; a 9-block Mech needs open air over a real floor. */
-    private static Vec3 buildArena(GameTestHelper helper) {
+    static Vec3 buildArena(GameTestHelper helper) {
         fillArena(helper, Blocks.STONE.defaultBlockState());
         return helper.absoluteVec(new Vec3(3.5, ARENA_Y, 3.5));
     }
 
-    private static void clearArena(GameTestHelper helper) {
+    static void clearArena(GameTestHelper helper) {
         fillArena(helper, Blocks.AIR.defaultBlockState());
     }
 
