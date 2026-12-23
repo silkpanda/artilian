@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Deterministic OGG Vorbis soundscape synthesizer for Adventures in Artilian (Phase 9 Stage 4)."""
+"""Deterministic OGG Vorbis soundscape synthesizer for Adventures in Artilian.
+
+    python tools/audio/make_soundscape.py               # every track
+    python tools/audio/make_soundscape.py --only mech   # one folder
+"""
 
 from __future__ import annotations
 
+import argparse
 import pathlib
 import subprocess
 import tempfile
@@ -202,6 +207,89 @@ def _synth_trophy_chime() -> np.ndarray:
     return _normalize(buf)
 
 
+def _sweep(t: np.ndarray, start_hz: float, end_hz: float, rate: float) -> np.ndarray:
+    """Sine that glides from start_hz to end_hz; a higher rate gets there sooner."""
+    freq = end_hz + (start_hz - end_hz) * np.exp(-rate * t)
+    return np.sin(2.0 * np.pi * np.cumsum(freq) / SAMPLE_RATE)
+
+
+def _band_noise(rng: np.random.Generator, n: int, low: float, high: float) -> np.ndarray:
+    sos = signal.butter(3, [low, high], btype="bandpass", fs=SAMPLE_RATE, output="sos")
+    out = signal.sosfilt(sos, rng.standard_normal(n))
+    return out / max(1e-8, float(np.max(np.abs(out))))
+
+
+def _synth_mech_step(rng: np.random.Generator) -> np.ndarray:
+    t = _time_axis(0.35)
+    buf = _sweep(t, 90.0, 45.0, 14.0) * np.exp(-13.0 * t)
+    # Harmonic above the sub so the footfall still reads on laptop speakers
+    buf += 0.35 * _sweep(t, 210.0, 120.0, 18.0) * np.exp(-20.0 * t)
+    buf += 0.18 * _band_noise(rng, len(t), 120.0, 700.0) * np.exp(-24.0 * t)
+    servo = _time_axis(0.09)
+    _place_note(buf, 0.17, _sweep(servo, 420.0, 760.0, 22.0) * _adsr(len(servo), 0.01, 0.05), gain=0.10)
+    return _normalize(buf)
+
+
+def _synth_mech_stomp(rng: np.random.Generator) -> np.ndarray:
+    t = _time_axis(0.90)
+    buf = _sweep(t, 120.0, 36.0, 9.0) * np.exp(-4.2 * t)
+    buf += 0.45 * _sweep(t, 260.0, 90.0, 13.0) * np.exp(-9.0 * t)
+    buf += 0.40 * _band_noise(rng, len(t), 60.0, 520.0) * np.exp(-5.5 * t)
+    # A few loose stones settling after the hit
+    for start in (0.26, 0.37, 0.51, 0.62):
+        pebble = _time_axis(0.07)
+        _place_note(buf, start, _band_noise(rng, len(pebble), 300.0, 1100.0) * np.exp(-50.0 * pebble), gain=0.16)
+    _place_note(buf, 0.02, _bell_tone(_time_axis(0.80), 196.0, decay=5.0), gain=0.16)
+    return _normalize(buf)
+
+
+def _synth_mech_jet_ignite(rng: np.random.Generator) -> np.ndarray:
+    dur = 0.70
+    t = _time_axis(dur)
+    rise = (t / dur) ** 0.7
+    # Crossfade three noise bands so the whoosh opens upward
+    low = _band_noise(rng, len(t), 120.0, 420.0) * (1.0 - rise)
+    mid = _band_noise(rng, len(t), 350.0, 1100.0) * np.sin(np.pi * rise)
+    high = _band_noise(rng, len(t), 900.0, 2600.0) * rise * 0.6
+    phase = 2.0 * np.pi * np.cumsum(110.0 + 220.0 * rise) / SAMPLE_RATE
+    env = np.minimum(1.0, t / 0.08) * (1.0 - 0.55 * rise)
+    return _normalize((0.6 * low + 0.7 * mid + 0.5 * high + 0.55 * np.sin(phase)) * env * _adsr(len(t), 0.01, 0.16))
+
+
+def _synth_mech_jet_hover(rng: np.random.Generator) -> np.ndarray:
+    dur = 1.0
+    t = _time_axis(dur)
+    # Whole-number frequencies complete full cycles in 1s, so repeats line up
+    hum = np.sin(2.0 * np.pi * 110.0 * t) + 0.5 * np.sin(2.0 * np.pi * 165.0 * t) + 0.22 * np.sin(2.0 * np.pi * 330.0 * t)
+    wobble = 1.0 + 0.10 * np.sin(2.0 * np.pi * 6.0 * t)
+    air = _band_noise(rng, len(t), 260.0, 1200.0)
+    # 0.1s fades: played every 0.9s, each hum crossfades into the next
+    return _normalize((0.55 * hum * wobble + 0.40 * air) * _adsr(len(t), 0.10, 0.10))
+
+
+def _synth_mech_latch(rng: np.random.Generator) -> np.ndarray:
+    buf = np.zeros(int(SAMPLE_RATE * 0.45), dtype=np.float64)
+    clunk = _time_axis(0.14)
+    _place_note(buf, 0.0, _sweep(clunk, 240.0, 130.0, 30.0) * np.exp(-26.0 * clunk)
+                + 0.30 * _band_noise(rng, len(clunk), 300.0, 1500.0) * np.exp(-45.0 * clunk), gain=1.0)
+    click = _time_axis(0.08)
+    _place_note(buf, 0.13, _sweep(click, 620.0, 380.0, 40.0) * np.exp(-48.0 * click)
+                + 0.35 * _band_noise(rng, len(click), 900.0, 2800.0) * np.exp(-80.0 * click), gain=0.75)
+    _place_note(buf, 0.17, _bell_tone(_time_axis(0.28), 1318.51, decay=11.0), gain=0.30)
+    return _normalize(buf)
+
+
+def _synth_mech_power_down(rng: np.random.Generator) -> np.ndarray:
+    dur = 0.90
+    t = _time_axis(dur)
+    fade = np.exp(-2.6 * t) * np.clip((0.72 - t) / 0.12, 0.0, 1.0)
+    buf = (_sweep(t, 330.0, 82.0, 3.6) + 0.35 * _sweep(t, 660.0, 164.0, 3.6)) * fade
+    buf += 0.10 * _band_noise(rng, len(t), 200.0, 900.0) * fade
+    clunk = _time_axis(0.18)
+    _place_note(buf, 0.70, _sweep(clunk, 180.0, 90.0, 26.0) * np.exp(-20.0 * clunk), gain=0.65)
+    return _normalize(buf)
+
+
 def _write_ogg(samples: np.ndarray, out_path: pathlib.Path, tmp_dir: pathlib.Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     pcm16 = (samples * 32767.0).astype(np.int16)
@@ -234,6 +322,9 @@ def _write_ogg(samples: np.ndarray, out_path: pathlib.Path, tmp_dir: pathlib.Pat
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Synthesize the custom soundscape.")
+    parser.add_argument("--only", help="Write only tracks in this folder, e.g. mech")
+    args = parser.parse_args()
     rng = np.random.default_rng(42)
     tracks = {
         "spell/mana_crystal_chime.ogg": _synth_mana_crystal_chime(),
@@ -248,7 +339,18 @@ def main() -> int:
         "boss/impact_boom.ogg": _synth_boss_impact_boom(rng),
         "chester/chester_upgrade.ogg": _synth_chester_upgrade(),
         "decor/trophy_chime.ogg": _synth_trophy_chime(),
+        # Own seeds: these never shift the noise in the tracks above
+        "mech/step.ogg": _synth_mech_step(np.random.default_rng(1001)),
+        "mech/stomp.ogg": _synth_mech_stomp(np.random.default_rng(1002)),
+        "mech/jet_ignite.ogg": _synth_mech_jet_ignite(np.random.default_rng(1003)),
+        "mech/jet_hover.ogg": _synth_mech_jet_hover(np.random.default_rng(1004)),
+        "mech/latch.ogg": _synth_mech_latch(np.random.default_rng(1005)),
+        "mech/power_down.ogg": _synth_mech_power_down(np.random.default_rng(1006)),
     }
+    if args.only:
+        tracks = {path: samples for path, samples in tracks.items() if path.startswith(args.only + "/")}
+        if not tracks:
+            parser.error(f"No tracks in folder {args.only!r}")
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = pathlib.Path(tmp)
         for rel_path, samples in tracks.items():

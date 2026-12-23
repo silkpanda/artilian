@@ -7,7 +7,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Custom soundscape events for Adventures in Artilian (Phase 9 Stage 4). */
+/** Custom soundscape events for Adventures in Artilian (Phase 9 Stage 4, mechs Phase 10 Stage 5). */
 public final class ArtilianSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(Registries.SOUND_EVENT, ArtilianMod.MODID);
@@ -39,6 +39,19 @@ public final class ArtilianSounds {
             register("chester.upgrade");
     public static final DeferredHolder<SoundEvent, SoundEvent> DECOR_TROPHY_CHIME =
             register("decor.trophy_chime");
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> MECH_STEP =
+            register("mech.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MECH_STOMP =
+            register("mech.stomp");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MECH_JET_IGNITE =
+            register("mech.jet_ignite");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MECH_JET_HOVER =
+            register("mech.jet_hover");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MECH_LATCH =
+            register("mech.latch");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MECH_POWER_DOWN =
+            register("mech.power_down");
 
     private ArtilianSounds() {}
 

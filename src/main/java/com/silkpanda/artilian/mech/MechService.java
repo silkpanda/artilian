@@ -125,6 +125,8 @@ public final class MechService {
         hangar.setActiveEntityUuid(mech.getUUID());
         hangar.setActiveDimensionId(level.dimension().location());
         hangar.setLastDeployedPos(BlockPos.containing(pos));
+        playLatch(level, mech.position());
+        ArtilianVfx.spawnSpiral(level, ArtilianParticles.TROPHY_GLINT.get(), mech.position(), 2.2, 7.0, 28);
         ProgressionService.onMechDeployed(player);
         syncToPlayer(player);
         player.displayClientMessage(Component.translatable("message.artilian.mech.deployed"), true);
@@ -138,6 +140,7 @@ public final class MechService {
         }
         MechHangarData hangar = getHangar(player);
         mech.writeToLoadout(hangar.getLoadout());
+        playPowerDown(mech);
         mech.ejectPassengers();
         mech.discard();
 
@@ -152,6 +155,7 @@ public final class MechService {
 
     public static void emergencyFold(ArtilianMechEntity mech) {
         mech.setEmergencyEjecting(true);
+        playPowerDown(mech);
         for (Entity passenger : List.copyOf(mech.getPassengers())) {
             MechMobility.applySafeEjectProtection(mech, passenger, true);
         }
@@ -199,16 +203,21 @@ public final class MechService {
         if (!hangar.isUnlocked(moduleId)) {
             return false;
         }
+        boolean changed = !moduleId.equals(hangar.getLoadout().getModule(slot));
         hangar.getLoadout().setModule(slot, moduleId);
         hangar.getLoadout().recalculateStats();
         hangar.setAssembled(true);
 
         MinecraftServer server = player.getServer();
-        if (server != null) {
-            ArtilianMechEntity active = findActiveMech(
-                    server, hangar.getActiveEntityUuid(), hangar.getMechId(), player.getUUID());
-            if (active != null && canCustomizeOrDock(player, active)) {
-                active.applyLoadout(hangar.getLoadout());
+        ArtilianMechEntity active = server == null ? null : findActiveMech(
+                server, hangar.getActiveEntityUuid(), hangar.getMechId(), player.getUUID());
+        if (active != null && canCustomizeOrDock(player, active)) {
+            active.applyLoadout(hangar.getLoadout());
+        }
+        if (changed) {
+            playLatch(player.serverLevel(), player.position());
+            if (active != null && active.level() instanceof ServerLevel mechLevel) {
+                ArtilianVfx.spawnRing(mechLevel, ArtilianParticles.TROPHY_GLINT.get(), active.position(), 2.4, 16, 1.0);
             }
         }
         syncToPlayer(player);
@@ -281,6 +290,21 @@ public final class MechService {
         }
         syncToPlayer(player);
         return true;
+    }
+
+    private static void playLatch(ServerLevel level, Vec3 pos) {
+        ArtilianVfx.playSound(level, pos.x, pos.y + 1.0, pos.z,
+                ArtilianSounds.MECH_LATCH.get(), SoundEvents.PISTON_EXTEND,
+                SoundSource.PLAYERS, 0.9F, 1.0F);
+    }
+
+    private static void playPowerDown(ArtilianMechEntity mech) {
+        if (mech.level() instanceof ServerLevel level) {
+            ArtilianVfx.playSound(level, mech.getX(), mech.getY() + 1.0, mech.getZ(),
+                    ArtilianSounds.MECH_POWER_DOWN.get(), SoundEvents.BEACON_DEACTIVATE,
+                    SoundSource.PLAYERS, 0.9F, 1.0F);
+            ArtilianVfx.spawnRing(level, ArtilianParticles.STARLIGHT_SPARK.get(), mech.position(), 2.6, 20, 0.5);
+        }
     }
 
     public static void syncToPlayer(ServerPlayer player) {

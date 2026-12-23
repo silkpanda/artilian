@@ -528,6 +528,30 @@ def _paint_cutout_shape(
                         else:
                             color = slate[2]
 
+                elif shape == "jet_fin":
+                    # Swept stabilizer: tall at the trailing edge, energy line along the sweep
+                    top = 0.95 - 0.90 * tx
+                    if ty >= top and ty <= 0.95 - 0.30 * (1.0 - tx):
+                        if abs(ty - (top + 0.20)) < 0.06:
+                            color = teal_bright
+                            is_glow = True
+                        elif ty < top + 0.12:
+                            color = gold[5]
+                        else:
+                            color = slate[3 if (lx + ly) % 4 else 4]
+
+                elif shape == "dive_fin":
+                    # Fish-tail flipper: scalloped trailing edge with webbing ribs
+                    reach = 0.30 + 0.62 * abs(2.0 * ty - 1.0) ** 0.8 + 0.05 * math.sin(ty * math.pi * 7.0)
+                    if tx <= reach:
+                        if tx > reach - 0.10:
+                            color = gold_edge
+                        elif int(ty * 9.0 + tx * 3.0) % 3 == 0:
+                            color = teal_glow
+                            is_glow = True
+                        else:
+                            color = slate[4 if lx % 3 else 2]
+
                 if color is not None:
                     put_px(tex, rx + lx, ry + ly, color)
                     if is_glow:
@@ -584,6 +608,20 @@ def _apply_mechanical_detail(
                     for lx in range(rw):
                         c = hazard_gold if ((lx + ly) // 2) % 2 == 0 else hazard_dark
                         put_px(tex, rx + lx, ly, c)
+
+    elif detail == "tread":
+        # Track links: bright lug, body, dark gap, running around the pod
+        for fname in ("front", "back", "top", "bottom", "east", "west"):
+            rx, ry, rw, rh = f[fname]
+            for ly in range(rh):
+                for lx in range(rw):
+                    step = lx if fname in ("east", "west") else ly
+                    if fname in ("east", "west") and 2 <= ly < rh - 2:
+                        continue
+                    if step % 4 == 0:
+                        put_px(tex, rx + lx, ry + ly, gunmetal[0])
+                    elif step % 4 == 1:
+                        put_px(tex, rx + lx, ry + ly, gunmetal[5])
 
     elif detail == "vents":
         rx, ry, rw, rh = f["front"]
@@ -692,6 +730,86 @@ def paint_mech_textures(paint_ops: list[tuple], palette: dict) -> tuple[Image.Im
             _apply_mechanical_detail(tex, glow_img, u, v, w, h, d, material, detail, palette)
 
     return tex, glow_img
+
+
+# Armor added over the standard leg for each LEGS module, written for the left side (+X is outboard).
+# "leg" cubes ride the shin bone, "foot" cubes ride the ankle: (origin, size, material, options).
+LEG_MODULES: dict[str, dict[str, list[tuple]]] = {
+    # Pile-driver boots: the silhouette is two enormous feet with a ram beside each shin.
+    "stomp_striders": {
+        "leg": [
+            ([4, 9, -12], [22, 9, 24], "slate", {"detail": "hazard"}),
+            ([24, 10, -4], [7, 27, 8], "gunmetal", {"rotation": [0, 0, -5]}),
+            ([23, 35, -5], [9, 5, 10], "gold", {"rotation": [0, 0, -5]}),
+            ([30, 17, -2], [2, 13, 4], "teal", {"glow": True, "rotation": [0, 0, -5]}),
+            ([11, 12, 13], [8, 23, 6], "gunmetal", {"rotation": [-9, 0, 0]}),
+            ([10, 33, 14], [10, 4, 8], "gold", {"rotation": [-9, 0, 0]}),
+        ],
+        "foot": [
+            ([2, 0, -14], [27, 4, 31], "gunmetal", {}),
+            ([4, 3, -20], [23, 8, 9], "gold", {"rotation": [14, 0, 0], "detail": "hazard"}),
+            ([5, 4, -11], [21, 5, 20], "slate", {"detail": "panel"}),
+            ([26, 1, -8], [5, 6, 18], "gold", {"rotation": [0, 0, -16]}),
+            ([8, 5, -22], [15, 2, 3], "teal", {"glow": True, "rotation": [14, 0, 0]}),
+        ],
+    },
+    # Turbine calves: rockets strapped outboard and behind, nozzles pointing down and back.
+    "hover_jets": {
+        "leg": [
+            ([24, 10, -5], [10, 24, 11], "slate", {"rotation": [18, 0, -7], "detail": "panel"}),
+            ([23, 33, -8], [12, 5, 13], "gunmetal", {"rotation": [18, 0, -7], "detail": "vents"}),
+            ([23, 8, -2], [12, 4, 13], "gold", {"rotation": [18, 0, -7]}),
+            ([25, 3, 1], [8, 6, 9], "teal", {"glow": True, "rotation": [18, 0, -7]}),
+            ([9, 11, 13], [12, 22, 11], "slate", {"rotation": [20, 0, 0], "detail": "panel"}),
+            ([8, 8, 17], [14, 4, 13], "gold", {"rotation": [20, 0, 0]}),
+            ([10, 3, 20], [10, 6, 9], "teal", {"glow": True, "rotation": [20, 0, 0]}),
+            ([33, 14, 2], [0, 24, 20], "jet_fin", {"cutout": True, "mirror_x": True, "rotation": [10, 22, -10]}),
+        ],
+        "foot": [
+            ([9, 1, 11], [12, 6, 6], "gunmetal", {"rotation": [-12, 0, 0]}),
+            ([11, 1, 15], [8, 3, 4], "teal", {"glow": True}),
+        ],
+    },
+    # Tank tracks with flippers: a tread pod each side of the foot, a dive fin behind the shin.
+    "aqua_treads": {
+        "leg": [
+            ([22, 13, -7], [6, 14, 14], "slate", {"detail": "panel"}),
+            ([27, 15, -5], [3, 10, 10], "teal", {"glow": True}),
+            ([15, 8, 12], [0, 30, 24], "dive_fin", {"cutout": True, "mirror_x": True}),
+            ([12, 12, 9], [6, 16, 5], "gold", {"rotation": [-10, 0, 0]}),
+        ],
+        "foot": [
+            ([21, 0, -13], [9, 11, 27], "gunmetal", {"detail": "tread"}),
+            ([21, 3, -20], [9, 8, 10], "gunmetal", {"rotation": [-32, 0, 0], "detail": "tread"}),
+            ([21, 3, 11], [9, 8, 10], "gunmetal", {"rotation": [32, 0, 0], "detail": "tread"}),
+            ([29, 3, -11], [3, 6, 6], "gold", {"rotation": [45, 0, 0]}),
+            ([29, 3, -2], [3, 6, 6], "gold", {"rotation": [45, 0, 0]}),
+            ([29, 3, 7], [3, 6, 6], "gold", {"rotation": [45, 0, 0]}),
+            ([2, 0, -13], [6, 9, 27], "gunmetal", {"detail": "tread"}),
+            ([9, 2, 12], [12, 3, 13], "gold", {"rotation": [8, 0, 0]}),
+        ],
+    },
+}
+
+
+def build_leg_modules(make_bone, paint_ops: list[tuple], packer: UvPacker) -> None:
+    seed = 900
+    for module_id, parts in LEG_MODULES.items():
+        for side, sign in (("left", 1), ("right", -1)):
+            for part, parent, pivot_y in (("leg", "shin", 32), ("foot", "foot", 6)):
+                _, cubes = make_bone(f"{side}_{part}_{module_id}", [15 * sign, pivot_y, 0], parent=f"{side}_{parent}")
+                for (x, y, z), size, material, options in parts[part]:
+                    opts = dict(options)
+                    cutout = opts.pop("cutout", False)
+                    origin = [x if sign > 0 else -x - size[0], y, z]
+                    if "rotation" in opts:
+                        rx, ry, rz = opts["rotation"]
+                        opts["rotation"] = [rx, ry * sign, rz * sign]
+                    seed += 1
+                    if cutout:
+                        add_cutout_plane(cubes, paint_ops, packer, origin, size, material, **opts)
+                    else:
+                        add_cube(cubes, paint_ops, packer, origin, size, material, seed=seed, **opts)
 
 
 def build_mech_geo_and_textures() -> tuple[dict, list[tuple]]:
@@ -932,6 +1050,9 @@ def build_mech_geo_and_textures() -> tuple[dict, list[tuple]]:
     add_cube(r_foot, paint_ops, packer, [-25, 0, -15], [5, 4, 10], "gold", rotation=[0, 20, 0], seed=91)
     add_cube(r_foot, paint_ops, packer, [-10, 0, -15], [5, 4, 10], "gold", rotation=[0, -20, 0], seed=92)
     add_cube(r_foot, paint_ops, packer, [-19, 0, 6], [8, 5, 8], "gunmetal", seed=93)
+
+    # Swappable Leg Modules. Appended last so every older cube keeps its UVs.
+    build_leg_modules(make_bone, paint_ops, packer)
 
     geo = {
         "format_version": "1.12.0",

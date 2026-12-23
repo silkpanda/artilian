@@ -2,6 +2,9 @@ package com.silkpanda.artilian.mech;
 
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.pet.PetWhistleItem;
+import com.silkpanda.artilian.registry.ArtilianSounds;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -10,6 +13,8 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -31,6 +36,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -53,6 +59,7 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
     public static final float TARGET_HEIGHT_BLOCKS = 9.0F;
     public static final float TARGET_WIDTH_BLOCKS = 3.2F;
     public static final float GIANT_STEP_HEIGHT = 2.5F;
+    private static final double FOOT_OFFSET_BLOCKS = 0.94;
 
     private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID =
             SynchedEntityData.defineId(ArtilianMechEntity.class, EntityDataSerializers.OPTIONAL_UUID);
@@ -98,6 +105,12 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
     private int leftArmCooldownTicks;
     private int rightArmCooldownTicks;
     private double trackedAirborneFall;
+    @Nullable
+    private Vec3 lastPilotedPos;
+    private int ticksSinceHover = MechMobility.JET_REIGNITE_TICKS;
+    private int jetHumTicks;
+    /** Client-only launch velocity still to be blended into the pilot's own movement. */
+    private Vec3 pendingLaunch = Vec3.ZERO;
 
     public ArtilianMechEntity(EntityType<? extends ArtilianMechEntity> type, Level level) {
         super(type, level);
@@ -446,6 +459,131 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
                 && isSubmergedOrInWater()) {
             rider.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 60, 0, true, false, true));
         }
+        if (!this.level().isClientSide) {
+            tickPilotSystems(rider);
+        }
+    }
+
+    /**
+     * Server half of piloting: energy, hover state, stomp, sounds and particles.
+     * Vanilla only calls {@link #travel} on the pilot's own client, so nothing that must happen
+     * in the world may live there. Movement is read from the positions that client reports.
+     */
+    private void tickPilotSystems(Player rider) {
+        String legs = getModule(MechSlot.LEGS);
+        boolean mobilityOn = MechMobility.isMobilityModulesEnabled();
+        Vec3 previous = this.lastPilotedPos != null ? this.lastPilotedPos : this.position();
+        this.lastPilotedPos = this.position();
+
+        boolean hovering = false;
+        if (mobilityOn && MechMobility.LEGS_HOVER_JETS.equals(legs)) {
+            MechMobility.HoverMode mode = MechMobility.resolveHoverMode(
+                    this.onGround(), this.pilotJump, this.pilotDescend, getEnergy());
+            consumeEnergy(mode.energyCost());
+            hovering = mode.isActive();
+        }
+        setHovering(hovering);
+        // Also needed on the server: vanilla kicks a player whose vehicle floats while gravity applies.
+        this.setNoGravity(hovering);
+        tickJetEffects(hovering);
+
+        if (mobilityOn && MechMobility.LEGS_AQUA_TREADS.equals(legs) && isSubmergedOrInWater()
+                && this.tickCount % 3 == 0 && this.position().distanceToSqr(previous) > 1.0E-3
+                && this.level() instanceof ServerLevel sl) {
+            sl.sendParticles(ParticleTypes.SPLASH,
+                    this.getX(), this.getY() + 0.5, this.getZ(),
+                    5, 0.8, 0.2, 0.8, 0.05);
+        }
+
+        this.trackedAirborneFall += Math.max(0.0, previous.y - this.getY());
+        if (this.onGround()) {
+            if (this.trackedAirborneFall >= MechMobility.STOMP_MIN_FALL
+                    && this.stompCooldownTicks <= 0
+                    && MechMobility.triggerStompShockwave(this, rider)) {
+                this.stompCooldownTicks = MechMobility.STOMP_COOLDOWN_TICKS;
+            }
+            this.trackedAirborneFall = 0.0;
+        } else if (hovering || this.isInWater()) {
+            // Powered descent and sinking are not falls.
+            this.trackedAirborneFall = 0.0;
+        }
+    }
+
+    private void tickJetEffects(boolean hovering) {
+        if (!hovering) {
+            this.ticksSinceHover = Math.min(this.ticksSinceHover + 1, MechMobility.JET_REIGNITE_TICKS);
+            return;
+        }
+        if (!(this.level() instanceof ServerLevel sl)) {
+            return;
+        }
+        // An almost empty battery flickers hover on and off; only a real pause earns a new ignition.
+        if (this.ticksSinceHover >= MechMobility.JET_REIGNITE_TICKS) {
+            ArtilianVfx.playSound(sl, this.getX(), this.getY() + 1.0, this.getZ(),
+                    ArtilianSounds.MECH_JET_IGNITE.get(), SoundEvents.FIRECHARGE_USE,
+                    SoundSource.PLAYERS, 0.8F, 1.0F);
+            this.jetHumTicks = 0;
+        } else if (this.jetHumTicks % MechMobility.JET_HUM_INTERVAL_TICKS == 0) {
+            ArtilianVfx.playSound(sl, this.getX(), this.getY() + 1.0, this.getZ(),
+                    ArtilianSounds.MECH_JET_HOVER.get(), SoundEvents.CAMPFIRE_CRACKLE,
+                    SoundSource.PLAYERS, 0.45F, 1.0F);
+        }
+        this.jetHumTicks++;
+        this.ticksSinceHover = 0;
+
+        if (this.tickCount % 2 == 0) {
+            for (double side : new double[] {-FOOT_OFFSET_BLOCKS, FOOT_OFFSET_BLOCKS}) {
+                Vec3 foot = this.position().add(
+                        new Vec3(side, 0.4, 0.0).yRot(-this.getYRot() * Mth.DEG_TO_RAD));
+                sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, foot.x, foot.y, foot.z, 2, 0.18, 0.08, 0.18, 0.02);
+                sl.sendParticles(ParticleTypes.CLOUD, foot.x, foot.y - 0.3, foot.z, 1, 0.22, 0.05, 0.22, 0.02);
+            }
+        }
+    }
+
+    private void resetPilotTracking() {
+        this.pilotJump = false;
+        this.pilotDescend = false;
+        this.pilotBoost = false;
+        this.pendingLaunch = Vec3.ZERO;
+        this.lastPilotedPos = null;
+        this.trackedAirborneFall = 0.0;
+        this.ticksSinceHover = MechMobility.JET_REIGNITE_TICKS;
+        this.jetHumTicks = 0;
+    }
+
+    @Override
+    protected void addPassenger(Entity passenger) {
+        super.addPassenger(passenger);
+        if (passenger instanceof Player) {
+            resetPilotTracking();
+        }
+    }
+
+    /** Server-side launches (grapple) reach the pilot's client here; travel() blends them into its own velocity. */
+    @Override
+    public void lerpMotion(double x, double y, double z) {
+        Vec3 launch = new Vec3(x, y, z);
+        if (this.level().isClientSide && this.isControlledByLocalInstance()) {
+            if (launch.lengthSqr() > 0.04) {
+                this.pendingLaunch = launch;
+            }
+            return;
+        }
+        super.lerpMotion(x, y, z);
+    }
+
+    /** Giant strides: one footfall per half walk cycle instead of vanilla's every 1.67 blocks. */
+    @Override
+    protected float nextStep() {
+        return this.moveDist + 2.16F;
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        ArtilianVfx.playSound(this.level(), this.getX(), this.getY(), this.getZ(),
+                ArtilianSounds.MECH_STEP.get(), SoundEvents.IRON_GOLEM_STEP,
+                SoundSource.PLAYERS, 0.5F, 0.92F + this.random.nextFloat() * 0.16F);
     }
 
     private boolean isSubmergedOrInWater() {
@@ -479,57 +617,24 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
             double vy;
 
             if (mobilityOn && MechMobility.LEGS_HOVER_JETS.equals(legs)) {
-                if (this.pilotJump && getEnergy() >= MechMobility.HOVER_CLIMB_ENERGY_COST) {
-                    this.setNoGravity(true);
-                    setHovering(true);
-                    consumeEnergy(MechMobility.HOVER_CLIMB_ENERGY_COST);
-                    vy = MechMobility.HOVER_CLIMB_SPEED;
-                    speed = MechMobility.HOVER_HORIZONTAL_SPEED;
-                } else if (!this.onGround() && this.pilotDescend && getEnergy() >= MechMobility.HOVER_DESCEND_ENERGY_COST) {
-                    this.setNoGravity(true);
-                    setHovering(true);
-                    consumeEnergy(MechMobility.HOVER_DESCEND_ENERGY_COST);
-                    vy = MechMobility.HOVER_DESCEND_SPEED;
-                    speed = MechMobility.HOVER_HORIZONTAL_SPEED;
-                } else if (!this.onGround() && getEnergy() >= MechMobility.HOVER_HOLD_ENERGY_COST) {
-                    this.setNoGravity(true);
-                    setHovering(true);
-                    consumeEnergy(MechMobility.HOVER_HOLD_ENERGY_COST);
-                    vy = 0.0;
-                    speed = MechMobility.HOVER_HORIZONTAL_SPEED;
-                } else if (!this.onGround()) {
-                    this.setNoGravity(false);
-                    setHovering(false);
-                    vy = Math.max(this.getDeltaMovement().y - 0.04, MechMobility.SAFE_GLIDE_FALL_SPEED);
-                    speed = MechMobility.GROUND_SPEED_HOVER;
-                } else {
-                    this.setNoGravity(false);
-                    setHovering(false);
-                    vy = -0.04;
-                    speed = MechMobility.GROUND_SPEED_HOVER;
-                }
-                if (isHovering() && this.level() instanceof ServerLevel sl && this.tickCount % 2 == 0) {
-                    sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,
-                            this.getX(), this.getY() + 1.8, this.getZ(),
-                            3, 0.45, 0.15, 0.45, 0.02);
-                    sl.sendParticles(ParticleTypes.CLOUD,
-                            this.getX(), this.getY() + 1.2, this.getZ(),
-                            2, 0.4, 0.1, 0.4, 0.02);
-                }
+                MechMobility.HoverMode mode = MechMobility.resolveHoverMode(
+                        this.onGround(), this.pilotJump, this.pilotDescend, getEnergy());
+                this.setNoGravity(mode.isActive());
+                speed = mode.isActive() ? MechMobility.HOVER_HORIZONTAL_SPEED : MechMobility.GROUND_SPEED_HOVER;
+                vy = switch (mode) {
+                    case CLIMB -> MechMobility.HOVER_CLIMB_SPEED;
+                    case DESCEND -> MechMobility.HOVER_DESCEND_SPEED;
+                    case HOLD -> 0.0;
+                    case GLIDE -> Math.max(this.getDeltaMovement().y - 0.04, MechMobility.SAFE_GLIDE_FALL_SPEED);
+                    case GROUNDED -> -0.04;
+                };
             } else if (mobilityOn && MechMobility.LEGS_AQUA_TREADS.equals(legs)
                     && isSubmergedOrInWater()) {
                 this.setNoGravity(false);
-                setHovering(false);
                 speed = MechMobility.WATER_SPEED_AQUA;
                 vy = this.pilotJump ? 0.28 : (this.pilotDescend ? -0.18 : 0.04);
-                if (this.level() instanceof ServerLevel sl && this.tickCount % 3 == 0 && (forward != 0.0 || strafe != 0.0)) {
-                    sl.sendParticles(ParticleTypes.SPLASH,
-                            this.getX(), this.getY() + 0.5, this.getZ(),
-                            5, 0.8, 0.2, 0.8, 0.05);
-                }
             } else {
                 this.setNoGravity(false);
-                setHovering(false);
                 speed = MechMobility.groundSpeedFor(legs);
                 if (this.pilotJump && this.onGround()) {
                     vy = (mobilityOn && MechMobility.LEGS_STOMP_STRIDERS.equals(legs)) ? 0.64 : 0.58;
@@ -543,22 +648,16 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
             speed *= MechTiers.speedMultiplierFor(getModule(MechSlot.CHASSIS));
             double vx = (strafe * cos - forward * sin) * speed;
             double vz = (forward * cos + strafe * sin) * speed;
+            if (this.pendingLaunch != Vec3.ZERO) {
+                vx += this.pendingLaunch.x;
+                vy = Math.max(vy, this.pendingLaunch.y);
+                vz += this.pendingLaunch.z;
+                Vec3 faded = this.pendingLaunch.scale(0.8);
+                this.pendingLaunch = faded.lengthSqr() < 0.0025 ? Vec3.ZERO : faded;
+            }
             this.setDeltaMovement(vx, vy, vz);
             this.move(MoverType.SELF, this.getDeltaMovement());
             this.calculateEntityAnimation(false);
-
-            if (!this.onGround() && vy < 0.0) {
-                this.trackedAirborneFall += -vy;
-            } else if (this.onGround()) {
-                if (this.trackedAirborneFall >= MechMobility.STOMP_MIN_FALL
-                        && this.stompCooldownTicks <= 0
-                        && MechMobility.LEGS_STOMP_STRIDERS.equals(legs)) {
-                    if (MechMobility.triggerStompShockwave(this, rider)) {
-                        this.stompCooldownTicks = MechMobility.STOMP_COOLDOWN_TICKS;
-                    }
-                }
-                this.trackedAirborneFall = 0.0;
-            }
             return;
         }
 
@@ -613,9 +712,7 @@ public class ArtilianMechEntity extends PathfinderMob implements GeoEntity {
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
         if (passenger instanceof Player) {
-            this.pilotJump = false;
-            this.pilotDescend = false;
-            this.pilotBoost = false;
+            resetPilotTracking();
         }
         if (!this.emergencyEjecting) {
             MechMobility.applySafeEjectProtection(this, passenger, false);

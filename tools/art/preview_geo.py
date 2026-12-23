@@ -281,7 +281,26 @@ def render_angle(
     return panel
 
 
-def preview_target(target: str, out_path: Path | None = None, only_bones: set[str] | None = None) -> Path:
+def apply_mech_loadout(geo: dict, loadout: str) -> None:
+    """Drop every swappable module bone not in 'left_arm,right_arm,legs', as ArtilianMechModel does in game."""
+    left_arm, right_arm, legs = loadout.split(",")
+    bones = geo["minecraft:geometry"][0]["bones"]
+    base = {"left_arm", "right_arm", "left_leg", "right_leg", "left_foot", "right_foot"}
+    keep = {f"left_arm_{left_arm}", f"right_arm_{right_arm}"} | {
+        f"{side}_{part}_{legs}" for side in ("left", "right") for part in ("leg", "foot")
+    }
+    geo["minecraft:geometry"][0]["bones"] = [
+        b for b in bones
+        if b["name"] in base | keep or not any(b["name"].startswith(prefix + "_") for prefix in base)
+    ]
+
+
+def preview_target(
+    target: str,
+    out_path: Path | None = None,
+    only_bones: set[str] | None = None,
+    loadout: str | None = None,
+) -> Path:
     if target.startswith("entity/"):
         name = target.split("/", 1)[1]
         if name in ("canopy_wyvern",):
@@ -305,6 +324,9 @@ def preview_target(target: str, out_path: Path | None = None, only_bones: set[st
     glow = Image.open(glow_path).convert("RGBA") if glow_path.exists() else None
     if glow is not None and glow.size != tex.size:
         glow = None
+
+    if name.startswith("artilian_mech"):
+        apply_mech_loadout(geo, loadout or "standard_fist,standard_fist,standard_legs")
 
     quads = _cube_quads(geo, tex.size, only_bones=only_bones)
 
@@ -334,6 +356,7 @@ def main() -> int:
     parser.add_argument("target", nargs="?", help="Model target like entity/crystal_colossus or armor/prismatic_armor")
     parser.add_argument("--out", type=Path, default=None, help="Output PNG path")
     parser.add_argument("--bones", type=str, default=None, help="Comma-separated bone names to isolate")
+    parser.add_argument("--loadout", default=None, help="Mech modules to show: left_arm,right_arm,legs")
     parser.add_argument("--phase3", action="store_true", help="Render previews for all Phase 3 models")
     args = parser.parse_args()
 
@@ -348,7 +371,7 @@ def main() -> int:
         parser.error("Provide a target (e.g. entity/crystal_colossus) or --phase3")
 
     for t in targets:
-        out = preview_target(t, args.out if len(targets) == 1 else None, only_bones=only_bones)
+        out = preview_target(t, args.out if len(targets) == 1 else None, only_bones=only_bones, loadout=args.loadout)
         print(f"Rendered {t} -> {out}")
     return 0
 

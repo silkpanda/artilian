@@ -3,6 +3,7 @@ package com.silkpanda.artilian.client;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.mech.ArtilianMechEntity;
 import com.silkpanda.artilian.mech.MechArmModules;
+import com.silkpanda.artilian.mech.MechMobility;
 import com.silkpanda.artilian.mech.MechSlot;
 import com.silkpanda.artilian.mech.MechTiers;
 import net.minecraft.resources.ResourceLocation;
@@ -10,10 +11,11 @@ import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
 
+import java.util.List;
 import java.util.Map;
 
 /**
- * GeckoLib model for the 9.0-block-tall {@link ArtilianMechEntity} with swappable 3D arm attachments
+ * GeckoLib model for the 9.0-block-tall {@link ArtilianMechEntity} with swappable 3D arm and leg attachments
  * and 6 bespoke livery texture sheets (with matching {@code _glowmask.png} files).
  */
 public class ArtilianMechModel extends GeoModel<ArtilianMechEntity> {
@@ -23,6 +25,9 @@ public class ArtilianMechModel extends GeoModel<ArtilianMechEntity> {
             ArtilianMod.id("textures/entity/artilian_mech.png");
     private static final ResourceLocation ANIMATIONS =
             ArtilianMod.id("animations/entity/artilian_mech.animation.json");
+
+    private static final List<String> LEG_BONE_PREFIXES =
+            List.of("left_leg_", "right_leg_", "left_foot_", "right_foot_");
 
     private static final Map<String, ResourceLocation> LIVERY_TEXTURES = Map.of(
             MechTiers.PAINT_SUNSTEEL_GOLD, TEXTURE,
@@ -59,6 +64,14 @@ public class ArtilianMechModel extends GeoModel<ArtilianMechEntity> {
 
             boolean showRight = moduleId.equals(rightArm);
             this.getBone("right_arm_" + moduleId).ifPresent(bone -> hide(bone, !showRight));
+        }
+
+        String legs = mech.getModule(MechSlot.LEGS);
+        for (String moduleId : MechMobility.LEG_ATTACHMENT_MODULES) {
+            boolean show = moduleId.equals(legs);
+            for (String part : LEG_BONE_PREFIXES) {
+                this.getBone(part + moduleId).ifPresent(bone -> hide(bone, !show));
+            }
         }
 
         int leftSwing = mech.getLeftArmSwingTicks();

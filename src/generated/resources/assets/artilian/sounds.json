@@ -23,6 +23,42 @@
     ],
     "subtitle": "subtitle.artilian.decor.trophy_chime"
   },
+  "mech.jet_hover": {
+    "sounds": [
+      "artilian:mech/jet_hover"
+    ],
+    "subtitle": "subtitle.artilian.mech.jet_hover"
+  },
+  "mech.jet_ignite": {
+    "sounds": [
+      "artilian:mech/jet_ignite"
+    ],
+    "subtitle": "subtitle.artilian.mech.jet_ignite"
+  },
+  "mech.latch": {
+    "sounds": [
+      "artilian:mech/latch"
+    ],
+    "subtitle": "subtitle.artilian.mech.latch"
+  },
+  "mech.power_down": {
+    "sounds": [
+      "artilian:mech/power_down"
+    ],
+    "subtitle": "subtitle.artilian.mech.power_down"
+  },
+  "mech.step": {
+    "sounds": [
+      "artilian:mech/step"
+    ],
+    "subtitle": "subtitle.artilian.mech.step"
+  },
+  "mech.stomp": {
+    "sounds": [
+      "artilian:mech/stomp"
+    ],
+    "subtitle": "subtitle.artilian.mech.stomp"
+  },
   "pet.capture": {
     "sounds": [
       "artilian:pet/pet_capture"

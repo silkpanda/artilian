@@ -77,6 +77,10 @@ public final class MechPilotClientEvents {
             boolean descend = KEY_MECH_DESCEND.isDown();
             boolean boost = mc.options.keySprint.isDown();
             int id = mech.getId();
+            if (mech.getControllingPassenger() == player) {
+                // This client moves the mech, so its own copy needs the keys; the packet only tells the server.
+                mech.setPilotControls(jump, descend, boost);
+            }
             if (id != lastEntityId || jump != lastJump || descend != lastDescend || boost != lastBoost
                     || player.tickCount % 4 == 0) {
                 lastEntityId = id;

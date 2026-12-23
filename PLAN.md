@@ -6,15 +6,15 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-12-21 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-23 by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **`release/1.4.5-all-features` (`adventures-in-artilian-1.4.5.jar`)** merged all unmerged feature branches (`phase-10-stage-4-mech-tiers-copilot`, `pets/increase-spawn-rates`, `pets/solarwing`, `pets/starlight-star-bright`) with Solarwing & Starlight Star Bright wired into Bestiary (`33` entries, `20` pets) and Pet Signature Abilities (`377/377` GameTests green, `lint_art.py --strict` clean), deployed to all family CurseForge `mods/`. |
-| **Next** | Family co-op playtest of `1.4.5` (Phase 9 home/magic/decor/audio, Phase 10 buildable mechs/tiers/co-pilot perch, Solarwing, Starlight Star Bright, and boosted pet spawn rates); start **Phase 10 Stage 5 (`1.5.0` Phase 10 Art Pass, Co-op Mech Playtest & Checkpoint)** and open/update PR to merge `release/1.4.5-all-features` into `main`. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.4.5` features (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
-| **Other work in flight** | `plan/2026-12-03-buildable-mech-suits` (docs); open PR #31 (`phase-9-stage-2-magic-expansion`) superseded by `release/1.4.5-all-features`. |
-| **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
+| **In progress** | **Phase 10 Stage 5 (`1.5.0`)** on `phase-10-stage-5-art-pass-checkpoint`, cut from `release/1.4.5-all-features`. Leg module art, mech sounds and effects, and the mech controls fix (`QA-16`) are built; `385/385` GameTests green and `adventures-in-artilian-1.5.0.jar` built. **The two-player mech playtest has not been run**, so the stage is not complete. Not pushed, no PR, not deployed. |
+| **Next** | 1. Two-player mech playtest on `1.5.0`: jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art. 2. Push the branch and open the PR into `main` (carries all of Phases 8–10). 3. Fix `QA-17` (dragon climb and descend keys). |
+| **Waiting on the owner** | 1. The `1.5.0` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
+| **Other work in flight** | `cleanup/2026-12-23-tech-debt` (`4c74289`, another session): nine bug fixes, `QA-04`–`QA-15`. It shares no code files with this stage; both edit `PLAN.md` and `qa/FINDINGS.md`. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
+| **Loose ends** | `QA-18`: two GameTests sometimes fail alongside an unrelated failure, cause unknown. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` left untouched. |
 
 ---
 
@@ -34,7 +34,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | ✅ Complete (`1.2.0`) |
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ✅ Complete (`1.3.0`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ✅ Complete (`1.4.0`) |
-| 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | ⏹ Planned |
+| 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | 🔨 Stage 5 built; co-op playtest outstanding |
 | 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | ⏹ Planned |
 
 ---
@@ -1538,7 +1538,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | 2 | `1.4.2` | Kid-Friendly Piloting, Safe Eject & Mobility Modules | Giant-scale `2.5`–`3.0`-block step height, auto-zoomed 3rd-person piloting camera, cockpit HUD (Integrity/Energy bar non-overlapping with Boss/Locator/Mana HUD), non-lethal shutdown & safe eject (`Slow Falling`, returns to Recall Beacon with zero lost parts, `P10-02`), plus swappable `Stomp Striders`, `Hover Jets`, and `Aqua Treads` | ✅ Complete |
 | 3 | `1.4.3` | Swappable Arm Modules — Combat, Mining & Co-op Utility | Visually rendered left/right arms (`Sunsteel Shield Arm`, `Starlight Plasma Cannon`, `Prismatic Drill Arm`, `Grapple/Magnet Claw`, `Dragonfire/Frost Blaster`) with strict `KidSafeTargets` filtering, `BlockEntity` protection, and configurable terrain-mining safety (`P10-03`) | ✅ Complete |
 | 4 | `1.4.4` | Material Chassis Tiers, Liveries & Pet Co-Pilot Perch | Upgrade tiers (`Sunsteel Mk.I` → `Starlight Mk.II` → `Prismatic Mk.III` → `Dragonscale Mk.IV` → `Twin-Star Mk.V`), Eye Realm & Dragon Jungle paint liveries, shoulder Pet Co-Pilot perch (active pet rides and triggers signature abilities), plus Field Guide, Advancement & Quest Board integration | ✅ Complete |
-| 5 | `1.5.0` | Phase 10 Art Pass, Co-op Mech Playtest & `1.5.0` Checkpoint | `lint_art.py --strict` across all modular chassis/arms/legs & glowmasks, custom stomp/jet/latch SFX & VFX, dual-mech LAN co-op playtest, and `adventures-in-artilian-1.5.0.jar` | ⏹ Planned |
+| 5 | `1.5.0` | Phase 10 Art Pass, Co-op Mech Playtest & `1.5.0` Checkpoint | `lint_art.py --strict` across all modular chassis/arms/legs & glowmasks, custom stomp/jet/latch SFX & VFX, dual-mech LAN co-op playtest, and `adventures-in-artilian-1.5.0.jar` | 🔨 Built; playtest outstanding |
 
 - **Key Invariants & Security Gates (`P10-01`–`P10-03`):**
   - `P10-01`: Owner-only piloting/docking/customization by default (optional explicit co-op share toggle), zero part/mech duplication on recall/dock, hopper/capability immunity on the Mech Assembly Bay.
@@ -1624,6 +1624,28 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Security Gate:** `P10-04` logged as `FIXED` in `security/FINDINGS.md` (owner-only Pet Co-Pilot boarding/dismount, spectator gate on perches & tier unlocks, non-owner upgrade kit block, sparring pet exclusion, and `KidSafeTargets` exclusion for `ArtilianMechEntity`).
 - **Evidence & Done When:** `qa/evidence/previews/artilian_mech_eye_realm.png`, `qa/evidence/previews/artilian_mech_dragon_jungle.png`, and `qa/evidence/previews/artilian_mech_twin_star_royal.png` inspected; `python tools/art/lint_art.py --strict`, `./gradlew runData`, `./gradlew build`, and `./gradlew runGameTestServer` (`372/372` green) all passed; `adventures-in-artilian-1.4.4.jar` built.
 
+#### Phase 10 — Stage 5 (`1.5.0`): Phase 10 Art Pass, Co-op Mech Playtest & Checkpoint
+
+- **Status:** 🔨 Built, playtest outstanding (`phase-10-stage-5-art-pass-checkpoint`, `385/385` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.5.0.jar` built)
+- **Art Brief (3 leg modules, 12 new bones):** each has to be recognizable from its outline at piloting distance.
+  - `stomp_striders`: oversized hazard-striped boots with a pile-driver ram beside each shin.
+  - `hover_jets`: rocket nacelles outboard and behind each calf, glowing nozzles, a swept stabilizer.
+  - `aqua_treads`: a tank tread each side of the foot and a fish-tail dive fin behind the shin.
+  - Cubes are appended after every existing bone, so older geometry and UVs are unchanged. All 6 liveries regenerated. `preview_geo.py` gained `--loadout left_arm,right_arm,legs`.
+- **Sound & VFX:** six synthesized sounds (`mech.step`, `mech.stomp`, `mech.jet_ignite`, `mech.jet_hover`, `mech.latch`, `mech.power_down`) with subtitles, from `make_soundscape.py --only mech`; the 12 older tracks are unchanged. Latch plays on deploy, module swap and co-pilot boarding.
+- **Why & Decisions:**
+  - Fixed `QA-16`: jump, hover, stomp and grapple launch did nothing for a real pilot. Movement now runs on the pilot's client; energy, stomp and effects run on the server.
+  - Tests for piloted movement must go through `tickRidden` and vehicle packets. Calling `travel()` on the server tests a path the game never takes.
+- **Tests & Red-proofs (`8` new, `385/385` total):**
+  - `serverAuthoritativeHoverRunsWithoutTravel`, `stompFiresFromServerTrackedFallWithoutTravel`, `jumpAndStompRoundTripThroughVehiclePackets` (red-proof #1: removed the `tickPilotSystems` call → all three and `hoverJetsClimbConsumeEnergyAndSafeGlideWhenDepleted` failed → restored green)
+  - `jumpAndStompRoundTripThroughVehiclePackets` (red-proof #2: ignored the jump key in `travel()` → "peaked at 0.0" → restored green)
+  - `phase10MechSoundsLegArtAndRecipesComplete` (red-proof #3: renamed one leg bone → "Leg module has no 3D art: left_foot_aqua_treads" → restored green)
+  - `grappleLaunchIsSentToThePilotsClient` (red-proof #4: removed the launch velocity → "strongest was 0.0" → restored green; removing only `hurtMarked` left it green, so that flag is not what the test proves)
+  - `hoverModePrecedenceAndEnergyThresholds`, `twoMechsSideBySideStayIndependent`, `phase10KidSafeInvariantsHold` (no red-proof run)
+  - Unrelated tests also failed in 4 of the 5 broken-on-purpose runs: see `QA-18`.
+- **Evidence:** `qa/evidence/previews/artilian_mech_legs_stomp_striders.png`, `artilian_mech_legs_hover_jets.png` and `artilian_mech_legs_aqua_treads.png` inspected.
+- **Outstanding:** two real clients against one server. An automated run was tried on 2026-12-23, but the PC was locked and Minecraft could not find a monitor. Nobody has yet heard the sounds or seen the leg art in game.
+
 ### Phase 11: Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale (`1.5.1` → `2.0.0`)
 
 - **Goal:** Deliver a third signature dimension chosen with Alex & Steve, culminating in the `2.0.0` Grand Finale.
@@ -1640,7 +1662,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 ## Security Gates Summary (`P1-01`–`P10-04`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`372/372`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`385/385`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|

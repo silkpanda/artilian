@@ -983,6 +983,12 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("subtitle.artilian.boss.impact_boom", "Boss attack impacts");
         this.add("subtitle.artilian.chester.upgrade", "Chester upgraded");
         this.add("subtitle.artilian.decor.trophy_chime", "Trophy placed on pedestal");
+        this.add("subtitle.artilian.mech.step", "Mech stomps along");
+        this.add("subtitle.artilian.mech.stomp", "Mech slams the ground");
+        this.add("subtitle.artilian.mech.jet_ignite", "Hover Jets ignite");
+        this.add("subtitle.artilian.mech.jet_hover", "Hover Jets hum");
+        this.add("subtitle.artilian.mech.latch", "Mech part latches");
+        this.add("subtitle.artilian.mech.power_down", "Mech folds away");
 
         this.add("guide.artilian.page.chester_upgrades.title", "Chester Upgrades & Hats");
         this.add("guide.artilian.page.chester_upgrades.summary",

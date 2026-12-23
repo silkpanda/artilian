@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-/** Generates {@code assets/artilian/sounds.json} for all custom Phase 9 soundscape events. */
+/** Generates {@code assets/artilian/sounds.json} for all custom soundscape events. */
 public class ArtilianSoundDefinitionsProvider extends SoundDefinitionsProvider {
     public ArtilianSoundDefinitionsProvider(PackOutput output, ExistingFileHelper helper) {
         super(output, ArtilianMod.MODID, helper);
@@ -44,6 +44,19 @@ public class ArtilianSoundDefinitionsProvider extends SoundDefinitionsProvider {
                 "subtitle.artilian.chester.upgrade");
         registerSingle(ArtilianSounds.DECOR_TROPHY_CHIME, "decor/trophy_chime",
                 "subtitle.artilian.decor.trophy_chime");
+
+        registerSingle(ArtilianSounds.MECH_STEP, "mech/step",
+                "subtitle.artilian.mech.step");
+        registerSingle(ArtilianSounds.MECH_STOMP, "mech/stomp",
+                "subtitle.artilian.mech.stomp");
+        registerSingle(ArtilianSounds.MECH_JET_IGNITE, "mech/jet_ignite",
+                "subtitle.artilian.mech.jet_ignite");
+        registerSingle(ArtilianSounds.MECH_JET_HOVER, "mech/jet_hover",
+                "subtitle.artilian.mech.jet_hover");
+        registerSingle(ArtilianSounds.MECH_LATCH, "mech/latch",
+                "subtitle.artilian.mech.latch");
+        registerSingle(ArtilianSounds.MECH_POWER_DOWN, "mech/power_down",
+                "subtitle.artilian.mech.power_down");
     }
 
     private void registerSingle(

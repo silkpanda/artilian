@@ -8,10 +8,12 @@ import com.silkpanda.artilian.pet.PetStance;
 import com.silkpanda.artilian.progression.ProgressionService;
 import com.silkpanda.artilian.quest.QuestBoardService;
 import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
 import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -74,6 +76,9 @@ public final class MechCoPilotService {
                 pet.position().add(0.0, 0.4, 0.0), 1.2, 12, 0.02);
         level.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
                 pet.getHappySound(), SoundSource.PLAYERS, 0.85F, 1.25F);
+        ArtilianVfx.playSound(level, pet.getX(), pet.getY(), pet.getZ(),
+                ArtilianSounds.MECH_LATCH.get(), SoundEvents.PISTON_EXTEND,
+                SoundSource.PLAYERS, 0.6F, 1.15F);
 
         ProgressionService.onMechCoPilotBoarded(player);
         QuestBoardService.onMechCoPilotAction(player);

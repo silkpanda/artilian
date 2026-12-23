@@ -3,22 +3,32 @@ package com.silkpanda.artilian.gametest;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.mech.ArtilianMechEntity;
+import com.silkpanda.artilian.mech.MechArmModules;
 import com.silkpanda.artilian.mech.MechHangarData;
 import com.silkpanda.artilian.mech.MechMobility;
 import com.silkpanda.artilian.mech.MechService;
 import com.silkpanda.artilian.mech.MechSlot;
 import com.silkpanda.artilian.registry.ArtilianEntities;
+import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.network.protocol.game.ServerboundMoveVehiclePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -159,6 +169,7 @@ public class MechPilotingMobilityGameTests {
 
         float energyBefore = mech.getEnergy();
         mech.setPilotControls(true, false, false);
+        mech.tickRidden(alex, Vec3.ZERO);
         mech.travel(Vec3.ZERO);
 
         helper.assertTrue(mech.isHovering(), "Hover Jets must enter hovering state on climb");
@@ -171,6 +182,7 @@ public class MechPilotingMobilityGameTests {
         mech.setPos(mech.getX(), mech.getY() + 2.0D, mech.getZ());
         mech.setOnGround(false);
         mech.setPilotControls(false, false, false);
+        mech.tickRidden(alex, Vec3.ZERO);
         mech.travel(Vec3.ZERO);
 
         helper.assertTrue(!mech.isHovering(), "Depleted Hover Jets must exit active hover");
@@ -210,5 +222,227 @@ public class MechPilotingMobilityGameTests {
 
         MechService.foldMech(alex, mech);
         helper.succeed();
+    }
+
+    /**
+     * QA-16 regression: with a real pilot the server never calls travel(), so hover energy and state
+     * must work from tickRidden alone.
+     */
+    @GameTest(template = "empty")
+    public static void serverAuthoritativeHoverRunsWithoutTravel(GameTestHelper helper) {
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexServerHover", new Vec3(3.5, 2.0, 3.5));
+        helper.assertTrue(MechService.tryEquipModule(alex, MechSlot.LEGS, MechMobility.LEGS_HOVER_JETS),
+                "Equipping hover_jets must succeed");
+        ArtilianMechEntity mech = MechService.deployMech(alex, helper.absoluteVec(new Vec3(3.5, 2.0, 3.5)));
+        helper.assertTrue(mech != null && alex.startRiding(mech, true), "Owner must deploy and mount Mech");
+        helper.assertFalse(mech.isControlledByLocalInstance(),
+                "The server must not be the side that moves a piloted Mech");
+
+        float before = mech.getEnergy();
+        mech.setPilotControls(true, false, false);
+        mech.tickRidden(alex, Vec3.ZERO);
+        helper.assertTrue(mech.isHovering() && mech.isNoGravity(),
+                "Server must mark the Mech hovering without travel()");
+        helper.assertTrue(Math.abs(before - mech.getEnergy() - MechMobility.HOVER_CLIMB_ENERGY_COST) < 1.0E-3F,
+                "One climbing tick must cost exactly one climb charge, used " + (before - mech.getEnergy()));
+
+        mech.setPilotControls(false, false, false);
+        mech.setOnGround(true);
+        mech.tickRidden(alex, Vec3.ZERO);
+        helper.assertTrue(!mech.isHovering() && !mech.isNoGravity(), "Landing must switch the jets off");
+
+        MechService.foldMech(alex, mech);
+        helper.succeed();
+    }
+
+    /** QA-16 regression: the stomp must fire from positions the pilot's client reports. */
+    @GameTest(template = "empty")
+    public static void stompFiresFromServerTrackedFallWithoutTravel(GameTestHelper helper) {
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexServerStomp", new Vec3(3.5, 2.0, 3.5));
+        helper.assertTrue(MechService.tryEquipModule(alex, MechSlot.LEGS, MechMobility.LEGS_STOMP_STRIDERS),
+                "Equipping stomp_striders must succeed");
+        Vec3 ground = helper.absoluteVec(new Vec3(3.5, 2.0, 3.5));
+        ArtilianMechEntity mech = MechService.deployMech(alex, ground);
+        helper.assertTrue(mech != null && alex.startRiding(mech, true), "Owner must deploy and mount Mech");
+        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(6, 2, 3));
+        Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, new BlockPos(1, 2, 3));
+        float zombieHp = zombie.getHealth();
+        float villagerHp = villager.getHealth();
+
+        // A short hop stays under STOMP_MIN_FALL and must not stomp.
+        fallTo(mech, alex, ground, 1.0);
+        helper.assertTrue(zombie.getHealth() == zombieHp, "A one-block hop must not trigger the stomp");
+
+        float energy = mech.getEnergy();
+        fallTo(mech, alex, ground, 2.5);
+        helper.assertTrue(zombie.getHealth() < zombieHp, "Landing a 2.5-block fall must stomp the Zombie");
+        helper.assertTrue(villager.getHealth() == villagerHp, "The stomp must NOT harm the Villager");
+        helper.assertTrue(energy - mech.getEnergy() >= MechMobility.STOMP_ENERGY_COST - 1.0E-3F,
+                "The stomp must use its energy");
+
+        float afterStomp = mech.getEnergy();
+        mech.tickRidden(alex, Vec3.ZERO);
+        helper.assertTrue(mech.getEnergy() == afterStomp, "Standing on the ground must not stomp again");
+
+        MechService.foldMech(alex, mech);
+        helper.succeed();
+    }
+
+    private static void fallTo(ArtilianMechEntity mech, ServerPlayer pilot, Vec3 ground, double height) {
+        for (double y = height; y > 0.01; y -= 0.5) {
+            mech.setPos(ground.x, ground.y + y, ground.z);
+            mech.setOnGround(false);
+            mech.tickRidden(pilot, Vec3.ZERO);
+        }
+        mech.setPos(ground.x, ground.y, ground.z);
+        mech.setOnGround(true);
+        mech.tickRidden(pilot, Vec3.ZERO);
+    }
+
+    @GameTest(template = "empty")
+    public static void hoverModePrecedenceAndEnergyThresholds(GameTestHelper helper) {
+        float full = 100.0F;
+        assertMode(helper, MechMobility.HoverMode.CLIMB, true, true, false, full);
+        assertMode(helper, MechMobility.HoverMode.CLIMB, false, true, true, full);
+        assertMode(helper, MechMobility.HoverMode.DESCEND, false, false, true, full);
+        assertMode(helper, MechMobility.HoverMode.HOLD, false, false, false, full);
+        assertMode(helper, MechMobility.HoverMode.GROUNDED, true, false, true, full);
+        assertMode(helper, MechMobility.HoverMode.HOLD, false, true, false,
+                MechMobility.HOVER_CLIMB_ENERGY_COST - 0.01F);
+        assertMode(helper, MechMobility.HoverMode.GLIDE, false, true, false,
+                MechMobility.HOVER_HOLD_ENERGY_COST - 0.01F);
+        assertMode(helper, MechMobility.HoverMode.GLIDE, false, false, true,
+                MechMobility.HOVER_DESCEND_ENERGY_COST - 0.01F);
+        assertMode(helper, MechMobility.HoverMode.GROUNDED, true, true, false, 0.0F);
+        helper.succeed();
+    }
+
+    private static void assertMode(GameTestHelper helper, MechMobility.HoverMode expected,
+                                   boolean onGround, boolean jump, boolean descend, float energy) {
+        MechMobility.HoverMode actual = MechMobility.resolveHoverMode(onGround, jump, descend, energy);
+        helper.assertTrue(actual == expected, "Expected " + expected + " but got " + actual
+                + " (ground=" + onGround + ", jump=" + jump + ", descend=" + descend + ", energy=" + energy + ")");
+    }
+
+    /**
+     * QA-16 regression, both halves together: one Mech is moved by a "local" pilot as that player's own
+     * client would move it, and its positions reach the server's Mech through the real vehicle packet handler.
+     */
+    @GameTest(template = "empty")
+    public static void jumpAndStompRoundTripThroughVehiclePackets(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Vec3 ground = buildArena(helper);
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexRoundTrip", new Vec3(3.5, 2.0, 3.5));
+        helper.assertTrue(MechService.tryEquipModule(alex, MechSlot.LEGS, MechMobility.LEGS_STOMP_STRIDERS),
+                "Equipping stomp_striders must succeed");
+        ArtilianMechEntity serverMech = MechService.deployMech(alex, ground);
+        helper.assertTrue(serverMech != null && alex.startRiding(serverMech, true), "Owner must deploy and mount Mech");
+
+        ServerPlayer localPilot = new ServerPlayer(
+                level.getServer(), level, alex.getGameProfile(), alex.clientInformation()) {
+            @Override
+            public boolean isLocalPlayer() {
+                return true;
+            }
+
+            @Override
+            public boolean isSpectator() {
+                return false;
+            }
+        };
+        Connection localConnection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(localConnection);
+        localPilot.connection = new ServerGamePacketListenerImpl(level.getServer(), localConnection, localPilot,
+                CommonListenerCookie.createInitial(alex.getGameProfile(), false));
+        ArtilianMechEntity clientMech = ArtilianEntities.ARTILIAN_MECH.get().create(level);
+        helper.assertTrue(clientMech != null, "Client-side copy must create");
+        clientMech.setOwnerUuid(alex.getUUID());
+        clientMech.applyLoadout(MechService.getHangar(alex).getLoadout());
+        clientMech.moveTo(ground.x, ground.y, ground.z, 0.0F, 0.0F);
+        helper.assertTrue(localPilot.startRiding(clientMech, true) && clientMech.isControlledByLocalInstance(),
+                "The local pilot must control the client-side copy");
+
+        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(6, ARENA_Y, 3));
+        float zombieHp = zombie.getHealth();
+        // Mounting teleports the player; the server ignores vehicle packets until the client acknowledges it.
+        for (int id = 1; id <= 16; id++) {
+            alex.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(id));
+        }
+        alex.connection.tick();
+        clientMech.travel(Vec3.ZERO);
+
+        double peak = 0.0;
+        for (int tick = 0; tick < 60; tick++) {
+            clientMech.setPilotControls(tick < 3, false, false);
+            clientMech.travel(Vec3.ZERO);
+            alex.connection.handleMoveVehicle(new ServerboundMoveVehiclePacket(clientMech));
+            serverMech.tickRidden(alex, Vec3.ZERO);
+            peak = Math.max(peak, serverMech.getY() - ground.y);
+        }
+
+        helper.assertTrue(peak >= MechMobility.STOMP_MIN_FALL,
+                "Pressing jump must lift the server's Mech high enough to stomp, peaked at " + peak);
+        helper.assertTrue(serverMech.onGround() && Math.abs(serverMech.getY() - ground.y) < 0.05,
+                "The server's Mech must land again, at +" + (serverMech.getY() - ground.y));
+        helper.assertTrue(zombie.getHealth() < zombieHp, "Landing a real Stomp Striders jump must stomp the Zombie");
+
+        localPilot.stopRiding();
+        clientMech.discard();
+        MechService.foldMech(alex, serverMech);
+        clearArena(helper);
+        helper.succeed();
+    }
+
+    /** QA-16 regression: the server cannot move a piloted Mech, so the grapple launch must be sent to the pilot. */
+    @GameTest(template = "empty")
+    public static void grappleLaunchIsSentToThePilotsClient(GameTestHelper helper) {
+        Vec3 ground = buildArena(helper);
+        ServerPlayer alex = spawnTestPlayer(helper, "AlexGrapplePkt", new Vec3(3.5, ARENA_Y, 3.5));
+        helper.assertTrue(MechService.tryEquipModule(alex, MechSlot.RIGHT_ARM, "grapple_magnet_claw"),
+                "Equipping grapple_magnet_claw must succeed");
+        ArtilianMechEntity mech = MechService.deployMech(alex, ground);
+        helper.assertTrue(mech != null && alex.startRiding(mech, true), "Owner must deploy and mount Mech");
+        EmbeddedChannel channel = (EmbeddedChannel) alex.connection.getConnection().channel();
+
+        helper.runAfterDelay(5, () -> {
+            // Entity packets only go to players who have been sent the chunk; the mock login skips that step.
+            alex.connection.chunkSender.sendNextChunks(alex);
+            helper.getLevel().getChunkSource().move(alex);
+            channel.outboundMessages().clear();
+            alex.setYRot(0.0F);
+            alex.setXRot(60.0F);
+            helper.assertTrue(MechArmModules.fireArm(mech, alex, true), "The grapple must fire");
+        });
+        helper.runAfterDelay(8, () -> {
+            channel.runPendingTasks();
+            double launch = channel.outboundMessages().stream()
+                    .filter(ClientboundSetEntityMotionPacket.class::isInstance)
+                    .map(ClientboundSetEntityMotionPacket.class::cast)
+                    .filter(packet -> packet.getId() == mech.getId())
+                    .mapToDouble(packet -> new Vec3(packet.getXa(), packet.getYa(), packet.getZa()).length())
+                    .max().orElse(0.0);
+            helper.assertTrue(launch > 0.2, "The pilot must be sent the grapple launch, strongest was " + launch);
+            MechService.foldMech(alex, mech);
+            clearArena(helper);
+            helper.succeed();
+        });
+    }
+
+    private static final int ARENA_Y = 21;
+
+    /** The empty template is a small barrier box; a 9-block Mech needs open air over a real floor. */
+    private static Vec3 buildArena(GameTestHelper helper) {
+        fillArena(helper, Blocks.STONE.defaultBlockState());
+        return helper.absoluteVec(new Vec3(3.5, ARENA_Y, 3.5));
+    }
+
+    private static void clearArena(GameTestHelper helper) {
+        fillArena(helper, Blocks.AIR.defaultBlockState());
+    }
+
+    private static void fillArena(GameTestHelper helper, BlockState state) {
+        for (BlockPos pos : BlockPos.betweenClosed(-1, ARENA_Y - 1, -1, 8, ARENA_Y - 1, 8)) {
+            helper.setBlock(pos, state);
+        }
     }
 }

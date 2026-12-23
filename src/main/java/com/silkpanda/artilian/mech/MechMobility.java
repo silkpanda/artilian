@@ -1,6 +1,9 @@
 package com.silkpanda.artilian.mech;
 
+import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
 import com.silkpanda.artilian.safety.KidSafeTargets;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -24,6 +27,9 @@ public final class MechMobility {
     public static final String LEGS_STOMP_STRIDERS = "stomp_striders";
     public static final String LEGS_HOVER_JETS = "hover_jets";
     public static final String LEGS_AQUA_TREADS = "aqua_treads";
+    /** Leg modules with their own 3D attachment bones; standard legs show none of them. */
+    public static final List<String> LEG_ATTACHMENT_MODULES =
+            List.of(LEGS_STOMP_STRIDERS, LEGS_HOVER_JETS, LEGS_AQUA_TREADS);
 
     public static final float STANDARD_STEP_HEIGHT = 2.5F;
     public static final float STOMP_STEP_HEIGHT = 3.0F;
@@ -55,6 +61,48 @@ public final class MechMobility {
     public static final int EMERGENCY_EJECT_SLOW_FALL_TICKS = 160;
     public static final int EMERGENCY_EJECT_RESISTANCE_TICKS = 80;
     public static final float EMERGENCY_RECOVER_INTEGRITY_RATIO = 0.25F;
+
+    /** Hover must have been off this long before the ignition sound may play again. */
+    public static final int JET_REIGNITE_TICKS = 20;
+    public static final int JET_HUM_INTERVAL_TICKS = 18;
+
+    /** What the Hover Jets are doing this tick. Resolved separately by the pilot's client (movement) and the server (energy). */
+    public enum HoverMode {
+        GROUNDED(0.0F, false),
+        CLIMB(HOVER_CLIMB_ENERGY_COST, true),
+        DESCEND(HOVER_DESCEND_ENERGY_COST, true),
+        HOLD(HOVER_HOLD_ENERGY_COST, true),
+        GLIDE(0.0F, false);
+
+        private final float energyCost;
+        private final boolean active;
+
+        HoverMode(float energyCost, boolean active) {
+            this.energyCost = energyCost;
+            this.active = active;
+        }
+
+        public float energyCost() {
+            return this.energyCost;
+        }
+
+        public boolean isActive() {
+            return this.active;
+        }
+    }
+
+    public static HoverMode resolveHoverMode(boolean onGround, boolean jump, boolean descend, float energy) {
+        if (jump && energy >= HOVER_CLIMB_ENERGY_COST) {
+            return HoverMode.CLIMB;
+        }
+        if (onGround) {
+            return HoverMode.GROUNDED;
+        }
+        if (descend && energy >= HOVER_DESCEND_ENERGY_COST) {
+            return HoverMode.DESCEND;
+        }
+        return energy >= HOVER_HOLD_ENERGY_COST ? HoverMode.HOLD : HoverMode.GLIDE;
+    }
 
     private MechMobility() {}
 
@@ -112,8 +160,6 @@ public final class MechMobility {
                     serverLevel.sendParticles(ParticleTypes.END_ROD,
                             living.getX(), living.getY() + 0.5, living.getZ(),
                             18, 0.5, 0.4, 0.5, 0.08);
-                    serverLevel.playSound(null, living.getX(), living.getY(), living.getZ(),
-                            SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.8F, 1.15F);
                 } else {
                     serverLevel.playSound(null, living.getX(), living.getY(), living.getZ(),
                             SoundEvents.PISTON_CONTRACT, SoundSource.PLAYERS, 0.55F, 1.2F);
@@ -165,10 +211,11 @@ public final class MechMobility {
         serverLevel.sendParticles(ParticleTypes.CRIT,
                 mech.getX(), mech.getY() + 0.4, mech.getZ(),
                 18, 1.8, 0.2, 1.8, 0.15);
-        serverLevel.playSound(null, mech.getX(), mech.getY(), mech.getZ(),
-                SoundEvents.RAVAGER_STEP, SoundSource.PLAYERS, 0.9F, 0.75F);
-        serverLevel.playSound(null, mech.getX(), mech.getY(), mech.getZ(),
-                SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.4F, 0.85F);
+        ArtilianVfx.spawnRing(serverLevel, ArtilianParticles.STARLIGHT_SPARK.get(), mech.position(), 2.2, 18, 0.2);
+        ArtilianVfx.spawnRing(serverLevel, ArtilianParticles.STARLIGHT_SPARK.get(), mech.position(), 4.4, 30, 0.2);
+        ArtilianVfx.playSound(serverLevel, mech.getX(), mech.getY(), mech.getZ(),
+                ArtilianSounds.MECH_STOMP.get(), SoundEvents.GENERIC_EXPLODE.value(),
+                SoundSource.PLAYERS, 1.0F, 1.0F);
         return true;
     }
 }
