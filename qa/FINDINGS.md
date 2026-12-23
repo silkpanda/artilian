@@ -117,6 +117,7 @@ Template for an entry:
 - **Actual:** In 4 of 5 such runs an unrelated test failed too: `petBedAndPetPerchAssignHoldHealAndSafelyReleasePets` (3 times) or `p10_03_allCombatArmsStrictlyFilterKidSafeTargetsAndZeroBlockGriefing` (once). With the code intact the branch passed 22 of 22 runs, and `5ea4999` never showed it in 36 runs, including 8 with a planted failure and 10 under full CPU load.
 - **Where:** Cause unknown. Each time, the entity that was missed stood across a chunk border from the test's corner, and one `5ea4999` run showed pets standing in chunks that were not ticking yet, so chunk timing is the first thing to check.
 - **Fix:** None yet.
+- **Update 2026-12-23 (Phase 11 Stage 1):** It also happens with nothing switched off. `sunsteelShieldArmProtectsAlliesHealsMechAndRepelsHostiles` failed once ("Pilot must receive Absorption") in 14 full runs of the intact branch; the 12 runs after it all passed. Same shape: an area scan missed an entity that was there.
 
 ### QA-19 — Field Guide, Quest Board and Mech Bay panels are blurred and dark — FIXED (`cleanup/2026-12-23-tech-debt`) — needs a look in game
 - **Steps:** Open any of the three screens.
@@ -131,3 +132,10 @@ Template for an entry:
 - **Actual:** Measured with the game's font: on all 26 guide pages the text ran 5 to 45 pixels under the tip box, 12 milestone hints ran out of their card, 3 quest descriptions ran under the Swap button, and the Quests button covered the end of the guide title.
 - **Where:** `client/FieldGuideScreen`, `client/QuestBoardScreen`
 - **Fix:** The guide uses up to 400x240 when the window has room, tip boxes grow with their text, and text shrinks only if it still does not fit (at most to 80% for guide pages on the smallest window). Quest buttons moved below the description.
+
+### QA-21 — Dragon Jungle hint in the Field Guide describes a portal that does not exist — FIXED (Phase 11 Stage 1)
+- **Steps:** Open the Field Guide progress page before visiting the Dragon Jungle.
+- **Expected:** The hint explains how to get in.
+- **Actual:** It said "Light an Amber Moss / Dragonwood frame with Brimstone gear." That has never worked. The real way is to throw a boss trophy into a lit Nether Portal.
+- **Where:** `datagen/ArtilianLanguageProvider.java` (`progression.artilian.hint.dragon_jungle_traveler`)
+- **Fix:** The hint now reads "Throw a boss trophy into a lit Nether Portal." Text only, no test.

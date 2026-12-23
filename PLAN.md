@@ -10,11 +10,11 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 | | |
 |---|---|
-| **In progress** | **Phase 10 Stage 5 (`1.5.0`)** on `phase-10-stage-5-art-pass-checkpoint`, cut from `release/1.4.5-all-features`. Leg module art, mech sounds and effects, and the mech controls fix (`QA-16`) are built; `385/385` GameTests green and `adventures-in-artilian-1.5.0.jar` built. **The two-player mech playtest has not been run**, so the stage is not complete. Not pushed, no PR, not deployed. |
-| **Next** | 1. Two-player mech playtest on `1.5.0`: jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art. 2. Push the branch and open the PR into `main` (carries all of Phases 8–10). 3. Fix `QA-17` (dragon climb and descend keys). |
-| **Waiting on the owner** | 1. The `1.5.0` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 11 3rd dimension. 6. Alex & Steve's favorite mech arm/theme ideas for Phase 10 Buildable Mech Suits. |
-| **Other work in flight** | `cleanup/2026-12-23-tech-debt` (`4c74289`, another session): nine bug fixes, `QA-04`–`QA-15`. It shares no code files with this stage; both edit `PLAN.md` and `qa/FINDINGS.md`. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
-| **Loose ends** | `QA-18`: two GameTests sometimes fail alongside an unrelated failure, cause unknown. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` left untouched. |
+| **In progress** | **Phase 11 Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` (worktree `artilian-phase-11`). It contains Phase 10 Stage 5 (`1ea2dcb`) and the code review cleanup Stages 1 and 2 (`6a48f11`). The Third Realm, its portal and `P11-01` are built with a placeholder name and flat terrain; `405/405` GameTests green, round trip checked on a real server, `adventures-in-artilian-1.5.1.jar` built. **The theme is not chosen and nobody has looked at it in a client**, so the stage is not complete. Not pushed, no PR, not deployed. |
+| **Next** | 1. Family playtest of `1.5.1`: the two-player mech session still owed from `1.5.0` (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), then the Third Realm portal. 2. Push this branch and open one PR into `main` (carries all of Phases 8 to 11.1). 3. Once the theme is picked, rename the realm in `en_us` and plan Phase 11 Stage 2. 4. Fix `QA-17` (dragon climb and descend keys). |
+| **Waiting on the owner** | 1. **Alex & Steve's theme pick for the 3rd dimension.** Stage 2 cannot start without it. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
+| **Other work in flight** | `cleanup/2026-12-23-tech-debt` (another session, may still be moving): merged here up to `6a48f11`. Its `QA-16` and `QA-17` are `QA-19` and `QA-20` on this branch, because Phase 10 Stage 5 used those numbers first. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
+| **Loose ends** | `QA-11`, `QA-19` and `QA-20` need a look in a real client. `QA-18` showed up once in 14 full runs of this stage. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in the main checkout left untouched. |
 
 ---
 
@@ -35,7 +35,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ✅ Complete (`1.3.0`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ✅ Complete (`1.4.0`) |
 | 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | 🔨 Stage 5 built; co-op playtest outstanding |
-| 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | ⏹ Planned |
+| 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | 🔨 Stage 1 built; theme pick and playtest outstanding |
 
 ---
 
@@ -1652,17 +1652,35 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | ⏹ Planned |
+| 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`405/405`) |
 | 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Custom terrain, glowing flora, hand-built 3D landmarks & loot | ⏹ Planned |
 | 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
 | 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
 | 5 | `2.0.0` | `2.0.0` Final Art Pass, Full Security & Co-op Sign-Off | `lint_art.py --strict`, full GameTests, and `adventures-in-artilian-2.0.0.jar` | ⏹ Planned |
 
+#### Phase 11 — Stage 1 (`1.5.1`): Third Realm Dimension & Safe Portal Ritual
+
+- **Status:** 🔨 Built (`phase-11-stage-1-third-realm-portal`, `405/405` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.5.1.jar` built). Outstanding: the kids' theme and a look in a real client.
+- **What players get:** Build a portal frame from Gaze Stone (Eye Realm) and Primal Basalt (Dragon Jungle) in any mix, then right-click inside it with a Twin-Star Core. The Core is kept. It opens `artilian:third_realm`, a flat, bright, mob-free world for now. New Field Guide page, `Third Realm Pathfinder` advancement (24 milestones) and Player Locator label.
+- **Why & Decisions:**
+  - No theme has been picked, so everything here works with any theme. The id `third_realm` is neutral and must not change once a world has used it; a theme changes the `en_us` names, colors and terrain.
+  - The ritual needs a stone from each kid's realm plus the item made from both final bosses, so the realm opens only after the first two are beaten.
+  - `RealmPortalBlock` now holds what the three portals share. The Gazing and Primal Portals keep their frames, pads and particles; the only change is that the Primal Portal's hum is pitched very slightly higher.
+  - Chunks explored on the flat terrain will stay flat after Stage 2 changes worldgen.
+- **Tests & Red-proofs (6 new in `ThirdRealmPortalGameTests`):**
+  - `p11_01_landingPadNeverReplacesAChest` (red-proof #1: skipped `aboveBlockEntities` → `EXPLOITED P11-01: landing pad of portal 0 deleted a chest and its items` → restored green)
+  - `p11_01_arrivalIsNeverInVoidOrRockAndHasAWayBack` (red-proof #2: used the raw hint height → this, `P4-01` and `P5-01` failed → restored green)
+  - `twinStarCoreLightsMixedStoneFrameAndIsKept`, `thirdRealmPortalNeedsTheRightFrameAndKey` (red-proof #3: swapped in the Primal Portal frame tag → both failed → restored green)
+  - `thirdRealmDimensionLoadsWithSafePlaceholderTerrain`, `enteringThirdRealmGrantsPathfinder` (no red-proof run)
+- **Real server check (2026-12-23):** GameTests only create the Overworld, so a throwaway `runServer` world was used. Terrain, biome and portal loaded; a pig went through, the return portal and pad were built, and a second pig came back out of the original portal. A control pig used the Primal Portal.
+- **Security Gate:** `P11-01` logged as `FIXED` in `security/FINDINGS.md`.
+- **Not checked:** nothing was seen in a client (portal look, sounds, sky, guide page layout), and no real player has walked through.
+
 ---
 
-## Security Gates Summary (`P1-01`–`P10-04`)
+## Security Gates Summary (`P1-01`–`P11-01`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`385/385`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`405/405`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
@@ -1684,6 +1702,7 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P10-02` | Phase 10 Stage 2 | Non-lethal Mech shutdown, safe eject (`Slow Falling` + `Resistance`, zero lost parts) & `KidSafeTargets` Stomp Striders shockwave | `MechPilotingMobilityGameTests` | `security/FINDINGS.md` |
 | `P10-03` | Phase 10 Stage 3 | Mech Arm Modules `KidSafeTargets` filtering, `allowMechTerrainMining` default `false`, `BlockEntity` protection & `ItemEntity` anti-hijack | `MechArmModulesGameTests` | `security/FINDINGS.md` |
 | `P10-04` | Phase 10 Stage 4 | Pet Co-Pilot owner-only boarding/dismount, spectator gate, non-owner upgrade kit block, sparring pet exclusion & `KidSafeTargets` Mech protection | `MechTiersLiveriesCoPilotGameTests` | `security/FINDINGS.md` |
+| `P11-01` | Phase 11 Stage 1 | Third Realm safe arrival, and landing pads of all three portals never replace a chest or other block entity | `ThirdRealmPortalGameTests` | `security/FINDINGS.md` |
 
 ---
 
