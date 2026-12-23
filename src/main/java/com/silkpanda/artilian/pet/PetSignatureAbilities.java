@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -114,7 +115,7 @@ public final class PetSignatureAbilities {
         int maxTargets = evolved ? 4 : 3;
         float damage = evolved ? 3.5F : 2.0F;
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, maxTargets)) {
-            enemy.hurt(level.damageSources().magic(), damage);
+            hurtWithMagic(pet, enemy, damage);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
             enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 0));
         }
@@ -129,7 +130,7 @@ public final class PetSignatureAbilities {
         int maxTargets = evolved ? 7 : 6;
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 3.5, maxTargets)) {
             if (evolved) {
-                enemy.hurt(level.damageSources().mobAttack(pet), 1.5F);
+                hurtWithBonusHit(enemy, level.damageSources().mobAttack(pet), 1.5F);
             }
             enemy.igniteForSeconds(3.0F);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
@@ -148,7 +149,7 @@ public final class PetSignatureAbilities {
         int maxTargets = evolved ? 3 : 2;
         float damage = evolved ? 4.0F : 2.5F;
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 5.0, maxTargets)) {
-            enemy.hurt(level.damageSources().magic(), damage);
+            hurtWithMagic(pet, enemy, damage);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, enemy.getX(), enemy.getY(0.7), enemy.getZ(),
                     8, 0.25, 0.25, 0.25, 0.05);
@@ -165,7 +166,7 @@ public final class PetSignatureAbilities {
         int maxTargets = evolved ? 7 : 6;
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, maxTargets)) {
             if (evolved) {
-                enemy.hurt(level.damageSources().mobAttack(pet), 1.5F);
+                hurtWithBonusHit(enemy, level.damageSources().mobAttack(pet), 1.5F);
             }
             enemy.setDeltaMovement(enemy.getDeltaMovement().add(0.0, 0.38, 0.0));
             enemy.hasImpulse = true;
@@ -193,7 +194,7 @@ public final class PetSignatureAbilities {
         int glowTicks = evolved ? 100 : 80;
         if (evolved) {
             for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 2)) {
-                enemy.hurt(level.damageSources().magic(), 2.5F);
+                hurtWithMagic(pet, enemy, 2.5F);
                 enemy.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, blindTicks, 0));
                 enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, glowTicks, 0));
             }
@@ -220,10 +221,10 @@ public final class PetSignatureAbilities {
                 SoundEvents.ALLAY_AMBIENT_WITH_ITEM, SoundSource.NEUTRAL, 0.8F, 1.4F);
         if (evolved) {
             for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 2)) {
-                enemy.hurt(level.damageSources().magic(), 4.0F);
+                hurtWithMagic(pet, enemy, 4.0F);
             }
         } else {
-            target.hurt(level.damageSources().magic(), 2.5F);
+            hurtWithMagic(pet, target, 2.5F);
         }
         float healAmount = evolved ? 3.0F : 2.0F;
         pet.heal(healAmount);
@@ -247,7 +248,7 @@ public final class PetSignatureAbilities {
         int weakTicks = evolved ? 80 : 60;
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), radius, maxTargets)) {
             if (evolved) {
-                enemy.hurt(level.damageSources().magic(), 2.5F);
+                hurtWithMagic(pet, enemy, 2.5F);
             }
             enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, slowAmp));
             enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, weakTicks, 0));
@@ -280,7 +281,7 @@ public final class PetSignatureAbilities {
         double liftY = evolved ? 0.25 : 0.2;
         for (LivingEntity enemy : findValidHostiles(pet, level, center, radius, maxTargets)) {
             if (evolved) {
-                enemy.hurt(level.damageSources().magic(), 2.5F);
+                hurtWithMagic(pet, enemy, 2.5F);
             }
             enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, slowAmp));
             Vec3 away = enemy.position().subtract(pet.position());
@@ -301,11 +302,11 @@ public final class PetSignatureAbilities {
                 SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.85F, 1.65F);
         if (evolved) {
             for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 2)) {
-                enemy.hurt(level.damageSources().magic(), 4.0F);
+                hurtWithMagic(pet, enemy, 4.0F);
                 enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
             }
         } else {
-            target.hurt(level.damageSources().magic(), 2.5F);
+            hurtWithMagic(pet, target, 2.5F);
             target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
         }
         if (owner instanceof ServerPlayer serverPlayer && serverPlayer.isAlive() && pet.distanceToSqr(serverPlayer) <= 16.0 * 16.0) {
@@ -338,7 +339,7 @@ public final class PetSignatureAbilities {
         int debuffTicks = evolved ? 80 : 60;
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, maxTargets)) {
             if (evolved) {
-                enemy.hurt(level.damageSources().magic(), 2.0F);
+                hurtWithMagic(pet, enemy, 2.0F);
             }
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, debuffTicks, 0));
             enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, debuffTicks, 0));
@@ -355,14 +356,14 @@ public final class PetSignatureAbilities {
                 SoundEvents.PHANTOM_BITE, SoundSource.NEUTRAL, 0.6F, 1.35F);
         if (evolved) {
             for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, 2)) {
-                enemy.hurt(level.damageSources().magic(), 4.0F);
+                hurtWithMagic(pet, enemy, 4.0F);
                 enemy.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 70, 0));
                 enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
             }
             pet.heal(4.0F);
             pet.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 0));
         } else {
-            target.hurt(level.damageSources().magic(), 2.5F);
+            hurtWithMagic(pet, target, 2.5F);
             target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
             pet.heal(2.5F);
@@ -377,7 +378,7 @@ public final class PetSignatureAbilities {
         int maxTargets = evolved ? 7 : 6;
         float damage = evolved ? 4.0F : 2.5F;
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, maxTargets)) {
-            enemy.hurt(level.damageSources().mobAttack(pet), damage);
+            hurtWithBonusHit(enemy, level.damageSources().mobAttack(pet), damage);
             enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
             enemy.igniteForSeconds(2.0F);
         }
@@ -393,7 +394,7 @@ public final class PetSignatureAbilities {
                 SoundEvents.GUARDIAN_ATTACK, SoundSource.NEUTRAL, 0.6F, 1.5F);
         if (evolved) {
             for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 5.0, 2)) {
-                enemy.hurt(level.damageSources().magic(), 4.0F);
+                hurtWithMagic(pet, enemy, 4.0F);
                 enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0));
                 enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
             }
@@ -402,7 +403,7 @@ public final class PetSignatureAbilities {
                 owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0));
             }
         } else {
-            target.hurt(level.damageSources().magic(), 2.5F);
+            hurtWithMagic(pet, target, 2.5F);
             target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0));
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
             if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 12.0 * 12.0) {
@@ -429,7 +430,7 @@ public final class PetSignatureAbilities {
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, adult ? 8 : 6)) {
             enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, adult ? 80 : 60, 0));
             if (adult) {
-                enemy.hurt(level.damageSources().magic(), 1.5F);
+                hurtWithMagic(pet, enemy, 1.5F);
             }
         }
     }
@@ -442,7 +443,7 @@ public final class PetSignatureAbilities {
                 SoundEvents.ENDER_DRAGON_GROWL, SoundSource.NEUTRAL, 0.45F, 1.6F);
         float damage = adult ? 4.5F : 3.0F;
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), adult ? 5.2 : 4.5, adult ? 8 : 6)) {
-            enemy.hurt(level.damageSources().magic(), damage);
+            hurtWithMagic(pet, enemy, damage);
             enemy.igniteForSeconds(adult ? 4.0F : 3.0F);
         }
         if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 10.0 * 10.0) {
@@ -458,7 +459,7 @@ public final class PetSignatureAbilities {
                 SoundEvents.TRIDENT_THUNDER.value(), SoundSource.NEUTRAL, 0.5F, 1.65F);
         float damage = adult ? 4.5F : 3.0F;
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), adult ? 7.0 : 6.0, adult ? 4 : 3)) {
-            enemy.hurt(level.damageSources().magic(), damage);
+            hurtWithMagic(pet, enemy, damage);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
         }
         if (owner != null && owner.isAlive() && pet.distanceToSqr(owner) <= 12.0 * 12.0) {
@@ -474,7 +475,7 @@ public final class PetSignatureAbilities {
                 SoundEvents.FOX_BITE, SoundSource.NEUTRAL, 0.85F, 1.15F);
         if (evolved) {
             for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, 2)) {
-                enemy.hurt(level.damageSources().magic(), 3.5F);
+                hurtWithMagic(pet, enemy, 3.5F);
                 enemy.igniteForSeconds(4.0F);
                 enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
             }
@@ -501,7 +502,7 @@ public final class PetSignatureAbilities {
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, 2));
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), radius, maxTargets)) {
             if (evolved) {
-                enemy.hurt(level.damageSources().magic(), 2.5F);
+                hurtWithMagic(pet, enemy, 2.5F);
             }
             enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, 2));
         }
@@ -540,10 +541,25 @@ public final class PetSignatureAbilities {
         target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
         for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 5.0, 3)) {
-            enemy.hurt(level.damageSources().magic(), 2.0F);
+            hurtWithMagic(pet, enemy, 2.0F);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
             enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
         }
+    }
+
+    // ---- Shared Damage Helpers ----
+
+    /** Magic damage that credits the pet, so a finishing blow still counts for its owner's quests and bestiary. */
+    static void hurtWithMagic(LivingEntity pet, LivingEntity target, float amount) {
+        hurtWithBonusHit(target, pet.damageSources().indirectMagic(pet, pet), amount);
+    }
+
+    /**
+     * Signatures fire right after the pet's normal attack. Without this reset, Minecraft ignores the weaker second hit.
+     */
+    private static void hurtWithBonusHit(LivingEntity target, DamageSource source, float amount) {
+        target.invulnerableTime = 0;
+        target.hurt(source, amount);
     }
 
     // ---- Shared Safe Target / Ally Helpers ----

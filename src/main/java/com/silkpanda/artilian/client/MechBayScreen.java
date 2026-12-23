@@ -6,7 +6,6 @@ import com.silkpanda.artilian.mech.MechSlot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -16,7 +15,7 @@ import java.util.List;
  * Kid-friendly Mech Assembly Bay screen showing all 6 modular slots, Co-op Share toggle,
  * Deploy/Fold action, and giant mech specs (9.0 Blocks Tall).
  */
-public class MechBayScreen extends Screen {
+public class MechBayScreen extends PanelScreen {
     private static final int PANEL_WIDTH = 318;
     private static final int PANEL_HEIGHT = 216;
 
@@ -161,7 +160,7 @@ public class MechBayScreen extends Screen {
             graphics.drawString(this.font, Component.translatable(slots[i].translationKey()), left + 17, rowY + 5, COLOR_MUTED);
         }
 
-        super.render(graphics, mouseX, mouseY, partialTick);
+        renderWidgets(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override

@@ -9,7 +9,6 @@ import com.silkpanda.artilian.quest.QuestReward;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -20,7 +19,7 @@ import java.util.List;
  * Kid-friendly Co-op Quest Board screen showing 3 shared world bounties, progress bars,
  * reward icons with tooltips, and Claim / Swap actions.
  */
-public class QuestBoardScreen extends Screen {
+public class QuestBoardScreen extends PanelScreen {
     private static final int PANEL_WIDTH = 312;
     private static final int PANEL_HEIGHT = 206;
     private static final int CARD_HEIGHT = 48;
@@ -56,7 +55,7 @@ public class QuestBoardScreen extends Screen {
             this.slotButtons[i] = this.addRenderableWidget(Button.builder(
                     Component.translatable("gui.artilian.quest_board.swap"),
                     btn -> onSlotAction(slotIndex))
-                    .bounds(left + PANEL_WIDTH - 70, cardY + 14, 58, 20)
+                    .bounds(left + PANEL_WIDTH - 70, cardY + 26, 58, 20)
                     .build());
         }
 
@@ -206,7 +205,7 @@ public class QuestBoardScreen extends Screen {
             }
         }
 
-        super.render(graphics, mouseX, mouseY, partialTick);
+        renderWidgets(graphics, mouseX, mouseY, partialTick);
 
         if (!hoveredStack.isEmpty()) {
             graphics.renderTooltip(this.font, hoveredStack, mouseX, mouseY);

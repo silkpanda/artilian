@@ -146,8 +146,7 @@ public class StarlightStarBrightEntity extends ArtilianPetEntity {
     public void applyStarlightGaze(LivingEntity target) {
         target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
-        target.invulnerableTime = 0;
-        target.hurt(this.damageSources().magic(), 2.0F);
+        PetSignatureAbilities.hurtWithMagic(this, target, 2.0F);
 
         if (this.level() instanceof ServerLevel serverLevel) {
             serverLevel.playSound(

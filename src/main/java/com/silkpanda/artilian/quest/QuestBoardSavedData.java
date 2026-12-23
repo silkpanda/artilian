@@ -8,11 +8,14 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.saveddata.SavedData;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -33,6 +36,10 @@ public class QuestBoardSavedData extends SavedData {
     private static final String KEY_QUEST_ID = "QuestId";
     private static final String KEY_PROGRESS = "Progress";
     private static final String KEY_CLAIMED_BY = "ClaimedBy";
+    private static final String KEY_HELPERS = "Helpers";
+    private static final String KEY_OWED_REWARDS = "OwedRewards";
+    private static final String KEY_PLAYER = "Player";
+    private static final String KEY_QUESTS = "Quests";
 
     public static final class ActiveQuestSlot {
         private final int slotIndex;
@@ -40,6 +47,7 @@ public class QuestBoardSavedData extends SavedData {
         private ResourceLocation questId;
         private int progress;
         private final Set<UUID> claimedBy = new LinkedHashSet<>();
+        private final Set<UUID> helpers = new LinkedHashSet<>();
 
         public ActiveQuestSlot(int slotIndex, long instanceId, ResourceLocation questId, int progress) {
             this.slotIndex = slotIndex;
@@ -72,15 +80,22 @@ public class QuestBoardSavedData extends SavedData {
             return this.claimedBy;
         }
 
+        /** Players who worked on this quest or were online when it was finished. */
+        public Set<UUID> helpers() {
+            return this.helpers;
+        }
+
         public void resetFor(long newInstanceId, ResourceLocation newQuestId) {
             this.instanceId = newInstanceId;
             this.questId = newQuestId;
             this.progress = 0;
             this.claimedBy.clear();
+            this.helpers.clear();
         }
     }
 
     private final List<ActiveQuestSlot> slots = new ArrayList<>(SLOT_COUNT);
+    private final Map<UUID, List<ResourceLocation>> owedRewards = new LinkedHashMap<>();
     private long nextInstanceId = 1L;
     private int totalCompletedCount = 0;
     private long lastManualRefreshTick = -1000L;
@@ -116,6 +131,22 @@ public class QuestBoardSavedData extends SavedData {
     public void incrementTotalCompletedCount() {
         this.totalCompletedCount++;
         setDirty();
+    }
+
+    /** Remembers a finished quest's reward for a player who is not here to receive it. */
+    public void oweReward(UUID player, ResourceLocation questId) {
+        this.owedRewards.computeIfAbsent(player, id -> new ArrayList<>()).add(questId);
+        setDirty();
+    }
+
+    /** Returns the quests whose rewards {@code player} is still owed, and forgets them. */
+    public List<ResourceLocation> takeOwedRewards(UUID player) {
+        List<ResourceLocation> owed = this.owedRewards.remove(player);
+        if (owed == null) {
+            return List.of();
+        }
+        setDirty();
+        return owed;
     }
 
     public long getLastManualRefreshTick() {
@@ -187,15 +218,51 @@ public class QuestBoardSavedData extends SavedData {
             entry.putString(KEY_QUEST_ID, slot.questId().toString());
             entry.putInt(KEY_PROGRESS, slot.progress());
 
-            ListTag claimedList = new ListTag();
-            for (UUID uuid : slot.claimedBy()) {
-                claimedList.add(StringTag.valueOf(uuid.toString()));
-            }
-            entry.put(KEY_CLAIMED_BY, claimedList);
+            entry.put(KEY_CLAIMED_BY, saveUuids(slot.claimedBy()));
+            entry.put(KEY_HELPERS, saveUuids(slot.helpers()));
             slotList.add(entry);
         }
         tag.put(KEY_SLOTS, slotList);
+
+        ListTag owedList = new ListTag();
+        this.owedRewards.forEach((player, quests) -> {
+            CompoundTag entry = new CompoundTag();
+            entry.putString(KEY_PLAYER, player.toString());
+            ListTag questList = new ListTag();
+            for (ResourceLocation quest : quests) {
+                questList.add(StringTag.valueOf(quest.toString()));
+            }
+            entry.put(KEY_QUESTS, questList);
+            owedList.add(entry);
+        });
+        tag.put(KEY_OWED_REWARDS, owedList);
         return tag;
+    }
+
+    private static ListTag saveUuids(Set<UUID> uuids) {
+        ListTag list = new ListTag();
+        for (UUID uuid : uuids) {
+            list.add(StringTag.valueOf(uuid.toString()));
+        }
+        return list;
+    }
+
+    private static void loadUuids(ListTag list, Set<UUID> into) {
+        for (int i = 0; i < list.size(); i++) {
+            UUID uuid = parseUuid(list.getString(i));
+            if (uuid != null) {
+                into.add(uuid);
+            }
+        }
+    }
+
+    @Nullable
+    private static UUID parseUuid(String text) {
+        try {
+            return UUID.fromString(text);
+        } catch (IllegalArgumentException ignored) {
+            return null;
+        }
     }
 
     public static QuestBoardSavedData load(CompoundTag tag, HolderLookup.Provider registries) {
@@ -216,16 +283,23 @@ public class QuestBoardSavedData extends SavedData {
             // A quest removed in an update keeps its place here; ensureInitialized() swaps it for a new one.
             ActiveQuestSlot slot = new ActiveQuestSlot(
                     i, instanceId, questId != null ? questId : ArtilianMod.id("unknown"), progress);
-            ListTag claimedList = entry.getList(KEY_CLAIMED_BY, Tag.TAG_STRING);
-            for (int c = 0; c < claimedList.size(); c++) {
-                try {
-                    slot.claimedBy().add(UUID.fromString(claimedList.getString(c)));
-                } catch (IllegalArgumentException ignored) {
-                }
-            }
+            loadUuids(entry.getList(KEY_CLAIMED_BY, Tag.TAG_STRING), slot.claimedBy());
+            loadUuids(entry.getList(KEY_HELPERS, Tag.TAG_STRING), slot.helpers());
             data.slots.add(slot);
             if (instanceId >= data.nextInstanceId) {
                 data.nextInstanceId = instanceId + 1L;
+            }
+        }
+        ListTag owedList = tag.getList(KEY_OWED_REWARDS, Tag.TAG_COMPOUND);
+        for (int i = 0; i < owedList.size(); i++) {
+            CompoundTag entry = owedList.getCompound(i);
+            UUID player = parseUuid(entry.getString(KEY_PLAYER));
+            ListTag questList = entry.getList(KEY_QUESTS, Tag.TAG_STRING);
+            for (int q = 0; player != null && q < questList.size(); q++) {
+                ResourceLocation questId = ResourceLocation.tryParse(questList.getString(q));
+                if (questId != null) {
+                    data.oweReward(player, questId);
+                }
             }
         }
         data.ensureInitialized();
