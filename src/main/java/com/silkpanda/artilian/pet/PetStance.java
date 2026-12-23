@@ -23,10 +23,6 @@ public enum PetStance {
         this.colorRgb = colorRgb;
     }
 
-    public String serializedName() {
-        return this.serializedName;
-    }
-
     public int colorRgb() {
         return this.colorRgb;
     }

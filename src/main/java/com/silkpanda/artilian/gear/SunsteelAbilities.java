@@ -1,12 +1,12 @@
 package com.silkpanda.artilian.gear;
 
-import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.mana.ManaService;
 import com.silkpanda.artilian.safety.KidSafeTargets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -15,12 +15,10 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.CropBlock;
@@ -34,7 +32,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -78,12 +75,11 @@ public final class SunsteelAbilities {
 
     private record BlockKey(ResourceKey<Level> dimension, BlockPos pos) {}
 
-    private record PendingDropPull(ResourceKey<Level> dimension, UUID minerId, BlockPos pos) {}
-
     private static final Map<UUID, Long> SOLAR_GUARD_UNTIL = new ConcurrentHashMap<>();
     private static final Map<BlockKey, Long> TEMPORARY_LIGHTS = new ConcurrentHashMap<>();
     private static final Map<BlockKey, Long> TEMPORARY_BRIDGES = new ConcurrentHashMap<>();
-    private static final List<PendingDropPull> PENDING_DROP_PULLS = new ArrayList<>();
+    private static final DropPull DROP_PULL = new DropPull(0.2, 0.45, 0.25, 0.35, 0.25);
+    private static final MinedDropQueue MINED_DROPS = new MinedDropQueue();
 
     private SunsteelAbilities() {}
 
@@ -310,10 +306,9 @@ public final class SunsteelAbilities {
             return;
         }
         miner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, WARM_SCOOP_SPEED_TICKS, 0));
-        pullNearbyDrops(level, miner, pos);
-        synchronized (PENDING_DROP_PULLS) {
-            PENDING_DROP_PULLS.add(new PendingDropPull(level.dimension(), miner.getUUID(), pos.immutable()));
-        }
+        DROP_PULL.pullNear(level, miner, pos, WARM_SCOOP_PULL_RADIUS);
+        BlockPos dropPos = pos.immutable();
+        MINED_DROPS.add(level, miner, m -> DROP_PULL.pullNear(level, m, dropPos, WARM_SCOOP_PULL_RADIUS));
         level.sendParticles(ParticleTypes.WAX_ON,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
                 5, 0.25, 0.2, 0.25, 0.02);
@@ -428,7 +423,7 @@ public final class SunsteelAbilities {
                 healBox,
                 entity -> entity.isAlive()
                         && entity.distanceToSqr(player) <= 16.0
-                        && isFriendlyAlly(entity));
+                        && AbilityTargets.isFriendlyAlly(entity));
         for (LivingEntity ally : allies) {
             ally.heal(2.0F);
             ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0));
@@ -439,16 +434,6 @@ public final class SunsteelAbilities {
         level.playSound(null, centerPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 0.9F, 1.25F);
         level.playSound(null, centerPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.7F, 1.35F);
         return true;
-    }
-
-    private static boolean isFriendlyAlly(LivingEntity entity) {
-        if (entity instanceof Player || entity instanceof ChesterEntity) {
-            return true;
-        }
-        if (entity instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) {
-            return true;
-        }
-        return entity instanceof TamableAnimal tamable && tamable.isTame();
     }
 
     /** True when the block is a crop, sapling, stem, or berry bush eligible for crop bonemeal. */
@@ -467,86 +452,61 @@ public final class SunsteelAbilities {
     /** Expires temporary Sun-Lantern lights, Sun-Bridge tiles, and processes queued drop pulls. */
     public static void tickServerLevel(ServerLevel level) {
         long gameTime = level.getGameTime();
-        ResourceKey<Level> dimension = level.dimension();
 
-        Iterator<Map.Entry<BlockKey, Long>> lightIt = TEMPORARY_LIGHTS.entrySet().iterator();
-        while (lightIt.hasNext()) {
-            Map.Entry<BlockKey, Long> entry = lightIt.next();
+        expireTemporaryBlocks(level, TEMPORARY_LIGHTS, Blocks.LIGHT, gameTime);
+        expireTemporaryBlocks(level, TEMPORARY_BRIDGES, Blocks.YELLOW_STAINED_GLASS, gameTime);
+        if (gameTime % 15 == 0) {
+            for (BlockKey key : TEMPORARY_LIGHTS.keySet()) {
+                if (key.dimension().equals(level.dimension()) && level.isLoaded(key.pos())) {
+                    level.sendParticles(ParticleTypes.WAX_ON,
+                            key.pos().getX() + 0.5, key.pos().getY() + 0.5, key.pos().getZ() + 0.5,
+                            1, 0.1, 0.1, 0.1, 0.01);
+                }
+            }
+        }
+
+        MINED_DROPS.run(level);
+    }
+
+    /** Removes expired blocks. One in an unloaded chunk stays tracked until the chunk is back, or it would be permanent. */
+    private static void expireTemporaryBlocks(ServerLevel level, Map<BlockKey, Long> tracked, Block block, long gameTime) {
+        tracked.entrySet().removeIf(entry -> {
             BlockKey key = entry.getKey();
-            if (!key.dimension().equals(dimension)) {
-                continue;
+            if (!key.dimension().equals(level.dimension()) || gameTime < entry.getValue() || !level.isLoaded(key.pos())) {
+                return false;
             }
-            if (gameTime >= entry.getValue()) {
-                lightIt.remove();
-                if (level.isLoaded(key.pos()) && level.getBlockState(key.pos()).is(Blocks.LIGHT)) {
-                    level.setBlock(key.pos(), Blocks.AIR.defaultBlockState(), 3);
-                }
-            } else if (gameTime % 15 == 0 && level.isLoaded(key.pos())) {
-                level.sendParticles(ParticleTypes.WAX_ON,
-                        key.pos().getX() + 0.5, key.pos().getY() + 0.5, key.pos().getZ() + 0.5,
-                        1, 0.1, 0.1, 0.1, 0.01);
-            }
-        }
+            removeIfStillThere(level, key.pos(), block);
+            return true;
+        });
+    }
 
-        Iterator<Map.Entry<BlockKey, Long>> bridgeIt = TEMPORARY_BRIDGES.entrySet().iterator();
-        while (bridgeIt.hasNext()) {
-            Map.Entry<BlockKey, Long> entry = bridgeIt.next();
-            BlockKey key = entry.getKey();
-            if (!key.dimension().equals(dimension)) {
-                continue;
-            }
-            if (gameTime >= entry.getValue()) {
-                bridgeIt.remove();
-                if (level.isLoaded(key.pos()) && level.getBlockState(key.pos()).is(Blocks.YELLOW_STAINED_GLASS)) {
-                    level.setBlock(key.pos(), Blocks.AIR.defaultBlockState(), 3);
-                }
-            }
-        }
-
-        List<PendingDropPull> pulls = List.of();
-        synchronized (PENDING_DROP_PULLS) {
-            if (!PENDING_DROP_PULLS.isEmpty()) {
-                List<PendingDropPull> remaining = new ArrayList<>();
-                List<PendingDropPull> due = new ArrayList<>();
-                for (PendingDropPull pull : PENDING_DROP_PULLS) {
-                    if (pull.dimension().equals(dimension)) {
-                        due.add(pull);
-                    } else {
-                        remaining.add(pull);
-                    }
-                }
-                PENDING_DROP_PULLS.clear();
-                PENDING_DROP_PULLS.addAll(remaining);
-                pulls = due;
-            }
-        }
-        for (PendingDropPull pull : pulls) {
-            Entity entity = level.getEntity(pull.minerId());
-            if (entity instanceof LivingEntity miner && miner.isAlive()) {
-                pullNearbyDrops(level, miner, pull.pos());
-            }
+    private static void removeIfStillThere(ServerLevel level, BlockPos pos, Block block) {
+        if (level.getBlockState(pos).is(block)) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
         }
     }
 
-    private static void pullNearbyDrops(ServerLevel level, LivingEntity miner, BlockPos pos) {
-        Vec3 center = Vec3.atCenterOf(pos);
-        AABB box = new AABB(pos).inflate(WARM_SCOOP_PULL_RADIUS);
-        double maxDistSqr = WARM_SCOOP_PULL_RADIUS * WARM_SCOOP_PULL_RADIUS;
-        List<ItemEntity> drops = level.getEntitiesOfClass(
-                ItemEntity.class,
-                box,
-                item -> item.isAlive() && item.position().distanceToSqr(center) <= maxDistSqr);
+    /** Takes every Solar Flare light and Sun Bridge block out of the world, loading chunks if it has to. */
+    public static void removeTemporaryBlocks(MinecraftServer server) {
+        removeAll(server, TEMPORARY_LIGHTS, Blocks.LIGHT);
+        removeAll(server, TEMPORARY_BRIDGES, Blocks.YELLOW_STAINED_GLASS);
+    }
 
-        Vec3 target = miner.position().add(0.0, 0.5, 0.0);
-        for (ItemEntity drop : drops) {
-            Vec3 toMiner = target.subtract(drop.position());
-            double dist = toMiner.length();
-            if (dist > 0.05) {
-                Vec3 dir = toMiner.scale(1.0 / dist);
-                drop.setDeltaMovement(dir.scale(Math.min(0.45, Math.max(0.2, dist * 0.25))));
-                drop.setPos(drop.position().add(dir.scale(Math.min(0.35, dist * 0.25))));
-                drop.hasImpulse = true;
+    private static void removeAll(MinecraftServer server, Map<BlockKey, Long> tracked, Block block) {
+        for (BlockKey key : tracked.keySet()) {
+            ServerLevel level = server.getLevel(key.dimension());
+            if (level != null) {
+                removeIfStillThere(level, key.pos(), block);
             }
         }
+        tracked.clear();
+    }
+
+    /** Forgets everything in flight when the server stops. */
+    static void clearState() {
+        SOLAR_GUARD_UNTIL.clear();
+        TEMPORARY_LIGHTS.clear();
+        TEMPORARY_BRIDGES.clear();
+        MINED_DROPS.clear();
     }
 }

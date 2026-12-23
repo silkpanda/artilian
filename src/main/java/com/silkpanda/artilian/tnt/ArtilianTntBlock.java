@@ -2,7 +2,6 @@ package com.silkpanda.artilian.tnt;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.silkpanda.artilian.registry.ArtilianBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
@@ -20,7 +19,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.TntBlock;
@@ -127,12 +125,8 @@ public class ArtilianTntBlock extends TntBlock {
 
     /** Registers dispenser behaviors so dispensers prime {@link ArtilianPrimedTnt} instead of dropping blocks. */
     public static void registerDispenserBehaviors() {
-        for (Block block : List.of(
-                ArtilianBlocks.PARTY_TNT.get(),
-                ArtilianBlocks.BOUNCE_TNT.get(),
-                ArtilianBlocks.FROST_NOVA_TNT.get(),
-                ArtilianBlocks.CLUSTER_QUARRY_TNT.get())) {
-            if (block instanceof ArtilianTntBlock tntBlock) {
+        for (TntVariant variant : TntVariant.values()) {
+            if (variant.defaultBlockState().getBlock() instanceof ArtilianTntBlock tntBlock) {
                 DispenserBlock.registerBehavior(tntBlock, new DefaultDispenseItemBehavior() {
                     @Override
                     protected ItemStack execute(BlockSource source, ItemStack stack) {

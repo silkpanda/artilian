@@ -83,14 +83,6 @@ public abstract class PetDragonEntity extends ArtilianPetEntity {
         this.flightDescend = descend;
     }
 
-    public boolean isFlightAscending() {
-        return this.flightAscend;
-    }
-
-    public boolean isFlightDescending() {
-        return this.flightDescend;
-    }
-
     @Override
     protected void onEvolutionStateChanged() {
         DragonMount.applyAdultModifiers(this);

@@ -42,10 +42,6 @@ public final class PetElementalSynergies {
             this.particle = particle;
         }
 
-        public String serializedName() {
-            return this.serializedName;
-        }
-
         public String translationKey() {
             return "synergy.artilian." + this.serializedName;
         }
@@ -165,8 +161,9 @@ public final class PetElementalSynergies {
                         pet.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0, true, false));
                     }
                 }
+                // Refreshed every 40 ticks. Night Vision flickers at 200 ticks left, so it has to stay above that.
                 case ECLIPSE_HARMONY ->
-                        player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 160, 0, true, false));
+                        player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false));
                 case PRISMATIC_STORM -> {
                     player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0, true, false));
                     for (ArtilianPetEntity pet : pets) {

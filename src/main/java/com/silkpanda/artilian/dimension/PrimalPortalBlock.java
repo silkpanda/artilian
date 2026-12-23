@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.dimension;
 
 import com.silkpanda.artilian.registry.ArtilianBlocks;
+import com.silkpanda.artilian.registry.ArtilianTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,7 +24,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -66,7 +66,8 @@ public class PrimalPortalBlock extends Block implements Portal {
     }
 
     public static boolean trySpawnPortal(LevelAccessor level, BlockPos pos) {
-        Optional<PrimalPortalShape> shape = PrimalPortalShape.findEmptyPortalShape(level, pos, Direction.Axis.X);
+        Optional<FramedPortalShape> shape = FramedPortalShape.findEmptyPortalShape(
+                level, pos, Direction.Axis.X, ArtilianTags.Blocks.PRIMAL_PORTAL_FRAME, ArtilianBlocks.PRIMAL_PORTAL.get());
         if (shape.isPresent()) {
             shape.get().createPortalBlocks();
             return true;
@@ -136,7 +137,7 @@ public class PrimalPortalBlock extends Block implements Portal {
         boolean horizontalPerpendicular = portalAxis != facingAxis && facingAxis.isHorizontal();
         if (!horizontalPerpendicular
                 && !facingState.is(this)
-                && !new PrimalPortalShape(level, currentPos, portalAxis).isComplete()) {
+                && !new FramedPortalShape(level, currentPos, portalAxis, ArtilianTags.Blocks.PRIMAL_PORTAL_FRAME, this).isComplete()) {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, facing, facingState, level, currentPos, facingPos);
@@ -195,81 +196,18 @@ public class PrimalPortalBlock extends Block implements Portal {
 
     @Nullable
     public static BlockPos findClosestPortal(ServerLevel level, BlockPos around, int radius) {
-        BlockPos best = null;
-        double bestDistSq = Double.MAX_VALUE;
-        int minY = level.getMinBuildHeight() + 1;
-        int maxY = level.getMaxBuildHeight() - 4;
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-
-        for (int dx = -radius; dx <= radius; dx += 2) {
-            for (int dz = -radius; dz <= radius; dz += 2) {
-                int x = around.getX() + dx;
-                int z = around.getZ() + dz;
-                int surfaceY = Math.clamp(level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), minY, maxY);
-                int scanLow = Math.max(minY, Math.min(surfaceY - 12, around.getY() - 16));
-                int scanHigh = Math.min(maxY, Math.max(surfaceY + 12, around.getY() + 16));
-                for (int y = scanLow; y <= scanHigh; y++) {
-                    cursor.set(x, y, z);
-                    if (level.getBlockState(cursor).is(ArtilianBlocks.PRIMAL_PORTAL.get())) {
-                        double distSq = cursor.distSqr(around);
-                        if (distSq < bestDistSq) {
-                            bestDistSq = distSq;
-                            best = cursor.immutable();
-                        }
-                    }
-                }
-            }
-        }
-        return best;
+        return ReturnPortals.findClosest(level, around, radius, ArtilianBlocks.PRIMAL_PORTAL.get());
     }
 
-    /**
-     * Builds a safe {@code 5x5} mossy landing pad and a {@code 4x5} Obsidian Primal Portal
-     * frame at a safe open surface Y so players never arrive in void or solid rock.
-     */
+    /** Builds a mossy landing pad and Obsidian Primal Portal at a safe surface Y near {@code targetHint}. */
     public static BlockPos createReturnPortalWithPlatform(ServerLevel level, BlockPos targetHint, Direction.Axis axis) {
-        int safeY = GazingPortalBlock.findSafeSurfaceY(level, targetHint.getX(), targetHint.getZ());
-        BlockPos origin = new BlockPos(targetHint.getX(), safeY, targetHint.getZ());
-        BlockState padState = Blocks.MOSS_BLOCK.defaultBlockState();
-        BlockState frameState = Blocks.OBSIDIAN.defaultBlockState();
-        BlockState portalState = ArtilianBlocks.PRIMAL_PORTAL.get().defaultBlockState().setValue(AXIS, axis);
-
-        // 5x5 solid landing pad at safeY - 1
-        for (int px = -2; px <= 2; px++) {
-            for (int pz = -2; pz <= 2; pz++) {
-                level.setBlock(origin.offset(px, -1, pz), padState, 3);
-            }
-        }
-
-        // Clear 5x5x5 air pocket above the landing pad so players never suffocate
-        for (int px = -2; px <= 2; px++) {
-            for (int py = 0; py <= 4; py++) {
-                for (int pz = -2; pz <= 2; pz++) {
-                    level.setBlock(origin.offset(px, py, pz), Blocks.AIR.defaultBlockState(), 3);
-                }
-            }
-        }
-
-        Direction right = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
-        BlockPos frameStart = origin.relative(right.getOpposite(), 1);
-
-        // Build 4-wide x 5-tall Obsidian frame edges first so portal interior never collapses mid-build
-        for (int w = 0; w < 4; w++) {
-            for (int h = 0; h < 5; h++) {
-                boolean isEdge = w == 0 || w == 3 || h == 0 || h == 4;
-                if (isEdge) {
-                    level.setBlock(frameStart.relative(right, w).above(h), frameState, 3);
-                }
-            }
-        }
-        // Fill 2x3 interior with flag 18 (UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE)
-        for (int w = 1; w <= 2; w++) {
-            for (int h = 1; h <= 3; h++) {
-                level.setBlock(frameStart.relative(right, w).above(h), portalState, 18);
-            }
-        }
-
-        return origin.above(1);
+        return ReturnPortals.build(
+                level,
+                targetHint,
+                axis,
+                Blocks.MOSS_BLOCK.defaultBlockState(),
+                Blocks.OBSIDIAN.defaultBlockState(),
+                ArtilianBlocks.PRIMAL_PORTAL.get().defaultBlockState().setValue(AXIS, axis));
     }
 
     @Override

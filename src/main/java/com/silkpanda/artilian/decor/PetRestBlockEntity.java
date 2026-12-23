@@ -52,11 +52,6 @@ public class PetRestBlockEntity extends BlockEntity {
         return this.assignedPetUuid;
     }
 
-    @Nullable
-    public UUID getAssignedOwnerUuid() {
-        return this.assignedOwnerUuid;
-    }
-
     public boolean isPerch() {
         return this.getBlockState().getBlock() instanceof PetPerchBlock;
     }

@@ -54,16 +54,6 @@ public class PetBattleArenaBlockEntity extends BlockEntity {
         return this.state;
     }
 
-    @Nullable
-    public UUID getPetAUuid() {
-        return this.petAUuid;
-    }
-
-    @Nullable
-    public UUID getPetBUuid() {
-        return this.petBUuid;
-    }
-
     public boolean handleInteract(ServerLevel level, Player player) {
         if (!PetSparringService.isSparringEnabled()) {
             player.displayClientMessage(Component.translatable("message.artilian.arena.disabled")

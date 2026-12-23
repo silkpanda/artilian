@@ -192,22 +192,6 @@ public class GreatAllSeerEntity extends ArtilianBossEntity {
         }
     }
 
-    private static void pushOutward(LivingEntity target, Vec3 center, double horizontalSpeed, double verticalSpeed) {
-        double dx = target.getX() - center.x;
-        double dz = target.getZ() - center.z;
-        double dist = Math.hypot(dx, dz);
-        if (dist < 1.0E-4) {
-            dx = 0.0;
-            dz = 1.0;
-        } else {
-            dx /= dist;
-            dz /= dist;
-        }
-        target.setDeltaMovement(target.getDeltaMovement().add(dx * horizontalSpeed, verticalSpeed, dz * horizontalSpeed));
-        target.hasImpulse = true;
-        target.hurtMarked = true;
-    }
-
     @Override
     protected void onElementalHit(LivingEntity target, ServerLevel level) {
         target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
