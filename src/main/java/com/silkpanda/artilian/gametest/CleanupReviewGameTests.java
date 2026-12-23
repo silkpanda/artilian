@@ -8,8 +8,13 @@ import com.silkpanda.artilian.gear.GearEvents;
 import com.silkpanda.artilian.gear.SunsteelAbilities;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.pet.PetElementalSynergies;
+import com.silkpanda.artilian.pet.PetService;
+import com.silkpanda.artilian.pet.PetSignatureAbilities;
 import com.silkpanda.artilian.pet.PetStance;
 import com.silkpanda.artilian.quest.QuestBoardSavedData;
+import com.silkpanda.artilian.quest.QuestBoardSavedData.ActiveQuestSlot;
+import com.silkpanda.artilian.quest.QuestBoardService;
+import com.silkpanda.artilian.quest.QuestObjectiveType;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianItems;
@@ -29,6 +34,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
@@ -307,6 +313,98 @@ public class CleanupReviewGameTests {
         }
         helper.assertTrue(loaded.getSlot(1).questId().equals(original.getSlot(1).questId()),
                 "Surviving quests should stay in their own slot");
+        helper.succeed();
+    }
+
+    /** QA-13: the signature hit lands on top of the pet's normal hit, and is credited to the pet. */
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void petSignatureDamageLandsAfterNormalHit(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer player = spawnTestPlayer(helper, "AlexSignature", new Vec3(7.5, 2.0, 5.5));
+        ArtilianPetEntity zaphox = spawnTamedPet(helper, ArtilianEntities.ZAPHOX.get(), player, new Vec3(8.5, 2.0, 5.5));
+        Husk husk = EntityType.HUSK.create(level);
+        Vec3 pos = helper.absoluteVec(new Vec3(9.5, 2.0, 5.5));
+        husk.moveTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
+        husk.setNoAi(true);
+        level.addFreshEntity(husk);
+        try {
+            helper.assertTrue(zaphox.tryConsumeSignatureCooldown(), "Signature should start ready");
+            husk.setHealth(husk.getMaxHealth());
+            PetService.performElementalAttack(zaphox, husk, level);
+            float normalHit = husk.getMaxHealth() - husk.getHealth();
+            PetSignatureAbilities.triggerSignature(zaphox, husk, level);
+            float total = husk.getMaxHealth() - husk.getHealth();
+            helper.assertTrue(normalHit > 0.0F, "Normal hit should land");
+            helper.assertTrue(Math.abs(total - normalHit - 2.5F) < 0.01F,
+                    "Signature should add its full 2.5 damage after a " + normalHit + " hit, total was " + total);
+            helper.assertTrue(husk.getLastDamageSource() != null && husk.getLastDamageSource().getEntity() == zaphox,
+                    "Signature damage should be credited to the pet");
+        } finally {
+            husk.discard();
+            zaphox.discard();
+            CustomTntGameTests.removeTestPlayer(level, player);
+        }
+        helper.succeed();
+    }
+
+    /** QA-14: pressing Next pays a sibling who is online now, and one who logged off when they come back. */
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void questSwapPaysSiblingsWhoHaveNotClaimed(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = helper.makeMockServerPlayerInLevel();
+        ServerPlayer steve = helper.makeMockServerPlayerInLevel();
+        Item treat = ArtilianItems.BIOME_TREAT.get();
+        QuestBoardSavedData data = QuestBoardService.getData(level);
+        ActiveQuestSlot slot = data.getSlot(0);
+        UUID awayHelper = UUID.randomUUID();
+        try {
+            slot.resetFor(data.allocateInstanceId(), ArtilianMod.id("sunsteel_miner"));
+            slot.helpers().add(awayHelper);
+            QuestBoardService.recordProgress(level.getServer(), QuestObjectiveType.MINE_SUNSTEEL, 6, alex);
+            helper.assertTrue(QuestBoardService.tryClaimReward(alex, 0, slot.instanceId()), "Alex should claim");
+            helper.assertTrue(QuestBoardService.tryRefreshSlot(alex, 0, slot.instanceId()), "Alex should press Next");
+            helper.assertTrue(alex.getInventory().countItem(treat) == 3,
+                    "Alex should be paid once, has " + alex.getInventory().countItem(treat));
+            helper.assertTrue(steve.getInventory().countItem(treat) == 3,
+                    "Steve should get 3 unclaimed treats, has " + steve.getInventory().countItem(treat));
+
+            QuestBoardSavedData reloaded = QuestBoardSavedData.load(
+                    data.save(new CompoundTag(), level.registryAccess()), level.registryAccess());
+            helper.assertTrue(reloaded.takeOwedRewards(awayHelper).equals(List.of(ArtilianMod.id("sunsteel_miner"))),
+                    "The absent helper's reward should survive a restart");
+            data.takeOwedRewards(awayHelper);
+
+            data.oweReward(steve.getUUID(), ArtilianMod.id("sunsteel_miner"));
+            QuestBoardService.deliverOwedRewards(steve);
+            QuestBoardService.deliverOwedRewards(steve);
+            helper.assertTrue(steve.getInventory().countItem(treat) == 6,
+                    "An owed reward should be delivered exactly once, has " + steve.getInventory().countItem(treat));
+        } finally {
+            level.getServer().getPlayerList().remove(alex);
+            level.getServer().getPlayerList().remove(steve);
+        }
+        helper.succeed();
+    }
+
+    /** QA-14: swapping away an unfinished quest pays nobody. */
+    @GameTest(template = "tnt_arena", timeoutTicks = 40)
+    public static void questSwapOfUnfinishedQuestPaysNobody(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerPlayer alex = helper.makeMockServerPlayerInLevel();
+        QuestBoardSavedData data = QuestBoardService.getData(level);
+        ActiveQuestSlot slot = data.getSlot(0);
+        try {
+            slot.resetFor(data.allocateInstanceId(), ArtilianMod.id("sunsteel_miner"));
+            QuestBoardService.recordProgress(level.getServer(), QuestObjectiveType.MINE_SUNSTEEL, 5, alex);
+            data.setLastManualRefreshTick(level.getServer().overworld().getGameTime()
+                    - QuestBoardService.MANUAL_REFRESH_COOLDOWN_TICKS);
+            helper.assertTrue(QuestBoardService.tryRefreshSlot(alex, 0, slot.instanceId()), "Swap should work");
+            helper.assertTrue(alex.getInventory().countItem(ArtilianItems.BIOME_TREAT.get()) == 0,
+                    "An unfinished quest must not pay out");
+            helper.assertTrue(data.takeOwedRewards(alex.getUUID()).isEmpty(), "An unfinished quest must not be owed");
+        } finally {
+            level.getServer().getPlayerList().remove(alex);
+        }
         helper.succeed();
     }
 }

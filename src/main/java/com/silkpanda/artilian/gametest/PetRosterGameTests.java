@@ -232,8 +232,8 @@ public class PetRosterGameTests {
         float phantomBefore = phantom.getHealth();
         wisp.doHurtTarget(phantom);
         float wispDamage = phantomBefore - phantom.getHealth();
-        helper.assertTrue(Math.abs(wispDamage - 6.75F) < 0.05F,
-                "Shadow Wisp (4.5 base) vs Starlight Phantom should deal 6.75 (1.5x), got " + wispDamage);
+        helper.assertTrue(Math.abs(wispDamage - 9.25F) < 0.05F,
+                "Shadow Wisp (4.5 base) vs Starlight Phantom should deal 6.75 (1.5x) + 2.5 signature, got " + wispDamage);
         helper.assertTrue(phantom.hasEffect(MobEffects.BLINDNESS),
                 "Shadow Wisp signature hit should apply Blindness");
         phantom.discard();
@@ -251,8 +251,8 @@ public class PetRosterGameTests {
         float creeperBefore = creeper.getHealth();
         crag.doHurtTarget(creeper);
         float cragDamage = creeperBefore - creeper.getHealth();
-        helper.assertTrue(Math.abs(cragDamage - 7.5F) < 0.05F,
-                "Cinder Crag (5.0 base) vs Nature Creeper should deal 7.5 (1.5x), got " + cragDamage);
+        helper.assertTrue(Math.abs(cragDamage - 10.0F) < 0.05F,
+                "Cinder Crag (5.0 base) vs Nature Creeper should deal 7.5 (1.5x) + 2.5 signature, got " + cragDamage);
         helper.assertTrue(creeper.isOnFire(), "Cinder Crag signature hit should ignite target");
 
         helper.assertFalse(wisp.canAttack(crag), "Tamed pets must never attack allied tamed pets");

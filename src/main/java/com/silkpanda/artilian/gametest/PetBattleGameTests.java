@@ -100,8 +100,8 @@ public class PetBattleGameTests {
         float beforeShadow = shadowTarget.getHealth();
         fox.doHurtTarget(shadowTarget);
         float shadowDamage = beforeShadow - shadowTarget.getHealth();
-        helper.assertTrue(Math.abs(shadowDamage - 6.0F) < 0.05F,
-                "Crystal (4.0 base) vs Shadow should deal 6.0 (1.5x), got " + shadowDamage);
+        helper.assertTrue(Math.abs(shadowDamage - 8.0F) < 0.05F,
+                "Crystal (4.0 base) vs Shadow should deal 6.0 (1.5x) + 2.0 signature, got " + shadowDamage);
         shadowTarget.discard();
 
         Silverfish earthTarget = EntityType.SILVERFISH.create(level);

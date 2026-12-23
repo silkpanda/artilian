@@ -75,10 +75,16 @@ public final class QuestBoardService {
             int next = Math.min(def.targetCount(), slot.progress() + amount);
             if (next != slot.progress()) {
                 slot.setProgress(next);
+                if (actor != null) {
+                    slot.helpers().add(actor.getUUID());
+                }
                 data.setDirty();
                 changed = true;
                 if (next >= def.targetCount()) {
                     data.incrementTotalCompletedCount();
+                    for (ServerPlayer online : onlineNonSpectators(server)) {
+                        slot.helpers().add(online.getUUID());
+                    }
                     broadcastCompletion(server, def);
                 }
             }
@@ -132,6 +138,23 @@ public final class QuestBoardService {
         slot.claimedBy().add(player.getUUID());
         data.setDirty();
 
+        giveRewards(player, def, true);
+
+        // Rotate automatically once every online non-spectator player has claimed this bounty.
+        List<ServerPlayer> online = onlineNonSpectators(server);
+        if (!online.isEmpty() && allClaimed(slot.claimedBy(), online)) {
+            rotateSlot(server, data, slotIndex);
+        }
+
+        syncToAll(server);
+        return true;
+    }
+
+    private static List<ServerPlayer> onlineNonSpectators(MinecraftServer server) {
+        return server.getPlayerList().getPlayers().stream().filter(player -> !player.isSpectator()).toList();
+    }
+
+    private static void giveRewards(ServerPlayer player, QuestDefinition def, boolean overlayMessage) {
         for (QuestReward reward : def.rewards()) {
             ItemStack stack = reward.createStack();
             if (!stack.isEmpty() && !player.getInventory().add(stack)) {
@@ -147,21 +170,42 @@ public final class QuestBoardService {
         player.displayClientMessage(
                 Component.translatable("message.artilian.quest_board.claimed",
                         Component.translatable(def.titleKey())).withStyle(ChatFormatting.GREEN),
-                true);
+                overlayMessage);
+    }
 
-        // Rotate automatically once every online non-spectator player has claimed this bounty.
-        List<ServerPlayer> onlineNonSpectators = new ArrayList<>();
-        for (ServerPlayer online : server.getPlayerList().getPlayers()) {
-            if (!online.isSpectator()) {
-                onlineNonSpectators.add(online);
+    /** Hands over rewards from quests that left the board while {@code player} was away. */
+    public static void deliverOwedRewards(ServerPlayer player) {
+        MinecraftServer server = player.getServer();
+        if (server == null || player.isSpectator()) {
+            return;
+        }
+        for (ResourceLocation questId : getData(server).takeOwedRewards(player.getUUID())) {
+            QuestDefinition def = QuestCatalog.byId(questId);
+            if (def != null) {
+                giveRewards(player, def, false);
             }
         }
-        if (!onlineNonSpectators.isEmpty() && allClaimed(slot.claimedBy(), onlineNonSpectators)) {
-            rotateSlot(data, slotIndex, server.overworld().getGameTime());
-        }
+    }
 
-        syncToAll(server);
-        return true;
+    /**
+     * Before a finished quest leaves the board, pays everyone who had not claimed it yet: players who are online
+     * right away, and absent helpers the next time they join.
+     */
+    private static void payUnclaimedRewards(MinecraftServer server, QuestBoardSavedData data, ActiveQuestSlot slot) {
+        QuestDefinition def = QuestCatalog.byId(slot.questId());
+        if (def == null || slot.progress() < def.targetCount()) {
+            return;
+        }
+        for (ServerPlayer player : onlineNonSpectators(server)) {
+            if (slot.claimedBy().add(player.getUUID())) {
+                giveRewards(player, def, false);
+            }
+        }
+        for (UUID helper : slot.helpers()) {
+            if (slot.claimedBy().add(helper)) {
+                data.oweReward(helper, def.id());
+            }
+        }
     }
 
     private static boolean allClaimed(Set<UUID> claimedBy, List<ServerPlayer> players) {
@@ -176,6 +220,7 @@ public final class QuestBoardService {
     /**
      * Rotates a quest slot to a fresh, non-duplicate quest.
      * Completed & already-claimed slots rotate immediately; incomplete slots respect {@link #MANUAL_REFRESH_COOLDOWN_TICKS}.
+     * Rewards other players have not claimed yet are paid out first.
      */
     public static boolean tryRefreshSlot(ServerPlayer player, int slotIndex, long expectedInstanceId) {
         if (player.isSpectator()) {
@@ -213,13 +258,15 @@ public final class QuestBoardService {
             data.setLastManualRefreshTick(gameTime);
         }
 
-        rotateSlot(data, slotIndex, gameTime);
+        rotateSlot(server, data, slotIndex);
         syncToAll(server);
         return true;
     }
 
-    private static void rotateSlot(QuestBoardSavedData data, int slotIndex, long seed) {
+    private static void rotateSlot(MinecraftServer server, QuestBoardSavedData data, int slotIndex) {
         ActiveQuestSlot slot = data.getSlot(slotIndex);
+        payUnclaimedRewards(server, data, slot);
+        long seed = server.overworld().getGameTime();
         Set<ResourceLocation> excluded = data.activeQuestIdsExcluding(slotIndex);
         excluded.add(slot.questId());
         long newInstanceId = data.allocateInstanceId();

@@ -209,7 +209,7 @@ public enum PetElement implements StringRepresentable {
             }
             case ELECTRIC -> {
                 target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
-                target.hurt(level.damageSources().magic(), 1.5F);
+                PetSignatureAbilities.hurtWithMagic(attacker, target, 1.5F);
             }
             case ICE -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
             case AIR -> {

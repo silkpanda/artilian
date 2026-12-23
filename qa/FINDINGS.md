@@ -76,19 +76,19 @@ Template for an entry:
 - **Where:** `gear/SunsteelAbilities`
 - **Fix:** Blocks stay tracked until their chunk is loaded, and are removed before the final save when the server stops. A crash can still leave one behind. Tests: `solarFlareLightInUnloadedChunkIsStillRemoved`, `stoppingServerRemovesTemporaryBlocks`; both red with the fix switched off.
 
-### QA-13 — Pet signature damage usually does nothing to the main target — OPEN (owner decision: balance)
+### QA-13 — Pet signature damage did nothing to the main target — FIXED (`cleanup/2026-12-23-tech-debt`)
 - **Steps:** Let a pet use its signature ability on a mob.
 - **Expected:** The signature hit adds damage.
-- **Actual:** The normal hit lands first in the same tick, and Minecraft ignores a smaller second hit during the brief invulnerability after it. Found by reading the code; no test yet.
-- **Where:** `pet/PetService.performElementalAttack`, `pet/PetSignatureAbilities.triggerSignature`
-- **Fix:** Not changed, because fixing it makes every pet stronger. `StarlightStarBrightEntity` already works around it with `invulnerableTime = 0`.
+- **Actual:** The normal hit lands first in the same tick, and Minecraft ignores a weaker second hit right after it.
+- **Where:** `pet/PetSignatureAbilities`, `pet/PetElement`
+- **Fix:** Owner decision 2026-12-23: signature hits land. They now ignore the short invulnerability after a hit, and count as the pet's damage so a finishing blow still credits its owner's quests and bestiary. Test: `petSignatureDamageLandsAfterNormalHit`, red with the fix off. `PetBattleGameTests` and `PetRosterGameTests` had expected the lost damage and now check the combined numbers.
 
-### QA-14 — "Next" on the Quest Board can erase a sibling's unclaimed reward — OPEN (owner decision)
+### QA-14 — "Next" on the Quest Board erased a sibling's unclaimed reward — FIXED (`cleanup/2026-12-23-tech-debt`)
 - **Steps:** Finish a quest together. One player claims, then presses Next before the other claims.
 - **Expected:** The other player still gets their reward.
-- **Actual:** The slot rotates right away and the unclaimed reward is gone.
-- **Where:** `quest/QuestBoardService.tryRefreshSlot`
-- **Fix:** Not changed: `PLAN.md` says claimed slots swap immediately. Options: make Next wait for everyone online, or hand out unclaimed rewards when the slot rotates.
+- **Actual:** The slot rotated right away and the unclaimed reward was gone.
+- **Where:** `quest/QuestBoardService.rotateSlot`, `quest/QuestBoardSavedData`
+- **Fix:** Owner decision 2026-12-23: protect it. Before a finished quest leaves the board, online players who had not claimed are paid, and absent players who helped (or were online when it was finished) are paid when they next join. Tests: `questSwapPaysSiblingsWhoHaveNotClaimed`, `questSwapOfUnfinishedQuestPaysNobody`, both red with their check off.
 
 ### QA-15 — Smaller problems noticed in the review — OPEN
 - **Steps:** Read-through only; none of these were reproduced.
@@ -117,3 +117,17 @@ Template for an entry:
 - **Actual:** In 4 of 5 such runs an unrelated test failed too: `petBedAndPetPerchAssignHoldHealAndSafelyReleasePets` (3 times) or `p10_03_allCombatArmsStrictlyFilterKidSafeTargetsAndZeroBlockGriefing` (once). With the code intact the branch passed 22 of 22 runs, and `5ea4999` never showed it in 36 runs, including 8 with a planted failure and 10 under full CPU load.
 - **Where:** Cause unknown. Each time, the entity that was missed stood across a chunk border from the test's corner, and one `5ea4999` run showed pets standing in chunks that were not ticking yet, so chunk timing is the first thing to check.
 - **Fix:** None yet.
+
+### QA-19 — Field Guide, Quest Board and Mech Bay panels are blurred and dark — FIXED (`cleanup/2026-12-23-tech-debt`) — needs a look in game
+- **Steps:** Open any of the three screens.
+- **Expected:** A sharp panel.
+- **Actual:** Each screen drew its panel and then called `super.render`, which draws the blurred background again on top of it.
+- **Where:** `client/FieldGuideScreen`, `client/QuestBoardScreen`, `client/MechBayScreen`
+- **Fix:** `PanelScreen.renderWidgets` draws the buttons without a second background.
+
+### QA-20 — Field Guide and Quest Board text is covered — FIXED (`cleanup/2026-12-23-tech-debt`) — needs a look in game
+- **Steps:** Read any Field Guide page, or a long quest description.
+- **Expected:** All text is visible.
+- **Actual:** Measured with the game's font: on all 26 guide pages the text ran 5 to 45 pixels under the tip box, 12 milestone hints ran out of their card, 3 quest descriptions ran under the Swap button, and the Quests button covered the end of the guide title.
+- **Where:** `client/FieldGuideScreen`, `client/QuestBoardScreen`
+- **Fix:** The guide uses up to 400x240 when the window has room, tip boxes grow with their text, and text shrinks only if it still does not fit (at most to 80% for guide pages on the smallest window). Quest buttons moved below the description.
