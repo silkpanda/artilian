@@ -35,13 +35,15 @@ Fog needs no texture. It is the biome's fog color.
 
 Sounds, made with `tools/audio` and not the asset pipeline: rain loop, a different loop for the red rain, far thunder, a creaking house, a whisper near the Screaming Log.
 
-## 1.5.3: creatures (waiting for the kids' drawings)
+## 1.5.3: creatures (one drafted, the rest wait for the kids' drawings)
+
+**Drafted from a kid's description:** the night lion (placeholder name), proposed as the mini-boss. Spec in `night-lion.md`, picture in `draft/8-night-lion.png`. Not approved.
 
 | Asset | Drawing from |
 |---|---|
 | Three enemies | Alex and Steve |
 | Two pets, one each | Alex and Steve |
-| One mini-boss | Alex or Steve |
+| One mini-boss | No drawing needed if the night lion takes this spot |
 | Two evolved pets | Built from the finished pets, no drawing needed |
 | Mini-boss summon item and trophy | No drawing needed |
 
@@ -55,12 +57,13 @@ Each creature is a model, animations, a texture and a glow layer. The counts fol
 | Boss summon item and trophy | No drawing needed |
 | Mythic gear that unites all three realms | Not designed yet |
 
-So the kids owe seven drawings: three enemies, two pets, a mini-boss and a boss. Photos go in `qa/reference/dark-sky/`.
+So the kids owe six more creatures, as drawings or descriptions: three enemies, two pets and a boss, if the night lion is the mini-boss. Photos go in `qa/reference/dark-sky/`.
 
 ## Rebuilding the drafts
 
     python tools/art/make_dark_sky_art.py       # textures, into draft/textures
     python tools/art/dark_sky_scenes.py         # pictures
     python tools/art/lint_blocks.py --draft     # checks
+    python tools/art/make_night_lion.py         # the night lion
 
 `make_dark_sky_art.py --ship` writes the textures into the mod. Run it only after the owner says yes.
