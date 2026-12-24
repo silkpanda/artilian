@@ -37,13 +37,13 @@ Sounds, made with `tools/audio` and not the asset pipeline: rain loop, a differe
 
 ## 1.5.3: creatures (one drafted, the rest wait for the kids' drawings)
 
-**Drafted from a kid's description:** the night lion (placeholder name), proposed as the mini-boss. Spec in `night-lion.md`, picture in `draft/8-night-lion.png`. Not approved.
+**Drafted from a kid's description:** the night lion (placeholder name), a pet, as a cub and evolved. Spec in `night-lion.md`, pictures in `draft/8` to `draft/10`. Not approved.
 
 | Asset | Drawing from |
 |---|---|
 | Three enemies | Alex and Steve |
-| Two pets, one each | Alex and Steve |
-| One mini-boss | No drawing needed if the night lion takes this spot |
+| Two pets | The night lion is one. The other: Alex or Steve |
+| One mini-boss | Alex or Steve |
 | Two evolved pets | Built from the finished pets, no drawing needed |
 | Mini-boss summon item and trophy | No drawing needed |
 
@@ -57,7 +57,7 @@ Each creature is a model, animations, a texture and a glow layer. The counts fol
 | Boss summon item and trophy | No drawing needed |
 | Mythic gear that unites all three realms | Not designed yet |
 
-So the kids owe six more creatures, as drawings or descriptions: three enemies, two pets and a boss, if the night lion is the mini-boss. Photos go in `qa/reference/dark-sky/`.
+So the kids owe six more creatures, as drawings or descriptions: three enemies, one pet, a mini-boss and a boss. Photos go in `qa/reference/dark-sky/`.
 
 ## Rebuilding the drafts
 

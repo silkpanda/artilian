@@ -1,6 +1,13 @@
-# The night lion (placeholder name): silhouette spec
+# The night lion (placeholder name): pet silhouette spec
 
-From a kid's description on 2026-12-24. There is no drawing. **The picture is an agent's draft and nobody has approved it yet:** `draft/8-night-lion.png`.
+From a kid's description on 2026-12-24. There is no drawing. **It is a pet.** The pictures are an agent's drafts and nobody has approved them yet.
+
+| Form | Picture | Size in the game |
+|---|---|---|
+| Cub, the one you tame | `draft/8-night-lion-cub.png` | 1.1 blocks tall, 1.7 long |
+| Evolved | `draft/9-night-lion-evolved.png` | 1.7 blocks tall, 3.7 long |
+
+`draft/10-night-lion-sizes.png` shows both next to a player.
 
 ## What the kid said
 
@@ -10,23 +17,25 @@ From a kid's description on 2026-12-24. There is no drawing. **The picture is an
 - A thick, long, pointed tail.
 - A carnivore with a feline-like head. Think lion.
 
-These five are fixed. Everything below was added by the agent and can change.
+Both forms have all five. Everything below was added by the agent and can change.
 
 ## Art brief
 
-- **Size:** 2.8 blocks tall at the spikes, 1.8 wide, 6.2 long with the tail.
-- **Silhouette:** a stalking big cat. Head low, shoulder blades above the back, a ragged mane like a dark sun, a row of tall spikes, a tail as thick as the hips that tapers to a bone point.
-- **Colors:** ash-black hide over an almost black mane, a paler muzzle, bone spikes, claws and saber teeth, amber eyes to match the Watcher Lantern. No red, because red belongs to the red rain.
-- **3D features:** heavy angled brows, a third eye standing upright between two bone ridges, an open jaw, spikes in three steps that lean back, side spikes that lean outward, ribs on the narrow waist.
-- **Glow:** the three eyes, with dark slit pupils.
+- **Cub:** huge head, big round pupils, baby fangs over the lip, a first fluff of mane, stubby legs, three small spikes in a row and two pairs at the sides.
+- **Evolved:** a stalking big cat. Head low, shoulder blades above the back, a ragged mane like a dark sun, tall spikes, saber teeth, slit pupils, a tail as thick as the hips that tapers to a bone point.
+- **Colors, both forms:** ash-black hide, an almost black mane, a paler muzzle, bone spikes and claws, amber eyes to match the Watcher Lantern. No red, because red belongs to the red rain.
+- **Glow, both forms:** the three eyes.
 
 ## Proposed, not decided
 
-- **Role:** the 1.5.3 mini-boss. It is too long for an ordinary enemy in the graveyard or the house.
-- **Warning before it pounces:** the third eye stays shut until it is about to attack, then opens and glows for at least 30 ticks.
-- **Entrance:** three amber eyes in the fog before you can see the rest of it.
-- **Its name:** the kid picks it.
+- **Evolving:** the same rule as every other pet: level 10, friendship 50, an Evolution Stone.
+- **The third eye:** half shut when calm, wide open and brighter when it uses its special move.
+- **Food:** meat only.
+- **Riding:** not planned. Only the dragons can be ridden today.
+- **Its name, and the evolved name:** the kid picks them.
+
+It faints and never dies, like every pet.
 
 ## Files
 
-`python tools/art/make_night_lion.py` rebuilds the model, texture, glow layer and picture in `draft/`. The model has 20 bones, ready to animate, but no animations yet. Nothing is in the mod.
+`python tools/art/make_night_lion.py` rebuilds the models, textures, glow layers and pictures in `draft/`. No animations yet. Nothing is in the mod. The models are larger than the sizes above, so the renderer draws the cub at 0.8 and the evolved form at 0.6.
