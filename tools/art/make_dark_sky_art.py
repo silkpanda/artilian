@@ -4,7 +4,7 @@
     python tools/art/make_dark_sky_art.py --ship     # into the mod's assets. Only after the owner approved the drafts.
 
 The look is a horror movie: black, ash and bone, cold white lightning, one dim amber lamp color.
-Red is saved for the red rain. Nothing else here may use it, or the red rain stops being a shock.
+Red is saved for the red rain and the pools it turns. Nothing else here may use it, or the red rain stops being a shock.
 """
 
 import argparse
@@ -28,7 +28,7 @@ CLOUD = [(16, 17, 20), (24, 26, 30), (34, 37, 42), (47, 50, 56), (63, 66, 73), (
 BONE = [(70, 64, 54), (110, 102, 86), (150, 141, 120), (188, 178, 154), (218, 209, 186), (240, 234, 216)]
 BOLT = [(34, 40, 52), (58, 68, 86), (100, 114, 138), (160, 176, 198), (204, 216, 230), (234, 241, 248), (255, 255, 255)]
 LAMP = [(58, 34, 10), (98, 60, 16), (146, 94, 26), (196, 138, 44), (232, 186, 82), (252, 232, 160)]
-BLOOD = [(52, 4, 10), (92, 8, 16), (138, 12, 22), (184, 20, 30), (222, 44, 48), (255, 122, 110)]       # the red rain, and only the red rain
+BLOOD = [(52, 4, 10), (92, 8, 16), (138, 12, 22), (184, 20, 30), (222, 44, 48), (255, 122, 110)]       # the red rain, and the pools it turns
 RAIN = [(34, 40, 50), (54, 64, 78), (80, 94, 112), (112, 128, 148), (150, 166, 184), (196, 208, 220)]
 
 
@@ -344,6 +344,33 @@ def red_rain():
     return glowing_rain(BLOOD)
 
 
+def pool(colors):
+    """Still, deep liquid with raindrops landing in it. Eight frames, and it joins itself on every side."""
+    depth, sheen, frames = noise(16, 71, 2, (2, 0)), noise(16, 72, 1, (3, 0)), []
+    yy, xx = np.mgrid[:16, :16]
+    for f in range(8):
+        a = ramp(np.clip(depth * .62, 0, .99), colors[:4])
+        for y, x in zip(*np.where(np.roll(sheen, f // 2, 1) > .91), strict=True): dot(a, x, y, colors[4])
+        for cx, cy, start in ((4, 5, 0), (12, 11, 3), (10, 2, 6)):                  # rings spreading from each drop
+            age = (f - start) % 8
+            if age > 4: continue
+            dx, dy = (xx - cx + 8) % 16 - 8, (yy - cy + 8) % 16 - 8
+            on = np.abs(np.hypot(dx, dy) - age) < .5
+            a[on] = (*colors[5 if age < 2 else 4 if age < 4 else 3], 255)
+        frames.append(a)
+    return np.concatenate(frames)
+
+
+def black_pool():
+    """Black water, always there. Nobody knows how deep."""
+    return pool([(4, 5, 7), (8, 10, 13), (14, 17, 22), (25, 30, 37), (50, 58, 69), (104, 116, 130)])
+
+
+def blood_pool():
+    """What a black pool turns into while the red rain falls."""
+    return pool([(38, 2, 6), (62, 4, 10), (92, 7, 14), (126, 11, 20), (176, 24, 32), (232, 84, 78)])
+
+
 def rain_splash(frame, colors=RAIN):
     a = np.zeros((8, 8, 4), np.uint8)
     for x, y, c in ([(3, 6, 5), (4, 6, 5), (3, 5, 4), (4, 5, 4)], [(2, 6, 4), (5, 6, 4), (1, 4, 5), (6, 4, 5), (3, 3, 5), (4, 7, 3)],
@@ -367,7 +394,7 @@ def charge_spark(frame):
 TEXTURES = {
     "block": {f.__name__: f for f in (storm_turf_top, storm_turf_side, thunderstone, charged_thunderstone, thundercloud, stormglass, boltwood_log, boltwood_log_face,
                                       boltwood_log_top, boltwood_planks, boltwood_leaves, boltwood_sapling, bone_bloom, rain_reed, gravestone, storm_lantern,
-                                      third_realm_portal)},
+                                      third_realm_portal, black_pool, blood_pool)},
     "environment": {f.__name__: f for f in (storm_clouds, lightning_bolts, cloud_face, glowing_rain, red_rain)},
     "particle": {f"{f.__name__}_{i}": (lambda f=f, i=i: f(i)) for f in (rain_splash, charge_spark, red_splash) for i in range(3)},
 }
@@ -381,9 +408,11 @@ GROUPS = {
     "storm-portal": ["third_realm_portal"],
     "storm-sky": ["storm_clouds", "lightning_bolts", "cloud_face", "glowing_rain"],
     "storm-particles": [f"{n}_{i}" for n in ("rain_splash", "charge_spark") for i in range(3)],
+    "pools": ["black_pool", "blood_pool"],
     "red-rain": ["red_rain"] + [f"red_splash_{i}" for i in range(3)],
 }
-ANIMATED = {"charged_thunderstone": {"frametime": 5, "interpolate": True}, "third_realm_portal": {"frametime": 3, "interpolate": True}}
+ANIMATED = {"charged_thunderstone": {"frametime": 5, "interpolate": True}, "third_realm_portal": {"frametime": 3, "interpolate": True},
+            "black_pool": {"frametime": 4}, "blood_pool": {"frametime": 4}}
 
 
 def main() -> None:

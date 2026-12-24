@@ -1,7 +1,7 @@
 """Draw blocks and whole landmarks from their textures, without starting Minecraft.
 
 A scene is {(x, y, z): "block"} or {(x, y, z): "block:shape"}. x is east, y is up, z is south.
-Shapes: cube, slab, slab_top, stairs_<way> (the high side faces that way), stairs_<way>_top, wall, post, cross, pane_x, pane_z, layer, fence
+Shapes: cube, slab, slab_top, stairs_<way> (the high side faces that way), stairs_<way>_top, wall, post, cross, pane_x, pane_z, layer, pool (a full block of liquid, a little lower than the ground), fence
 (joins its neighbors like the game's own fences), grave (a headstone facing south), grave_x (facing east).
 The camera is above, at one of four corners: turn=0 looks from the south-east.
 """
@@ -21,6 +21,7 @@ def boxes(shape):
     if shape == "slab": return [(0, 0, 0, 1, .5, 1)]
     if shape == "slab_top": return [(0, .5, 0, 1, 1, 1)]
     if shape == "layer": return [(0, 0, 0, 1, .125, 1)]
+    if shape == "pool": return [(0, 0, 0, 1, .875, 1)]
     if shape == "wall": return [(.25, 0, .25, .75, 1, .75)]
     if shape == "post": return [(.4, 0, .4, .6, 1, .6)]
     if shape.startswith("fence"):

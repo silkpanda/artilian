@@ -49,6 +49,11 @@ def eaves(s, lo, hi, y, name, top=False):
         s[lo, y, i], s[hi, y, i] = f"{name}:stairs_east{end}", f"{name}:stairs_west{end}"
 
 
+def red(scene):
+    """The same place while the red rain falls: every black pool turns to blood."""
+    return {p: b.replace("black_pool", "blood_pool") for p, b in scene.items()}
+
+
 def dead_tree(s, x, y, z, tall, seed, face=True):
     """A bare trunk that splits into thin, grasping branches. One log has a face in the bark."""
     rng = np.random.default_rng(seed)
@@ -157,7 +162,9 @@ def graveyard():
         for z in (10, 11, 12): s.pop((x, 2, z)); s.pop((x, 1, z))
     s[9, 3, 9] = "gravestone:grave"
     for x, z in ((8, 11), (8, 12), (11, 12)): s[x, 3, z] = "storm_turf:slab"
-    s[9, 1, 12] = "bone_bloom:cross"                                                # and one hand still in it
+    for x in (9, 10):                                                               # flooded to the brim, with one hand still in it
+        for z in (10, 11, 12): s[x, 1, z] = "thunderstone"; s[x, 2, z] = "black_pool:pool"
+    s[9, 3, 12] = "bone_bloom:cross"
     for x, z in ((3, 10), (6, 10), (13, 5), (2, 13), (13, 12)): s[x, 3, z] = "bone_bloom:cross" if x % 3 == 0 else "rain_reed:cross"
     dead_tree(s, 11, 3, 3, 7, 5)
     return {p: b for p, b in s.items() if 0 <= p[0] < 15 and 0 <= p[2] < 15 and p[1] < 14}
@@ -185,6 +192,15 @@ def terrain(n=34):
     for x, z in ((23, 19), (25, 18), (22, 21), (18, 20), (25, 26), (17, 31)): s[x, top[x, z] + 1, z] = "gravestone:grave"
     for x, z in ((30, 28), (31, 28), (30, 29), (31, 29), (29, 29)): s[x, top[x, z] + 1, z] = "thundercloud"
     s[31, top[31, 28] + 2, 28] = "thundercloud"
+    pools = np.random.default_rng(2)
+    for x, z, size in ((24, 16, 15), (20, 24, 12), (28, 30, 8), (14, 30, 9), (30, 18, 7), (25, 22, 6)):       # they lie in dips one block deep
+        spots, wet, h = [(x, z)], set(), top[x, z]
+        while spots and len(wet) < size:
+            x, z = spots.pop(int(pools.integers(len(spots))))
+            near = [(x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)]
+            if (x, z) in wet or s.get((x, h, z)) != "storm_turf" or (x, h + 1, z) in s or any(top.get(n, 0) != h for n in near): continue
+            wet.add((x, z)); spots += near
+        for x, z in wet: s[x, h, z] = "black_pool:pool"
     for _ in range(80):
         x, z = (int(v) for v in rng.integers(6, n, 2))
         if s.get((x, top[x, z], z)) == "storm_turf" and (x, top[x, z] + 1, z) not in s:
@@ -249,11 +265,11 @@ def font(size):
     except OSError: return ImageFont.load_default(size)
 
 
-def landmark_picture(scene, lib, textures=None):
+def landmark_picture(scene, lib, textures=None, red=False):
     """The building from its front corner and its back corner, under the sky."""
     a, b = pb.draw(scene, lib, 2), pb.draw(scene, lib, 2, turn=2)
-    bg = sky(a.width + b.width + 60, max(a.height, b.height) + 60, textures, bolts=((.5, 1, 1.1),), rain=.45, face=None)
-    bg = fog(bg, strength=.8)
+    bg = sky(a.width + b.width + 60, max(a.height, b.height) + 60, textures, bolts=((.5, 1, 1.1),), rain=.45, red=red, face=None)
+    bg = fog(bg, red, strength=.8)
     bg.alpha_composite(a, (20, bg.height - a.height - 20)); bg.alpha_composite(b, (a.width + 40, bg.height - b.height - 20))
     return bg.convert("RGB")
 
@@ -261,7 +277,7 @@ def landmark_picture(scene, lib, textures=None):
 BOARD = [["storm_turf", "thunderstone", "charged_thunderstone", "thundercloud", "stormglass"],
          ["boltwood_log", "boltwood_log_face", "boltwood_planks", "boltwood_leaves", "boltwood_sapling:cross"],
          ["storm_lantern", "gravestone:grave", "bone_bloom:cross", "rain_reed:cross", "third_realm_portal:pane_x"],
-         ["rain_splash", "charge_spark", "red_splash"]]
+         ["black_pool:layer", "blood_pool:layer", "rain_splash", "charge_spark", "red_splash"]]
 NAMES = {"third_realm_portal": "Portal (new look)", "storm_turf": "Dead Turf", "boltwood_log": "Dead Log", "boltwood_log_face": "Screaming Log",
          "boltwood_planks": "Rotten Planks", "boltwood_leaves": "Tattered Leaves", "boltwood_sapling": "Dead Sapling", "stormglass": "Haunted Glass",
          "storm_lantern": "Watcher Lantern"}
@@ -335,7 +351,8 @@ def main():
     board(lib).save(DRAFT / "1-blocks.png")
     land = pb.draw(terrain(), lib, 1)
     world(land).save(DRAFT / "2-terrain-and-sky.png")
-    world(land, red=True).save(DRAFT / "6-red-rain.png")
+    world(pb.draw(red(terrain()), lib, 1), red=True).save(DRAFT / "6-red-rain.png")
+    landmark_picture(red(graveyard()), lib, red=True).save(DRAFT / "7-blood-pools.png")
     for n, (name, build) in enumerate(LANDMARKS.items(), 3): landmark_picture(build(), lib).save(DRAFT / f"{n}-{name}.png")
     sky(1400, 700).convert("RGB").save(DRAFT / "5-sky.png")
     (DRAFT / "groups").mkdir(exist_ok=True)                                         # one picture per pipeline brief

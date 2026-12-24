@@ -2,13 +2,13 @@
 
 Alex and Steve picked **dark sky** on 2026-12-24: a storm-dark sky over jagged peaks, with a red rain now and then that looks like blood, and scary like a horror movie.
 
-**The color rule:** black, ash and bone, cold white lightning, and one dim amber lamp color. Red belongs to the red rain alone, so it stays a shock. Creatures follow the rule too, unless a kid's drawing says otherwise.
+**The color rule:** black, ash and bone, cold white lightning, and one dim amber lamp color. Red belongs to the red rain and the pools it turns, so it stays a shock. Creatures follow the rule too, unless a kid's drawing says otherwise.
 
 All names are placeholders until the kids name things. The dimension's id stays `third_realm`.
 
 **Nothing here is approved yet.** The pictures in `draft/` are proposals. No texture is in the mod.
 
-## 1.5.2: the world (25 assets, 31 texture files)
+## 1.5.2: the world (27 assets, 33 texture files)
 
 | Pipeline brief | Assets | Draft picture |
 |---|---|---|
@@ -21,12 +21,15 @@ All names are placeholders until the kids name things. The dimension's id stays 
 | `storm-particles` | Rain Splash, Charge Spark | `draft/1-blocks.png` |
 | `storm-sky` | Cloud layers, four lightning bolts, the face in the clouds, gray rain | `draft/5-sky.png` |
 | `red-rain` | Red Rain, Red Splash | `draft/6-red-rain.png` |
+| `pools` | Black Pool, and the Blood Pool it turns into while the red rain falls (both animated) | `draft/6-red-rain.png`, `draft/7-blood-pools.png` |
 | `hollow-house` | Hollow House, a haunted house with a crooked tower, 15 x 24 x 15 | `draft/3-hollow-house.png` |
 | `graveyard` | Graveyard with an open crypt, 15 x 14 x 15 | `draft/4-graveyard.png` |
 
 `draft/2-terrain-and-sky.png` shows the ground, trees and sky together. The texture files keep neutral names such as `storm_turf` and `boltwood_log`, so a new display name never means renaming files.
 
 Shapes that reuse a texture above, so they need no art: Thunderstone stairs, slab and wall; Charged Thunderstone wall; Rotten Plank stairs and slab; a fence with the Dead Log texture, which is also the trees' branches; Dead Turf slab; Haunted Glass pane.
+
+Black pools lie in dips one block deep, and one floods the open grave in the graveyard. The red rain only changes how they look: it places no blocks, so it can never flood something a player built.
 
 Fog needs no texture. It is the biome's fog color.
 
