@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import make_dark_sky_art as art  # noqa: E402
 from creature_draft import EYES, MANE, MOUTH, MUZZLE, draft  # noqa: E402
 from creature_sculpt import PX, Sculpt, locks  # noqa: E402
+from night_lion_moves import cub_moves, lion_moves  # noqa: E402
 
 COAT = [(20, 20, 24), (28, 28, 33), (37, 37, 43), (48, 48, 54), (60, 60, 66), (75, 74, 79), (92, 90, 93), (112, 109, 109)]
 RUFF = [(8, 8, 10), (14, 13, 16), (22, 21, 24), (32, 30, 33), (45, 42, 43), (62, 57, 55), (84, 77, 71)]
@@ -88,8 +89,10 @@ def night_lion_cub():
             leg = f"{side}_{end}_leg"
             m.bone(leg, "body", (2.4 * s, 6.5, z))
             m.loft(leg, "y", [(1.5, 2.5 * s, z, 1.5, 1.5), (4, 2.5 * s, z, 1.8, 2), (7.5, 2.2 * s, z, 1.8, 2.5)], COAT, step=2, light=.03)
-            m.loft(leg, "z", [(z - 3, 2.6 * s, 1, 1.5, .9), (z - 1.5, 2.6 * s, 1.2, 2, 1.2), (z + 1.6, 2.6 * s, 1.1, 1.6, 1.1)], COAT, step=1.5, light=.1)
-            for k in (-1, 0, 1): m.loft(leg, "z", [(z - 3.7, (2.6 + k * 1.05) * s, .5, .25, .25), (z - 2.4, (2.6 + k * 1.05) * s, .7, .4, .45)], art.BONE, step=1.3)
+            paw = f"{side}_{end}_paw"
+            m.bone(paw, leg, (2.6 * s, 1.5, z)); m.feet[paw] = (2.6 * s, 1.5, z)
+            m.loft(paw, "z", [(z - 3, 2.6 * s, 1, 1.5, .9), (z - 1.5, 2.6 * s, 1.2, 2, 1.2), (z + 1.6, 2.6 * s, 1.1, 1.6, 1.1)], COAT, step=1.5, light=.1)
+            for k in (-1, 0, 1): m.loft(paw, "z", [(z - 3.7, (2.6 + k * 1.05) * s, .5, .25, .25), (z - 2.4, (2.6 + k * 1.05) * s, .7, .4, .45)], art.BONE, step=1.3)
     m.both(limbs)
     parent, z = "body", 5.5
     for i, ((r0, r1), long, bend) in enumerate(zip(((2.7, 2.3), (2.3, 1.9), (1.9, 1.2), (1.2, .3)), (4, 4, 4, 5), (14, -22, -26, -18), strict=True), 1):
@@ -118,6 +121,8 @@ def night_lion_evolved():
         m.bone(f"{side}_back_shin", f"{side}_back_leg", (5.8 * s, 12, 15), (-6, 0, 0))
         m.loft(f"{side}_back_shin", "y", [(2, 5.8 * s, 15.6, 1.8, 2.2), (6, 5.8 * s, 17, 1.6, 2), (9, 5.8 * s, 16.8, 1.8, 2.6), (13, 5.8 * s, 14.4, 2.1, 3)], COAT)
         for bone, z, x in ((f"{side}_front_shin", -9, 6.2 * s), (f"{side}_back_shin", 14.6, 5.8 * s)):
+            paw = bone.replace("shin", "paw")
+            m.bone(paw, bone, (x, 2.5, z)); m.feet[paw] = (x, 2.5, z); bone = paw
             m.loft(bone, "z", [(z - 4.5, x, 1.3, 2.4, 1.3), (z - 2, x, 1.8, 2.9, 1.8), (z + 2.5, x, 1.5, 2.2, 1.5)], COAT, step=2.3, light=.06)
             for k in (-1, 0, 1):
                 tx, tz = x + k * 1.9, z - 5 - .5 * (k == 0)
@@ -174,4 +179,6 @@ def night_lion_evolved():
 
 
 if __name__ == "__main__":
-    draft(8, "night-lion", [(night_lion_cub(), .8, "Cub"), (night_lion_evolved(), .6, "Evolved")])
+    cub, lion = night_lion_cub(), night_lion_evolved()
+    cub_moves(cub); lion_moves(lion)
+    draft(8, "night-lion", [(cub, .8, "Cub"), (lion, .6, "Evolved")])

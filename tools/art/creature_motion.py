@@ -1,0 +1,97 @@
+"""Animate a sculpted creature. Motions are written as functions of time, and the leg joints are worked out so planted feet stay put.
+
+Poses use Blockbench's coordinates (see creature_sculpt.py): for a leg, positive x swings the foot forward; for a head, positive x looks up;
+for a tail, positive x lowers it; positive y turns to the creature's right. Rotations are added to the bone's resting rotation.
+"""
+
+import math
+
+import numpy as np
+
+TAU = math.tau
+
+
+def sin(t): return math.sin(TAU * t)
+def cos(t): return math.cos(TAU * t)
+
+
+def keys(t, *points):
+    """A value that eases from point to point. points are (time, value), times from 0 to 1."""
+    for (t0, v0), (t1, v1) in zip(points, points[1:], strict=False):
+        if t <= t1:
+            k = max(0, (t - t0) / (t1 - t0)); k = k * k * (3 - 2 * k)
+            return v0 + (v1 - v0) * k
+    return points[-1][1]
+
+
+def turn(x, y, z):
+    cx, sx, cy, sy, cz, sz = (f(math.radians(a)) for a in (x, y, z) for f in (math.cos, math.sin))
+    return np.array(((cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx), (sz * cy, sz * sy * sx + cz * cx, sz * sy * cx - cz * sx), (-sy, cy * sx, cy * cx)))
+
+
+class Pose:
+    """One moment. rot and pos map a bone to three numbers. Bones the creature does not have are ignored, so two forms can share a motion."""
+
+    def __init__(self, m):
+        self.m, self.rot, self.pos = m, {}, {}
+        self.rest = {g["name"]: g for g in m.groups}
+
+    def set(self, bone, rot=None, pos=None):
+        if bone not in self.rest: return
+        if rot is not None: self.rot[bone] = [a + b for a, b in zip(self.rot.get(bone, (0, 0, 0)), rot, strict=True)]
+        if pos is not None: self.pos[bone] = [a + b for a, b in zip(self.pos.get(bone, (0, 0, 0)), pos, strict=True)]
+
+    def where(self, bone, point):
+        """Where a point that rides on a bone ends up."""
+        p = np.array(point, float)
+        while bone:
+            g = self.rest[bone]
+            o = np.array(g["origin"], float)
+            p = turn(*(a + b for a, b in zip(g["rotation"], self.rot.get(bone, (0, 0, 0)), strict=True))) @ (p - o) + o + np.array(self.pos.get(bone, (0, 0, 0)))
+            bone = g.get("parent")
+        return p
+
+    def plant(self, bone, point, target, joints, axes=(0, 1, 2)):
+        """Turn the joints so that the point lands on the target. joints are (bone, "rot" or "pos", axis, starting value)."""
+        def put(v):
+            for (b, kind, axis, _), a in zip(joints, v, strict=True): getattr(self, kind).setdefault(b, [0, 0, 0])[axis] = a
+        start = np.array([j[3] for j in joints], float)
+        scale = np.array([1 if j[1] == "rot" else .05 for j in joints])                       # one unit of sliding counts like twenty degrees
+        v, target = start.copy(), np.array(target, float)
+        miss = None
+        for _ in range(60):
+            put(v); miss = (target - self.where(bone, point))[list(axes)]
+            if np.linalg.norm(miss) < .01: break
+            grad = np.zeros((len(axes), len(v)))
+            for i in range(len(v)):
+                w = v.copy(); w[i] += .5 * scale[i]; put(w)
+                grad[:, i] = ((target - self.where(bone, point))[list(axes)] - miss) / -.5
+            step = grad.T @ np.linalg.solve(grad @ grad.T + .002 * np.eye(len(axes)), miss)
+            v = v + np.clip(step, -15, 15) * scale
+        put(v)
+        self.m.missed = max(getattr(self.m, "missed", 0), float(np.linalg.norm(miss)))
+
+
+def step(t, stride, lift, planted=.6):
+    """A walking foot: (how high, how far back). It moves back with the ground, then lifts and swings forward."""
+    t %= 1
+    if t < planted: return 0, stride * (t / planted - .5)
+    k = (t - planted) / (1 - planted)
+    return lift * math.sin(math.pi * k), stride * (.5 - k * k * (3 - 2 * k))
+
+
+def clip(m, name, seconds, motion, frames, loop=True):
+    """Work out every key of one animation. motion(t, pose) fills in the pose for t from 0 to 1."""
+    poses = []
+    for i in range(frames + 1):
+        t = i / frames
+        p = Pose(m); motion(t % 1 if loop else t, p); poses.append((round(t * seconds, 4), p))
+    ops = [{"op": "add_animation", "name": name, "length": seconds, "loop": "loop" if loop else "once"}]
+    for kind, channel in (("rot", "rotation"), ("pos", "position")):
+        for bone in {b: 0 for _, p in poses for b in getattr(p, kind)}:
+            row = [(t, [round(v, 2) for v in getattr(p, kind).get(bone, (0, 0, 0))]) for t, p in poses]
+            if all(v == [0, 0, 0] for _, v in row): continue
+            if all(v == row[0][1] for _, v in row): row = row[:1]
+            row = [r for i, r in enumerate(row) if i in (0, len(row) - 1) or not (row[i - 1][1] == r[1] == row[i + 1][1])]      # a held value needs only its ends
+            ops += [{"op": "set_keyframe", "animation": name, "bone": bone, "channel": channel, "time": t, "value": v} for t, v in row]
+    m.clips.append((name, seconds, loop, ops))

@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import make_dark_sky_art as art  # noqa: E402
 from creature_draft import BAND, SHELL, draft  # noqa: E402
 from creature_sculpt import Sculpt, locks  # noqa: E402
+from night_weaver_moves import hatchling_moves, weaver_moves  # noqa: E402
 
 EYE = art.BOLT[1:6]
 BONE = art.BONE
@@ -35,6 +36,7 @@ def legs(m, hip, spread, turns, knee, foot, thick):
             m.bone(lower, upper, at(ko, ky))
             m.tube(lower, (at(ko - thick * .2, ky + thick * .3), at(fo * 1.06, ky * .72), at(fo, ky * .17)), (thick * .85, thick * 1.05, thick * .75, thick * .55), [(.12, BAND), (.74, SHELL), (1.01, BAND)], 4)
             m.horn(lower, (at(fo + .02, ky * .22), at(fo * 1.02, ky * .1), at(fo * .97, 0)), thick * .55, BONE, 1, 2)
+            m.feet[lower] = at(fo * .97, 0)
     m.both(leg)
 
 
@@ -133,4 +135,6 @@ def night_weaver_evolved():
 
 
 if __name__ == "__main__":
-    draft(11, "night-weaver", [(night_weaver_hatchling(), .8, "Hatchling"), (night_weaver_evolved(), .62, "Evolved")])
+    small, big = night_weaver_hatchling(), night_weaver_evolved()
+    hatchling_moves(small); weaver_moves(big)
+    draft(11, "night-weaver", [(small, .8, "Hatchling"), (big, .62, "Evolved")])

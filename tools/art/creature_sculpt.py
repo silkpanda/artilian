@@ -33,7 +33,7 @@ def half(v): return round(v * PX) / PX
 
 class Sculpt:
     def __init__(self, name, sheet=512):
-        self.name, self.sheet, self.groups, self.cubes, self.lofts = name, sheet, [], [], 0
+        self.name, self.sheet, self.groups, self.cubes, self.lofts, self.clips, self.feet = name, sheet, [], [], 0, [], {}
         self.fur = art.noise(128, 5, 1, (6, 1))
 
     def bone(self, name, parent, pivot, rot=(0, 0, 0)):
@@ -227,12 +227,18 @@ class Sculpt:
                   "faces": {f: {"uv": faces[n][f], "texture": 0} if f in faces[n] else {"texture": None} for f in FACES}}
             if c["rot"]: op |= {"rotation": [round(float(v), 3) for v in c["rot"]], "origin": [round(float(v), 4) for v in c["pivot"]]}
             ops.append(op)
+        for *_, moves in self.clips: ops += moves
         out.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d, Blockbench(d) as bb:
             bb.call("bbmodel_create", file="m.bbmodel", format="geckolib_model", name=self.name, box_uv=False, resolution={"width": self.sheet, "height": self.sheet})
             for i in range(0, len(ops), 400): bb.call("bbmodel_edit", file="m.bbmodel", operations=ops[i:i + 400])        # it takes 500 at most
             bb.call("bbmodel_export_bedrock_geometry", file="m.bbmodel", output="m.geo.json", identifier=f"geometry.{self.name}")
             report = bb.call("bbmodel_validate", file="m.bbmodel")
+            if self.clips:
+                bb.call("bbmodel_export_bedrock_animation", file="m.bbmodel", output="m.animation.json")
+                report["moves"] = bb.call("bbmodel_validate_animations", file="m.bbmodel")
+                moves = json.loads((Path(d) / "m.animation.json").read_text(encoding="utf-8"))
+                (out / f"{self.name}.animation.json").write_text(json.dumps(moves) + "\n", encoding="utf-8", newline="\n")
             shutil.copy(Path(d) / "m.bbmodel", out / f"{self.name}.bbmodel")
             geo = json.loads((Path(d) / "m.geo.json").read_text(encoding="utf-8"))
         (out / f"{self.name}.geo.json").write_text(json.dumps(geo) + "\n", encoding="utf-8", newline="\n")
