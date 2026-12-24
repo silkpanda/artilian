@@ -4,10 +4,14 @@ From a kid's description on 2026-12-24. There is no drawing. **It is a pet.** Th
 
 | Form | Picture | Size in the game |
 |---|---|---|
-| Hatchling, the one you tame | `draft/11-night-weaver-hatchling.png` | 1.1 blocks tall |
+| Hatchling, the one you tame | `draft/11-night-weaver-hatchling.png` | 1.2 blocks tall |
 | Evolved | `draft/12-night-weaver-evolved.png` | 1.9 blocks tall |
 
 `draft/13-night-weaver-sizes.png` shows both next to a player.
+
+## How it is made
+
+Both forms were sculpted again in Blockbench on 2026-12-24, the same way as the night lion (see `night-lion.md`). Nobody has said yes or no to them yet. The hatchling has 278 boxes and sheets, the evolved form 510. The effect on frame rate has not been measured. Blockbench reports 0 errors on both; its warnings are nearly all for parts that overlap on purpose.
 
 ## What the kid said
 
@@ -37,4 +41,4 @@ It faints and never dies, like every pet.
 
 ## Files
 
-`python tools/art/make_night_weaver.py` rebuilds the models, textures, glow layers and pictures in `draft/`. The code it shares with the night lion is in `tools/art/creature_draft.py`. No animations yet. Nothing is in the mod. The models are larger than the sizes above, so the renderer draws the hatchling at 0.8 and the evolved form at 0.62.
+`python tools/art/make_night_weaver.py` rebuilds the models, textures, glow layers and pictures in `draft/`. The code it shares with the night lion is in `tools/art/creature_sculpt.py` and `tools/art/creature_draft.py`. No animations yet. Nothing is in the mod. The models are larger than the sizes above, so the renderer draws the hatchling at 0.8 and the evolved form at 0.62.

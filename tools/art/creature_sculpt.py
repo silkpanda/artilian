@@ -43,7 +43,7 @@ class Sculpt:
         """paint(points, face) returns a color for every texel, given where it sits on the model."""
         self.cubes.append({"bone": bone, "lo": lo, "hi": hi, "paint": paint, "rot": rot, "pivot": pivot, "skip": set(skip)})
 
-    def loft(self, bone, axis, rows, ramp, step=2.5, light=0.0, soft=.34, detail=1.0, extra=None):
+    def loft(self, bone, axis, rows, ramp, step=2.5, light=0.0, soft=.34, detail=1.0, extra=None, fine=False):
         """rows: (t, center 1, center 2, radius 1, radius 2) along axis "z" (centers x, y) or "y" (centers x, z)."""
         rows = np.array(sorted(rows), float)
         t = rows[:, 0]
@@ -69,7 +69,7 @@ class Sculpt:
             return out
 
         self.lofts += 1
-        e = .04 * (self.lofts % 7)                                                       # so two forms never share a surface and flicker
+        e = .015 * (self.lofts * 4 % 11)                                                       # so two forms never share a surface and flicker
         n = max(1, round((t[-1] - t[0]) / step))
         cuts = [half(q) for q in np.linspace(t[0], t[-1], n + 1)]
         shells = []
@@ -77,7 +77,7 @@ class Sculpt:
             if q1 <= q0: continue
             c1, c2, r1, r2 = at((q0 + q1) / 2)
             big = max(r1, r2)
-            angles = (45,) if big < 1.4 else (28, 62) if big < 4.4 else (20, 45, 70)
+            angles = (45,) if big < 1.4 else (28, 62) if big < 4.4 else (15, 35, 55, 75) if fine else (20, 45, 70)
             boxes = []
             for deg in angles:
                 w, h = max(.5, half(r1 * math.cos(math.radians(deg)) * 1.06)), max(.5, half(r2 * math.sin(math.radians(deg)) * 1.06))
@@ -99,7 +99,7 @@ class Sculpt:
         colors = np.array(ramp, np.uint8)
         for i, (p0, p1) in enumerate(zip(curve, curve[1:], strict=False)):
             way = (p1 - p0) / np.linalg.norm(p1 - p0)
-            long, r = np.linalg.norm(p1 - p0) * 1.18, max(.25, wide * (1 - (i + .2) / parts) ** .85)
+            long, r = np.linalg.norm(p1 - p0) * 1.18, max(.27, wide * (1 - (i + .2) / parts) ** .85)       # the preview draws anything thinner as a flat sheet
             mid = (p0 + p1) / 2
 
             def paint(p, face, i=i, mid=mid, long=long):
@@ -112,6 +112,56 @@ class Sculpt:
             turn = (math.degrees(math.asin(way[2])), 0, math.degrees(math.atan2(-way[0], way[1])))
             size = np.array((r, long / 2, r * deep))
             self.box(bone, mid - size, mid + size, paint, turn, mid, ("down",) if i else ())
+
+    def tube(self, bone, points, radii, ramps, parts=4, light=0.0, detail=.6):
+        """A round limb along a curve of three points. radii are spread evenly along it. ramps: one ramp, or [(up to this far along, ramp)]."""
+        a, b, c = (np.array(q, float) for q in points)
+        curve = [a * (1 - k) ** 2 + 2 * b * k * (1 - k) + c * k * k for k in np.linspace(0, 1, parts + 1)]
+        bands = ramps if isinstance(ramps[0][1], list) else [(1.01, ramps)]
+        for i, (p0, p1) in enumerate(zip(curve, curve[1:], strict=False)):
+            way, long = (p1 - p0) / np.linalg.norm(p1 - p0), np.linalg.norm(p1 - p0)
+            r = max(.36, float(np.interp((i + .5) / parts, np.linspace(0, 1, len(radii)), radii)))
+            ax, az = math.asin(way[2]), math.atan2(-way[0], way[1])
+            mid, reach = (p0 + p1) / 2, long / 2 + r * .3
+
+            def paint(p, face, i=i, mid=mid, long=long, ax=ax, az=az):
+                x, y, z = (p[..., k] - mid[k] for k in range(3))
+                size = np.maximum(np.hypot(x, z), .01)
+                up = (math.sin(az) * x - math.cos(az) * math.sin(ax) * z) / size             # how far this side faces the sky
+                k = np.clip((i + y / long + .5) / parts, 0, 1)
+                grain = self.fur[((y + i * long) * 3 + 64).astype(int) % 128, (np.arctan2(z, x) * 4 + 64).astype(int) % 128]
+                v = .46 + light + .32 * up + (grain - .5) * .4 * detail
+                out = np.full((*k.shape, 4), 255, np.uint8)
+                done = np.zeros(k.shape, bool)
+                for end, ramp in bands:
+                    here = (k <= end) & ~done; done |= here
+                    out[here, :3] = np.array(ramp, np.uint8)[np.clip((v[here] * len(ramp)).astype(int), 0, len(ramp) - 1)]
+                return out
+            turn = (math.degrees(ax), 0, math.degrees(az))
+            for deg in (45,) if r < .8 else (28, 62):
+                size = np.array((r * math.cos(math.radians(deg)) * 1.08, reach, r * math.sin(math.radians(deg)) * 1.08))
+                self.box(bone, mid - size, mid + size, paint, turn, mid)
+
+    def orb(self, bone, x, y, z, r, ramp, rim, pupil=.45, slit=False):
+        """A round, bulging eye that faces forward and glows. The dark rim does not glow."""
+        colors, edge, x, y = np.array(ramp, np.uint8), np.array(rim, np.uint8), half(x), half(y)
+
+        def paint(p, face):
+            a, b = (p[..., 0] - x) / r, (p[..., 1] - y) / r
+            d = np.hypot(a, b)
+            out = np.full((*d.shape, 4), 255, np.uint8)
+            out[..., :3] = colors[np.clip(((.72 + .3 * b - .25 * d) * len(colors)).astype(int), 1, len(colors) - 1)]
+            hole = (np.abs(a) < .22) & (np.abs(b) < .8) if slit else d < pupil
+            out[hole, :3] = (6, 6, 8)
+            shine = np.hypot(a + .34, b - .38) < max(.2, .36 / r)
+            out[shine, :3] = (255, 255, 250)
+            dark = (d > 1.04) | ((face != "north") & (p[..., 2] > z - .2 * r ** .5))
+            out[dark, :3] = edge
+            return out, ~dark & (~hole | shine)
+        for depth, size in ((0, 1.22), (.35 * r ** .5, 1), (.62 * r ** .5, .74)):
+            for i, deg in enumerate((45,) if r * size < 1 else (28, 62, 45)):                    # each a hair in front of the last, so they never flicker
+                w, h = (max(.5, half(r * size * k(math.radians(deg)) * (1 if deg == 45 else 1.06))) for k in (math.cos, math.sin))
+                self.box(bone, (x - w, y - h, z - depth - i * .06), (x + w, y + h, z + 2.4), paint, skip=("south",))
 
     def both(self, fn):
         """Call fn(side name, sign) for each side."""
