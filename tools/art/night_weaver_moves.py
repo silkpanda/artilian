@@ -69,8 +69,8 @@ def weaver_moves(m):
             p.set(f"{side}_brow", (0, 0, 5 * s * max(rear, hit)))
         stand(m, p, {f"{side}_shin_1": (9 * rear, -5 * rear - 3 * hit) for side, _ in SIDES})
 
-    clip(m, NAME + "idle", 4.8, idle, 64); clip(m, NAME + "walk", .8, walk, 20)
-    clip(m, NAME + "sit", 4.0, sit, 48); clip(m, NAME + "attack", .7, attack, 18, loop=False)
+    clip(m, NAME + "idle", 4.8, idle, 20); clip(m, NAME + "walk", .8, walk, 40)
+    clip(m, NAME + "sit", 4.0, sit, 20); clip(m, NAME + "attack", .7, attack, 40, loop=False)
 
 
 def hatchling_moves(m):
@@ -103,5 +103,5 @@ def hatchling_moves(m):
         for side, s in SIDES: p.set(f"{side}_arm", (30 * rear - 20 * hit, 0, 22 * s * rear)); p.set(f"{side}_forearm", (20 * rear - 40 * hit, 0, 0))
         stand(m, p, {f"{side}_shin_1": (3 * rear, -1.5 * rear - 1 * hit) for side, _ in SIDES})
 
-    clip(m, NAME + "idle", 4.0, idle, 60); clip(m, NAME + "walk", .5, walk, 16)
-    clip(m, NAME + "sit", 3.2, sit, 48); clip(m, NAME + "attack", .55, attack, 16, loop=False)
+    clip(m, NAME + "idle", 4.0, idle, 20); clip(m, NAME + "walk", .5, walk, 40)
+    clip(m, NAME + "sit", 3.2, sit, 20); clip(m, NAME + "attack", .55, attack, 40, loop=False)

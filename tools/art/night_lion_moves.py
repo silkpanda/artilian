@@ -79,8 +79,8 @@ def lion_moves(m):
         reach = keys(t, (0, 0), (.2, 1), (.42, -13), (.58, -12), (.76, -11), (1, 0))
         stand(m, p, {"right_front_paw": (up, reach, 3.2 * up)})
 
-    clip(m, NAME + "idle", 5.0, idle, 50); clip(m, NAME + "walk", 1.1, walk, 22)
-    clip(m, NAME + "sit", 4.0, sit, 40); clip(m, NAME + "attack", .65, attack, 16, loop=False)
+    clip(m, NAME + "idle", 5.0, idle, 10); clip(m, NAME + "walk", 1.1, walk, 40)
+    clip(m, NAME + "sit", 4.0, sit, 10); clip(m, NAME + "attack", .65, attack, 40, loop=False)
 
 
 # ---- the cub: short legs, big head, everything bounces
@@ -137,5 +137,5 @@ def cub_moves(m):
                 p.pos[leg] = [v * (1 - air) for v in p.pos[leg]]
         for i in range(1, 5): p.set(f"tail_{i}", (keys(t, (0, 0), (.22, -8), (.5, 11), (1, 0)), 0, 0))
 
-    clip(m, NAME + "idle", 4.0, idle, 48); clip(m, NAME + "walk", .6, walk, 16)
-    clip(m, NAME + "sit", 3.2, sit, 32); clip(m, NAME + "attack", .5, attack, 16, loop=False)
+    clip(m, NAME + "idle", 4.0, idle, 10); clip(m, NAME + "walk", .6, walk, 40)
+    clip(m, NAME + "sit", 3.2, sit, 10); clip(m, NAME + "attack", .5, attack, 40, loop=False)

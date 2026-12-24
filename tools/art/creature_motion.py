@@ -80,13 +80,18 @@ def step(t, stride, lift, planted=.6):
     return lift * math.sin(math.pi * k), stride * (.5 - k * k * (3 - 2 * k))
 
 
-def clip(m, name, seconds, motion, frames, loop=True):
+GRID = 40                                       # Blockbench moves every key onto a grid of this many a second
+
+
+def clip(m, name, seconds, motion, fps, loop=True):
     """Work out every key of one animation. motion(t, pose) fills in the pose for t from 0 to 1."""
+    frames = round(seconds * fps)
+    if GRID % fps or abs(seconds * fps - frames) > 1e-6: raise ValueError(f"{name}: {seconds} seconds at {fps} keys a second does not fit the grid")
     poses = []
     for i in range(frames + 1):
         t = i / frames
         p = Pose(m); motion(t % 1 if loop else t, p); poses.append((round(t * seconds, 4), p))
-    ops = [{"op": "add_animation", "name": name, "length": seconds, "loop": "loop" if loop else "once"}]
+    ops = [{"op": "add_animation", "name": name, "length": seconds, "loop": "loop" if loop else "once", "snapping": GRID}]
     for kind, channel in (("rot", "rotation"), ("pos", "position")):
         for bone in {b: 0 for _, p in poses for b in getattr(p, kind)}:
             row = [(t, [round(v, 2) for v in getattr(p, kind).get(bone, (0, 0, 0))]) for t, p in poses]
