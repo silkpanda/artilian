@@ -23,7 +23,8 @@ MANE = [(7, 7, 8), (12, 12, 14), (19, 18, 20), (28, 26, 28), (40, 37, 38), (56, 
 MUZZLE = [(58, 55, 54), (76, 72, 69), (96, 91, 86), (118, 112, 104), (140, 133, 122), (162, 154, 141)]
 MOUTH = [(10, 6, 7), (18, 11, 12), (27, 20, 20), (38, 30, 28), (51, 41, 38), (66, 55, 50)]
 SHELL = [(11, 12, 15), (17, 19, 24), (25, 28, 34), (35, 39, 47), (48, 53, 63), (66, 72, 83), (92, 99, 111)]
-RAMPS = {"hide": HIDE, "ribs": HIDE, "mane": MANE, "muzzle": MUZZLE, "mouth": MOUTH, "bone": art.BONE, "nose": MANE, "eye": art.LAMP, "cub eye": art.LAMP,
+EYES = [(64, 4, 6), (112, 8, 10), (164, 14, 14), (214, 26, 22), (246, 58, 42), (255, 140, 112)]          # red, by the kid's request
+RAMPS = {"hide": HIDE, "ribs": HIDE, "mane": MANE, "muzzle": MUZZLE, "mouth": MOUTH, "bone": art.BONE, "nose": MANE, "eye": EYES, "cub eye": EYES,
          "shell": SHELL, "band": [(48, 45, 42), (66, 62, 56), (86, 80, 72), (108, 101, 89), (132, 123, 107), (156, 146, 126)], "spider eye": art.BOLT[1:6]}
 
 
@@ -83,7 +84,7 @@ class Model:
                 if mat == "ribs" and side in ("east", "west"): v = v - .26 * (xx % 3 == 1) * (down > .15) * (down < .85)
                 face = art.ramp(np.clip(v, 0, .99), RAMPS[mat])
                 if mat == "eye":
-                    face = art.ramp(np.clip(.45 + .5 * (1 - down) + 0 * xx, 0, .99), art.LAMP)
+                    face = art.ramp(np.clip(.45 + .5 * (1 - down) + 0 * xx, 0, .99), EYES)
                     if side == "front":
                         cx = w // 2
                         slit = (xx == cx) if w % 2 else (xx == cx - (c["origin"][0] > 0))
@@ -94,7 +95,7 @@ class Model:
                 if mat == "cub eye" and side == "front":                             # big round pupils: it likes you
                     left = c["origin"][0] < 0
                     pupil = (yy == 1) & (xx == 1) if w == 3 else (yy >= 1) & (yy <= 2) & (xx >= 1 + left) & (xx <= 2 + left)
-                    face = art.ramp(np.clip(.95 - .4 * down, 0, .99), art.LAMP)
+                    face = art.ramp(np.clip(.95 - .4 * down, 0, .99), EYES)
                     face[pupil] = (6, 5, 5, 255)
                     face[0, 0 if left else w - 1] = (255, 255, 244, 255)
                     lit = face.copy(); lit[pupil] = 0

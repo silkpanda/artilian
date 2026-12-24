@@ -10,7 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import make_dark_sky_art as art  # noqa: E402
-from creature_draft import HIDE, MANE, MOUTH, MUZZLE, OUT, picture, scenes  # noqa: E402
+from creature_draft import EYES, HIDE, MANE, MOUTH, MUZZLE, OUT, picture, scenes  # noqa: E402
 from creature_sculpt import PX, Sculpt, locks  # noqa: E402
 
 COAT = [(20, 20, 24), (28, 28, 33), (37, 37, 43), (48, 48, 54), (60, 60, 66), (75, 74, 79), (92, 90, 93), (112, 109, 109)]
@@ -23,7 +23,7 @@ def eye(m, bone, x, y, z, w, h, upright=False):
         yy, xx = np.mgrid[:rows, :cols]
         a, b = (xx + .5 - cols / 2) / (cols / 2), (yy + .5 - rows / 2) / (rows / 2)
         shape = (np.abs(a) ** 1.6 + np.abs(b) ** 2.2 if not upright else np.abs(a) ** 2.2 + np.abs(b) ** 1.6) <= 1.02
-        colors = np.array(art.LAMP, np.uint8)
+        colors = np.array(EYES, np.uint8)
         out = np.zeros((rows, cols, 4), np.uint8)
         out[..., :3] = colors[np.clip(((.92 - .32 * (b + 1) - .12 * a * a) * 6).astype(int), 1, 5)]
         out[..., 3] = shape * 255

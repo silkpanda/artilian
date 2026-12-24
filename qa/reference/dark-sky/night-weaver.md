@@ -24,7 +24,7 @@ Both forms have all of it. Everything below was added by the agent and can chang
 - **Hatchling:** big head, big round pupils, short arms held up, small spikes and fangs.
 - **Evolved:** broad chest and shoulders, plated belly, clawed hands, a bone blade along each forearm, long fangs, an angry ridge over the main eyes, a fan of tall spikes down the spine.
 - **Eyes, both forms:** two large ones in front, four small ones in a row above, one on each side of the head.
-- **Colors, both forms:** blue-black shell, ash-brown bands at the joints, bone spikes, fangs and claws, cold white eyes like the lightning. The night lion's eyes are amber, so the two pets look different in the dark. No red, because red belongs to the red rain.
+- **Colors, both forms:** blue-black shell, ash-brown bands at the joints, bone spikes, fangs and claws, cold white eyes like the lightning. The night lion's eyes are red, so the two pets look different in the dark. No red, because red belongs to the red rain.
 - **Glow, both forms:** the eight eyes.
 
 ## Proposed, not decided

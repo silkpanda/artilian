@@ -26,14 +26,15 @@ The owner said the drafts were too blocky and not sculpted in Blockbench. He was
 - Spikes on his back.
 - A thick, long, pointed tail.
 - A carnivore with a feline-like head. Think lion.
+- Red eyes (added later the same day).
 
-Both forms have all five. Everything below was added by the agent and can change.
+Both forms have all six. Everything below was added by the agent and can change.
 
 ## Art brief
 
 - **Cub:** huge head, big round pupils, baby fangs over the lip, a first fluff of mane, stubby legs, three small spikes in a row and two pairs at the sides.
 - **Evolved:** a stalking big cat. Head low, shoulder blades above the back, a ragged mane like a dark sun, tall spikes, saber teeth, slit pupils, a tail as thick as the hips that tapers to a bone point.
-- **Colors, both forms:** ash-black hide, an almost black mane, a paler muzzle, bone spikes and claws, amber eyes to match the Watcher Lantern. No red, because red belongs to the red rain.
+- **Colors, both forms:** ash-black hide, an almost black mane, a paler muzzle, bone spikes and claws, **red eyes, as the kid asked**. No other red, because red belongs to the red rain.
 - **Glow, both forms:** the three eyes.
 
 ## Proposed, not decided

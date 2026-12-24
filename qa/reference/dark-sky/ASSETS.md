@@ -2,7 +2,7 @@
 
 Alex and Steve picked **dark sky** on 2026-12-24: a storm-dark sky over jagged peaks, with a red rain now and then that looks like blood, and scary like a horror movie.
 
-**The color rule:** black, ash and bone, cold white lightning, and one dim amber lamp color. Red belongs to the red rain and the pools it turns, so it stays a shock. Creatures follow the rule too, unless a kid's drawing says otherwise.
+**The color rule:** black, ash and bone, cold white lightning, and one dim amber lamp color. Red belongs to the red rain and the pools it turns, so it stays a shock. Creatures follow the rule too, unless a kid says otherwise: the night lion has red eyes.
 
 All names are placeholders until the kids name things. The dimension's id stays `third_realm`.
 
