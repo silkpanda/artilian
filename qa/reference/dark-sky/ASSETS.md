@@ -1,32 +1,36 @@
 # Dark Sky: every asset the third dimension needs
 
-Alex and Steve picked **dark sky** on 2026-12-24. The owner's answer on what it looks like: a storm-dark sky, with black thunderclouds, lightning and glowing rain over jagged peaks.
+Alex and Steve picked **dark sky** on 2026-12-24: a storm-dark sky over jagged peaks, with a red rain now and then that looks like blood, and scary like a horror movie.
 
-Colors: blue-black stone, white-gold lightning, blue glowing rain, dark teal grass. No magenta or purple, which belong to the Eye Realm. The gold and blue are the storm dragons' own, so they look at home here.
+**The color rule:** black, ash and bone, cold white lightning, and one dim amber lamp color. Red belongs to the red rain alone, so it stays a shock. Creatures follow the rule too, unless a kid's drawing says otherwise.
 
 All names are placeholders until the kids name things. The dimension's id stays `third_realm`.
 
 **Nothing here is approved yet.** The pictures in `draft/` are proposals. No texture is in the mod.
 
-## 1.5.2: the world (20 assets, 24 texture files)
+## 1.5.2: the world (25 assets, 31 texture files)
 
 | Pipeline brief | Assets | Draft picture |
 |---|---|---|
-| `storm-ground` | Storm Turf, Thunderstone, Charged Thunderstone (animated, gives light), Thundercloud (soft to land on), Stormglass | `draft/1-blocks.png` |
-| `boltwood` | Boltwood Log, Planks, Leaves, Sapling | `draft/1-blocks.png` |
-| `storm-lantern` | Storm Lantern | `draft/1-blocks.png` |
-| `storm-plants` | Spark Bloom (gives light), Rain Reed | `draft/1-blocks.png` |
+| `storm-ground` | Dead Turf, Thunderstone, Charged Thunderstone (animated, gives light), Thundercloud (soft to land on), Haunted Glass | `draft/1-blocks.png` |
+| `boltwood` | Dead Log, Screaming Log, Rotten Planks, Tattered Leaves, Dead Sapling | `draft/1-blocks.png` |
+| `storm-lantern` | Watcher Lantern | `draft/1-blocks.png` |
+| `gravestone` | Gravestone | `draft/1-blocks.png` |
+| `storm-plants` | Bone Bloom (glows faintly), Rain Reed | `draft/1-blocks.png` |
 | `storm-portal` | New look for the Third Realm portal, replacing the placeholder | `draft/1-blocks.png` |
 | `storm-particles` | Rain Splash, Charge Spark | `draft/1-blocks.png` |
-| `storm-sky` | Cloud layers, four lightning bolts, glowing rain | `draft/5-sky.png` |
-| `thunderspire` | Thunderspire, a lightning-rod tower, 15 x 31 x 15 | `draft/3-thunderspire.png` |
-| `raincatcher` | Raincatcher, a ruined shrine holding a thundercloud, 15 x 15 x 15 | `draft/4-raincatcher.png` |
+| `storm-sky` | Cloud layers, four lightning bolts, the face in the clouds, gray rain | `draft/5-sky.png` |
+| `red-rain` | Red Rain, Red Splash | `draft/6-red-rain.png` |
+| `hollow-house` | Hollow House, a haunted house with a crooked tower, 15 x 24 x 15 | `draft/3-hollow-house.png` |
+| `graveyard` | Graveyard with an open crypt, 15 x 14 x 15 | `draft/4-graveyard.png` |
 
-`draft/2-terrain-and-sky.png` shows the ground, trees and sky together.
+`draft/2-terrain-and-sky.png` shows the ground, trees and sky together. The texture files keep neutral names such as `storm_turf` and `boltwood_log`, so a new display name never means renaming files.
 
-Shapes that reuse a texture above, so they need no art: Thunderstone stairs, slab and wall; Charged Thunderstone wall; Boltwood stairs and slab; Stormglass pane.
+Shapes that reuse a texture above, so they need no art: Thunderstone stairs, slab and wall; Charged Thunderstone wall; Rotten Plank stairs and slab; a fence with the Dead Log texture, which is also the trees' branches; Dead Turf slab; Haunted Glass pane.
 
-Sounds, made with `tools/audio` and not the asset pipeline: rain loop, far thunder, the lantern's hum.
+Fog needs no texture. It is the biome's fog color.
+
+Sounds, made with `tools/audio` and not the asset pipeline: rain loop, a different loop for the red rain, far thunder, a creaking house, a whisper near the Screaming Log.
 
 ## 1.5.3: creatures (waiting for the kids' drawings)
 

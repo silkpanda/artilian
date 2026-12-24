@@ -11,7 +11,7 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 | | |
 |---|---|
 | **In progress** | **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). The kids picked the theme on 2026-12-24, which ends the hold. The asset list, draft textures and draft pictures are in `qa/reference/dark-sky/`; start at `ASSETS.md`. **Nothing is approved, nothing is in the mod, and no Java has changed.** Not pushed. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is still built, unplayed, unpushed and not deployed. |
-| **Next** | 1. The owner says yes or no to the Dark Sky drafts. 2. On yes: `make_dark_sky_art.py --ship`, then run the seven texture briefs in `asset-pipeline/games/artilian-blocks/` (branch `dark-sky-blocks`) through sheets and the critic. 3. Blocks, terrain, sky and the two landmarks in Java. Port the landmarks from `tools/art/dark_sky_scenes.py`, then teach the pipeline's `camera.py` to read their `.nbt`. 4. Family playtest of `1.5.1`: the two-player mech session still owed from `1.5.0` (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the Third Realm portal. 5. Push Stage 1 and open one PR into `main` (carries all of Phases 8 to 11.1). |
+| **Next** | 1. The owner says yes or no to the Dark Sky drafts. 2. On yes: `make_dark_sky_art.py --ship`, then run the nine texture briefs in `asset-pipeline/games/artilian-blocks/` (branch `dark-sky-blocks`) through sheets and the critic. 3. Blocks, terrain, sky and the two landmarks in Java. Port the landmarks from `tools/art/dark_sky_scenes.py`, then teach the pipeline's `camera.py` to read their `.nbt`. 4. Family playtest of `1.5.1`: the two-player mech session still owed from `1.5.0` (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the Third Realm portal. 5. Push Stage 1 and open one PR into `main` (carries all of Phases 8 to 11.1). |
 | **Waiting on the owner** | 1. **Yes or no on the Dark Sky drafts**, and **seven drawings from Alex & Steve** for Stages 3 and 4: three enemies, two pets, a mini-boss and the final boss. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
 | **Other work in flight** | `cleanup/2026-12-23-tech-debt` (another session, may still be moving): merged here up to `6a48f11`. Its `QA-16` and `QA-17` are `QA-19` and `QA-20` on this branch, because Phase 10 Stage 5 used those numbers first. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
 | **Loose ends** | `QA-11`, `QA-19` and `QA-20` need a look in a real client. `QA-18` showed up once in 14 full runs of this stage. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in the main checkout left untouched. |
@@ -1653,7 +1653,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
 | 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`406/406`) |
-| 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Dark Sky: storm terrain, glowing flora, hand-built 3D landmarks & loot | 🔨 Art drafted, waiting for the owner's yes |
+| 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Dark Sky: horror-movie storm terrain, random red rain, hand-built 3D landmarks & loot | 🔨 Art drafted, waiting for the owner's yes |
 | 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
 | 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
 | 5 | `2.0.0` | `2.0.0` Final Art Pass, Full Security & Co-op Sign-Off | `lint_art.py --strict`, full GameTests, and `adventures-in-artilian-2.0.0.jar` | ⏹ Planned |
@@ -1688,15 +1688,20 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 #### Phase 11 — Stage 2 (`1.5.2`): Dark Sky Terrain, Sky & Landmarks
 
 - **Status:** 🔨 Art drafted, waiting for the owner's yes. No gameplay code yet.
-- **Theme:** Alex and Steve picked dark sky. The owner's answer on the look: storm-dark, with black thunderclouds, lightning and glowing rain over jagged peaks.
+- **Theme:** Alex and Steve picked dark sky: storm-dark, scary like a horror movie, with a random red rain that looks like blood.
 - **Asset list and drafts:** `qa/reference/dark-sky/ASSETS.md`.
 - **Why & Decisions:**
-  - Blue-black, white-gold and blue, with no magenta, so it cannot be mistaken for the Eye Realm. The gold and blue come from the storm dragons.
+  - Black, ash and bone, with red saved for the red rain. The first draft (gold lightning, teal grass) was dropped the same day: it looked like a fantasy storm.
+  - The scares are things you notice: a face in the clouds during a flash, handprints, a lit window with someone in it. No gore.
   - The kids draw the creatures. The agent drafts blocks, plants, sky and landmarks, and the owner approves the pictures.
-  - Lightning in the sky is a picture far away, one gentle flash at a time: no strobing, no damage, no fires.
+  - Lightning in the sky is a picture far away, one flash at a time: no strobing, no damage, no fires.
+  - Every kid-safe default stays: pets faint and never die, Chester is safe, nothing breaks blocks.
   - Drafts stay out of `src/main/resources` until they are approved.
-- **Art Brief, Thunderspire:** 15 x 31 x 15. A square lightning-rod tower that narrows halfway up. Thunderstone body, pale boltwood lookout and roof. Buttresses, recessed stormglass windows, overhanging eaves. Light from the vein that climbs to the rod, and from lanterns.
-- **Art Brief, Raincatcher:** 15 x 15 x 15. A broken ring of eight pillars around a glowing stormglass pool. A captive thundercloud floats inside and strikes the pool. Two pillars have fallen.
+- **Proposed, not decided:**
+  - Red rain: about one storm in ten, two to three minutes, the same for every player in the realm at once. It changes the look and sound only.
+  - A per-player setting that turns off the face and the red rain, for anyone who finds them too scary.
+- **Art Brief, Hollow House:** 15 x 24 x 15. A rotting two-storey house with a tower whose top half sits one block out of line. Rotten planks, dead-log beams, thunderstone roof with holes. One lit window with a figure in it.
+- **Art Brief, Graveyard:** 15 x 14 x 15. A broken fence, two lantern posts, a black crypt with an open door, crooked gravestones, one open grave, one bare tree.
 - **Tools:** `make_dark_sky_art.py` (textures), `preview_blocks.py` (draws block scenes without the game), `dark_sky_scenes.py` (landmarks and pictures), `lint_blocks.py` (checks).
 - **Checks on `lint_blocks.py`:** five textures were broken on purpose on a scratch copy: a line along the edge, a flat color, a wrong size, a half see-through leaf and a missing animation file. The edge line got past the first version, which was fixed. All five are now refused.
 - **Not checked:** nothing has been seen in Minecraft. The pictures come from our own renderer.

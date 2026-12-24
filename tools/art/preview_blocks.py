@@ -1,7 +1,8 @@
 """Draw blocks and whole landmarks from their textures, without starting Minecraft.
 
 A scene is {(x, y, z): "block"} or {(x, y, z): "block:shape"}. x is east, y is up, z is south.
-Shapes: cube, slab, slab_top, stairs_<way> (the high side faces that way), stairs_<way>_top, wall, post, cross, pane_x, pane_z, layer.
+Shapes: cube, slab, slab_top, stairs_<way> (the high side faces that way), stairs_<way>_top, wall, post, cross, pane_x, pane_z, layer, fence
+(joins its neighbors like the game's own fences), grave (a headstone facing south), grave_x (facing east).
 The camera is above, at one of four corners: turn=0 looks from the south-east.
 """
 
@@ -22,6 +23,11 @@ def boxes(shape):
     if shape == "layer": return [(0, 0, 0, 1, .125, 1)]
     if shape == "wall": return [(.25, 0, .25, .75, 1, .75)]
     if shape == "post": return [(.4, 0, .4, .6, 1, .6)]
+    if shape.startswith("fence"):
+        arms = {"e": (.6, .42, .42, 1, .62, .58), "s": (.42, .42, .6, .58, .62, 1), "w": (0, .42, .42, .4, .62, .58), "n": (.42, .42, 0, .58, .62, .4)}
+        return [(.38, 0, .38, .62, 1, .62)] + [arms[a] for a in shape[5:].strip("_")]
+    if shape == "grave": return [(.1, 0, .38, .9, .85, .64), (.22, .85, .38, .78, 1, .64)]
+    if shape == "grave_x": return [(.38, 0, .1, .64, .85, .9), (.38, .85, .22, .64, 1, .78)]
     if shape == "pane_x": return [(0, 0, .44, 1, 1, .56)]
     if shape == "pane_z": return [(.44, 0, 0, .56, 1, 1)]
     if shape.startswith("stairs_"):
@@ -95,6 +101,7 @@ def turned(scene, turn):
             if shape.startswith("stairs_"):
                 bits = shape.split("_"); bits[1] = TURNS[(TURNS.index(bits[1]) - 1) % 4]; shape = "_".join(bits)
             elif shape.startswith("pane_"): shape = "pane_z" if shape == "pane_x" else "pane_x"
+            elif shape.startswith("grave"): shape = "grave_x" if shape == "grave" else "grave"
             new[z, y, far - x] = f"{name}:{shape}" if shape else name
         scene = new
     return scene
@@ -103,6 +110,10 @@ def turned(scene, turn):
 def draw(scene, lib, k=1, turn=0, clay=False, bloom=True, pad=24):
     """Returns the scene as a picture with a transparent background."""
     scene = turned(scene, turn)
+    joins = lambda p: p in scene and (":" not in scene[p] or scene[p].endswith(":fence") or scene[p].endswith(":wall"))
+    ways = {"e": (1, 0, 0), "s": (0, 0, 1), "w": (-1, 0, 0), "n": (0, 0, -1)}
+    scene = {(x, y, z): b + "_" + "".join(w for w, (dx, dy, dz) in ways.items() if joins((x + dx, y + dy, z + dz))) if b.endswith(":fence") else b
+             for (x, y, z), b in scene.items()}
     see_through = lambda b: ":" in b or lib.texture(lib.pair(b)[1])[..., 3].min() < 255
     solid = {p for p, b in scene.items() if not see_through(b)}
     W, HH, V = 16 * k, 8 * k, 18 * k

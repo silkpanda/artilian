@@ -15,8 +15,8 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 import make_dark_sky_art as art  # noqa: E402
 
-SIZE = {"storm_clouds": (256, 256), "lightning_bolts": (256, 128), "glowing_rain": (64, 256)}
-CUTOUT = {"boltwood_leaves", "boltwood_sapling", "spark_bloom", "rain_reed"}       # the game draws these with holes, never half see-through
+SIZE = {"storm_clouds": (256, 256), "lightning_bolts": (256, 128), "glowing_rain": (64, 256), "red_rain": (64, 256), "cloud_face": (128, 128)}
+CUTOUT = {"boltwood_leaves", "boltwood_sapling", "bone_bloom", "rain_reed"}       # the game draws these with holes, never half see-through
 TILES = {"storm_turf_top": "xy", "thunderstone": "xy", "thundercloud": "xy", "boltwood_planks": "xy", "boltwood_leaves": "xy", "storm_turf_side": "x",
          "boltwood_log": "y", "storm_clouds": "xy"}
 MIN_COLORS = 5
