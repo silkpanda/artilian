@@ -31,6 +31,14 @@ FACES = ("north", "south", "east", "west", "up", "down")
 def half(v): return round(v * PX) / PX
 
 
+def plain(v):
+    """Blockbench writes the numbers in an animation as text. Turn them back into numbers."""
+    if isinstance(v, dict): return {k: plain(x) if k != "format_version" else x for k, x in v.items()}
+    if isinstance(v, list): return [plain(x) for x in v]
+    try: return float(v) if isinstance(v, str) else v
+    except ValueError: return v
+
+
 class Sculpt:
     def __init__(self, name, sheet=512):
         self.name, self.sheet, self.groups, self.cubes, self.lofts, self.clips, self.feet = name, sheet, [], [], 0, [], {}
@@ -237,7 +245,7 @@ class Sculpt:
             if self.clips:
                 bb.call("bbmodel_export_bedrock_animation", file="m.bbmodel", output="m.animation.json")
                 report["moves"] = bb.call("bbmodel_validate_animations", file="m.bbmodel")
-                moves = json.loads((Path(d) / "m.animation.json").read_text(encoding="utf-8"))
+                moves = plain(json.loads((Path(d) / "m.animation.json").read_text(encoding="utf-8")))
                 (out / f"{self.name}.animation.json").write_text(json.dumps(moves) + "\n", encoding="utf-8", newline="\n")
             shutil.copy(Path(d) / "m.bbmodel", out / f"{self.name}.bbmodel")
             geo = json.loads((Path(d) / "m.geo.json").read_text(encoding="utf-8"))

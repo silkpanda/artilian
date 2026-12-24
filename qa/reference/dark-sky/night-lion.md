@@ -17,6 +17,13 @@ The first drafts were typed in as boxes. The owner found them too blocky, so the
 - The cub has 221 boxes and sheets, the evolved form 525. The heaviest model in the mod today, the mech, has 211. The effect on frame rate has not been measured.
 - Blockbench reports 0 errors on both. Its warnings are nearly all for parts that overlap, which this method does on purpose.
 
+## How it moves
+
+Each form has the four clips every pet in the mod plays, under the same names for both forms: `animation.night_lion.idle`, `.walk`, `.sit` and `.attack`. They are written in `tools/art/night_lion_moves.py`, keyed and exported by Blockbench into `draft/creatures/*.animation.json`, and drawn from those files into `draft/14-night-lion-cub-moves.gif` and `draft/15-night-lion-evolved-moves.gif`. Planted feet are solved, so they do not skate or sink. Blockbench's animation checks report 0 errors and 0 warnings. **Not yet seen in Minecraft.** Walking speed has to be matched to the walk clip there.
+
+- **Cub:** tilts its head and wags its tail; trots with flapping ears; plops down with its back legs out; hops and chomps.
+- **Evolved:** looks slowly from side to side; stalks one paw at a time; sits like a cat with its tail curled; drops back and strikes with the right paw.
+
 ## What the kid said
 
 - Four legs, no arms.
@@ -47,4 +54,4 @@ It faints and never dies, like every pet.
 
 ## Files
 
-`python tools/art/make_night_lion.py` rebuilds the models, textures, glow layers and pictures in `draft/`, through Blockbench. The `.bbmodel` files are in `draft/creatures/`. Set `ASSET_PIPELINE` if the asset pipeline is not next to this repo. No animations yet. Nothing is in the mod. The models are larger than the sizes above, so the renderer draws the cub at 0.8 and the evolved form at 0.6.
+`python tools/art/make_night_lion.py` rebuilds the models, textures, glow layers and pictures in `draft/`, through Blockbench. The `.bbmodel` files are in `draft/creatures/`. Set `ASSET_PIPELINE` if the asset pipeline is not next to this repo. Nothing is in the mod. The models are larger than the sizes above, so the renderer draws the cub at 0.8 and the evolved form at 0.6.

@@ -1,6 +1,6 @@
 # The night weaver (placeholder name): pet silhouette spec
 
-From a kid's description on 2026-12-24. There is no drawing. **It is a pet.** The pictures are an agent's drafts and nobody has approved them yet.
+From a kid's description on 2026-12-24. There is no drawing. **It is a pet.** The pictures are an agent's drafts. The kid likes the look; the owner has not approved shipping it.
 
 | Form | Picture | Size in the game |
 |---|---|---|
@@ -11,7 +11,14 @@ From a kid's description on 2026-12-24. There is no drawing. **It is a pet.** Th
 
 ## How it is made
 
-Both forms were sculpted again in Blockbench on 2026-12-24, the same way as the night lion (see `night-lion.md`). Nobody has said yes or no to them yet. The hatchling has 278 boxes and sheets, the evolved form 510. The effect on frame rate has not been measured. Blockbench reports 0 errors on both; its warnings are nearly all for parts that overlap on purpose.
+Both forms were sculpted again in Blockbench on 2026-12-24, the same way as the night lion (see `night-lion.md`). The kid who asked for this pet loves the look. The hatchling has 278 boxes and sheets, the evolved form 510. The effect on frame rate has not been measured. Blockbench reports 0 errors on both; its warnings are nearly all for parts that overlap on purpose.
+
+## How it moves
+
+Each form has the four clips every pet in the mod plays, under the same names for both forms: `animation.night_weaver.idle`, `.walk`, `.sit` and `.attack`. They are written in `tools/art/night_weaver_moves.py`, keyed and exported by Blockbench into `draft/creatures/*.animation.json`, and drawn from those files into `draft/16-night-weaver-hatchling-moves.gif` and `draft/17-night-weaver-evolved-moves.gif`. Planted feet are solved, so they do not skate or sink. Blockbench's animation checks report 0 errors and 0 warnings. **Not yet seen in Minecraft.** Walking speed has to be matched to the walk clip there.
+
+- **Hatchling:** tilts its head in snaps and reaches both arms up; scuttles; folds its legs to sit; arms up, then a headlong bite.
+- **Evolved:** tilts its head in snaps and taps one front foot; walks four feet down, four feet moving; folds down between its own knees; rears up with both claws high, then slashes down.
 
 ## What the kid said
 
@@ -41,4 +48,4 @@ It faints and never dies, like every pet.
 
 ## Files
 
-`python tools/art/make_night_weaver.py` rebuilds the models, textures, glow layers and pictures in `draft/`. The code it shares with the night lion is in `tools/art/creature_sculpt.py` and `tools/art/creature_draft.py`. No animations yet. Nothing is in the mod. The models are larger than the sizes above, so the renderer draws the hatchling at 0.8 and the evolved form at 0.62.
+`python tools/art/make_night_weaver.py` rebuilds the models, textures, glow layers and pictures in `draft/`. The code it shares with the night lion is in `tools/art/creature_sculpt.py` and `tools/art/creature_draft.py`. Nothing is in the mod. The models are larger than the sizes above, so the renderer draws the hatchling at 0.8 and the evolved form at 0.62.
