@@ -6,13 +6,13 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-12-23 by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-24 by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **Phase 11 Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` (worktree `artilian-phase-11`). It contains Phase 10 Stage 5 (`1ea2dcb`) and the code review cleanup Stages 1 and 2 (`6a48f11`). The Third Realm, its portal and `P11-01` are built with a placeholder name and flat terrain; dragon flight controls (`QA-17`, `QA-22`) are fixed in the same jar. `406/406` GameTests green, portal round trip checked on a real server, `adventures-in-artilian-1.5.1.jar` built. **The theme is not chosen and nobody has looked at it in a client**, so the stage is not complete. Not pushed, no PR, not deployed. |
-| **Next** | 1. Family playtest of `1.5.1`: the two-player mech session still owed from `1.5.0` (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the Third Realm portal. 2. Push this branch and open one PR into `main` (carries all of Phases 8 to 11.1). 3. Phase 11 Stage 2 is **on hold** (owner, 2026-12-23); Stages 3 and 4 wait with it because they need the theme too. |
-| **Waiting on the owner** | 1. **Alex & Steve's theme pick for the 3rd dimension**, no rush: the owner parked it on 2026-12-23. Stage 2 cannot start without it. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
+| **In progress** | **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). The kids picked the theme on 2026-12-24, which ends the hold. The asset list, draft textures and draft pictures are in `qa/reference/dark-sky/`; start at `ASSETS.md`. **Nothing is approved, nothing is in the mod, and no Java has changed.** Not pushed. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is still built, unplayed, unpushed and not deployed. |
+| **Next** | 1. The owner says yes or no to the Dark Sky drafts. 2. On yes: `make_dark_sky_art.py --ship`, then run the seven texture briefs in `asset-pipeline/games/artilian-blocks/` (branch `dark-sky-blocks`) through sheets and the critic. 3. Blocks, terrain, sky and the two landmarks in Java. Port the landmarks from `tools/art/dark_sky_scenes.py`, then teach the pipeline's `camera.py` to read their `.nbt`. 4. Family playtest of `1.5.1`: the two-player mech session still owed from `1.5.0` (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the Third Realm portal. 5. Push Stage 1 and open one PR into `main` (carries all of Phases 8 to 11.1). |
+| **Waiting on the owner** | 1. **Yes or no on the Dark Sky drafts**, and **seven drawings from Alex & Steve** for Stages 3 and 4: three enemies, two pets, a mini-boss and the final boss. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
 | **Other work in flight** | `cleanup/2026-12-23-tech-debt` (another session, may still be moving): merged here up to `6a48f11`. Its `QA-16` and `QA-17` are `QA-19` and `QA-20` on this branch, because Phase 10 Stage 5 used those numbers first. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
 | **Loose ends** | `QA-11`, `QA-19` and `QA-20` need a look in a real client. `QA-18` showed up once in 14 full runs of this stage. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in the main checkout left untouched. |
 
@@ -1653,7 +1653,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
 | 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`406/406`) |
-| 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Custom terrain, glowing flora, hand-built 3D landmarks & loot | ⏹ Planned |
+| 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Dark Sky: storm terrain, glowing flora, hand-built 3D landmarks & loot | 🔨 Art drafted, waiting for the owner's yes |
 | 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
 | 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
 | 5 | `2.0.0` | `2.0.0` Final Art Pass, Full Security & Co-op Sign-Off | `lint_art.py --strict`, full GameTests, and `adventures-in-artilian-2.0.0.jar` | ⏹ Planned |
@@ -1684,6 +1684,22 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
   - Server gravity switch off → `Hovering must not get the rider kicked for flying`, and the log shows vanilla's own kick → restored green.
   - Climb speed set to 0 → this test and `kidFriendlyFlightAscendHoverDescendAndSpeciesSpeeds` failed → restored green.
 - **Not checked:** the line in `DragonMountClientEvents` that hands the keys to the client's dragon. GameTests cannot run client code, and `runClient` could not open a window (no monitor attached). It needs the playtest.
+
+#### Phase 11 — Stage 2 (`1.5.2`): Dark Sky Terrain, Sky & Landmarks
+
+- **Status:** 🔨 Art drafted, waiting for the owner's yes. No gameplay code yet.
+- **Theme:** Alex and Steve picked dark sky. The owner's answer on the look: storm-dark, with black thunderclouds, lightning and glowing rain over jagged peaks.
+- **Asset list and drafts:** `qa/reference/dark-sky/ASSETS.md`.
+- **Why & Decisions:**
+  - Blue-black, white-gold and blue, with no magenta, so it cannot be mistaken for the Eye Realm. The gold and blue come from the storm dragons.
+  - The kids draw the creatures. The agent drafts blocks, plants, sky and landmarks, and the owner approves the pictures.
+  - Lightning in the sky is a picture far away, one gentle flash at a time: no strobing, no damage, no fires.
+  - Drafts stay out of `src/main/resources` until they are approved.
+- **Art Brief, Thunderspire:** 15 x 31 x 15. A square lightning-rod tower that narrows halfway up. Thunderstone body, pale boltwood lookout and roof. Buttresses, recessed stormglass windows, overhanging eaves. Light from the vein that climbs to the rod, and from lanterns.
+- **Art Brief, Raincatcher:** 15 x 15 x 15. A broken ring of eight pillars around a glowing stormglass pool. A captive thundercloud floats inside and strikes the pool. Two pillars have fallen.
+- **Tools:** `make_dark_sky_art.py` (textures), `preview_blocks.py` (draws block scenes without the game), `dark_sky_scenes.py` (landmarks and pictures), `lint_blocks.py` (checks).
+- **Checks on `lint_blocks.py`:** five textures were broken on purpose on a scratch copy: a line along the edge, a flat color, a wrong size, a half see-through leaf and a missing animation file. The edge line got past the first version, which was fixed. All five are now refused.
+- **Not checked:** nothing has been seen in Minecraft. The pictures come from our own renderer.
 
 ---
 
