@@ -1,4 +1,5 @@
-"""How the two Dark Sky bosses move: idle, walk, attack and telegraph, like the mod's other bosses.
+"""How the two Dark Sky bosses move: idle, walk, attack and telegraph, like the mod's other bosses. The Spindle also has lurk and vanish, for when
+it hides at the edge of your view.
 
 The arms are posed by where each part points, as seen from the chest: x is out to the side, y is up, and minus z is forward. The feet are planted.
 """
@@ -89,6 +90,21 @@ def spindle_moves(m):
             body.arm(p, f"{side}_lower", s, t, (0, None, None, None), (.2, (.7, -.7, -.1), (-.75, .1, -.65), (-.95, .2, 0)), (.46, (.65, -.75, -.1), (-.8, .15, -.6), (-.95, .25, .1)),
                      (.58, (.9, -.35, .1), (.8, .1 - j, -.5), (.6, .3, -.7)), (.88, (.95, -.3, .15), (.85, .15 + j, -.45), (.65, .35, -.65)), (1, None, None, None))
 
+    def lurk(t, p):
+        """At the edge of your view. It stands dead still, except that the head is slowly tipping over."""
+        tip = .5 - .5 * sin(t + .25)
+        p.set("hips", (0, 0, 0), (0, -1, 0)); body.stand(p); p.set("neck", (-3, 0, 6 * tip)); p.set("head", (0, 0, -11 + 30 * tip)); p.set("jaw", (4 - 7 * tip, 0, 0))
+        for side, s in SIDES: p.set(f"{side}_upper_arm", (0, 0, -9 * s)); p.set(f"{side}_lower_arm", (0, 0, -6 * s))
+
+    def vanish(t, p):
+        """You looked too long. The head snaps straight, and it folds itself thinner and thinner until there is nothing there."""
+        seen = keys(t, (0, 0), (.14, 1), (1, 1)); fold = keys(t, (0, 0), (.4, 0), (1, 1)); thin = 1 - .98 * fold
+        p.set("hips", None, (.35 * fold * (1 - fold) * 4 * shake(2 * t), -1, 0)); body.stand(p)
+        p.set("neck", (-3, 0, 0)); p.set("head", (8 * seen, 0, -11)); p.set("jaw", (4 - 18 * seen, 0, 0))
+        for side, s in SIDES: p.set(f"{side}_upper_arm", (0, 0, -9 * s - 24 * s * fold)); p.set(f"{side}_lower_arm", (0, 0, -6 * s - 14 * s * fold))
+        p.set("root", None, None, (thin, 1 + .22 * fold, thin))
+
+    clip(m, name + "lurk", 6.0, lurk, 20); clip(m, name + "vanish", .7, vanish, 40, loop=False)
     clip(m, name + "idle", 4.0, idle, 20); clip(m, name + "walk", 1.6, walk, 20); clip(m, name + "attack", 1.0, attack, 40, loop=False); clip(m, name + "telegraph", 2.0, telegraph, 40, loop=False)
 
 

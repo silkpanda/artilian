@@ -187,10 +187,12 @@ def seraph_moves(m):
         """Every arm opens as wide as it goes, then all eight snap shut on you."""
         rear = keys(t, (0, 0), (.4, 1), (.5, 1), (.6, 0), (1, 0)); hit = keys(t, (0, 0), (.5, 0), (.6, 1), (.78, 1), (1, 0))
         p.set("hips", (6 * rear - 12 * hit, 0, 0), (0, .3 * rear - 2.4 * hit, 2 * rear - 5 * hit)); p.set("torso", (7 * rear - 10 * hit, 0, 0)); stand(p)
-        p.set("head", (16 * rear + 14 * hit, 0, 7 * (rear + hit) + 8 * hit * shake(2 * t))); p.set("wheel", None, None, (1 + .22 * rear + .1 * hit,) * 3)
+        p.set("head", (16 * rear + 14 * hit, 0, 7 * (rear + hit) + 8 * hit * shake(2 * t))); flare = 1 + .15 * keys(t, (0, 0), (.36, 1), (.78, 1), (1, 0))
+        for wheel in ("wheel", "inner_wheel"): p.set(wheel, None, (0, 0, 40 * (flare - 1)), (flare,) * 3)          # and back, clear of the hands
         for side, s in SIDES:
-            for i in range(4): arm(p, side, s, i, (10, 6, 2, -4)[i] * rear + (-24, -14, 0, 22)[i] * hit, -34 * rear + 58 * hit + 2 * rear * shake(2 * t, i), -10 * rear + 34 * hit)
+            for i in range(4): arm(p, side, s, i, (10, 6, 2, -4)[i] * rear + (-24, -14, 0, 22)[i] * hit, -16 * rear + 58 * hit + 2 * rear * shake(2 * t, i), -10 * rear + 34 * hit)
 
-    # the big wheel looks the same every 60 degrees, and the small one every half turn. The small one rides on the big one, so it turns back as it goes
-    wheels = lambda half: {"wheel": (0, 0, 60 * half), "inner_wheel": (180 * half, 0, -60 * half)}
-    clip(m, name + "idle", 5.0, idle, 20, spin=wheels(2)); clip(m, name + "walk", .6, walk, 40, spin=wheels(1)); clip(m, name + "attack", 1.0, attack, 40, loop=False)
+    # The wheels never stop, and they turn opposite ways. The big one looks the same every 60 degrees. The small one leans, so it has to go all the way round
+    wheels = lambda big: {"wheel": (0, 0, big), "inner_wheel": (0, 0, -360)}
+    clip(m, name + "idle", 5.0, idle, 20, spin=wheels(180)); clip(m, name + "walk", 2.4, lambda t, p: walk(4 * t % 1, p), 40, spin=wheels(240))
+    clip(m, name + "attack", 1.0, attack, 40, loop=False, spin=wheels(120))

@@ -22,7 +22,9 @@ from creature_sculpt import Sculpt, hand, hanging  # noqa: E402
 from dark_sky_enemy_moves import seraph_moves  # noqa: E402
 
 STONE = [(74, 74, 80), (104, 104, 109), (134, 134, 137), (163, 162, 162), (190, 188, 184), (212, 209, 202), (228, 225, 217)]
-GOLD = [(70, 48, 16), (108, 76, 26), (148, 108, 40), (186, 142, 60), (218, 178, 90), (242, 212, 130)]
+HOLY = (201, 138, 34), (242, 190, 74), (255, 240, 176)                          # the wheels: dark, main, edge. Never darker than the first: brown reads as brass, not light
+HOLIER = (222, 168, 66), (255, 217, 120), (255, 246, 206)
+HALO = (0, 46, 10)                                                               # far enough back that the leaning wheel never touches the skull
 VOID = [(4, 4, 6), (8, 8, 10), (14, 13, 16), (22, 20, 24)]
 EYE = art.BOLT[1:6]
 
@@ -79,21 +81,23 @@ def seraph():
 
     m.both(lambda side, s: m.horn("head", ((1.5 * s, 45.4, -4.4), (1.6 * s, 43.6, -4.3), (1.5 * s, 41.4 - .8 * s, -3.9)), .36, VOID, 1, 3))      # black tears
 
-    def ring(bone, r, thick, spikes, count=18):
-        """A wheel round the head. All of it glows."""
-        colors = np.array(GOLD, np.uint8)
+    def ring(bone, r, thick, colors, count, blades=0):
+        """A wheel standing behind the head. All of it glows. The outer edge is the brightest."""
+        dark, main, edge = (np.array(c, np.uint8) for c in colors)
+        def paint(p, face, mid=0.0):
+            out = np.full((*p.shape[:-1], 4), 255, np.uint8); out[..., :3] = main
+            if face in ("north", "south"): out[p[..., 1] > mid, :3] = edge
+            if face == "down": out[..., :3] = dark
+            return out, np.ones(p.shape[:-1], bool)
         for i in range(count):
-            a = math.tau * i / count; long = math.tan(math.pi / count) * r * 1.04
-            mid = np.array((math.sin(a) * r, 46 + math.cos(a) * r, 3.4))
-            def paint(p, face, mid=mid):
-                v = .5 + .4 * (p[..., 1] - mid[1]) / thick + .12 * (np.floor(p[..., 0] * 2) % 2)
-                out = np.full((*v.shape, 4), 255, np.uint8); out[..., :3] = colors[np.clip((v * 6).astype(int), 1, 5)]
-                return out, np.ones(v.shape, bool)
-            m.box(bone, mid - (long, thick, .32), mid + (long, thick, .32), paint, (0, 0, -math.degrees(a)), mid)
-            if spikes and i % 3 == 0:
-                d = np.array((math.sin(a), math.cos(a), 0)); m.horn(bone, (mid, mid + d * 1.8, mid + d * 3.4), .5, GOLD, 1, 2)
-    m.bone("wheel", "neck", (0, 46, 3.4)); ring("wheel", 8.4, .5, True)
-    m.bone("inner_wheel", "wheel", (0, 46, 3.4), (0, 62, 24)); ring("inner_wheel", 6.8, .38, False, 16)                  # a wheel inside a wheel
+            a = math.tau * i / count; long = math.tan(math.pi / count) * r * 1.06; deep = .55 - .04 * (i % 2)                  # every other piece a hair thinner, so they never flicker
+            mid = np.array((math.sin(a) * r, HALO[1] + math.cos(a) * r, HALO[2])); spin = (0, 0, -math.degrees(a))
+            m.box(bone, mid - (long, thick, deep), mid + (long, thick, deep), lambda p, face, y=mid[1]: paint(p, face, y), spin, mid)
+            if blades and i % (count // blades) == 0:                                                # a stepped blade, wide at the rim
+                for (lo, hi), wide, d in (((.6, 2.4), 1.5, .44), ((2.2, 4.2), .95, .38), ((4, 5.8), .4, .32)):
+                    m.box(bone, mid + (-wide, lo, -d), mid + (wide, hi, d), lambda p, face, x=mid[0], w=wide: paint(np.stack((p[..., 0], np.abs(p[..., 0] - x), p[..., 2]), -1), face, w * .45), spin, mid)
+    m.bone("wheel", "neck", HALO); ring("wheel", 14.5, 1, HOLY, 18, 6)
+    m.bone("inner_wheel", "neck", HALO, (24, 26, 0)); ring("inner_wheel", 7.5, .75, HOLIER, 16)                  # a wheel inside a wheel, leaning about 35 degrees
     return m
 
 
@@ -102,4 +106,4 @@ if __name__ == "__main__":
     draft(31, "seraph", [(angel, .72, "Enemy")])
     close("seraph", "33-seraph-close.png", 14, -4, (0, 0, 1, .66))
     n = "seraph"
-    story([(n, "idle", 1, "Idle"), (n, "walk", 5, "Chasing"), (n, "attack", 1, "Attack"), (n, "idle", .2, "Idle"), (n, "attack", 1, "Attack")], scenes.DRAFT / "40-seraph-moves.gif", room=.66, up=1)
+    story([(n, "idle", 1, "Idle"), (n, "walk", 1.25, "Chasing"), (n, "attack", 1, "Attack"), (n, "idle", .2, "Idle"), (n, "attack", 1, "Attack")], scenes.DRAFT / "40-seraph-moves.gif", room=.6, up=1)

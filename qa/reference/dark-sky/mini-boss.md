@@ -32,8 +32,23 @@ All of it is in the model. The kids' first look at it: the face was too alien an
 | walk | 1.6, loops | Long slow strides, bent forward, head held level |
 | attack | 1.0 | The top claws come down from over its head, landing at 0.56, and the bottom pair grabs |
 | telegraph | 2.0 | Curls up with its face in its hands and shakes, then opens out to its full height and screams |
+| lurk | 6.0, loops | Stands dead still at the edge of your view, while the head slowly tips over |
+| vanish | 0.7 | The head snaps straight, then it folds thinner and thinner until nothing is left |
 
-**Proposed, not decided:** it hunts by sound, like the Warden.
+**How it hunts, a kid's idea:** it hides at the edges of your view, and disappears if you look at it too long. `draft/42-spindle-stalking.gif` shows the idea through the player's eyes. It is a drawing: none of this is in the game yet, and it needs Java.
+
+**Numbers to start from, proposed by the agent:**
+
+- It stands 35 to 50 degrees to the side of where you are looking, 13 blocks away.
+- "Looking at it" means it is within 12 degrees of the crosshair with nothing in the way.
+- It goes after 1.5 seconds of looking. If you look away sooner, it stays.
+- 2 seconds later it is back on the other side, 3 blocks closer.
+- With two players, either one looking counts, and it hides from the nearest.
+- No boss bar while it hides, because the bar would give it away.
+
+**Still open, for the kid to decide:** how you ever get to fight something that vanishes when you look at it. The agent's pick: after the third time it vanishes it stops hiding, screams, and the fight starts. From then on looking at it is safe.
+
+This replaces the agent's earlier idea that it hunts by sound.
 
 **Its name:** the kids pick it.
 
@@ -43,4 +58,4 @@ All of it is in the model. The kids' first look at it: the face was too alien an
 
 ## Files
 
-`python tools/art/make_dark_sky_spindle.py` and `python tools/art/make_dark_sky_miniboss.py` (the Hollow) rebuild the models, textures, glow layers and pictures in `draft/`. The renderer draws the Spindle at 0.95.
+`python tools/art/make_dark_sky_spindle.py` and `python tools/art/make_dark_sky_miniboss.py` (the Hollow) rebuild the models, textures, glow layers and pictures in `draft/`. `python tools/art/dark_sky_stalking_picture.py` redraws the stalking picture. The renderer draws the Spindle at 0.95.

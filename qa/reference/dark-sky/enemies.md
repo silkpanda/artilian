@@ -58,20 +58,32 @@ The game swaps the models when `change` ends (1.6 seconds), and `scream` starts 
 - The eight arms fan out like wings, with torn feathers hanging from them.
 - Eight of the ten eyes are in the palms, one each. The other two are in the face.
 - It looks like a cracked statue: pale stone, black tears, mouth open in a scream, a ragged robe.
-- Two gold wheels stand behind the head, one inside the other, after the wheels in the Bible's own description.
+- Two gold wheels stand behind the head, one inside the other, after the wheels in the Bible's own description. See "The halo" below.
 - **Glow:** the ten eyes and the wheels.
 
-**Proposed, not decided:** it stands still as a statue while you look at it, and moves when you look away.
+**Proposed, not decided:** it stands still as a statue while you look at it, and moves when you look away. The Spindle now has a rule about being looked at too, and that one is a kid's idea, so this one may be too close to it.
+
+**The halo** went through the asset pipeline's critic on 2026-12-24: one critique, one round of fixes. Nobody in the family has judged the new one yet. `seraph-look-the-kids-liked.png` keeps the old one.
+
+| What the critic said | Now |
+|---|---|
+| The inner wheel cuts through the head and crosses the face | Both wheels moved back. The closest either comes to the head is 3.4 units, in any move |
+| Too small, and lost in the arms | 1.7 times as wide |
+| It stops turning during the attack | It never stops, and the two wheels turn opposite ways |
+| Dull brass, not holy light | Bright gold with a pale edge, no brown |
+| Thin as wire, with pegs for spikes | Thicker rims and six stepped blades |
+
+One number was missed: the critic wanted 75% of the big wheel showing from the front, and it is 60%, because the lower half is behind the arms. A bigger wheel barely helped (61%).
 
 **The moves** (`draft/40-seraph-moves.gif`, code in `tools/art/dark_sky_enemy_moves.py`); nobody has judged them yet:
 
-- **idle**, 5.0 seconds: the arms open and close like slow wings. Then the head snaps round while everything else holds still. The gold wheels never stop turning.
-- **walk**, 0.6 seconds: the top half glides, the four legs skitter, and the arms jerk from pose to pose like a film with frames missing.
+- **idle**, 5.0 seconds: the arms open and close like slow wings. Then the head snaps round while everything else holds still.
+- **walk**, a 0.6 second step, four to a loop so the wheels can go all the way round: the top half glides, the four legs skitter, and the arms jerk from pose to pose like a film with frames missing.
 - **attack**, 1.0 second: every arm opens as wide as it goes, then all eight snap shut at 0.6.
 
 The wheels end each loop on a turn that looks the same as the start, not on the same numbers. If the game blends from one clip to another they may spin back quickly, so look at that first in Minecraft.
 
-At 597 boxes it is the heaviest regular enemy, and enemies come in groups, so it is the first one to trim if the game slows down.
+At 603 boxes it is the heaviest regular enemy, and enemies come in groups, so it is the first one to trim if the game slows down.
 
 **Its name:** the kids pick it.
 
