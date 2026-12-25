@@ -4,7 +4,9 @@ The screamer is two models. The nice one plays "change", then the game swaps to 
 the swap, so one seems to burst out of the other.
 """
 
-from creature_motion import clip, keys, sin
+import math
+
+from creature_motion import clip, keys, sin, step
 
 SIDES = (("left", 1), ("right", -1))
 
@@ -135,3 +137,60 @@ def mad_moves(m):
 
     clip(m, NAME + "scream", 1.8, afloat(3.5, scream), 40, loop=False); clip(m, NAME + "idle", 2.4, afloat(3.5, idle), 40)
     clip(m, NAME + "walk", .7, afloat(3.5, walk), 40); clip(m, NAME + "attack", .6, afloat(3.5, attack), 40, loop=False)
+
+
+def seraph_moves(m):
+    """A statue that should not be able to move. The body holds still and the legs do not."""
+    name = "animation.seraph."
+    rest = {g["name"]: g["origin"] for g in m.groups}
+    feet = {b: p for b, p in m.feet.items()}
+    fan = (20, 55, 90, 126)                                                   # where each arm points, from straight up, as sculpted
+
+    def stand(p, offs=None):
+        for shin, foot in feet.items():
+            lift, back = (offs or {}).get(shin, (0, 0)); leg = shin.replace("shin", "leg")
+            p.plant(shin, foot, (foot[0], lift, foot[2] + back), [(leg, "rot", 0, 0), (leg, "rot", 2, 0), (shin, "rot", 0, 0)])
+
+    def arm(p, side, s, i, open_=0.0, ahead=0.0, bend=0.0):
+        """open_ fans the arm up, ahead brings it round in front, bend closes the elbow. All in degrees."""
+        def way(deg, fwd):
+            a, f = math.radians(deg), math.radians(fwd)
+            return s * math.sin(a) * math.cos(f), math.cos(a) * math.cos(f), -math.sin(f)
+        n = i + 1
+        upper, fore, palm = f"{side}_arm_{n}", f"{side}_forearm_{n}", f"{side}_hand_{n}"
+        a, e, w = (rest[b] for b in (upper, fore, palm)); lean = lambda v: math.degrees(math.asin(-v[2] / math.dist(v, (0, 0, 0))))
+        up, low = [q - r for q, r in zip(e, a, strict=True)], [q - r for q, r in zip(w, e, strict=True)]
+        deg = lambda v: math.degrees(math.atan2(s * v[0], v[1]))
+        p.aim(upper, up, way(deg(up) - open_, lean(up) + ahead), "torso"); p.aim(fore, low, way(deg(low) - open_, lean(low) + ahead + bend), "torso")
+
+    def idle(t, p):
+        """The arms open and close like slow wings. Then the head snaps round, and nothing else moves."""
+        p.set("hips", None, (0, .35 * sin(t) - .35, 0)); stand(p)
+        look = snap(t, (0, 0), (.3, 26), (.52, -24), (.6, -30), (.82, 0))
+        p.set("head", (0, look, .7 * look)); p.set("neck", (0, .3 * look, 0))
+        for side, s in SIDES:
+            for i in range(4):
+                arm(p, side, s, i, 5 * (sin(t - .07 * i) + sin(.07 * i)) * (1 if fan[i] > 60 else .6), 6 * (sin(t - .1 - .07 * i) + sin(.1 + .07 * i)))
+                p.set(f"{side}_hand_{i + 1}", (0, 0, 5 * s * (sin(2 * t - .11 * i) + sin(.11 * i))))
+
+    def walk(t, p):
+        """The top half glides. The legs skitter. The arms jerk from pose to pose, like a film with frames missing."""
+        p.set("hips", (-7, 0, 0), (0, -1.2, 0)); p.set("neck", (4, 0, 0))
+        stand(p, {f"{side}_{n}_shin": step(t + d, 9, 3.4, .55) for side, n, d in (("left", "front", 0), ("right", "back", .06), ("right", "front", .5), ("left", "back", .56))})
+        p.set("head", (0, 0, snap(t, (0, 0), (.3, 13), (.55, 4), (.8, 0))))
+        for side, s in SIDES:
+            for i in range(4):
+                jerk = snap(t, (0, 0), (.25 + .04 * i, 8 if (i + (s > 0)) % 2 else -6), (.5 + .04 * i, -5 if i % 2 else 7), (.75 + .04 * i, 0))
+                arm(p, side, s, i, jerk, 26 + .6 * jerk, 16 - jerk)
+
+    def attack(t, p):
+        """Every arm opens as wide as it goes, then all eight snap shut on you."""
+        rear = keys(t, (0, 0), (.4, 1), (.5, 1), (.6, 0), (1, 0)); hit = keys(t, (0, 0), (.5, 0), (.6, 1), (.78, 1), (1, 0))
+        p.set("hips", (6 * rear - 12 * hit, 0, 0), (0, .3 * rear - 2.4 * hit, 2 * rear - 5 * hit)); p.set("torso", (7 * rear - 10 * hit, 0, 0)); stand(p)
+        p.set("head", (16 * rear + 14 * hit, 0, 7 * (rear + hit) + 8 * hit * shake(2 * t))); p.set("wheel", None, None, (1 + .22 * rear + .1 * hit,) * 3)
+        for side, s in SIDES:
+            for i in range(4): arm(p, side, s, i, (10, 6, 2, -4)[i] * rear + (-24, -14, 0, 22)[i] * hit, -34 * rear + 58 * hit + 2 * rear * shake(2 * t, i), -10 * rear + 34 * hit)
+
+    # the big wheel looks the same every 60 degrees, and the small one every half turn. The small one rides on the big one, so it turns back as it goes
+    wheels = lambda half: {"wheel": (0, 0, 60 * half), "inner_wheel": (180 * half, 0, -60 * half)}
+    clip(m, name + "idle", 5.0, idle, 20, spin=wheels(2)); clip(m, name + "walk", .6, walk, 40, spin=wheels(1)); clip(m, name + "attack", 1.0, attack, 40, loop=False)

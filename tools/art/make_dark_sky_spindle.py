@@ -15,8 +15,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import make_dark_sky_art as art  # noqa: E402
-from creature_draft import EYES, close, draft  # noqa: E402
+from creature_draft import EYES, close, draft, scenes  # noqa: E402
+from creature_moves_picture import story  # noqa: E402
 from creature_sculpt import Sculpt, hanging  # noqa: E402
+from dark_sky_boss_moves import spindle_moves  # noqa: E402
 
 BONE = art.BONE
 BROWN = [(12, 9, 8), (21, 15, 12), (33, 24, 18), (48, 34, 25), (66, 47, 33), (87, 63, 43), (110, 82, 57)]
@@ -141,5 +143,8 @@ def spindle():
 
 
 if __name__ == "__main__":
-    draft(28, "spindle", [(spindle(), .95, "Mini-boss")], [("Warden", .9, 2.9)])
+    boss = spindle(); spindle_moves(boss)
+    draft(28, "spindle", [(boss, .95, "Mini-boss")], [("Warden", .9, 2.9)])
     close("spindle", "30-spindle-close.png")
+    n = "spindle"
+    story([(n, "idle", 1, "Idle"), (n, "walk", 3, "Walking"), (n, "telegraph", 1, "Winding up"), (n, "attack", 1, "Attack"), (n, "idle", .3, "Idle")], scenes.DRAFT / "39-spindle-moves.gif", room=.62, up=3)

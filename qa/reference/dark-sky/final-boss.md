@@ -1,6 +1,6 @@
 # The Dark Sky final boss: silhouette spec
 
-From the kids' description on 2026-12-24. There is no drawing. The pictures are an agent's drafts. **Nobody has said yes or no yet, nothing is animated, and nothing is in the mod.**
+From the kids' description on 2026-12-24. There is no drawing. The pictures are an agent's drafts. **The kids like the look. It is animated; nobody has judged the moves yet. Nothing is in the mod.**
 
 ## The Blackout (placeholder name)
 
@@ -16,7 +16,16 @@ From the kids' description on 2026-12-24. There is no drawing. The pictures are 
 - Horns, spines, claws, and rags of dark hanging from the arms and hips.
 - **Glow:** the eyes, the grin and the cracks.
 
-**Proposed, not decided:** the hand comes off its face for the second half of the fight.
+**The moves** (`draft/41-blackout-moves.gif`, code in `tools/art/dark_sky_boss_moves.py`):
+
+| Clip | Seconds | What happens |
+|---|---|---|
+| idle | 5.0, loops | Slow breathing. Once a loop the hand slides up and it looks at you |
+| walk | 2.0, loops | Heavy steps, and it never takes the hand off its face |
+| attack | 1.2 | Both top fists come down on the ground at 0.66, then the fifth arm strikes over the top like a scorpion's tail at 0.74 |
+| telegraph | 2.0 | The hand peels off its face, then all five arms go up and it shakes |
+
+**Proposed, not decided:** the hand stays off its face for the second half of the fight. That would need a second idle and walk.
 
 **Weight:** 803 boxes and sheets on a 1024 texture. Frame rate has not been measured. Blockbench reports 0 errors.
 

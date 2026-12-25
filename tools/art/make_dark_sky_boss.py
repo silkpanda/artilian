@@ -15,8 +15,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import make_dark_sky_art as art  # noqa: E402
-from creature_draft import close, draft  # noqa: E402
+from creature_draft import close, draft, scenes  # noqa: E402
+from creature_moves_picture import story  # noqa: E402
 from creature_sculpt import Sculpt, hand, hanging  # noqa: E402
+from dark_sky_boss_moves import blackout_moves  # noqa: E402
 
 BOLT = art.BOLT
 INK = [(4, 4, 6), (8, 8, 11), (13, 14, 18), (20, 21, 27), (29, 31, 39), (42, 45, 56), (60, 64, 78)]
@@ -36,9 +38,11 @@ def blackout(name="blackout", bare=False):
         m.bone(shin, thigh, (9.6 * s, 24.4, -7))
         m.horn(shin, ((9.6 * s, 24, -8.6), (9.8 * s, 27, -12), (9.9 * s, 31, -12.6)), 1.5, CLAW, 1, 4)
         m.tube(shin, ((9.6 * s, 25.4, -7), (11.4 * s, 15, 2.4), (10 * s, 4, 2)), (3.1, 3.6, 2.1), INK, 5)
-        m.loft(shin, "z", [(-5.4, 10.4 * s, 1.8, 3.2, 1.5), (-1, 10.2 * s, 2.5, 3.6, 2.4), (4.4, 10 * s, 2.2, 2.6, 2)], INK, step=2.6)
-        for k in (-1, 0, 1): m.horn(shin, (((10.4 + 2.1 * k) * s, 1.9, -5), ((10.5 + 2.6 * k) * s, 2.3, -8), ((10.5 + 2.9 * k) * s, .3, -10.4)), 1, CLAW, 1, 3)
-        m.feet[shin] = (10 * s, 0, 0)
+        foot = f"{side}_foot"
+        m.bone(foot, shin, (10 * s, 4, 2))
+        m.loft(foot, "z", [(-5.4, 10.4 * s, 1.8, 3.2, 1.5), (-1, 10.2 * s, 2.5, 3.6, 2.4), (4.4, 10 * s, 2.2, 2.6, 2)], INK, step=2.6)
+        for k in (-1, 0, 1): m.horn(foot, (((10.4 + 2.1 * k) * s, 1.9, -5), ((10.5 + 2.6 * k) * s, 2.3, -8), ((10.5 + 2.9 * k) * s, .3, -10.4)), 1, CLAW, 1, 3)
+        m.feet[foot] = (10 * s, 0, 0)
     m.both(leg)
 
     m.bone("torso", "hips", (0, 50, 1.6))
@@ -99,6 +103,9 @@ def blackout(name="blackout", bare=False):
 
 
 if __name__ == "__main__":
-    draft(34, "blackout", [(blackout(), 1.2, "Covered"), (blackout("blackout_bare", True), 1.2, "Uncovered")], [("Warden", .9, 2.9)])
+    boss = blackout(); blackout_moves(boss)
+    draft(34, "blackout", [(boss, 1.2, "Covered"), (blackout("blackout_bare", True), 1.2, "Uncovered")], [("Warden", .9, 2.9)])
     close("blackout", "37-blackout-close.png", 24, -2, (0, 0, 1, .6))
     close("blackout_bare", "38-blackout-close-uncovered.png", 24, -2, (0, 0, 1, .62))
+    n = "blackout"
+    story([(n, "idle", 1, "Idle"), (n, "walk", 3, "Walking"), (n, "telegraph", 1, "Winding up"), (n, "attack", 1, "Attack"), (n, "idle", .3, "Idle")], scenes.DRAFT / "41-blackout-moves.gif", room=.6, up=4)

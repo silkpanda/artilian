@@ -29,6 +29,19 @@ def turn(x, y, z):
     return np.array(((cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx), (sz * cy, sz * sy * sx + cz * cx, sz * sy * cx - cz * sx), (-sy, cy * sx, cy * cx)))
 
 
+def angles(m):
+    """The three turns that make up a rotation matrix. The opposite of turn."""
+    return [math.degrees(math.atan2(m[2, 1], m[2, 2])), math.degrees(math.asin(max(-1, min(1, -m[2, 0])))), math.degrees(math.atan2(m[1, 0], m[0, 0]))]
+
+
+def swing(a, b):
+    """The shortest turn that takes direction a to direction b, as a matrix."""
+    a, b = (np.array(v, float) / np.linalg.norm(v) for v in (a, b))
+    v, c = np.cross(a, b), float(a @ b)
+    k = np.array(((0, -v[2], v[1]), (v[2], 0, -v[0]), (-v[1], v[0], 0)))
+    return np.eye(3) + k + k @ k / max(1 + c, 1e-6)
+
+
 class Pose:
     """One moment. rot and pos map a bone to three numbers. Bones the creature does not have are ignored, so two forms can share a motion."""
 
@@ -52,6 +65,27 @@ class Pose:
             p = turn(*(a + b for a, b in zip(g["rotation"], self.rot.get(bone, (0, 0, 0)), strict=True))) @ (p - o) + o + np.array(self.pos.get(bone, (0, 0, 0)))
             bone = g.get("parent")
         return p
+
+    def facing(self, bone):
+        """How a bone is turned, all told, as a matrix."""
+        out = np.eye(3)
+        while bone:
+            g = self.rest[bone]
+            out = turn(*(a + b for a, b in zip(g["rotation"], self.rot.get(bone, (0, 0, 0)), strict=True))) @ out
+            bone = g.get("parent")
+        return out
+
+    def face(self, bone, matrix):
+        """Turn a bone so that, all told, it is turned like the matrix. Set its parents first."""
+        g = self.rest[bone]
+        self.rot[bone] = [a - b for a, b in zip(angles(self.facing(g.get("parent")).T @ matrix), g["rotation"], strict=True)]
+
+    def aim(self, bone, along, way, seen_from=None):
+        """Point a bone. along is the way it points at rest, way is where it should point, as seen from another bone (or the world)."""
+        g = self.rest[bone]
+        up = self.facing(g.get("parent"))
+        way = up.T @ (self.facing(seen_from) if seen_from else np.eye(3)) @ np.array(way, float)
+        self.rot[bone] = [a - b for a, b in zip(angles(swing(along, way)), g["rotation"], strict=True)]
 
     def plant(self, bone, point, target, joints, axes=(0, 1, 2)):
         """Turn the joints so that the point lands on the target. joints are (bone, "rot" or "pos", axis, starting value)."""
@@ -85,14 +119,33 @@ def step(t, stride, lift, planted=.6):
 GRID = 40                                       # Blockbench moves every key onto a grid of this many a second
 
 
-def clip(m, name, seconds, motion, fps, loop=True):
-    """Work out every key of one animation. motion(t, pose) fills in the pose for t from 0 to 1."""
+def unwind(poses, rest):
+    """Keep turns continuous from key to key. The same turn can be written several ways, and a jump between two of them would whip the bone round."""
+    for bone in {b: 0 for p in poses for b in p.rot}:
+        last = None
+        for p in poses:
+            if bone not in p.rot: last = None; continue
+            now = p.rot[bone]
+            if last is not None and max(abs(a - b) for a, b in zip(now, last, strict=True)) > 90:
+                ways = [now] + ([[now[0] + 180, 180 - now[1], now[2] + 180]] if not any(rest[bone]["rotation"]) else [])
+                ways = [[v - 360 * round((v - w) / 360) for v, w in zip(way, last, strict=True)] for way in ways]
+                now = p.rot[bone] = min(ways, key=lambda way: sum(abs(v - w) for v, w in zip(way, last, strict=True)))
+            last = now
+
+
+def clip(m, name, seconds, motion, fps, loop=True, spin=None):
+    """Work out every key of one animation. motion(t, pose) fills in the pose for t from 0 to 1.
+
+    spin is {bone: (x, y, z)}, a steady turn over the whole clip. In a loop it must end on a turn that looks the same as the start.
+    """
     frames = round(seconds * fps)
     if GRID % fps or abs(seconds * fps - frames) > 1e-6: raise ValueError(f"{name}: {seconds} seconds at {fps} keys a second does not fit the grid")
     poses = []
     for i in range(frames + 1):
         t = i / frames
         p = Pose(m); motion(t % 1 if loop else t, p); poses.append((round(t * seconds, 4), p))
+        for bone, turns in (spin or {}).items(): p.set(bone, [v * t for v in turns])
+    unwind([p for _, p in poses], poses[0][1].rest)
     ops = [{"op": "add_animation", "name": name, "length": seconds, "loop": "loop" if loop else "once", "snapping": GRID}]
     for kind, channel, still in (("rot", "rotation", [0, 0, 0]), ("pos", "position", [0, 0, 0]), ("size", "scale", [1, 1, 1])):
         for bone in {b: 0 for _, p in poses for b in getattr(p, kind)}:

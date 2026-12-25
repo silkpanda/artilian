@@ -16,8 +16,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import make_dark_sky_art as art  # noqa: E402
-from creature_draft import close, draft  # noqa: E402
+from creature_draft import close, draft, scenes  # noqa: E402
+from creature_moves_picture import story  # noqa: E402
 from creature_sculpt import Sculpt, hand, hanging  # noqa: E402
+from dark_sky_enemy_moves import seraph_moves  # noqa: E402
 
 STONE = [(74, 74, 80), (104, 104, 109), (134, 134, 137), (163, 162, 162), (190, 188, 184), (212, 209, 202), (228, 225, 217)]
 GOLD = [(70, 48, 16), (108, 76, 26), (148, 108, 40), (186, 142, 60), (218, 178, 90), (242, 212, 130)]
@@ -96,5 +98,8 @@ def seraph():
 
 
 if __name__ == "__main__":
-    draft(31, "seraph", [(seraph(), .72, "Enemy")])
+    angel = seraph(); seraph_moves(angel)
+    draft(31, "seraph", [(angel, .72, "Enemy")])
     close("seraph", "33-seraph-close.png", 14, -4, (0, 0, 1, .66))
+    n = "seraph"
+    story([(n, "idle", 1, "Idle"), (n, "walk", 5, "Chasing"), (n, "attack", 1, "Attack"), (n, "idle", .2, "Idle"), (n, "attack", 1, "Attack")], scenes.DRAFT / "40-seraph-moves.gif", room=.66, up=1)

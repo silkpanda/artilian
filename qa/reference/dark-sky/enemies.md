@@ -1,6 +1,6 @@
 # Dark Sky enemies: silhouette specs
 
-From the kids' descriptions on 2026-12-24. There are no drawings. The pictures are an agent's drafts. The kids like the first two looks; **nobody has judged the Seraph yet**. The owner has not approved shipping them, and nothing is in the mod.
+From the kids' descriptions on 2026-12-24. There are no drawings. The pictures are an agent's drafts. The kids like all the looks. The owner has not approved shipping them, and nothing is in the mod.
 
 | Enemy | Picture | Size in the game | Boxes and sheets |
 |---|---|---|---|
@@ -63,7 +63,15 @@ The game swaps the models when `change` ends (1.6 seconds), and `scream` starts 
 
 **Proposed, not decided:** it stands still as a statue while you look at it, and moves when you look away.
 
-**Not animated.** At 597 boxes it is the heaviest regular enemy, and enemies come in groups, so it is the first one to trim if the game slows down.
+**The moves** (`draft/40-seraph-moves.gif`, code in `tools/art/dark_sky_enemy_moves.py`); nobody has judged them yet:
+
+- **idle**, 5.0 seconds: the arms open and close like slow wings. Then the head snaps round while everything else holds still. The gold wheels never stop turning.
+- **walk**, 0.6 seconds: the top half glides, the four legs skitter, and the arms jerk from pose to pose like a film with frames missing.
+- **attack**, 1.0 second: every arm opens as wide as it goes, then all eight snap shut at 0.6.
+
+The wheels end each loop on a turn that looks the same as the start, not on the same numbers. If the game blends from one clip to another they may spin back quickly, so look at that first in Minecraft.
+
+At 597 boxes it is the heaviest regular enemy, and enemies come in groups, so it is the first one to trim if the game slows down.
 
 **Its name:** the kids pick it.
 
