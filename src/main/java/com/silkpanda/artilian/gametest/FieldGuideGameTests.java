@@ -9,10 +9,12 @@ import com.silkpanda.artilian.guide.FieldGuideContent.GuideChapter;
 import com.silkpanda.artilian.guide.FieldGuideContent.GuidePage;
 import com.silkpanda.artilian.guide.FieldGuideData;
 import com.silkpanda.artilian.guide.FieldGuideService;
+import com.silkpanda.artilian.registry.ArtilianBlocks;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -26,6 +28,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -141,6 +144,62 @@ public class FieldGuideGameTests {
         }
         helper.assertTrue(totalPages == 28, "Expected 28 Field Guide pages, found " + totalPages);
         helper.succeed();
+    }
+
+    /** The guide must use the names players see in the game, so a renamed or made-up place fails here. */
+    @GameTest(template = "empty")
+    public static void fieldGuideUsesTheNamesPlayersSeeInTheGame(GameTestHelper helper) {
+        JsonObject lang;
+        try (InputStream stream = FieldGuideGameTests.class.getClassLoader()
+                .getResourceAsStream("assets/artilian/lang/en_us.json")) {
+            helper.assertTrue(stream != null, "Missing generated en_us.json");
+            lang = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException e) {
+            helper.fail("Failed reading en_us.json: " + e.getMessage());
+            return;
+        }
+
+        List<String> problems = new ArrayList<>();
+        String altar = ArtilianBlocks.BOSS_ALTAR.get().getDescriptionId();
+        expectNames(lang, problems, "guide.artilian.page.crystal_colossus", ArtilianItems.COLOSSUS_HEART.get().getDescriptionId(), altar);
+        expectNames(lang, problems, "guide.artilian.page.captain_brimstone", ArtilianItems.BRIMSTONE_COMPASS.get().getDescriptionId(), altar);
+        expectNames(lang, problems, "guide.artilian.page.great_all_seer", ArtilianItems.OCULAR_KEY.get().getDescriptionId(), altar);
+        expectNames(lang, problems, "guide.artilian.page.embercrown_twin_star", ArtilianItems.PRIMAL_DRAGON_CREST.get().getDescriptionId(), altar);
+        expectNames(lang, problems, "progression.artilian.hint.colossus_vanquisher", ArtilianItems.COLOSSUS_HEART.get().getDescriptionId(), altar);
+        expectNames(lang, problems, "progression.artilian.hint.brimstone_breaker", ArtilianItems.BRIMSTONE_COMPASS.get().getDescriptionId(), altar);
+        expectNames(lang, problems, "progression.artilian.hint.all_seer_defeated", ArtilianItems.OCULAR_KEY.get().getDescriptionId(), altar);
+        expectNames(lang, problems, "progression.artilian.hint.sovereign_slayer", ArtilianItems.PRIMAL_DRAGON_CREST.get().getDescriptionId(), altar);
+        for (String boss : List.of("crystal_colossus", "captain_brimstone", "great_all_seer", "embercrown_sovereign")) {
+            expectNames(lang, problems, "bestiary.artilian.habitat." + boss, altar);
+        }
+        expectNames(lang, problems, "guide.artilian.page.overworld_biomes",
+                "biome.artilian.crystal_canopy_woods", "biome.artilian.emberbloom_meadows", "biome.artilian.starlight_highlands");
+        expectNames(lang, problems, "guide.artilian.page.eye_portal_blinky",
+                ArtilianBlocks.STARLIGHT_SLATE.get().getDescriptionId(), ArtilianItems.GAZING_EYE.get().getDescriptionId());
+        expectNames(lang, problems, "guide.artilian.page.dragon_portal_hatchlings", "block.minecraft.nether_portal");
+        expectNames(lang, problems, "guide.artilian.page.third_realm_portal.title", "biome.artilian.third_realm");
+        expectNames(lang, problems, ArtilianBlocks.THIRD_REALM_PORTAL.get().getDescriptionId(), "biome.artilian.third_realm");
+        expectNames(lang, problems, "advancement.artilian.third_realm_traveler", "biome.artilian.third_realm");
+
+        helper.assertTrue(problems.isEmpty(), problems.size() + " wrong names in the Field Guide text, starting with: "
+                + String.join("; ", problems.subList(0, Math.min(5, problems.size()))));
+        helper.succeed();
+    }
+
+    /** Checks that the text under {@code keyPrefix} (one key, or a page's keys together) contains each name. */
+    private static void expectNames(JsonObject lang, List<String> problems, String keyPrefix, String... nameKeys) {
+        StringBuilder text = new StringBuilder();
+        for (String key : lang.keySet()) {
+            if (key.equals(keyPrefix) || key.startsWith(keyPrefix + ".")) {
+                text.append(lang.get(key).getAsString()).append('\n');
+            }
+        }
+        for (String nameKey : nameKeys) {
+            String name = lang.has(nameKey) ? lang.get(nameKey).getAsString() : Component.translatable(nameKey).getString();
+            if (!text.toString().contains(name)) {
+                problems.add(keyPrefix + " never says \"" + name + "\"");
+            }
+        }
     }
 
     private static void assertLangKey(GameTestHelper helper, JsonObject lang, String key) {
