@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ember_bloom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:ember_bloom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "artilian:ember_lantern"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ember_bloom"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "artilian:ember_lantern"
+    ]
+  }
+}

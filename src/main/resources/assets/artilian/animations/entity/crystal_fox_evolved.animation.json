@@ -1,0 +1,183 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.crystal_fox.idle": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "math.sin(query.anim_time*120)*2.5",
+            0,
+            0
+          ]
+        },
+        "halo": {
+          "position": [
+            0,
+            "math.sin(query.anim_time*180)*0.6",
+            0
+          ],
+          "rotation": [
+            0,
+            "query.anim_time*30",
+            0
+          ]
+        },
+        "tail_left": {
+          "rotation": [
+            "math.sin(query.anim_time*150)*6",
+            "math.cos(query.anim_time*120)*5",
+            0
+          ]
+        },
+        "tail_center": {
+          "rotation": [
+            "math.cos(query.anim_time*150)*7",
+            0,
+            0
+          ]
+        },
+        "tail_right": {
+          "rotation": [
+            "math.sin(query.anim_time*150)*6",
+            "-math.cos(query.anim_time*120)*5",
+            0
+          ]
+        }
+      }
+    },
+    "animation.crystal_fox.walk": {
+      "loop": true,
+      "bones": {
+        "leg_fl": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*32",
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*32",
+            0,
+            0
+          ]
+        },
+        "leg_fr": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*32",
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*32",
+            0,
+            0
+          ]
+        },
+        "tail_center": {
+          "rotation": [
+            "8 + math.sin(query.anim_time*360)*10",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.crystal_fox.sit": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            -4,
+            0
+          ],
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            -75,
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            -75,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.crystal_fox.attack": {
+      "animation_length": 0.45,
+      "bones": {
+        "neck": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              18,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail_left": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              24,
+              -22,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "tail_right": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              24,
+              22,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

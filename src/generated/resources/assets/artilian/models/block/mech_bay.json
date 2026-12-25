@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "bottom": "artilian:block/mech_bay_bottom",
+    "front": "artilian:block/mech_bay_front",
+    "side": "artilian:block/mech_bay_side",
+    "top": "artilian:block/mech_bay_top"
+  }
+}

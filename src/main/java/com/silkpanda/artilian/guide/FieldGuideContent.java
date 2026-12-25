@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 18 illustrated pages
- * covering Phases 1-6). Uses {@link Supplier} for item references so static initialization never
+ * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 26 illustrated pages
+ * covering Phases 1-10). Uses {@link Supplier} for item references so static initialization never
  * touches {@code DeferredItem.get()} before registries bind.
  */
 public final class FieldGuideContent {
@@ -42,7 +42,17 @@ public final class FieldGuideContent {
                             page("kid_safe_rules", List.of(
                                     ArtilianItems.PARTY_TNT_ITEM::get,
                                     ArtilianItems.CAPTURE_CRYSTAL::get,
-                                    ArtilianItems.PET_WHISTLE::get))
+                                    ArtilianItems.PET_WHISTLE::get)),
+                            page("chester_upgrades", List.of(
+                                    ArtilianItems.CHESTER_POUCH_UPGRADE::get,
+                                    ArtilianItems.CHESTER_MAGNET_CHARM::get,
+                                    ArtilianItems.CHESTER_CROWN::get,
+                                    ArtilianItems.CHESTER_STARLIGHT_PAINT::get)),
+                            page("coop_base_decor", List.of(
+                                    ArtilianItems.TROPHY_PEDESTAL_ITEM::get,
+                                    ArtilianItems.PET_BED_ITEM::get,
+                                    ArtilianItems.DISPLAY_RACK_ITEM::get,
+                                    ArtilianItems.CRYSTAL_LANTERN_ITEM::get))
                     )),
             new GuideChapter(
                     "gear",
@@ -64,7 +74,17 @@ public final class FieldGuideContent {
                                     ArtilianItems.SUNSTEEL_CHESTPLATE::get,
                                     ArtilianItems.STARLIGHT_CHESTPLATE::get,
                                     ArtilianItems.PRISMATIC_CHESTPLATE::get,
-                                    ArtilianItems.TWIN_STAR_CHESTPLATE::get))
+                                    ArtilianItems.TWIN_STAR_CHESTPLATE::get)),
+                            page("mech_assembly_piloting", List.of(
+                                    ArtilianItems.MECH_BAY_ITEM::get,
+                                    ArtilianItems.MECH_RECALL_BEACON::get,
+                                    ArtilianItems.SUNSTEEL_BLOCK_ITEM::get,
+                                    ArtilianItems.STARLIGHT_CRYSTAL::get)),
+                            page("mech_tiers_copilot", List.of(
+                                    ArtilianItems.STARLIGHT_MECH_UPGRADE::get,
+                                    ArtilianItems.PRISMATIC_MECH_UPGRADE::get,
+                                    ArtilianItems.DRAGONSCALE_MECH_UPGRADE::get,
+                                    ArtilianItems.TWIN_STAR_MECH_UPGRADE::get))
                     )),
             new GuideChapter(
                     "magic",
@@ -77,6 +97,11 @@ public final class FieldGuideContent {
                                     ArtilianItems.HEART_BLOOM_STAFF::get,
                                     ArtilianItems.ZEPHYR_DASH_WAND::get,
                                     ArtilianItems.PRISM_NOVA_STAFF::get)),
+                            page("magic_expansion", List.of(
+                                    ArtilianItems.MANA_CRYSTAL::get,
+                                    ArtilianItems.FROST_BLOSSOM_STAFF::get,
+                                    ArtilianItems.BUBBLE_BOUNCE_WAND::get,
+                                    ArtilianItems.STARLIGHT_VORTEX_STAFF::get)),
                             page("safe_tnts", List.of(
                                     ArtilianItems.PARTY_TNT_ITEM::get,
                                     ArtilianItems.BOUNCE_TNT_ITEM::get,
@@ -115,7 +140,15 @@ public final class FieldGuideContent {
                                     ArtilianItems.PRISMLING_SPAWN_EGG::get,
                                     ArtilianItems.EMBER_DRAKE_SPAWN_EGG::get,
                                     ArtilianItems.FLURRYWING_SPAWN_EGG::get,
-                                    ArtilianItems.ZAPKIN_SPAWN_EGG::get))
+                                    ArtilianItems.ZAPKIN_SPAWN_EGG::get)),
+                            page("pet_leveling_evolution", List.of(
+                                    ArtilianItems.BIOME_TREAT::get,
+                                    ArtilianItems.EVOLUTION_SHARD::get,
+                                    ArtilianItems.EVOLUTION_STONE::get)),
+                            page("pet_battle_arena", List.of(
+                                    ArtilianItems.PET_BATTLE_ARENA_ITEM::get,
+                                    ArtilianItems.CAPTURE_CRYSTAL::get,
+                                    ArtilianItems.PET_WHISTLE::get))
                     )),
             new GuideChapter(
                     "bosses",
@@ -162,7 +195,21 @@ public final class FieldGuideContent {
                                     ArtilianItems.PRIMAL_DRAGON_CREST::get,
                                     ArtilianItems.SOVEREIGNS_EMBER_HEART::get,
                                     ArtilianItems.TWIN_STAR_CORE::get,
-                                    ArtilianItems.TWIN_STAR_BLADE::get))
+                                    ArtilianItems.TWIN_STAR_BLADE::get)),
+                            page("third_realm_portal", List.of(
+                                    ArtilianItems.GAZE_STONE_ITEM::get,
+                                    ArtilianItems.PRIMAL_BASALT_ITEM::get,
+                                    ArtilianItems.TWIN_STAR_CORE::get)),
+                            page("dark_sky", List.of(
+                                    ArtilianItems.STORM_LANTERN_ITEM::get,
+                                    ArtilianItems.CHARGED_THUNDERSTONE_ITEM::get,
+                                    ArtilianItems.GRAVESTONE_ITEM::get,
+                                    ArtilianItems.BONE_BLOOM_ITEM::get)),
+                            page("rideable_dragon_mounts", List.of(
+                                    ArtilianItems.DRAGON_SADDLE::get,
+                                    ArtilianItems.CANOPY_DRAGONLING_SPAWN_EGG::get,
+                                    ArtilianItems.AMBER_DRAGONLING_SPAWN_EGG::get,
+                                    ArtilianItems.STORM_DRAGONLING_SPAWN_EGG::get))
                     ))
     );
 

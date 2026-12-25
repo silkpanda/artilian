@@ -17,7 +17,6 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
@@ -68,10 +67,6 @@ public final class ArtilianArmorItem extends ArmorItem implements GeoItem {
         });
     }
 
-    public String getSetName() {
-        return this.set;
-    }
-
     /** Counts how many equipped armor pieces belong to the named Artilian armor set. */
     public static int countSetPieces(Player player, String set) {
         int count = 0;
@@ -92,11 +87,6 @@ public final class ArtilianArmorItem extends ArmorItem implements GeoItem {
     /** True when {@code player} is wearing all 4 pieces of the named Artilian armor set. */
     public static boolean hasFullSet(Player player, String set) {
         return countSetPieces(player, set) == 4;
-    }
-
-    /** Applies 2-piece and 4-piece passive/visual set bonuses for all 5 Artilian armor sets. */
-    public static void applySetBonus(Player player) {
-        ArmorSetBonuses.tickPlayerArmor(player);
     }
 
     @Override

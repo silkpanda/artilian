@@ -1,0 +1,183 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.flurrywing.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "1.2 + math.sin(query.anim_time*140)*0.8",
+            0
+          ]
+        },
+        "wing_upper_left": {
+          "rotation": [
+            0,
+            "18 + math.sin(query.anim_time*360)*16",
+            -16
+          ]
+        },
+        "wing_upper_right": {
+          "rotation": [
+            0,
+            "-18 - math.sin(query.anim_time*360)*16",
+            16
+          ]
+        },
+        "wing_lower_left": {
+          "rotation": [
+            0,
+            "14 + math.sin(query.anim_time*360)*12",
+            14
+          ]
+        },
+        "wing_lower_right": {
+          "rotation": [
+            0,
+            "-14 - math.sin(query.anim_time*360)*12",
+            -14
+          ]
+        }
+      }
+    },
+    "animation.flurrywing.walk": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "1.6 + math.sin(query.anim_time*420)*0.9",
+            0
+          ],
+          "rotation": [
+            10,
+            0,
+            0
+          ]
+        },
+        "wing_upper_left": {
+          "rotation": [
+            0,
+            "24 + math.sin(query.anim_time*540)*24",
+            -16
+          ]
+        },
+        "wing_upper_right": {
+          "rotation": [
+            0,
+            "-24 - math.sin(query.anim_time*540)*24",
+            16
+          ]
+        },
+        "wing_lower_left": {
+          "rotation": [
+            0,
+            "18 + math.sin(query.anim_time*540)*18",
+            14
+          ]
+        },
+        "wing_lower_right": {
+          "rotation": [
+            0,
+            "-18 - math.sin(query.anim_time*540)*18",
+            -14
+          ]
+        }
+      }
+    },
+    "animation.flurrywing.sit": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            -2.5,
+            0
+          ]
+        },
+        "wing_upper_left": {
+          "rotation": [
+            0,
+            8,
+            -24
+          ]
+        },
+        "wing_upper_right": {
+          "rotation": [
+            0,
+            -8,
+            24
+          ]
+        },
+        "wing_lower_left": {
+          "rotation": [
+            0,
+            6,
+            20
+          ]
+        },
+        "wing_lower_right": {
+          "rotation": [
+            0,
+            -6,
+            -20
+          ]
+        }
+      }
+    },
+    "animation.flurrywing.attack": {
+      "animation_length": 0.55,
+      "bones": {
+        "arm_left": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              -50,
+              0,
+              20
+            ],
+            "0.4": [
+              20,
+              0,
+              -10
+            ],
+            "0.55": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              -12,
+              0,
+              0
+            ],
+            "0.4": [
+              14,
+              0,
+              0
+            ],
+            "0.55": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

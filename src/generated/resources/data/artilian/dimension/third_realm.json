@@ -1,0 +1,11 @@
+{
+  "type": "artilian:third_realm",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "artilian:third_realm"
+    },
+    "settings": "artilian:third_realm"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "artilian:sunsteel_ingot"
+    },
+    "L": {
+      "item": "artilian:starlight_slate"
+    },
+    "S": {
+      "item": "artilian:starlight_crystal"
+    }
+  },
+  "pattern": [
+    " G ",
+    " S ",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:trophy_pedestal"
+  }
+}

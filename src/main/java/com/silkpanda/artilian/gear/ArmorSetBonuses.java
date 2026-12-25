@@ -1,9 +1,9 @@
 package com.silkpanda.artilian.gear;
 
-import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.safety.KidSafeTargets;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
@@ -11,11 +11,10 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -26,7 +25,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import org.joml.Vector3f;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -95,6 +93,9 @@ public final class ArmorSetBonuses {
     private static final Map<UUID, Long> DRAGON_VORTEX_COOLDOWN_UNTIL = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> TWIN_STAR_SUPERNOVA_COOLDOWN_UNTIL = new ConcurrentHashMap<>();
 
+    /** Regeneration I heals every 50 ticks, so an effect has to run that long between refreshes. */
+    private static final int EFFECT_REFRESH_AFTER_TICKS = 50;
+
     private ArmorSetBonuses() {}
 
     /**
@@ -111,7 +112,7 @@ public final class ArmorSetBonuses {
         }
 
         long gameTime = level.getGameTime();
-        boolean isMoving = player.getDeltaMovement().horizontalDistanceSqr() > 0.002;
+        boolean isMoving = isMovingHorizontally(player);
 
         // 1. Sunsteel: 2pc Walking Sun (air-only light + golden trail)
         if (ArtilianArmorItem.hasTwoPieceSet(player, "sunsteel")) {
@@ -128,7 +129,7 @@ public final class ArmorSetBonuses {
 
         // 2. Starlight: 2pc Jump Boost II; 4pc Comet Dive when sneaking mid-air
         if (ArtilianArmorItem.hasTwoPieceSet(player, "starlight")) {
-            player.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 1, true, false, true));
+            refreshEffect(player, MobEffects.JUMP, 60, 1);
             if (ArtilianArmorItem.hasFullSet(player, "starlight")
                     && !player.onGround()
                     && !player.isInWater()
@@ -152,7 +153,7 @@ public final class ArmorSetBonuses {
 
         // 3. Prismatic: 2pc Fire Resistance + rainbow sprint ribbon; 4pc Orbiting Prism Crystals + auto-zap
         if (ArtilianArmorItem.hasTwoPieceSet(player, "prismatic")) {
-            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
+            refreshEffect(player, MobEffects.FIRE_RESISTANCE, 60, 0);
             if (isMoving && gameTime % 2 == 0) {
                 DustParticleOptions rainbow = RAINBOW_DUST[(int) ((gameTime / 2) % RAINBOW_DUST.length)];
                 level.sendParticles(rainbow, player.getX(), player.getY() + 0.25, player.getZ(),
@@ -170,7 +171,7 @@ public final class ArmorSetBonuses {
 
         // 4. Dragonscale: 2pc Fire Resistance + Dragon Wings Glide; 4pc Strength I
         if (ArtilianArmorItem.hasTwoPieceSet(player, "dragonscale")) {
-            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
+            refreshEffect(player, MobEffects.FIRE_RESISTANCE, 60, 0);
             if (!player.onGround()) {
                 if (gameTime % 2 == 0) {
                     renderDragonWings(level, player);
@@ -189,14 +190,14 @@ public final class ArmorSetBonuses {
                 }
             }
             if (ArtilianArmorItem.hasFullSet(player, "dragonscale")) {
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, true, false, true));
+                refreshEffect(player, MobEffects.DAMAGE_BOOST, 60, 0);
             }
         }
 
         // 5. Twin-Star: 2pc Night Vision + Fire Resistance + Halo + Sibling Tether; 4pc Strength I + Regen I
         if (ArtilianArmorItem.hasTwoPieceSet(player, "twin_star")) {
-            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, true));
-            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
+            refreshEffect(player, MobEffects.NIGHT_VISION, 260, 0);
+            refreshEffect(player, MobEffects.FIRE_RESISTANCE, 60, 0);
             if (gameTime % 4 == 0) {
                 renderTwinStarHalo(level, player, gameTime);
             }
@@ -204,9 +205,30 @@ public final class ArmorSetBonuses {
                 renderSiblingTether(level, player);
             }
             if (ArtilianArmorItem.hasFullSet(player, "twin_star")) {
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, true, false, true));
-                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, false, true));
+                refreshEffect(player, MobEffects.DAMAGE_BOOST, 60, 0);
+                refreshEffect(player, MobEffects.REGENERATION, 60, 0);
             }
+        }
+    }
+
+    /**
+     * Whether the player is actually walking. A real player's movement comes from their client and only shows up
+     * in {@code getKnownMovement()}; the server-side velocity stays near zero.
+     */
+    public static boolean isMovingHorizontally(Player player) {
+        return player.getKnownMovement().horizontalDistanceSqr() > 0.002;
+    }
+
+    /**
+     * Tops up a set-bonus effect once {@link #EFFECT_REFRESH_AFTER_TICKS} ticks have run off it. Re-adding it every
+     * tick would send a packet every tick, and Regeneration would never count down to its heal.
+     */
+    private static void refreshEffect(Player player, Holder<MobEffect> effect, int duration, int amplifier) {
+        MobEffectInstance current = player.getEffect(effect);
+        if (current == null
+                || current.getAmplifier() < amplifier
+                || current.endsWithin(duration - EFFECT_REFRESH_AFTER_TICKS)) {
+            player.addEffect(new MobEffectInstance(effect, duration, amplifier, true, false, true));
         }
     }
 
@@ -517,19 +539,17 @@ public final class ArmorSetBonuses {
     }
 
     private static void updateWalkingSunLight(ServerLevel level, Player player) {
-        BlockPos desired = chooseAirLightPos(level, player.blockPosition());
         LightKey previous = WALKING_SUN_LIGHTS.get(player.getUUID());
-        if (desired == null) {
-            clearWalkingSunLight(player);
+        BlockPos feet = player.blockPosition();
+        if (previous != null && previous.dimension().equals(level.dimension())
+                && (previous.pos().equals(feet.above()) || previous.pos().equals(feet))
+                && level.getBlockState(previous.pos()).is(Blocks.LIGHT)) {
+            // Our own light isn't air, so searching again would bounce it between head and feet every tick.
             return;
         }
-        if (previous != null && previous.dimension().equals(level.dimension()) && previous.pos().equals(desired)) {
-            if (!level.getBlockState(desired).is(Blocks.LIGHT)) {
-                BlockState state = level.getBlockState(desired);
-                if (state.isAir() && level.getBlockEntity(desired) == null) {
-                    level.setBlock(desired, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 14), 3);
-                }
-            }
+        BlockPos desired = chooseAirLightPos(level, feet);
+        if (desired == null) {
+            clearWalkingSunLight(player);
             return;
         }
         clearWalkingSunLight(player);
@@ -618,13 +638,7 @@ public final class ArmorSetBonuses {
         if (target == wearer || !target.isAlive() || target.isSpectator()) {
             return false;
         }
-        if (target instanceof Player || target instanceof ChesterEntity) {
-            return true;
-        }
-        if (target instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) {
-            return true;
-        }
-        return target instanceof TamableAnimal tamable && tamable.isTame();
+        return AbilityTargets.isFriendlyAlly(target);
     }
 
     private static void knockOutward(Player center, LivingEntity target, double horiz, double vert) {
@@ -657,5 +671,28 @@ public final class ArmorSetBonuses {
         PRISM_ZAP_NEXT_TICK.remove(id);
         DRAGON_VORTEX_COOLDOWN_UNTIL.remove(id);
         TWIN_STAR_SUPERNOVA_COOLDOWN_UNTIL.remove(id);
+    }
+
+    /** Takes every Walking Sun light out of the world before it is saved. */
+    static void removeWalkingSunLights(MinecraftServer server) {
+        for (LightKey key : WALKING_SUN_LIGHTS.values()) {
+            ServerLevel level = server.getLevel(key.dimension());
+            if (level != null && level.getBlockState(key.pos()).is(Blocks.LIGHT)) {
+                level.removeBlock(key.pos(), false);
+            }
+        }
+        WALKING_SUN_LIGHTS.clear();
+    }
+
+    /** Forgets all per-player state when the server stops. */
+    static void clearState() {
+        WALKING_SUN_LIGHTS.clear();
+        COMET_DIVING.clear();
+        SOLAR_NOVA_COOLDOWN_UNTIL.clear();
+        METEOR_SLAM_COOLDOWN_UNTIL.clear();
+        PRISM_DOME_COOLDOWN_UNTIL.clear();
+        PRISM_ZAP_NEXT_TICK.clear();
+        DRAGON_VORTEX_COOLDOWN_UNTIL.clear();
+        TWIN_STAR_SUPERNOVA_COOLDOWN_UNTIL.clear();
     }
 }

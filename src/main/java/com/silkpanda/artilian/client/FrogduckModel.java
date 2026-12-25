@@ -10,20 +10,23 @@ public class FrogduckModel extends GeoModel<FrogduckEntity> {
     private static final ResourceLocation MODEL = ArtilianMod.id("geo/entity/frogduck.geo.json");
     private static final ResourceLocation TEXTURE = ArtilianMod.id("textures/entity/frogduck.png");
     private static final ResourceLocation ANIMATIONS = ArtilianMod.id("animations/entity/frogduck.animation.json");
+    private static final ResourceLocation EVOLVED_MODEL = ArtilianMod.id("geo/entity/frogduck_evolved.geo.json");
+    private static final ResourceLocation EVOLVED_TEXTURE = ArtilianMod.id("textures/entity/frogduck_evolved.png");
+    private static final ResourceLocation EVOLVED_ANIMATIONS = ArtilianMod.id("animations/entity/frogduck_evolved.animation.json");
 
     @Override
     public ResourceLocation getModelResource(FrogduckEntity entity) {
-        return MODEL;
+        return entity.isEvolved() ? EVOLVED_MODEL : MODEL;
     }
 
     @Override
     public ResourceLocation getTextureResource(FrogduckEntity entity) {
-        return TEXTURE;
+        return entity.isEvolved() ? EVOLVED_TEXTURE : TEXTURE;
     }
 
     @Override
     public ResourceLocation getAnimationResource(FrogduckEntity entity) {
-        return ANIMATIONS;
+        return entity.isEvolved() ? EVOLVED_ANIMATIONS : ANIMATIONS;
     }
 
     @Override

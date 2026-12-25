@@ -1,5 +1,6 @@
 {
   "carvers": {},
+  "creature_spawn_probability": 0.35,
   "downfall": 0.2,
   "effects": {
     "fog_color": 5972344,
@@ -50,9 +51,15 @@
     "creature": [
       {
         "type": "artilian:blinky",
-        "maxCount": 2,
+        "maxCount": 3,
         "minCount": 1,
-        "weight": 12
+        "weight": 24
+      },
+      {
+        "type": "artilian:starlight_star_bright",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 16
       }
     ],
     "misc": [],

@@ -19,6 +19,8 @@ public final class ArtilianTags {
                 BlockTags.create(ArtilianMod.id("gazing_portal_frame"));
         public static final TagKey<Block> PRIMAL_PORTAL_FRAME =
                 BlockTags.create(ArtilianMod.id("primal_portal_frame"));
+        public static final TagKey<Block> THIRD_REALM_PORTAL_FRAME =
+                BlockTags.create(ArtilianMod.id("third_realm_portal_frame"));
 
         private Blocks() {}
     }
@@ -62,6 +64,10 @@ public final class ArtilianTags {
                 TagKey.create(Registries.BIOME, ArtilianMod.id("has_structure/dragon_roost"));
         public static final TagKey<Biome> HAS_AMBER_TEMPLE =
                 TagKey.create(Registries.BIOME, ArtilianMod.id("has_structure/amber_temple"));
+        public static final TagKey<Biome> HAS_HOLLOW_HOUSE =
+                TagKey.create(Registries.BIOME, ArtilianMod.id("has_structure/hollow_house"));
+        public static final TagKey<Biome> HAS_GRAVEYARD =
+                TagKey.create(Registries.BIOME, ArtilianMod.id("has_structure/graveyard"));
 
         private Biomes() {}
     }

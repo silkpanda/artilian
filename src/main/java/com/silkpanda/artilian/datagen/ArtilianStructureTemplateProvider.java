@@ -3,6 +3,8 @@ package com.silkpanda.artilian.datagen;
 import com.google.common.hash.HashCode;
 import com.google.common.hash.Hashing;
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.darksky.BlackPoolBlock;
+import com.silkpanda.artilian.darksky.GravestoneBlock;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.worldgen.ArtilianStructures;
@@ -32,6 +34,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LadderBlock;
@@ -52,7 +55,9 @@ import net.minecraft.world.level.storage.loot.LootTable;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -81,6 +86,8 @@ public class ArtilianStructureTemplateProvider implements DataProvider {
             writeTemplate(cachedOutput, "gazing_sanctum", buildGazingSanctum());
             writeTemplate(cachedOutput, "dragon_roost", buildDragonRoost());
             writeTemplate(cachedOutput, "amber_temple", buildAmberTemple());
+            writeTemplate(cachedOutput, "hollow_house", buildHollowHouse());
+            writeTemplate(cachedOutput, "graveyard", buildGraveyard());
         });
     }
 
@@ -1595,6 +1602,86 @@ public class ArtilianStructureTemplateProvider implements DataProvider {
         return b.build();
     }
 
+    /** The approved Hollow House, plus what the picture could not show: a ladder upstairs and a chest. */
+    private static CompoundTag buildHollowHouse() {
+        TemplateBuilder b = new TemplateBuilder(15, 24, 15);
+        b.fillBox(0, 1, 0, 14, 23, 14, Blocks.AIR.defaultBlockState());
+        readLandmark(b, "hollow_house");
+        BlockState ladder = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.EAST);
+        for (int y = 2; y <= 6; y++) {
+            b.set(3, y, 6, ladder);
+        }
+        b.setChest(10, 7, 4, Direction.SOUTH, ArtilianStructures.HOLLOW_HOUSE_CHEST);
+        b.connectFencesAndWalls();
+        return b.build();
+    }
+
+    /** The approved graveyard, with a chest at the back of the crypt. */
+    private static CompoundTag buildGraveyard() {
+        TemplateBuilder b = new TemplateBuilder(15, 14, 15);
+        b.fillBox(0, 3, 0, 14, 13, 14, Blocks.AIR.defaultBlockState());
+        readLandmark(b, "graveyard");
+        b.setChest(5, 4, 2, Direction.SOUTH, ArtilianStructures.GRAVEYARD_CHEST);
+        b.connectFencesAndWalls();
+        return b.build();
+    }
+
+    /** Places what {@code dark_sky_scenes.py --export} wrote: one {@code x y z name:shape} per line. */
+    private static void readLandmark(TemplateBuilder b, String name) {
+        String path = "/landmarks/" + name + ".txt";
+        try (InputStream in = ArtilianStructureTemplateProvider.class.getResourceAsStream(path)) {
+            if (in == null) {
+                throw new IllegalStateException("Missing " + path);
+            }
+            for (String line : new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().toList()) {
+                String[] part = line.split(" ");
+                b.set(Integer.parseInt(part[0]), Integer.parseInt(part[1]), Integer.parseInt(part[2]), landmarkBlock(part[3]));
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static BlockState landmarkBlock(String drawn) {
+        return switch (drawn) {
+            case "storm_turf" -> ArtilianBlocks.STORM_TURF.get().defaultBlockState();
+            case "storm_turf:slab" -> slab(ArtilianBlocks.STORM_TURF_SLAB.get(), SlabType.BOTTOM);
+            case "thunderstone" -> ArtilianBlocks.THUNDERSTONE.get().defaultBlockState();
+            case "thunderstone:slab" -> slab(ArtilianBlocks.THUNDERSTONE_SLAB.get(), SlabType.BOTTOM);
+            case "thunderstone:wall", "thunderstone:post" -> ArtilianBlocks.THUNDERSTONE_WALL.get().defaultBlockState();
+            case "thunderstone:stairs_north" ->
+                    stair(ArtilianBlocks.THUNDERSTONE_STAIRS.get(), Direction.NORTH, Half.BOTTOM);
+            case "thunderstone:stairs_south" ->
+                    stair(ArtilianBlocks.THUNDERSTONE_STAIRS.get(), Direction.SOUTH, Half.BOTTOM);
+            case "thunderstone:stairs_east" ->
+                    stair(ArtilianBlocks.THUNDERSTONE_STAIRS.get(), Direction.EAST, Half.BOTTOM);
+            case "thunderstone:stairs_west" ->
+                    stair(ArtilianBlocks.THUNDERSTONE_STAIRS.get(), Direction.WEST, Half.BOTTOM);
+            case "charged_thunderstone" -> ArtilianBlocks.CHARGED_THUNDERSTONE.get().defaultBlockState();
+            case "charged_thunderstone:post" -> ArtilianBlocks.CHARGED_THUNDERSTONE_WALL.get().defaultBlockState();
+            case "boltwood_log" -> ArtilianBlocks.BOLTWOOD_LOG.get().defaultBlockState();
+            case "boltwood_log_face" -> ArtilianBlocks.BOLTWOOD_LOG_FACE.get().defaultBlockState();
+            case "boltwood_log:fence", "boltwood_log:post" -> ArtilianBlocks.BOLTWOOD_FENCE.get().defaultBlockState();
+            case "boltwood_leaves:cross" -> ArtilianBlocks.BOLTWOOD_RAGS.get().defaultBlockState();
+            case "boltwood_planks" -> ArtilianBlocks.BOLTWOOD_PLANKS.get().defaultBlockState();
+            case "boltwood_planks:slab" -> slab(ArtilianBlocks.BOLTWOOD_SLAB.get(), SlabType.BOTTOM);
+            case "boltwood_planks:slab_top" -> slab(ArtilianBlocks.BOLTWOOD_SLAB.get(), SlabType.TOP);
+            case "boltwood_planks:stairs_east_top" -> stair(ArtilianBlocks.BOLTWOOD_STAIRS.get(), Direction.EAST, Half.TOP);
+            case "stormglass:pane_x" -> ArtilianBlocks.STORMGLASS_PANE.get().defaultBlockState()
+                    .setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true);
+            case "stormglass:pane_z" -> ArtilianBlocks.STORMGLASS_PANE.get().defaultBlockState()
+                    .setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
+            case "storm_lantern" -> ArtilianBlocks.STORM_LANTERN.get().defaultBlockState();
+            case "gravestone:grave" -> ArtilianBlocks.GRAVESTONE.get().defaultBlockState();
+            case "gravestone:grave_x" -> ArtilianBlocks.GRAVESTONE.get().defaultBlockState()
+                    .setValue(GravestoneBlock.FACING, Direction.EAST);
+            case "bone_bloom:cross" -> ArtilianBlocks.BONE_BLOOM.get().defaultBlockState();
+            case "rain_reed:cross" -> ArtilianBlocks.RAIN_REED.get().defaultBlockState();
+            case "black_pool:pool" -> ArtilianBlocks.BLACK_POOL.get().defaultBlockState();
+            default -> throw new IllegalStateException("No block for " + drawn);
+        };
+    }
+
     private void writeTemplate(CachedOutput cachedOutput, String name, CompoundTag tag) {
         Path path = this.output.getOutputFolder(PackOutput.Target.DATA_PACK)
                 .resolve(ArtilianMod.MODID)
@@ -1775,6 +1862,7 @@ public class ArtilianStructureTemplateProvider implements DataProvider {
                     || b instanceof VineBlock || b instanceof LanternBlock || b instanceof AmethystClusterBlock
                     || b instanceof LadderBlock || b instanceof LeavesBlock || b instanceof ChestBlock
                     || b instanceof DoorBlock || b instanceof FenceGateBlock || b instanceof FlowerBlock
+                    || b instanceof GravestoneBlock || b instanceof BlackPoolBlock
                     || b == Blocks.MOSS_CARPET);
         }
 

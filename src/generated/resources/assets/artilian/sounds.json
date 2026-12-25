@@ -1,0 +1,140 @@
+{
+  "boss.impact_boom": {
+    "sounds": [
+      "artilian:boss/impact_boom"
+    ],
+    "subtitle": "subtitle.artilian.boss.impact_boom"
+  },
+  "boss.telegraph_bell": {
+    "sounds": [
+      "artilian:boss/telegraph_bell"
+    ],
+    "subtitle": "subtitle.artilian.boss.telegraph_bell"
+  },
+  "chester.upgrade": {
+    "sounds": [
+      "artilian:chester/chester_upgrade"
+    ],
+    "subtitle": "subtitle.artilian.chester.upgrade"
+  },
+  "decor.trophy_chime": {
+    "sounds": [
+      "artilian:decor/trophy_chime"
+    ],
+    "subtitle": "subtitle.artilian.decor.trophy_chime"
+  },
+  "mech.jet_hover": {
+    "sounds": [
+      "artilian:mech/jet_hover"
+    ],
+    "subtitle": "subtitle.artilian.mech.jet_hover"
+  },
+  "mech.jet_ignite": {
+    "sounds": [
+      "artilian:mech/jet_ignite"
+    ],
+    "subtitle": "subtitle.artilian.mech.jet_ignite"
+  },
+  "mech.latch": {
+    "sounds": [
+      "artilian:mech/latch"
+    ],
+    "subtitle": "subtitle.artilian.mech.latch"
+  },
+  "mech.power_down": {
+    "sounds": [
+      "artilian:mech/power_down"
+    ],
+    "subtitle": "subtitle.artilian.mech.power_down"
+  },
+  "mech.step": {
+    "sounds": [
+      "artilian:mech/step"
+    ],
+    "subtitle": "subtitle.artilian.mech.step"
+  },
+  "mech.stomp": {
+    "sounds": [
+      "artilian:mech/stomp"
+    ],
+    "subtitle": "subtitle.artilian.mech.stomp"
+  },
+  "pet.capture": {
+    "sounds": [
+      "artilian:pet/pet_capture"
+    ],
+    "subtitle": "subtitle.artilian.pet.capture"
+  },
+  "pet.evolve": {
+    "sounds": [
+      "artilian:pet/pet_evolve"
+    ],
+    "subtitle": "subtitle.artilian.pet.evolve"
+  },
+  "pet.spar_bell": {
+    "sounds": [
+      "artilian:pet/pet_spar_bell"
+    ],
+    "subtitle": "subtitle.artilian.pet.spar_bell"
+  },
+  "spell.bubble_bounce": {
+    "sounds": [
+      "artilian:spell/bubble_bounce"
+    ],
+    "subtitle": "subtitle.artilian.spell.bubble_bounce"
+  },
+  "spell.frost_blossom": {
+    "sounds": [
+      "artilian:spell/frost_blossom"
+    ],
+    "subtitle": "subtitle.artilian.spell.frost_blossom"
+  },
+  "spell.mana_crystal_chime": {
+    "sounds": [
+      "artilian:spell/mana_crystal_chime"
+    ],
+    "subtitle": "subtitle.artilian.spell.mana_crystal_chime"
+  },
+  "spell.starfall_lantern": {
+    "sounds": [
+      "artilian:spell/starfall_lantern"
+    ],
+    "subtitle": "subtitle.artilian.spell.starfall_lantern"
+  },
+  "spell.starlight_vortex": {
+    "sounds": [
+      "artilian:spell/starlight_vortex"
+    ],
+    "subtitle": "subtitle.artilian.spell.starlight_vortex"
+  },
+  "storm.creak": {
+    "sounds": [
+      "artilian:storm/creak"
+    ],
+    "subtitle": "subtitle.artilian.storm.creak"
+  },
+  "storm.rain": {
+    "sounds": [
+      "artilian:storm/rain"
+    ],
+    "subtitle": "subtitle.artilian.storm.rain"
+  },
+  "storm.red_rain": {
+    "sounds": [
+      "artilian:storm/red_rain"
+    ],
+    "subtitle": "subtitle.artilian.storm.red_rain"
+  },
+  "storm.thunder": {
+    "sounds": [
+      "artilian:storm/thunder"
+    ],
+    "subtitle": "subtitle.artilian.storm.thunder"
+  },
+  "storm.whisper": {
+    "sounds": [
+      "artilian:storm/whisper"
+    ],
+    "subtitle": "subtitle.artilian.storm.whisper"
+  }
+}

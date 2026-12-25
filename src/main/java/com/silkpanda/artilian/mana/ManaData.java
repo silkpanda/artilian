@@ -13,6 +13,9 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
  */
 public class ManaData implements INBTSerializable<CompoundTag> {
     public static final int DEFAULT_MAX_MANA = 100;
+    public static final int MANA_CRYSTAL_BONUS = 20;
+    public static final int MAX_CRYSTAL_UPGRADES = 5;
+    public static final int HARD_MAX_MANA = DEFAULT_MAX_MANA + (MANA_CRYSTAL_BONUS * MAX_CRYSTAL_UPGRADES);
     public static final int REGEN_INTERVAL_TICKS = 10;
     public static final int REGEN_AMOUNT = 5;
     public static final int REGEN_DELAY_AFTER_CAST_TICKS = 20;
@@ -20,9 +23,11 @@ public class ManaData implements INBTSerializable<CompoundTag> {
     private static final String KEY_MANA = "Mana";
     private static final String KEY_MAX_MANA = "MaxMana";
     private static final String KEY_REGEN_COOLDOWN = "RegenCooldownTicks";
+    private static final String KEY_CRYSTAL_UPGRADES = "CrystalUpgrades";
 
     private int mana = DEFAULT_MAX_MANA;
     private int maxMana = DEFAULT_MAX_MANA;
+    private int crystalUpgrades;
     private int regenTickCounter;
     private int regenCooldownTicks;
 
@@ -42,6 +47,31 @@ public class ManaData implements INBTSerializable<CompoundTag> {
         return this.maxMana;
     }
 
+    public int getCrystalUpgrades() {
+        return this.crystalUpgrades;
+    }
+
+    public int getRegenAmount() {
+        return REGEN_AMOUNT + (this.crystalUpgrades / 2);
+    }
+
+    public boolean canApplyCrystalUpgrade() {
+        return this.crystalUpgrades < MAX_CRYSTAL_UPGRADES && this.maxMana < HARD_MAX_MANA;
+    }
+
+    /** Permanently increases max Mana by {@link #MANA_CRYSTAL_BONUS} (up to {@link #HARD_MAX_MANA}) and refills Mana. */
+    public boolean applyCrystalUpgrade() {
+        if (!this.canApplyCrystalUpgrade()) {
+            return false;
+        }
+        this.crystalUpgrades++;
+        this.maxMana = Math.min(
+                HARD_MAX_MANA,
+                Math.max(this.maxMana + MANA_CRYSTAL_BONUS, DEFAULT_MAX_MANA + (this.crystalUpgrades * MANA_CRYSTAL_BONUS)));
+        this.mana = this.maxMana;
+        return true;
+    }
+
     public int getRegenCooldownTicks() {
         return this.regenCooldownTicks;
     }
@@ -56,6 +86,10 @@ public class ManaData implements INBTSerializable<CompoundTag> {
 
     public void setMaxMana(int maxMana) {
         this.maxMana = Math.max(1, maxMana);
+        if (this.maxMana >= DEFAULT_MAX_MANA) {
+            this.crystalUpgrades = Mth.clamp(
+                    (this.maxMana - DEFAULT_MAX_MANA) / MANA_CRYSTAL_BONUS, 0, MAX_CRYSTAL_UPGRADES);
+        }
         this.mana = Mth.clamp(this.mana, 0, this.maxMana);
     }
 
@@ -110,7 +144,7 @@ public class ManaData implements INBTSerializable<CompoundTag> {
         this.regenTickCounter++;
         if (this.regenTickCounter >= REGEN_INTERVAL_TICKS) {
             this.regenTickCounter = 0;
-            this.mana = Math.min(this.maxMana, this.mana + REGEN_AMOUNT);
+            this.mana = Math.min(this.maxMana, this.mana + this.getRegenAmount());
             return true;
         }
         return false;
@@ -126,14 +160,17 @@ public class ManaData implements INBTSerializable<CompoundTag> {
         CompoundTag tag = new CompoundTag();
         tag.putInt(KEY_MANA, this.mana);
         tag.putInt(KEY_MAX_MANA, this.maxMana);
+        tag.putInt(KEY_CRYSTAL_UPGRADES, this.crystalUpgrades);
         tag.putInt(KEY_REGEN_COOLDOWN, this.regenCooldownTicks);
         return tag;
     }
 
     @Override
     public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) {
+        this.crystalUpgrades = Mth.clamp(tag.getInt(KEY_CRYSTAL_UPGRADES), 0, MAX_CRYSTAL_UPGRADES);
+        int minFromCrystals = DEFAULT_MAX_MANA + (this.crystalUpgrades * MANA_CRYSTAL_BONUS);
         int loadedMax = tag.contains(KEY_MAX_MANA) ? tag.getInt(KEY_MAX_MANA) : DEFAULT_MAX_MANA;
-        this.maxMana = Math.max(1, loadedMax);
+        this.maxMana = Math.max(minFromCrystals, Math.max(1, loadedMax));
         int loadedMana = tag.contains(KEY_MANA) ? tag.getInt(KEY_MANA) : this.maxMana;
         this.mana = Mth.clamp(loadedMana, 0, this.maxMana);
         this.regenCooldownTicks = Math.max(0, tag.getInt(KEY_REGEN_COOLDOWN));

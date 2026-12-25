@@ -16,6 +16,7 @@ import com.silkpanda.artilian.enemy.LensGuardianEntity;
 import com.silkpanda.artilian.enemy.OculusSlimeEntity;
 import com.silkpanda.artilian.enemy.PeeperEntity;
 import com.silkpanda.artilian.enemy.PrismSentinelEntity;
+import com.silkpanda.artilian.mech.ArtilianMechEntity;
 import com.silkpanda.artilian.pet.AmberDragonlingEntity;
 import com.silkpanda.artilian.pet.BlinkyEntity;
 import com.silkpanda.artilian.pet.CanopyDragonlingEntity;
@@ -28,8 +29,10 @@ import com.silkpanda.artilian.pet.FrogduckEntity;
 import com.silkpanda.artilian.pet.GalecornEntity;
 import com.silkpanda.artilian.pet.PeepkinEntity;
 import com.silkpanda.artilian.pet.PrismlingEntity;
+import com.silkpanda.artilian.pet.SolarwingEntity;
 import com.silkpanda.artilian.pet.VinerEntity;
 import com.silkpanda.artilian.pet.ShadowWispEntity;
+import com.silkpanda.artilian.pet.StarlightStarBrightEntity;
 import com.silkpanda.artilian.pet.StormDragonlingEntity;
 import com.silkpanda.artilian.pet.SunbeamEntity;
 import com.silkpanda.artilian.pet.ZapkinEntity;
@@ -175,6 +178,14 @@ public class ArtilianEntities {
                     .clientTrackingRange(8)
                     .build("viner"));
 
+    /** Solarwing: kid-drawn Sunsteel bat pet, Sunsteel / Air, Emberbloom Meadows & sunlit Overworld. */
+    public static final DeferredHolder<EntityType<?>, EntityType<SolarwingEntity>> SOLARWING =
+            ENTITY_TYPES.register("solarwing", () -> EntityType.Builder.of(SolarwingEntity::new, MobCategory.CREATURE)
+                    .sized(1.20F, 1.35F)
+                    .eyeHeight(0.95F)
+                    .clientTrackingRange(8)
+                    .build("solarwing"));
+
     /** Prism Sentinel: Crystal/Earth guardian of the Crystal Grove Shrine. */
     public static final DeferredHolder<EntityType<?>, EntityType<PrismSentinelEntity>> PRISM_SENTINEL =
             ENTITY_TYPES.register("prism_sentinel", () -> EntityType.Builder.of(PrismSentinelEntity::new, MobCategory.MONSTER)
@@ -231,6 +242,14 @@ public class ArtilianEntities {
                     .eyeHeight(0.60F)
                     .clientTrackingRange(10)
                     .build("blinky"));
+
+    /** Starlight Star Bright: kid-drawn Starlight/Shadow pet with 3 face eyes, 4 eyeball hands, and 3 legs. */
+    public static final DeferredHolder<EntityType<?>, EntityType<StarlightStarBrightEntity>> STARLIGHT_STAR_BRIGHT =
+            ENTITY_TYPES.register("starlight_star_bright", () -> EntityType.Builder.of(StarlightStarBrightEntity::new, MobCategory.CREATURE)
+                    .sized(0.95F, 1.35F)
+                    .eyeHeight(1.10F)
+                    .clientTrackingRange(8)
+                    .build("starlight_star_bright"));
 
     /** Test-only boss for the boss framework. Not in the creative tab and has no spawn egg. */
     public static final DeferredHolder<EntityType<?>, EntityType<TrainingGolemEntity>> TRAINING_GOLEM =
@@ -320,6 +339,15 @@ public class ArtilianEntities {
                     .fireImmune()
                     .clientTrackingRange(14)
                     .build("embercrown_sovereign"));
+
+    // Phase 10 Stage 1: Giant Buildable Mech Suit (9.0 blocks tall)
+    public static final DeferredHolder<EntityType<?>, EntityType<ArtilianMechEntity>> ARTILIAN_MECH =
+            ENTITY_TYPES.register("artilian_mech", () -> EntityType.Builder.of(ArtilianMechEntity::new, MobCategory.MISC)
+                    .sized(ArtilianMechEntity.TARGET_WIDTH_BLOCKS, ArtilianMechEntity.TARGET_HEIGHT_BLOCKS)
+                    .eyeHeight(7.4F)
+                    .fireImmune()
+                    .clientTrackingRange(16)
+                    .build("artilian_mech"));
 
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);

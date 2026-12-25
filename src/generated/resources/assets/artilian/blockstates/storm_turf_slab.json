@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "artilian:block/storm_turf_slab"
+    },
+    "type=double": {
+      "model": "artilian:block/storm_turf"
+    },
+    "type=top": {
+      "model": "artilian:block/storm_turf_slab_top"
+    }
+  }
+}

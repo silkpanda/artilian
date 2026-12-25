@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_storm_turf": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:storm_turf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "artilian:storm_turf_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_storm_turf"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "artilian:storm_turf_slab"
+    ]
+  }
+}

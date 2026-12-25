@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "artilian:brimstone_doubloon"
+    },
+    "D": {
+      "item": "artilian:dragon_scale"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "S": {
+      "item": "artilian:sunsteel_ingot"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "BRB",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:dragonscale_mech_upgrade"
+  }
+}

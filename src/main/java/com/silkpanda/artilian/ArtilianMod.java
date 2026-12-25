@@ -3,8 +3,15 @@ package com.silkpanda.artilian;
 import com.mojang.logging.LogUtils;
 import com.silkpanda.artilian.bestiary.BestiarySyncPayload;
 import com.silkpanda.artilian.config.ArtilianConfig;
+import com.silkpanda.artilian.darksky.RedRainPayload;
 import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.mana.ManaSyncPayload;
+import com.silkpanda.artilian.mech.MechActionPayload;
+import com.silkpanda.artilian.mech.MechArmFirePayload;
+import com.silkpanda.artilian.mech.MechCoPilotPayload;
+import com.silkpanda.artilian.mech.MechHangarSyncPayload;
+import com.silkpanda.artilian.mech.MechPilotInputPayload;
+import com.silkpanda.artilian.pet.DragonMountInputPayload;
 import com.silkpanda.artilian.progression.ProgressionSyncPayload;
 import com.silkpanda.artilian.quest.QuestActionPayload;
 import com.silkpanda.artilian.quest.QuestBoardSyncPayload;
@@ -15,7 +22,10 @@ import com.silkpanda.artilian.registry.ArtilianBlocks;
 import com.silkpanda.artilian.registry.ArtilianCreativeTabs;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
 import com.silkpanda.artilian.registry.ArtilianEntities;
+import com.silkpanda.artilian.registry.ArtilianFeatures;
 import com.silkpanda.artilian.registry.ArtilianItems;
+import com.silkpanda.artilian.registry.ArtilianParticles;
+import com.silkpanda.artilian.registry.ArtilianSounds;
 import com.silkpanda.artilian.tnt.ArtilianTntBlock;
 import com.silkpanda.artilian.worldgen.ArtilianOverworldRegion;
 import com.silkpanda.artilian.worldgen.ArtilianSurfaceRules;
@@ -38,6 +48,7 @@ public class ArtilianMod {
 
     public ArtilianMod(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.COMMON, ArtilianConfig.COMMON_SPEC);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ArtilianConfig.CLIENT_SPEC);
         ArtilianBlocks.register(modEventBus);
         ArtilianBlockEntities.register(modEventBus);
         ArtilianArmorMaterials.register(modEventBus);
@@ -46,6 +57,9 @@ public class ArtilianMod {
         ArtilianCreativeTabs.register(modEventBus);
         ArtilianAttachments.register(modEventBus);
         ArtilianEntities.register(modEventBus);
+        ArtilianSounds.register(modEventBus);
+        ArtilianParticles.register(modEventBus);
+        ArtilianFeatures.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         modEventBus.addListener(this::registerPayloads);
         LOGGER.info("Adventures in Artilian is loading");
@@ -81,10 +95,35 @@ public class ArtilianMod {
                 QuestBoardSyncPayload.TYPE,
                 QuestBoardSyncPayload.STREAM_CODEC,
                 QuestBoardSyncPayload::handleOnClient);
+        registrar.playToClient(RedRainPayload.TYPE, RedRainPayload.STREAM_CODEC, RedRainPayload::handleOnClient);
         registrar.playToServer(
                 QuestActionPayload.TYPE,
                 QuestActionPayload.STREAM_CODEC,
                 QuestActionPayload::handleOnServer);
+        registrar.playToServer(
+                DragonMountInputPayload.TYPE,
+                DragonMountInputPayload.STREAM_CODEC,
+                DragonMountInputPayload::handleOnServer);
+        registrar.playToClient(
+                MechHangarSyncPayload.TYPE,
+                MechHangarSyncPayload.STREAM_CODEC,
+                MechHangarSyncPayload::handleOnClient);
+        registrar.playToServer(
+                MechActionPayload.TYPE,
+                MechActionPayload.STREAM_CODEC,
+                MechActionPayload::handleOnServer);
+        registrar.playToServer(
+                MechPilotInputPayload.TYPE,
+                MechPilotInputPayload.STREAM_CODEC,
+                MechPilotInputPayload::handleOnServer);
+        registrar.playToServer(
+                MechArmFirePayload.TYPE,
+                MechArmFirePayload.STREAM_CODEC,
+                MechArmFirePayload::handleOnServer);
+        registrar.playToServer(
+                MechCoPilotPayload.TYPE,
+                MechCoPilotPayload.STREAM_CODEC,
+                MechCoPilotPayload::handleOnServer);
     }
 
     public static ResourceLocation id(String path) {

@@ -56,6 +56,23 @@ public final class ArtilianStructures {
     public static final ResourceKey<LootTable> AMBER_TEMPLE_CHEST =
             ResourceKey.create(Registries.LOOT_TABLE, ArtilianMod.id("chests/amber_temple"));
 
+    public static final ResourceKey<LootTable> HOLLOW_HOUSE_CHEST =
+            ResourceKey.create(Registries.LOOT_TABLE, ArtilianMod.id("chests/hollow_house"));
+    public static final ResourceKey<StructureTemplatePool> HOLLOW_HOUSE_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, ArtilianMod.id("hollow_house"));
+    public static final ResourceKey<Structure> HOLLOW_HOUSE =
+            ResourceKey.create(Registries.STRUCTURE, ArtilianMod.id("hollow_house"));
+    /** Both Dark Sky landmarks share one set, so a house and a graveyard can never land on the same spot. */
+    public static final ResourceKey<StructureSet> DARK_SKY_LANDMARKS =
+            ResourceKey.create(Registries.STRUCTURE_SET, ArtilianMod.id("dark_sky_landmarks"));
+
+    public static final ResourceKey<LootTable> GRAVEYARD_CHEST =
+            ResourceKey.create(Registries.LOOT_TABLE, ArtilianMod.id("chests/graveyard"));
+    public static final ResourceKey<StructureTemplatePool> GRAVEYARD_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, ArtilianMod.id("graveyard"));
+    public static final ResourceKey<Structure> GRAVEYARD =
+            ResourceKey.create(Registries.STRUCTURE, ArtilianMod.id("graveyard"));
+
     public static final ResourceKey<StructureTemplatePool> CRYSTAL_GROVE_SHRINE_POOL =
             ResourceKey.create(Registries.TEMPLATE_POOL, ArtilianMod.id("crystal_grove_shrine"));
     public static final ResourceKey<StructureTemplatePool> EMBERBLOOM_OUTPOST_POOL =
@@ -126,6 +143,8 @@ public final class ArtilianStructures {
         registerSinglePool(context, GAZING_SANCTUM_POOL, emptyFallback, "artilian:gazing_sanctum");
         registerSinglePool(context, DRAGON_ROOST_POOL, emptyFallback, "artilian:dragon_roost");
         registerSinglePool(context, AMBER_TEMPLE_POOL, emptyFallback, "artilian:amber_temple");
+        registerSinglePool(context, HOLLOW_HOUSE_POOL, emptyFallback, "artilian:hollow_house");
+        registerSinglePool(context, GRAVEYARD_POOL, emptyFallback, "artilian:graveyard");
     }
 
     public static void bootstrapStructures(BootstrapContext<Structure> context) {
@@ -159,6 +178,13 @@ public final class ArtilianStructures {
         context.register(AMBER_TEMPLE, surfaceStructure(
                 biomes, pools, ArtilianTags.Biomes.HAS_AMBER_TEMPLE,
                 AMBER_TEMPLE_POOL, Map.of()));
+        context.register(HOLLOW_HOUSE, surfaceStructure(
+                biomes, pools, ArtilianTags.Biomes.HAS_HOLLOW_HOUSE,
+                HOLLOW_HOUSE_POOL, Map.of()));
+        // The graves are dug into its bottom two layers, so it sits two blocks deeper than the others
+        context.register(GRAVEYARD, surfaceStructure(
+                biomes, pools, ArtilianTags.Biomes.HAS_GRAVEYARD,
+                GRAVEYARD_POOL, Map.of(), -2));
     }
 
     public static void bootstrapStructureSets(BootstrapContext<StructureSet> context) {
@@ -173,6 +199,10 @@ public final class ArtilianStructures {
         context.register(GAZING_SANCTUMS, spreadSet(structures, GAZING_SANCTUM, 20, 9, 52637485));
         context.register(DRAGON_ROOSTS, spreadSet(structures, DRAGON_ROOST, 16, 7, 63748596));
         context.register(AMBER_TEMPLES, spreadSet(structures, AMBER_TEMPLE, 18, 8, 74859607));
+        context.register(DARK_SKY_LANDMARKS, new StructureSet(
+                List.of(StructureSet.entry(structures.getOrThrow(HOLLOW_HOUSE), 2),
+                        StructureSet.entry(structures.getOrThrow(GRAVEYARD), 3)),
+                new RandomSpreadStructurePlacement(10, 4, RandomSpreadType.LINEAR, 85970718)));
     }
 
     private static void registerSinglePool(
@@ -215,6 +245,16 @@ public final class ArtilianStructures {
             TagKey<Biome> biomeTag,
             ResourceKey<StructureTemplatePool> startPool,
             Map<MobCategory, StructureSpawnOverride> overrides) {
+        return surfaceStructure(biomes, pools, biomeTag, startPool, overrides, 0);
+    }
+
+    private static Structure surfaceStructure(
+            HolderGetter<Biome> biomes,
+            HolderGetter<StructureTemplatePool> pools,
+            TagKey<Biome> biomeTag,
+            ResourceKey<StructureTemplatePool> startPool,
+            Map<MobCategory, StructureSpawnOverride> overrides,
+            int height) {
         Structure.StructureSettings settings = new Structure.StructureSettings.Builder(biomes.getOrThrow(biomeTag))
                 .spawnOverrides(overrides)
                 .generationStep(GenerationStep.Decoration.SURFACE_STRUCTURES)
@@ -224,7 +264,7 @@ public final class ArtilianStructures {
                 settings,
                 pools.getOrThrow(startPool),
                 1,
-                ConstantHeight.of(VerticalAnchor.absolute(0)),
+                ConstantHeight.of(VerticalAnchor.absolute(height)),
                 false,
                 Heightmap.Types.WORLD_SURFACE_WG);
     }

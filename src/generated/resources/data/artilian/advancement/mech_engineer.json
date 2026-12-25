@@ -1,0 +1,48 @@
+{
+  "parent": "artilian:sunsteel_forger",
+  "criteria": {
+    "deployed_mech": {
+      "trigger": "minecraft:impossible"
+    },
+    "has_mech_bay": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:mech_bay"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_recall_beacon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:mech_recall_beacon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.mech_engineer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "artilian:mech_bay"
+    },
+    "title": {
+      "translate": "advancement.artilian.mech_engineer.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_mech_bay",
+      "has_recall_beacon",
+      "deployed_mech"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

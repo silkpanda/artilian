@@ -3,6 +3,8 @@ package com.silkpanda.artilian.worldgen;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
 import com.silkpanda.artilian.registry.ArtilianEntities;
+import com.silkpanda.artilian.registry.ArtilianFeatures;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -12,16 +14,20 @@ import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
@@ -32,6 +38,7 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlac
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.MegaJungleFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.ForkingTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.MegaJungleTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
@@ -41,6 +48,8 @@ import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.neoforged.neoforge.common.world.BiomeModifier;
@@ -80,6 +89,31 @@ public final class ArtilianWorldGen {
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMBER_MOSS_PATCH =
             ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("amber_moss_patch"));
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BOLTWOOD_TREE =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("boltwood_tree"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACK_POOL =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("black_pool"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> STORM_PLANT_PATCH =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("storm_plant_patch"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LONE_GRAVESTONE =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("lone_gravestone"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> THUNDERCLOUD_CLUMP =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("thundercloud_clump"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHARGED_VEIN =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("charged_vein"));
+
+    public static final ResourceKey<PlacedFeature> BOLTWOOD_TREE_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("boltwood_tree_placed"));
+    public static final ResourceKey<PlacedFeature> BLACK_POOL_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("black_pool_placed"));
+    public static final ResourceKey<PlacedFeature> STORM_PLANT_PATCH_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("storm_plant_patch_placed"));
+    public static final ResourceKey<PlacedFeature> LONE_GRAVESTONE_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("lone_gravestone_placed"));
+    public static final ResourceKey<PlacedFeature> THUNDERCLOUD_CLUMP_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("thundercloud_clump_placed"));
+    public static final ResourceKey<PlacedFeature> CHARGED_VEIN_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("charged_vein_placed"));
     public static final ResourceKey<PlacedFeature> ORE_SUNSTEEL_PLACED =
             ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("ore_sunsteel_placed"));
     public static final ResourceKey<PlacedFeature> ORE_STARLIGHT_CRYSTAL_PLACED =
@@ -119,6 +153,8 @@ public final class ArtilianWorldGen {
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ArtilianMod.id("add_fangwing_overworld"));
     public static final ResourceKey<BiomeModifier> ADD_VINER_OVERWORLD =
             ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ArtilianMod.id("add_viner_overworld"));
+    public static final ResourceKey<BiomeModifier> ADD_SOLARWING_OVERWORLD =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ArtilianMod.id("add_solarwing_overworld"));
 
     public static void bootstrapConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         RuleTest stoneReplaceables = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
@@ -146,6 +182,8 @@ public final class ArtilianWorldGen {
                         new TwoLayersFeatureSize(1, 0, 1))
                         .dirt(BlockStateProvider.simple(Blocks.DIRT))
                         .build()));
+
+        bootstrapDarkSkyFeatures(context);
 
         context.register(CRYSTAL_BLOOM_PATCH, flowerPatch(ArtilianBlocks.CRYSTAL_BLOOM.get(), 28, 6, 2));
 
@@ -235,6 +273,40 @@ public final class ArtilianWorldGen {
                                                 Blocks.MOSS_BLOCK))))));
     }
 
+    /** Phase 11 Stage 2: Dark Sky. */
+    private static void bootstrapDarkSkyFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        context.register(BOLTWOOD_TREE, new ConfiguredFeature<>(
+                ArtilianFeatures.BOLTWOOD_TREE.get(), NoneFeatureConfiguration.INSTANCE));
+        context.register(BLACK_POOL, new ConfiguredFeature<>(
+                ArtilianFeatures.BLACK_POOL.get(), NoneFeatureConfiguration.INSTANCE));
+        context.register(STORM_PLANT_PATCH, new ConfiguredFeature<>(
+                Feature.RANDOM_PATCH,
+                new RandomPatchConfiguration(14, 6, 2, PlacementUtils.onlyWhenEmpty(
+                        Feature.SIMPLE_BLOCK,
+                        new SimpleBlockConfiguration(new WeightedStateProvider(
+                                SimpleWeightedRandomList.<BlockState>builder()
+                                        .add(ArtilianBlocks.RAIN_REED.get().defaultBlockState(), 7)
+                                        .add(ArtilianBlocks.BONE_BLOOM.get().defaultBlockState(), 3)))))));
+        context.register(LONE_GRAVESTONE, new ConfiguredFeature<>(
+                Feature.RANDOM_PATCH,
+                new RandomPatchConfiguration(3, 4, 2, PlacementUtils.filtered(
+                        Feature.SIMPLE_BLOCK,
+                        new SimpleBlockConfiguration(BlockStateProvider.simple(ArtilianBlocks.GRAVESTONE.get())),
+                        BlockPredicate.allOf(
+                                BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                                BlockPredicate.matchesBlocks(
+                                        Direction.DOWN.getNormal(), ArtilianBlocks.STORM_TURF.get()))))));
+        context.register(THUNDERCLOUD_CLUMP, new ConfiguredFeature<>(
+                Feature.FOREST_ROCK,
+                new BlockStateConfiguration(ArtilianBlocks.THUNDERCLOUD.get().defaultBlockState())));
+        context.register(CHARGED_VEIN, new ConfiguredFeature<>(
+                Feature.ORE,
+                new OreConfiguration(
+                        new BlockMatchTest(ArtilianBlocks.THUNDERSTONE.get()),
+                        ArtilianBlocks.CHARGED_THUNDERSTONE.get().defaultBlockState(),
+                        18)));
+    }
+
     private static ConfiguredFeature<RandomPatchConfiguration, Feature<RandomPatchConfiguration>> flowerPatch(
             Block flower, int tries, int xzSpread, int ySpread) {
         return new ConfiguredFeature<>(
@@ -312,6 +384,34 @@ public final class ArtilianWorldGen {
         context.register(AMBER_MOSS_PATCH_PLACED, new PlacedFeature(
                 configured.getOrThrow(AMBER_MOSS_PATCH),
                 surfacePatch(2)));
+
+        // Phase 11 Stage 2: Dark Sky
+        context.register(BOLTWOOD_TREE_PLACED, new PlacedFeature(
+                configured.getOrThrow(BOLTWOOD_TREE),
+                VegetationPlacements.treePlacement(
+                        PlacementUtils.countExtra(1, 0.5F, 1),
+                        ArtilianBlocks.BOLTWOOD_SAPLING.get())));
+        context.register(BLACK_POOL_PLACED, new PlacedFeature(
+                configured.getOrThrow(BLACK_POOL), surfacePatch(2)));
+        context.register(STORM_PLANT_PATCH_PLACED, new PlacedFeature(
+                configured.getOrThrow(STORM_PLANT_PATCH), surfacePatch(3)));
+        context.register(LONE_GRAVESTONE_PLACED, new PlacedFeature(
+                configured.getOrThrow(LONE_GRAVESTONE), rareSurfacePatch(9)));
+        context.register(THUNDERCLOUD_CLUMP_PLACED, new PlacedFeature(
+                configured.getOrThrow(THUNDERCLOUD_CLUMP), rareSurfacePatch(12)));
+        context.register(CHARGED_VEIN_PLACED, new PlacedFeature(
+                configured.getOrThrow(CHARGED_VEIN),
+                orePlacement(14, HeightRangePlacement.uniform(
+                        VerticalAnchor.absolute(-56), VerticalAnchor.absolute(200)))));
+    }
+
+    /** One try in about every {@code chunks} chunks. */
+    private static List<PlacementModifier> rareSurfacePatch(int chunks) {
+        return List.of(
+                RarityFilter.onAverageOnceEvery(chunks),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                BiomeFilter.biome());
     }
 
     private static List<PlacementModifier> surfacePatch(int countPerChunk) {
@@ -337,7 +437,7 @@ public final class ArtilianWorldGen {
                 GenerationStep.Decoration.UNDERGROUND_ORES));
 
         MobSpawnSettings.SpawnerData cinderCragSpawn =
-                new MobSpawnSettings.SpawnerData(ArtilianEntities.CINDER_CRAG.get(), 8, 1, 2);
+                new MobSpawnSettings.SpawnerData(ArtilianEntities.CINDER_CRAG.get(), 16, 1, 3);
         context.register(ADD_CINDER_CRAG_OVERWORLD, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                 biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
                 cinderCragSpawn));
@@ -356,6 +456,12 @@ public final class ArtilianWorldGen {
         context.register(ADD_VINER_OVERWORLD, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                 biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
                 vinerSpawn));
+
+        MobSpawnSettings.SpawnerData solarwingSpawn =
+                new MobSpawnSettings.SpawnerData(ArtilianEntities.SOLARWING.get(), 4, 1, 2);
+        context.register(ADD_SOLARWING_OVERWORLD, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
+                biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
+                solarwingSpawn));
     }
 
     private static List<PlacementModifier> orePlacement(int veinsPerChunk, PlacementModifier heightRange) {

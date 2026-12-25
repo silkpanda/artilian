@@ -14,8 +14,18 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         this.basicItem(ArtilianItems.CHESTER_WHISTLE.get());
+        this.basicItem(ArtilianItems.CHESTER_POUCH_UPGRADE.get());
+        this.basicItem(ArtilianItems.CHESTER_MAGNET_CHARM.get());
+        this.basicItem(ArtilianItems.CHESTER_EXPLORER_HAT.get());
+        this.basicItem(ArtilianItems.CHESTER_CROWN.get());
+        this.basicItem(ArtilianItems.CHESTER_WIZARD_HAT.get());
+        this.basicItem(ArtilianItems.CHESTER_STARLIGHT_PAINT.get());
+        this.basicItem(ArtilianItems.CHESTER_DRAGONSCALE_PAINT.get());
         this.basicItem(ArtilianItems.FIELD_GUIDE.get());
         this.basicItem(ArtilianItems.PET_WHISTLE.get());
+        this.basicItem(ArtilianItems.EVOLUTION_SHARD.get());
+        this.basicItem(ArtilianItems.EVOLUTION_STONE.get());
+        this.basicItem(ArtilianItems.DRAGON_SADDLE.get());
         this.withExistingParent("chester_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.basicItem(ArtilianItems.BIOME_TREAT.get());
         this.basicItem(ArtilianItems.ADVENTURE_BADGE.get());
@@ -40,6 +50,7 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.withExistingParent("zapkin_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("fangwing_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("viner_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.withExistingParent("solarwing_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("prism_sentinel_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("cinder_raider_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("astral_stalker_spawn_egg", mcLoc("item/template_spawn_egg"));
@@ -47,6 +58,7 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.withExistingParent("oculus_slime_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("lens_guardian_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("blinky_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.withExistingParent("starlight_star_bright_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.basicItem(ArtilianItems.OCULAR_KEY.get());
         this.basicItem(ArtilianItems.ALL_SEERS_LENS.get());
         this.withExistingParent("great_all_seer_spawn_egg", mcLoc("item/template_spawn_egg"));
@@ -126,6 +138,11 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.handheldItem(ArtilianItems.ZEPHYR_DASH_WAND.get());
         this.handheldItem(ArtilianItems.PRISM_NOVA_STAFF.get());
         this.handheldItem(ArtilianItems.BRIMSTONE_METEOR_STAFF.get());
+        this.basicItem(ArtilianItems.MANA_CRYSTAL.get());
+        this.handheldItem(ArtilianItems.FROST_BLOSSOM_STAFF.get());
+        this.handheldItem(ArtilianItems.BUBBLE_BOUNCE_WAND.get());
+        this.handheldItem(ArtilianItems.STARFALL_LANTERN_STAFF.get());
+        this.handheldItem(ArtilianItems.STARLIGHT_VORTEX_STAFF.get());
 
         this.basicItem(ArtilianItems.CRYSTAL_CANOPY_DOOR_ITEM.get());
         this.basicItem(ArtilianItems.EMBERWOOD_DOOR_ITEM.get());
@@ -135,7 +152,19 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         flatBlockItem("emberwood_sapling");
         flatBlockItem("ember_bloom");
         flatBlockItem("starlight_blossom");
+        flatBlockItem("boltwood_sapling");
+        flatBlockItem("bone_bloom");
+        flatBlockItem("rain_reed");
         this.basicItem(ArtilianItems.GAZING_EYE.get());
+        this.basicItem(ArtilianItems.CRYSTAL_LANTERN_ITEM.get());
+        this.basicItem(ArtilianItems.EMBER_LANTERN_ITEM.get());
+        this.basicItem(ArtilianItems.EYE_LANTERN_ITEM.get());
+        this.basicItem(ArtilianItems.DRAGON_LANTERN_ITEM.get());
+        this.basicItem(ArtilianItems.MECH_RECALL_BEACON.get());
+        this.basicItem(ArtilianItems.STARLIGHT_MECH_UPGRADE.get());
+        this.basicItem(ArtilianItems.PRISMATIC_MECH_UPGRADE.get());
+        this.basicItem(ArtilianItems.DRAGONSCALE_MECH_UPGRADE.get());
+        this.basicItem(ArtilianItems.TWIN_STAR_MECH_UPGRADE.get());
     }
 
     private void flatBlockItem(String name) {

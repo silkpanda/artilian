@@ -2,10 +2,14 @@ package com.silkpanda.artilian.boss;
 
 import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.pet.ElementalMob;
+import com.silkpanda.artilian.registry.ArtilianSounds;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -110,18 +114,6 @@ public abstract class ArtilianBossEntity extends Monster implements GeoEntity, E
         this.bossEvent.setName(this.getDisplayName());
     }
 
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        // The range check below owns the boss bar; tracking is not the same as being in range.
-        super.startSeenByPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        // The range check below owns the boss bar; logging out is handled on the next update.
-        super.stopSeenByPlayer(player);
-    }
-
     /** True when the player is alive, non-spectating, in this level, and inside boss-bar range. */
     public boolean isInBossBarRange(ServerPlayer player) {
         return player.isAlive()
@@ -161,11 +153,6 @@ public abstract class ArtilianBossEntity extends Monster implements GeoEntity, E
 
     public boolean isTelegraphing() {
         return this.activeAttack != null;
-    }
-
-    @Nullable
-    public TelegraphedAttack getActiveAttack() {
-        return this.activeAttack;
     }
 
     public Vec3 getTelegraphCenter() {
@@ -265,7 +252,11 @@ public abstract class ArtilianBossEntity extends Monster implements GeoEntity, E
         if (this.level() instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(attack.element().particle(), center.x, center.y + 0.1, center.z,
                     24, 0.5, 0.1, 0.5, 0.05);
+            ArtilianVfx.spawnRing(serverLevel, attack.element().particle(), center, attack.radius(), 24, 0.25);
         }
+        ArtilianVfx.playSound(this.level(), center.x, center.y, center.z,
+                ArtilianSounds.BOSS_IMPACT_BOOM.get(), SoundEvents.GENERIC_EXPLODE.value(),
+                SoundSource.HOSTILE, 1.6F, 0.95F);
         this.onTelegraphImpact(attack, center, hitTargets);
     }
 
@@ -382,5 +373,22 @@ public abstract class ArtilianBossEntity extends Monster implements GeoEntity, E
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.animCache;
+    }
+
+    /** Shoves {@code target} away from {@code center}; a target standing dead centre goes south. */
+    protected static void pushOutward(LivingEntity target, Vec3 center, double horizontalSpeed, double verticalSpeed) {
+        double dx = target.getX() - center.x;
+        double dz = target.getZ() - center.z;
+        double dist = Math.hypot(dx, dz);
+        if (dist < 1.0E-4) {
+            dx = 0.0;
+            dz = 1.0;
+        } else {
+            dx /= dist;
+            dz /= dist;
+        }
+        target.setDeltaMovement(target.getDeltaMovement().add(dx * horizontalSpeed, verticalSpeed, dz * horizontalSpeed));
+        target.hasImpulse = true;
+        target.hurtMarked = true;
     }
 }

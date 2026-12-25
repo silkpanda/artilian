@@ -6,15 +6,15 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-12-03 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-25 by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **Phase 7 Stage 5 (`1.2.0` Co-op Quest Board & Checkpoint)** on `phase-7-stage-5-quest-board` (`312/312` GameTests green, `P7-02` & persistence red-proofs confirmed, `adventures-in-artilian-1.2.0.jar` built). |
-| **Next** | Open PRs for `phase-7-stage-1-field-guide`, `phase-7-stage-2-player-locator`, `phase-7-stage-3-advancements`, `phase-7-stage-4-bestiary`, `phase-7-stage-5-quest-board`, and `phase-8-stage-1-pet-leveling`, playtest `1.1.1`–`1.2.1` with Alex & Steve, and continue **Phase 8 Stage 2 (`1.2.2` Pet Evolution System & Evolved Forms — Flagship Batch)** starting with the Art Brief & GeckoLib evolved models. |
-| **Waiting on the owner** | 1. Family co-op playtest feedback on `1.0.6`–`1.2.1` abilities, Field Guide, Co-op Player Locator Bar, Advancement Tree & Progression Tracker, Bestiary & Pet-Dex, Co-op Quest Board, and Pet Leveling/Bond progression (`qa/evidence/`). 2. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, and **Fangwing** (placeholders; **Sunbeam** is final; only `en_us` display names change). 3. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 4. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 5. Alex & Steve's theme pick for the Phase 10 3rd dimension. |
-| **Other work in flight** | `phase-6-stage-4-balance-security-audit` (`1.1.0`), `phase-7-stage-1-field-guide` (`1.1.1`), `phase-7-stage-2-player-locator` (`1.1.2`), `phase-7-stage-3-advancements` (`1.1.3`), `phase-7-stage-4-bestiary` (`1.1.4`), `phase-7-stage-5-quest-board` (`1.2.0`), `phase-8-stage-1-pet-leveling` (`1.2.1`), `pets/solarwing`, `pets/starlight-star-bright`. |
-| **Loose ends** | `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in working tree left untouched. |
+| **In progress** | **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). **Built:** blocks, terrain, sky, red rain, pools, two landmarks, loot and sounds, `417/417` GameTests, jar built. Not pushed, no PR, not deployed, not played by the family. Creatures are Stage 3, the final boss Stage 4. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is built, unpushed and not deployed, and no playtest is on record. |
+| **Next** | 1. The owner looks at the textures changed after the art critic (`qa/evidence/phase-11-stage-2/`, `draft/1-blocks.png`). 2. Family playtest of `1.5.2`: walk through the portal, both landmarks, `/artilian redrain`, the sounds, and the scare setting. The same session can cover what `1.5.0` and `1.5.1` still owe: two-player mechs (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the portal. 3. Push and open the PR into `main` (carries Phases 8 to 11.2). 4. Stage 3: the creatures in Java, then a frame rate check, because the evolved pets are over twice as heavy as the mech. |
+| **Waiting on the owner** | 1. **The Dark Sky art:** the owner said "Everything in 1.5 is good to go" on 2026-12-25, which was taken as a yes to the drafts. The textures changed after that are listed in Stage 2 and need a look. Whether it also covers the `1.5.0` and `1.5.1` playtests was not said. **The two Stage 3 pets** were drafted from the kids' descriptions, each with a small and an evolved form: `night-lion.md` and `night-weaver.md` in `qa/reference/dark-sky/`. The owner found both too blocky, so all four forms were sculpted again in Blockbench. The kids love the rounded lion and night weaver. All four forms now have idle, walk, sit and attack animations (`draft/14` to `17`, the moving pictures): yes or no on those, and their names. Next for them: the Java side, then a look and a frame rate check in Minecraft, because the evolved forms are over twice as heavy as the mech. **Two enemies** are drafted from the kids' descriptions, the Thunderbolt and the screamer (`enemies.md`, `draft/18` to `24`). The kids like both looks, and both are now animated: yes or no on the moves, a name for the screamer, and what sets him off. **The mini-boss** is drafted from the kids' list, the Spindle (`mini-boss.md`, `draft/28` to `30`): with a new face after the kids found the first too alien. **The third enemy** is the Seraph (`enemies.md`, `draft/31` to `33`), and **the final boss** is the Blackout (`final-boss.md`, `draft/34` to `38`). The kids like all three looks, and all three are now animated (`draft/39` to `41`): yes or no on the moves, and names. The Seraph's halo has since been through the pipeline's critic and rebuilt (the brief is `games/artilian/seraph.json` on the pipeline's `dark-sky-blocks` branch): yes or no on the new one. A kid decided how the Spindle hunts: it peeks out from behind trees at the edge of your view and vanishes if you look too long. It has four ways to hide (`draft/43`; `draft/42` shows the idea; numbers in `mini-boss.md`), and the third time it vanishes the fight starts, which the family agreed. It needs Java. Yes or no on the four. Every Dark Sky creature is now sculpted and animated; next is the Java side and a frame rate check. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
+| **Other work in flight** | `cleanup/2026-12-23-tech-debt` (another session, may still be moving): merged here up to `6a48f11`. Its `QA-16` and `QA-17` are `QA-19` and `QA-20` on this branch, because Phase 10 Stage 5 used those numbers first. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
+| **Loose ends** | `QA-11`, `QA-19` and `QA-20` need a look in a real client. `QA-23`: `preview_geo.py` drew Y rotations backwards; fixed, but older models have not been looked at again with it. `QA-18` showed up once in 14 full runs of this stage. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in the main checkout left untouched. |
 
 ---
 
@@ -32,9 +32,10 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 5 | Steve's Dimension: Giant Dragon Jungle & Grand Finale | 10 | `1.0.0` | ✅ Shipped in `1.0.0` |
 | 6 | Abilities Overhaul — Weapons, Tools, Armor & Pets | 4 | `1.0.1` → `1.1.0` | ✅ Complete (`1.1.0`) |
 | Phase 7 | In-Game Guidebook, Quests & Advancements | 5 | `1.1.1` → `1.2.0` | ✅ Complete (`1.2.0`) |
-| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | 🔄 In progress (Stage 1: `1.2.1`) |
-| 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ⏹ Planned |
-| 10 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.4.1` → `2.0.0` | ⏹ Planned |
+| 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ✅ Complete (`1.3.0`) |
+| 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ✅ Complete (`1.4.0`) |
+| 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | 🔨 Stage 5 built; co-op playtest outstanding |
+| 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | 🔨 Stages 1 and 2 built; playtest outstanding |
 
 ---
 
@@ -42,8 +43,8 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 
 - **`1.0.0` (Baseline Release):** Phases 0–5 + Full v3 Art Pass (`229/229` GameTests green, strict art lint clean).
 - **`1.<minor>.<patch>` (Stage Checkpoint):** Every merged stage bumps `<patch>` (`1.0.1`, `1.0.2`, `1.0.3`, …) and produces a playable CurseForge `.jar`.
-- **`1.<minor>.0` (Phase Checkpoint):** Completing the final stage of a Phase bumps `<minor>` and resets `<patch>` to `0` (`1.1.0` for Phase 6, `1.2.0` for Phase 7, `1.3.0` for Phase 8, `1.4.0` for Phase 9).
-- **`2.0.0` (Major Milestone):** Completing the final stage of Phase 10 ships `adventures-in-artilian-2.0.0.jar`.
+- **`1.<minor>.0` (Phase Checkpoint):** Completing the final stage of a Phase bumps `<minor>` and resets `<patch>` to `0` (`1.1.0` for Phase 6, `1.2.0` for Phase 7, `1.3.0` for Phase 8, `1.4.0` for Phase 9, `1.5.0` for Phase 10).
+- **`2.0.0` (Major Milestone):** Completing the final stage of Phase 11 ships `adventures-in-artilian-2.0.0.jar`.
 - **Hotfixes:** Bugfixes or kid-name/balance patches between stages increment `<patch>` and are logged in `qa/FINDINGS.md`.
 
 ---
@@ -1292,10 +1293,10 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
 | 1 | `1.2.1` | Pet Leveling, XP & Friendship Progression | Stored on `PetRosterData` (`copyOnDeath()`), stat scaling & milestone perks | ✅ Complete (`1.2.1`) |
-| 2 | `1.2.2` | Pet Evolution System & Evolved Forms | Evolution Shards/Stones + bespoke Art-Gate GeckoLib evolved models & glowmasks (Flagship batch first) | ⏹ Planned |
-| 3 | `1.2.3` | Rideable Adult Dragon Mounts | Grow hatched dragonlings into rideable `Canopy`/`Amber`/`Storm` dragons with kid-friendly flying controls & zero fall-death dismount | ⏹ Planned |
-| 4 | `1.2.4` | Pet Battle Arena & Friendly Sparring | Non-lethal co-op duels between Alex & Steve's teams (`P8-01` zero loss + auto-heal) | ⏹ Planned |
-| 5 | `1.3.0` | Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint | Art lint + co-op verification and `1.3.0` CurseForge JAR | ⏹ Planned |
+| 2 | `1.2.2` | Pet Evolution System & Evolved Forms | Evolution Shards/Stones + bespoke Art-Gate GeckoLib evolved models & glowmasks (Flagship batch first) | ✅ Complete (`1.2.2`) |
+| 3 | `1.2.3` | Rideable Adult Dragon Mounts | Grow hatched dragonlings into rideable `Canopy`/`Amber`/`Storm` dragons with kid-friendly flying controls & zero fall-death dismount | ✅ Complete (`1.2.3`) |
+| 4 | `1.2.4` | Pet Battle Arena & Friendly Sparring | Non-lethal co-op duels between Alex & Steve's teams (`P8-01` zero loss + auto-heal) | ✅ Complete (`1.2.4`) |
+| 5 | `1.3.0` | Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint | Art lint + co-op verification and `1.3.0` CurseForge JAR | ✅ Complete (`1.3.0`) |
 
 #### Phase 8 — Stage 1: Pet Leveling, XP & Friendship Progression (`1.2.1`)
 - [x] **Complete (`293/293` GameTests Green, Red-Proofs Confirmed, `1.2.1` JAR Built)**
@@ -1317,34 +1318,411 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Security Gate:** `n/a` (owner-only checks on `feedBiomeTreat` and `petCompanion` verified in `nonOwnerCannotFeedOrPetToModifyProgression`).
 - **Evidence & Done When:** `./gradlew runData`, `./gradlew build`, `./gradlew runGameTestServer` (`293/293` green), `adventures-in-artilian-1.2.1.jar` built.
 
+#### Phase 8 — Stage 2: Pet Evolution System & Evolved Forms — Flagship + Standard Batch (`1.2.2`)
+- [x] **Complete (`322/322` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `1.2.2` JAR Built)**
+- **Art Brief (Pass-1 Evolved Forms, `256×128` + `_glowmask.png`):**
+  1. **Prismtail Fox (`crystal_fox_evolved`):** `~1.05`b tall armored crystalline fox; dark twilight-slate undercoat + frost-white coat + starlight-cyan & prism-amethyst facets; sculpted shoulder pauldrons, recessed 3D eye sockets, floating angled prismatic crown shard, and twin fanned crystal-tipped tails; `_glowmask.png` on eyes, chest crystal, spine ridge, crown shard, and tail tips.
+  2. **Solarwing Drake (`ember_drake_evolved`):** `~1.2`b tall mature drake; volcanic-obsidian + canopy-emerald scales + sunsteel-gold horns/chest plate + ember-flame wings; broad 2-segment swept wings and forked blazing-tip tail; `_glowmask.png` on eyes, chest core, wing membranes, and tail forks.
+  3. **Tempestcorn (`galecorn_evolved`):** `~1.2`b tall storm-alicorn fox; storm-navy barding + cloud-ivory coat + sky-cyan horn/hooves; tall angled spiral storm horn, shoulder wind-crest winglets, and layered cyclone-plume tail; `_glowmask.png` on eyes, horn, winglets, hooves, and tail crest.
+  4. **Magma Titan (`cinder_crag_evolved`):** `~1.5`b tall volcanic colossus; charred basalt + crimson stone strata + blazing magma core; broad beveled shoulder pauldrons, 5-spire angled lava crown, recessed 3D furnace visor, and heavy gauntlet fists; `_glowmask.png` on visor, furnace core, crown spires, and gauntlets.
+  5. **Voltphox (`zaphox_evolved`):** Sleek, crouched winged lightning-cheetah / fox-elephant (`~1.05`b tall); 2-segment tapered feline torso (`body` + tucked `waist`) with storm-indigo collar and organic cheetah spots, digitigrade 2-segment cheetah legs with swept hocks & cyan-striped paws, forward-reaching neck, expressive Zaphox eyes with cheetah tear-marks, bold S-curving trumpeting elephant trunk with plasma tip, 2-segment sweeping curved ivory tusks, hybrid flared elephant side-ears + pointed fox ear tips, swept-back lightning crown crest, V-splayed jagged cyan/volt/white-hot lightning-bolt wings (zero fire tones), and Z-kink whip-bolt tail; `_glowmask.png` on eyes, forehead gem, trunk plasma tip, ear/crown accents, lightning-bolt wings, paw stripes, and tail fin.
+  6. **Starweaver (`peepkin_evolved`):** Celestial hovering star-oracle (`~1.15`b tall); twilight-slate lower robe & crescent shoulder mantle anchoring frost-white body, star-halo crown arch, recessed 3D central star-eye socket with vertical slit pupil & amethyst/cyan iris, twin arched orbital eyebud stalks with crown tufts, swept feathered star-plume ear-wings, and hanging star-lantern pendulum tail; `_glowmask.png` on central iris, orbital eyebuds, crown halo runes, ear-plume star tips, and tail eye.
+  7. **Solarchon (`sunbeam_evolved`):** Radiant hovering/striding legendary Sunsteel seraph-colossus (`~1.85`b tall); volcanic-obsidian trim & beveled pauldrons anchoring forged Sunsteel-gold cuirass, recessed solar chest core, long front flame-streamer banner, smiling golden sun-head with 3D sunburst ray-crown, 2-tier bladed spiky solar wings (`4` wings + tips), and armored Sunsteel greave legs; `_glowmask.png` on solar chest core, eyes, crown ray tips, wing blade edges, and front flame-streamer core.
+  8. **Stargazer (`blinky_evolved`):** Hovering Eye Realm astral orb guardian (`~1.3`b tall); volcanic-obsidian & twilight-slate armored shell anchoring recessed gold ocular frame, cosmic magenta/cyan eye with vertical slit pupil, angled 3D astrolabe halo ring, flanking floating crystal prisms, and 3 trailing arcane energy tendrils; `_glowmask.png` on cosmic iris & glint, astrolabe ring runes, crystal prism cores, and tendril tips.
+  9. **Tidebloom (`viner_evolved`):** Grounded botanical-tidal lotus sentinel (`~1.45`b tall); splayed articulated root-feet, emerald-teal vine stalk with twilight-slate calyx, long hooked vine arms with water-thorn tips, and water-core blossom face ringed by golden & teal lotus petals; `_glowmask.png` on water-core eyes, forehead dewdrop, inner petal veins, and vine-hook water tips.
+  10. **Prismarch (`prismling_evolved`):** Legendary all-types prismatic sovereign knight (`~4.5`b tall at `2.0F` scale); obsidian/slate armored greaves & torso with frost-white breastplate, recessed glowing amethyst/cyan chest prism core, layered crystal shoulder pauldrons, 3-spire prismatic crown, faceted crystal gauntlets with energy-blade claws, and a 6-shard floating elemental crystal halo arch; `_glowmask.png` on eyes, chest prism core, crown spires, gauntlet crystals/claws, and halo shards.
+  11. **Glaciara (`flurrywing_evolved`):** Ascended 4-winged frost-seraph snow monarch (`~3.1`b tall at `2.0F` scale); sculpted snow base with glacial icicle skirt, royal storm-indigo winter mantle & glowing snowflake chest core, expressive icy-cyan eyes with carrot nose & crystal-trimmed crown-hat, winter-mittened branch arms with glowing frost-crystal wand, and 4 grand aurora-frost cutout fairy wings; `_glowmask.png` on eyes, icicle skirt, chest snowflake, crown crystal, wand tip, and aurora wing veins.
+  12. **Tidequack (`frogduck_evolved`):** Royal amphibious lily-armor frog & golden-winged duck duo (`~1.58`b tall at `1.15F` scale); storm-teal armored frog torso with emerald lily-cap, bright cyan front chest-face, glowing tidal chest crest, angled side gill-fins, 4 webbed legs, and perched golden-orange royal duck with cyan tidal crown & outstretched gold/cyan cutout wings; `_glowmask.png` on frog eyes, chest crest, gill-fins, duck eyes, crown, and wing feather tips.
+  13. **Voltkin (`zapkin_evolved`):** Supercharged tesla striker (`~1.75`b tall at `1.25F` scale); storm-indigo insulator armor & sprinter legs with volt boots, blazing lightning-bolt chest core, angled pauldrons, twin angled back tesla coils, swept-back jagged lightning horns, glowing plasma-orb gauntlets, and flanking cutout lightning arcs; `_glowmask.png` on eyes, chest core, boots, horns, tesla coils, plasma gauntlets, and floating sparks.
+  14. **Umbrax (`shadow_wisp_evolved`):** Ascended umbral wraith sovereign (`~3.0`b tall at `2.2F` scale); tapered volcanic-obsidian & twilight-slate wraith cloak with glowing amethyst rift chest core, spectral shoulder pauldrons, iconic blocky head with horned obsidian hood-crest, floating amethyst crescent halo, 3-pronged glowing amethyst shadow claws, and trailing violet wisp-tipped legs; `_glowmask.png` on eyes, chest rift, crescent halo, claws, and leg wisp tips.
+  15. **Dreadwing (`fangwing_evolved`):** Ascended twilight bat sovereign (`~1.6`b tall / `~2.3`b wingspan at `1.15F` scale); armored obsidian/slate torso with glowing crimson/amethyst chest sigil, fierce crimson-magenta eyes, prominent ivory fangs, tall angled bat ears with glowing inner membranes, twin hanging shadow-tail ribbons, and broad 2-segment cutout twilight-amethyst/crimson bat wings; `_glowmask.png` on eyes, chest sigil, ear membranes, wing veins, and tail tips.
+- **Why & Decisions:**
+  1. **Evolution Requirements (`PetEvolution`):** Tamed flagship pets at **Level `10+`** and **Friendship `50+` (`Devoted`)** can evolve via right-click with an **Evolution Stone** (crafted from **Evolution Shards** + Starlight Crystal).
+  2. **Stat & Combat Scaling:** Evolved pets gain idempotent named modifiers (`pet_evolved_health` `+8.0`, `pet_evolved_attack` `+2.5`, `pet_evolved_speed` `+8%`), `1.20x` combat damage multiplier, `-10`t signature cooldown (min `30`t), and `+1` max target / `+1.5F` bonus damage on flagship signature abilities (`Chain Arc Dash` scales to `3` targets / `4.0F` for Voltphox).
+  3. **Authoritative Persistence & Client Model Swapping:** `evolved` persists in `PetRosterData` (`copyOnDeath()`), `CapturedPetData` (using a `MapCodec` for progression fields to keep flat JSON/NBT keys under DFU's 16-field `group()` limit), `ArtilianPetEntity` synched data + NBT, and `CrystalFoxModel`/`EmberDrakeModel`/`GalecornModel`/`CinderCragModel`/`ZaphoxModel` (`AutoGlowingGeoLayer` automatically renders `*_evolved_glowmask.png`).
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Art Brief & Evolved GeckoLib Assets | `phase-8-stage-2-pet-evolution` | `tools/art/make_evolved_pets_art.py` (`4` evolved `.geo.json`, `.png`, `_glowmask.png`, `.animation.json` + `evolution_shard.png`, `evolution_stone.png`), `lint_art.py --strict` clean. |
+  | 2 Evolution System, Items, Persistence & Models | `phase-8-stage-2-pet-evolution` | `PetEvolution`, `EvolutionStoneItem`, `ArtilianItems`, `ArtilianCreativeTabs`, `ArtilianItemModelProvider`, `ArtilianRecipeProvider`, `ArtilianLanguageProvider`, `PetRosterData`, `CapturedPetData`, `ArtilianPetEntity`, `PetService`, `PetSignatureAbilities`, `CaptureCrystalItem`, 4 client `GeoModel`s. |
+  | 3 GameTests, Red-Proofs & `1.2.2` Build | `phase-8-stage-2-pet-evolution` | `PetEvolutionGameTests` (`5` new tests, `317/317` green), `mod_version=1.2.2` (`adventures-in-artilian-1.2.2.jar`). |
+  | 4 Voltphox (`zaphox_evolved`) | `plan/2026-12-03-buildable-mech-suits` | Rebuilt `build_zaphox_evolved()` as a distinct cheetah-sprinter rig (`--zaphox` flag), `qa/evidence/previews/zaphox_evolved.png` 4-angle preview, `lint_art.py --strict` clean, `PetEvolution`, `ZaphoxModel`, `PetSignatureAbilities` (`triggerChainArcDash`), `ArtilianLanguageProvider`, `PetEvolutionGameTests` (`317/317` green). |
+  | 5 Starweaver (`peepkin_evolved`) & Solarchon (`sunbeam_evolved`) | `plan/2026-12-03-buildable-mech-suits` | Added `build_peepkin_evolved()` (`--peepkin`) & `build_sunbeam_evolved()` (`--sunbeam`), `qa/evidence/previews/peepkin_evolved.png` & `sunbeam_evolved.png` 4-angle previews, `lint_art.py --strict` clean, `PetEvolution`, `PeepkinModel`, `SunbeamModel`, `PetSignatureAbilities` (`triggerStarlitBlinkHex`, `triggerSolarHaloPulse`), `ArtilianLanguageProvider`, `PetEvolutionGameTests` (`318/318` green). |
+  | 6 Stargazer (`blinky_evolved`) & Tidebloom (`viner_evolved`) | `plan/2026-12-03-buildable-mech-suits` | Added `build_blinky_evolved()` (`--blinky`) & `build_viner_evolved()` (`--viner`), `qa/evidence/previews/blinky_evolved.png` & `viner_evolved.png` 4-angle previews, `lint_art.py --strict` clean, `PetEvolution`, `BlinkyModel`, `VinerModel`, `PetSignatureAbilities` (`triggerOcularGazeBeam`, `triggerTidalVineSnare`), `ArtilianLanguageProvider`, `PetEvolutionGameTests` (`319/319` green). |
+  | 7 Prismarch (`prismling_evolved`) & Glaciara (`flurrywing_evolved`) | `plan/2026-12-03-buildable-mech-suits` | Added `build_prismling_evolved()` (`--prismling`) & `build_flurrywing_evolved()` (`--flurrywing`), `qa/evidence/previews/prismling_evolved.png` & `flurrywing_evolved.png` 4-angle previews, `lint_art.py --strict` clean, `PetEvolution`, `PrismlingModel`, `FlurrywingModel`, `PetSignatureAbilities` (`triggerPrismaticAdaptation`, `triggerFrostGaleRing`), `ArtilianLanguageProvider`, `PetEvolutionGameTests` (`320/320` green). |
+  | 8 Tidequack (`frogduck_evolved`) & Voltkin (`zapkin_evolved`) | `plan/2026-12-03-buildable-mech-suits` | Added `build_frogduck_evolved()` (`--frogduck`) & `build_zapkin_evolved()` (`--zapkin`), `qa/evidence/previews/frogduck_evolved.png` & `zapkin_evolved.png` 4-angle previews, `lint_art.py --strict` clean, `PetEvolution`, `FrogduckModel`, `ZapkinModel`, `PetSignatureAbilities` (`triggerTidalSplashHop`, `triggerStaticOvercharge`), `ArtilianLanguageProvider`, `PetEvolutionGameTests` (`321/321` green). |
+  | 9 Umbrax (`shadow_wisp_evolved`) & Dreadwing (`fangwing_evolved`) | `plan/2026-12-03-buildable-mech-suits` | Added `build_shadow_wisp_evolved()` (`--shadow-wisp`) & `build_fangwing_evolved()` (`--fangwing`), `qa/evidence/previews/shadow_wisp_evolved.png` & `fangwing_evolved.png` 4-angle previews, `lint_art.py --strict` clean, `PetEvolution`, `ShadowWispModel`, `FangwingModel`, `PetSignatureAbilities` (`triggerUmbralSiphon`, `triggerNightfangLunge`), `ArtilianLanguageProvider`, `PetEvolutionGameTests` (`322/322` green). |
+
+- **Tests & Red-proofs (`PetEvolutionGameTests`, `317/317` green):**
+  - Red-proof #1: returned `false` in `PetEvolution.isEvolutionEnabled()` → `evolutionrequiresleveltenanddevotedfriendship` failed (exit 5) → restored green.
+  - Red-proof #2: commented out `tag.putBoolean(KEY_EVOLVED, record.evolved())` in `PetRosterData.serializeNBT` → `evolvedstatepersistsacrossrecallfaintsaveloadanddeathcopy` failed (exit 1) → restored green.
+- **Security Gate:** `n/a` (owner-only, tamed-only, and species/requirement checks verified in `nonOwnerWildAndAlreadyEvolvedPetsAreBlocked`).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`322/322` green), `adventures-in-artilian-1.2.2.jar` built; live `./gradlew runClient` check pending family playtest.
+
+#### Phase 8 — Stage 3: Rideable Adult Dragon Mounts (`1.2.3`)
+- [x] **Complete (`327/327` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `1.2.3` JAR Built)**
+- **Art Brief (Pass-1 Adult Dragon Mounts, `256×128` + `_glowmask.png`):**
+  1. **Canopy Sky-Wyvern (`canopy_dragon_adult`):** 4-legged jungle dragon (`~2.0`b tall) with dark jungle-slate/emerald scales, amber horns/claws, sculpted leather & Sunsteel-trimmed 3D riding saddle + backrest + side stirrups, snout bridle, and `_glowmask.png` on eyes, horns, wing veins, and emerald saddle crest.
+  2. **Amber Flame-Wyvern (`amber_dragon_adult`):** Bipedal volcanic wyvern (`~2.1`b tall) with obsidian armor plates, molten belly/chest vents, dark-steel & amber-trimmed 3D riding saddle + pommel + stirrups, barbed stinger tail, and `_glowmask.png` on eyes, chest vents, wing edges, tail stinger, and saddle core.
+  3. **Storm Sky-Dragon (`storm_dragon_adult`):** Sleek sky-strider dragon (`~1.95`b tall) with storm-indigo scales, electric-cyan & gold crests, Starlight-trimmed 3D riding saddle + stirrups, forked lightning tail, and `_glowmask.png` on eyes, horn/spine bolts, wing filaments, tail forks, and saddle trim.
+- **Why & Decisions:**
+  1. **Dragon Saddle Growth (`DragonMount` & `DragonSaddleItem`):** Tamed hatched `Canopy`, `Amber`, and `Storm` dragonlings at **Level `8+`** and **Friendship `40+`** grow into saddled rideable adult mounts via right-click with a craftable **Dragon Saddle** (Leather + Dragon Scale + Sunsteel Ingot + Saddle + Starlight Crystal), leaving `EvolutionStoneItem` rejecting dragonlings as tested in Stage 2.
+  2. **Kid-Friendly Flight & Species Perks (`PetDragonEntity` & `DragonMountInputPayload`):** Owner-only mounting (`canAddPassenger` / `getControllingPassenger`), stable airborne hover (zero downward drop when neutral), `Space` to climb, `C` (`key.artilian.dragon_descend`) to descend, gentle look-pitch glide, `1.0`b step-height boost on ground, and species perks (`Storm` fastest flight `0.68`, `Amber` grants rider `Fire Resistance` + `+18` HP, `Canopy` emerald trail + verdant breath).
+  3. **Zero Fall-Death Dismount Protection (`DragonMount.applySafeDismountProtection`):** Dismounting, recalling, or fainting while airborne clears `fallDistance` and grants `Slow Falling` (`160`t) + `Damage Resistance` (`60`t).
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Art Brief & Adult Mount Assets | `phase-8-stage-3-dragon-mounts` | `tools/art/make_dragon_mounts_art.py` (`3` adult `.geo.json`, `.png`, `_glowmask.png`, `.animation.json` with `fly` clip + `dragon_saddle.png`), `qa/evidence/previews/*_dragon_adult.png`, `lint_art.py --strict` clean. |
+  | 2 Mount Rules, Saddle, Flight & Persistence | `phase-8-stage-3-dragon-mounts` | `DragonMount`, `DragonSaddleItem`, `DragonMountInputPayload`, `DragonMountClientEvents`, `ArtilianPetEntity`, `PetDragonEntity`, `PetService`, `CaptureCrystalItem`, `PetSignatureAbilities`, `PetDragonModel`, `PetDragonRenderer`, `ArtilianMod`, `ArtilianClient`, `ArtilianItems`, `ArtilianCreativeTabs`, `ArtilianItemModelProvider`, `ArtilianRecipeProvider`, `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, Red-Proofs & `1.2.3` Build | `phase-8-stage-3-dragon-mounts` | `DragonMountGameTests` (`5` new tests, `327/327` green), `mod_version=1.2.3` (`adventures-in-artilian-1.2.3.jar`). |
+
+- **Tests & Red-proofs (`DragonMountGameTests`, `327/327` green):**
+  - Red-proof #1: returned `false` in `DragonMount.isDragonMountingEnabled()` → all `5` `DragonMountGameTests` failed (exit 5) → restored green.
+  - Red-proof #2: returned `false` in `DragonMount.isSafeDismountEnabled()` → `airborneDismountAndFaintGrantZeroFallDeathSlowFalling` failed (exit 1) → restored green.
+- **Security Gate:** `n/a` (owner-only saddling/riding, wild-dragonling rejection, and safe-dismount on faint/recall verified in `DragonMountGameTests`).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`327/327` green), `adventures-in-artilian-1.2.3.jar` built; live `./gradlew runClient` check pending family playtest.
+
+#### Phase 8 — Stage 4: Pet Battle Arena & Friendly Sparring (`1.2.4`)
+- [x] **Complete (`332/332` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `P8-01` HELD, `1.2.4` JAR Built)**
+- **Why & Decisions:** Let Alex and Steve run friendly co-op pet duels without risking fainting cooldowns, lost items, or bystander harm:
+  1. **Craftable `PetBattleArenaBlock` & `PetBattleArenaBlockEntity`:** Two players right-click to register Corner A and Corner B (each selecting their nearest alive, tamed, non-ridden pet within `14.0` blocks), triggering a `40`-tick countdown followed by an `ACTIVE` spar (`2400`-tick max timeout, `18.0`-block leash). Spectators, same-player double-entry, and 3rd-player hijacks are blocked; `Shift + Right-Click` or breaking the block safely cancels and auto-heals both pets. Active state is transient across restarts so stale UUIDs never wedge an arena.
+  2. **Non-Lethal Sparring & `P8-01` Auto-Heal (`PetSparringService`):** `ArtilianPetEntity#actuallyHurt` and `#die` intercept knockouts while sparring before `PetService.faintPet`, restoring both pets to `getMaxHealth()`, clearing fire and negative effects, syncing healthy snapshots to `PetRosterData` and `CaptureCrystalItem`, awarding friendly spar XP/friendship (`+20` XP / `+8` Friendship winner, `+12` XP / `+6` Friendship runner-up), and resetting the arena to `IDLE`.
+  3. **Strict Bystander & Kid-Safe Isolation:** `KidSafeTargets` and `PetService#isValidBattleTarget` remain untouched; `PetService#isValidCombatTargetForPet` and `PetSignatureAbilities#findValidHostiles` restrict sparring attacks and AoE/chain signatures exclusively to the registered `sparOpponent`.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Arena Block Textures | `phase-8-stage-4-pet-battle-arena` | `tools/art/make_pet_arena_art.py` (`pet_battle_arena_top.png`, `pet_battle_arena_side.png`, `pet_battle_arena_bottom.png`), `lint_art.py --strict` clean. |
+  | 2 Sparring Service, Arena Block & Datagen | `phase-8-stage-4-pet-battle-arena` | `PetSparringService`, `PetBattleArenaBlock`, `PetBattleArenaBlockEntity`, `ArtilianPetEntity`, `PetService`, `PetSignatureAbilities`, `ArtilianBlocks`, `ArtilianBlockEntities`, `ArtilianItems`, `ArtilianCreativeTabs`, datagen providers, `./gradlew runData`. |
+  | 3 GameTests, Red-Proofs, `P8-01` & `1.2.4` Build | `phase-8-stage-4-pet-battle-arena` | `PetBattleArenaGameTests` (`5` new tests, `332/332` green), `security/FINDINGS.md` (`P8-01` HELD), `mod_version=1.2.4` (`adventures-in-artilian-1.2.4.jar`). |
+
+- **Tests & Red-proofs (`PetBattleArenaGameTests`, `332/332` green):**
+  - Red-proof #1 (`P8-01`): returned `false` in `PetSparringService.isSparringProtectionEnabled()` → `p8_01_sparringknockoutnevercausesfaintcrystalcooldownoritemloss` failed (`EXPLOITED P8-01`, exit 3) → restored green.
+  - Red-proof #2: returned `false` in `PetSparringService.isSparringEnabled()` → `twoplayersregisterandcompletefriendlysparwithfullautohealandrewards` failed (exit 4) → restored green.
+- **Security Gate:** `P8-01` (`HELD` in `security/FINDINGS.md`: non-lethal knockout interception, zero faint/crystal cooldown, full auto-heal, and bystander/non-sparring pet isolation).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`332/332` green), `adventures-in-artilian-1.2.4.jar` built; live `./gradlew runClient` check pending family playtest.
+
+#### Phase 8 — Stage 5: Phase 8 Art Pass, Co-op Playtest & `1.3.0` Checkpoint
+- [x] **Complete (`334/334` GameTests Green, `lint_art.py --strict` Clean, Red-Proof Confirmed, `1.3.0` JAR Built)**
+- **Why & Decisions:** Run a final Phase 8 art/asset audit, close cross-feature interaction edges between adult dragon mounts and Pet Battle Arena sparring, document Phase 8 features in the Artilian Field Guide, and ship the `1.3.0` milestone JAR:
+  1. **Cross-Feature Dragon Mount & Arena Guards (`PetDragonEntity`):** Added `PetWhistleItem` pass-through in `mobInteract` so whistle stance/rally commands reach adult mounts cleanly, and added `!this.isSparring()` guards to `tryMount` and `canAddPassenger` so an adult dragon actively sparring in a Pet Battle Arena cannot be mounted mid-duel.
+  2. **Field Guide Phase 8 Pages (`FieldGuideContent`, `ArtilianLanguageProvider`, `FieldGuideGameTests`):** Expanded the Field Guide from `18` to `21` illustrated pages across 8 chapters, adding `Pet Leveling & Evolution`, `Pet Battle Arena` (under `Pets`), and `Rideable Dragon Mounts` (under `Dragon Jungle`).
+  3. **Full-Roster & Checkpoint Sign-Off (`Phase8SignOffGameTests`):** Verified all 4 Phase 8 recipes, all 6 Phase 8 item/block textures, all `15` evolved pet `.geo.json`/`.png`/`_glowmask.png`/`.animation.json`/lang bundles, all `3` adult dragon mount bundles, kid-safe defaults, and the live sparring-blocks-mounting cross-feature guard.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Cross-feature guards & Field Guide pages | `phase-8-stage-5-checkpoint` | `PetDragonEntity` (`PetWhistleItem` pass-through + `!isSparring()` mount guards), `FieldGuideContent` (`18` → `21` pages), `ArtilianLanguageProvider`, `FieldGuideGameTests`, `./gradlew runData`. |
+  | 2 Sign-off tests, red-proof, art lint & `1.3.0` build | `phase-8-stage-5-checkpoint` | `Phase8SignOffGameTests` (`2` new tests, `334/334` green), red-proof confirmed, `lint_art.py --strict` clean across all 56 models, `mod_version=1.3.0` (`adventures-in-artilian-1.3.0.jar`). |
+
+- **Tests & Red-proofs (`Phase8SignOffGameTests`, `334/334` green):**
+  - `phase8ArtAssetsRecipesLangAndFullRosterCoverage`
+  - `phase8CoopSafetyInvariantsAndCrossFeatureGuardsHold` (red-proof: removed `!this.isSparring()` from `PetDragonEntity#tryMount` and `#canAddPassenger` → `phase8coopsafetyinvariantsandcrossfeatureguardshold` failed, exit 1 → restored green)
+- **Security Gate:** `P8-01` + Phase 8 cross-feature guard (`!isSparring()` mount block) verified green.
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`334/334` green), `adventures-in-artilian-1.3.0.jar` built; live `./gradlew runClient` / LAN co-op check pending family playtest.
+
 ### Phase 9: Co-op Home, Chester Upgrades & Magic Expansion (`1.3.1` → `1.4.0`)
 
 - **Goal:** Reward base-building, expand Chester & magic progression, and elevate audio/VFX polish.
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.3.1` | Chester Upgrades & Cosmetics | Expandable pouches (`27` → `54` slots), optional pickup magnet, craftable Chester hats/themes while keeping sleeping disguise & `P1-01`–`P1-06` owner-only security | ⏹ Planned |
-| 2 | `1.3.2` | Magic Expansion & New Staves | Mana Crystal max-mana upgrades + 4 new playful `KidSafeTargets`-safe spells/staves & HUD polish | ⏹ Planned |
-| 3 | `1.3.3` | Co-op Base Decor & Trophy Displays | Boss trophy pedestals, pet beds/perches, biome lanterns, weapon/armor racks | ⏹ Planned |
-| 4 | `1.4.0` | Custom Soundscape, VFX Pass & `1.4.0` Checkpoint | Custom spell/pet/boss sound & particle polish and `1.4.0` CurseForge JAR | ⏹ Planned |
+| 1 | `1.3.1` | Chester Upgrades & Cosmetics | Expandable pouches (`27` → `54` slots), optional pickup magnet, craftable Chester hats/themes while keeping sleeping disguise & `P1-01`–`P1-06` / `P9-01` owner-only security | ✅ Complete (`1.3.1`) |
+| 2 | `1.3.2` | Magic Expansion & New Staves | Mana Crystal max-mana upgrades + 4 new playful `KidSafeTargets`-safe spells/staves & HUD polish | ✅ Complete (`1.3.2`) |
+| 3 | `1.3.3` | Co-op Base Decor & Trophy Displays | Boss trophy pedestals, pet beds/perches, biome lanterns, weapon/armor racks | ✅ Complete (`1.3.3`) |
+| 4 | `1.4.0` | Custom Soundscape, VFX Pass & `1.4.0` Checkpoint | Custom spell/pet/boss sound & particle polish and `1.4.0` CurseForge JAR | ✅ Complete (`1.4.0`) |
 
-### Phase 10: Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale (`1.4.1` → `2.0.0`)
+#### Phase 9 — Stage 1: Chester Upgrades & Cosmetics (`1.3.1`)
+- [x] **Complete (`339/339` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `P9-01` HELD, `1.3.1` JAR Built)**
+- **Art Brief (Chester Hats, Paint Themes & Upgrade Icons, `256×128` sheets):**
+  - Expanded `chester.geo.json` (`128×64` UV layout) with 3 lid-mounted 3D hat groups (`hat_explorer`, `hat_crown`, `hat_wizard` + angled `hat_wizard_tip`) in `[64..128, 0..64]` with zero UV overlap; `chester_sleep.geo.json` untouched so sleeping disguise stays 1:1 vanilla oak chest.
+  - Updated `tools/art/make_chester_art.py` to generate 6–8 stop shaded `256×128` sheets for `oak` (`chester.png`), `starlight` (`chester_starlight.png`), and `dragonscale` (`chester_dragonscale.png`), plus 7 crisp `16×16` item icons (`chester_pouch_upgrade.png`, `chester_magnet_charm.png`, `chester_explorer_hat.png`, `chester_crown.png`, `chester_wizard_hat.png`, `chester_starlight_paint.png`, `chester_dragonscale_paint.png`); 4-angle preview rendered at `qa/evidence/previews/chester_hats.png`.
+- **Why & Decisions:**
+  1. **54-Slot Pouch Expansion (`ChesterData` + `ChesterEntity#createMenu`):** `ChesterData` keeps `SLOTS = 27` for fresh players and adds `EXPANDED_SLOTS = 54`, using `resizePreservingItems()` before/after `ItemStackHandler#setSize` so existing items never wipe on upgrade or reload. `ChesterEntity#createMenu` opens `ChestMenu.sixRows` when upgraded.
+  2. **Owner-Only Pickup Magnet (`ChesterUpgrades#tickPickupMagnet`):** Craftable `Chester Magnet Charm` installs and enables a `5.0`-block item vacuum (when awake, magnet ON, and owner within `16` blocks) that skips `hasPickUpDelay()` drops and skips any `ItemEntity` targeted to another player (`P9-01`). `Shift + Right-Click` with `Chester Whistle` (or reusing the charm) toggles magnet ON/OFF.
+  3. **Reusable Cosmetics & Preserved Sleep Disguise (`ChesterHat`, `ChesterTheme`, `ChesterModel`):** Craftable `Explorer Hat`, `Royal Crown`, `Wizard Hat`, `Starlight Paint`, and `Dragonscale Paint` toggle cleanly on right-click and sync via `EntityDataAccessor`s; `ChesterModel` hides all hats and switches to `VANILLA_CHEST_TEXTURE` whenever `chester.isAsleep()`.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Art Brief, Geo Hats, Themes & Icons | `phase-9-stage-1-chester-upgrades` | `chester.geo.json`, `make_chester_art.py`, `chester.png`, `chester_starlight.png`, `chester_dragonscale.png`, 7 item icons, `qa/evidence/previews/chester_hats.png`, `lint_art.py --strict` clean across all 56 models. |
+  | 2 Upgrades, Cosmetics, Registry & Datagen | `phase-9-stage-1-chester-upgrades` | `ChesterHat`, `ChesterTheme`, `ChesterUpgrades`, `ChesterUpgradeItem`, `ChesterCosmeticItem`, `ChesterData`, `ChesterEntity`, `ChesterService`, `ChesterModel`, `ArtilianItems`, `ArtilianCreativeTabs`, `ArtilianItemModelProvider`, `ArtilianRecipeProvider`, `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, Red-Proofs, `P9-01` & `1.3.1` Build | `phase-9-stage-1-chester-upgrades` | `ChesterUpgradesGameTests` (`5` new tests, `339/339` green), `security/FINDINGS.md` (`P9-01` HELD), `mod_version=1.3.1` (`adventures-in-artilian-1.3.1.jar`). |
+
+- **Tests & Red-proofs (`ChesterUpgradesGameTests`, `339/339` green):**
+  - Red-proof #1: returned `false` in `ChesterUpgrades.isUpgradesEnabled()` → `4` `ChesterUpgradesGameTests` failed (exit 4) → restored green.
+  - Red-proof #2 (`P9-01`): bypassed `chester.isOwner(player)` in `ChesterUpgrades.tryApplyUpgradeOrCosmetic` → `p9_01_nonownercannotapplyupgradestogglemagnetchangecosmeticsorhijackmagnet` failed (exit 1) → restored green.
+- **Security Gate:** `P9-01` (`HELD` in `security/FINDINGS.md`: owner-only upgrade/cosmetic/magnet mutations and `ItemEntity#getTarget()` isolation).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`339/339` green), `adventures-in-artilian-1.3.1.jar` built; live `./gradlew runClient` check pending family playtest.
+
+#### Phase 9 — Stage 2: Magic Expansion & New Staves (`1.3.2`)
+- [x] **Complete (`344/344` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `P9-02` HELD, `1.3.2` JAR Built)**
+- **Art Brief (`16×16` Item Icons in `tools/art/make_wand_art.py`):**
+  - Added 5 distinct `DESIGN.md`-palette silhouettes: `mana_crystal.png` (faceted `#47B8FF`/`#9C5CFF` gem in Sunsteel setting), `frost_blossom_staff.png` (6-point ice-snowflake blossom), `bubble_bounce_wand.png` (iridescent sky-cyan & rose-pink bubble ring), `starfall_lantern_staff.png` (curved staff with glowing Sunsteel lantern), and `starlight_vortex_staff.png` (swirling violet/cyan gravity orb).
+- **Why & Decisions:**
+  1. **Mana Crystal Max-Mana Upgrades (`ManaData`, `ManaCrystalItem`, `ManaService#tryUseManaCrystal`):** Consumable `Mana Crystal` permanently raises max Mana by `+20` per crystal up to `5` times (`100` → `200` max Mana), refills Mana on upgrade, scales auto-regen (`5` → `7` per interval), persists via NBT (`CrystalUpgrades`) and `copyOnDeath()`, rejects spectators and over-cap usage without consuming items, and keeps `ManaSyncPayload(mana, maxMana)` wire-compatible.
+  2. **4 New Kid-Safe Playful Staves & Wands (`WandSpell`, `ManaService`):** `Frost Blossom Staff` (`25` Mana, `20`t, AoE `6.0`b magic chill + Slowness III + Weakness + `180` freeze ticks), `Bubble Bounce Wand` (`20` Mana, `18`t, ray-snapped `6.5`b bounce + Levitation + Glowing on foes + Jump Boost II & Slow Falling on nearby allies), `Starfall Lantern Staff` (`35` Mana, `25`t, up to `3` starbeams for `8.0F` + Glowing + Night Vision `400`t for nearby players), and `Starlight Vortex Staff` (`40` Mana, `30`t, ray-snapped `6.5`b inward pull + `7.0F` + Slowness II + Glowing). All 4 filter offensive targets via `KidSafeTargets.isValidOffensiveTarget` with zero block griefing.
+  3. **Mana HUD Polish (`ManaHudOverlay`):** Smooth client fill interpolation, Mana Crystal upgrade pips (`1..5`) along the top border, and held-wand/staff preview (Starlight Cyan / Brimstone Coral border tint, track cost notch, and `-<cost>` badge).
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Item Art (`make_wand_art.py`) | `phase-9-stage-2-magic-expansion` | `mana_crystal.png`, `frost_blossom_staff.png`, `bubble_bounce_wand.png`, `starfall_lantern_staff.png`, `starlight_vortex_staff.png`, `lint_art.py --strict` clean. |
+  | 2 Mana Crystal, 4 Staves, HUD & Datagen | `phase-9-stage-2-magic-expansion` | `ManaData`, `ManaCrystalItem`, `WandSpell`, `ManaService`, `ManaHudOverlay`, `ArtilianItems`, `ArtilianCreativeTabs`, `ArtilianItemModelProvider`, `ArtilianRecipeProvider`, `ArtilianLanguageProvider`, `./gradlew runData`. |
+  | 3 GameTests, Red-Proofs, `P9-02` & `1.3.2` Build | `phase-9-stage-2-magic-expansion` | `MagicExpansionGameTests` (`5` new tests, `344/344` green), `security/FINDINGS.md` (`P9-02` HELD), `mod_version=1.3.2` (`adventures-in-artilian-1.3.2.jar`). |
+
+- **Tests & Red-proofs (`MagicExpansionGameTests`, `344/344` green):**
+  - Red-proof #1: returned `false` in `ManaService.isManaCrystalUpgradeEnabled()` → `manaCrystalUpgradesMaxManaUpToCapPersistsAndRejectsSpectator` failed (exit 1) → restored green.
+  - Red-proof #2 (`P9-02`): replaced `isValidOffensiveTarget(caster, e)` with `e != caster` in `ManaService.castFrostBlossomStaff` → `p9_02_allNewStavesStrictlyRespectKidSafeTargetsAndZeroBlockGriefing` & `frostBlossomAndBubbleBounceSpellsWorkAndProtectAllies` failed (exit 2) → restored green.
+- **Security Gate:** `P9-02` (`HELD` in `security/FINDINGS.md`: all 4 new staves enforce `KidSafeTargets.isValidOffensiveTarget` and zero block griefing).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`344/344` green), `adventures-in-artilian-1.3.2.jar` built; live `./gradlew runClient` check pending family playtest.
+
+#### Phase 9 — Stage 3: Co-op Base Decor & Trophy Displays (`1.3.3`)
+- [x] **Complete (`349/349` GameTests Green, `lint_art.py --strict` Clean, Red-Proofs Confirmed, `P9-03` HELD, `1.3.3` JAR Built)**
+- **Art Brief (`16×16` Textures in `tools/art/make_base_decor_art.py` & Sculpted Non-Boxy 3D Block Models):**
+  - Generated 6–8 stop shaded `DESIGN.md`-palette textures for `trophy_pedestal_{top,side,bottom}.png`, `pet_bed_{top,side,bottom}.png`, `pet_perch_{top,side}.png`, `display_rack_{wood,trim}.png`, and 4 biome lanterns (`crystal_lantern.png`, `ember_lantern.png`, `eye_lantern.png`, `dragon_lantern.png` in vanilla `template_lantern` UV layout + matching `16×16` item icons).
+  - Authored sculpted non-boxy 3D block models (`trophy_pedestal.json`, `pet_bed.json`, `pet_perch.json`, `display_rack.json`) with stepped plinths, rimmed cushions, elevated crossbars, and twin-post armor/weapon frames.
+- **Why & Decisions:**
+  1. **Boss Trophy Pedestal (`TrophyPedestalBlock`, `TrophyPedestalBlockEntity`, `TrophyPedestalRenderer`):** Displays `BossTrophyItem` or `AdventureBadgeItem` floating/spinning above the plinth (`OCCUPIED` toggles light `4` → `12`, themed particles every `40`t), supports clean swap and single-drop `onRemove`, and exposes zero `Container`/`IItemHandler` capabilities.
+  2. **Pet Bed & Pet Perch (`PetBedBlock`, `PetPerchBlock`, `PetRestBlockEntity`):** Assigns the nearest owner-tamed non-sparring pet within `8` blocks, gently places it in `PetStance.HOLD`, heals `+2.0F` every `40`t (+`1` affinity every `200`t), enforces owner-only release (`P9-03`), and safely returns the pet to `PetStance.GUARD` on owner click or block break.
+  3. **4 Biome Lanterns (`BiomeLanternBlock`):** `Crystal Lantern`, `Ember Lantern`, `Eye Lantern`, and `Dragon Lantern` extend `LanternBlock` with standing/hanging cutout models, full light level `15`, and subtle biome-matched `animateTick` particles.
+  4. **Weapon & Armor Display Rack (`DisplayRackBlock`, `DisplayRackBlockEntity`, `DisplayRackRenderer`):** Stores 1 weapon/wand/tool (slot `0`) + 4 armor pieces (`HEAD`/`CHEST`/`LEGS`/`FEET` in slots `1..4`), supports `Shift + Right-Click` quick-swap armor with the player's worn slots, and exposes zero `Container`/`IItemHandler` capabilities.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Art & Sculpted 3D Models | `phase-9-stage-3-base-decor` | `make_base_decor_art.py`, 18 block/item textures, `trophy_pedestal.json`, `pet_bed.json`, `pet_perch.json`, `display_rack.json`. |
+  | 2 Decor Blocks, BlockEntities & Renderers | `phase-9-stage-3-base-decor` | `BaseDecorService`, `TrophyPedestalBlock/Entity`, `PetBedBlock`, `PetPerchBlock`, `PetRestBlockEntity`, `BiomeLanternBlock`, `DisplayRackBlock/Entity`, `TrophyPedestalRenderer`, `DisplayRackRenderer`, `ArtilianClient`. |
+  | 3 Registries & Datagen | `phase-9-stage-3-base-decor` | `ArtilianBlocks`, `ArtilianBlockEntities`, `ArtilianItems`, `ArtilianCreativeTabs`, `BlockState`, `ItemModel`, `BlockLoot`, `BlockTags`, `Recipe`, `Language` providers, `./gradlew runData`. |
+  | 4 GameTests, Red-Proofs, `P9-03` & `1.3.3` Build | `phase-9-stage-3-base-decor` | `BaseDecorGameTests` (`5` new tests, `349/349` green), `security/FINDINGS.md` (`P9-03` HELD), `mod_version=1.3.3` (`adventures-in-artilian-1.3.3.jar`). |
+
+- **Tests & Red-proofs (`BaseDecorGameTests`, `349/349` green):**
+  - Red-proof #1: returned `false` in `BaseDecorService.isDecorInteractionsEnabled()` → `4` `BaseDecorGameTests` failed (exit 4) → restored green.
+  - Red-proof #2 (`P9-03`): bypassed `assignedOwnerUuid` owner check in `PetRestBlockEntity#handleInteract` → `p9_03_baseDecorEnforcesHopperImmunitySpectatorGateBreakIntegrityAndPetOwnerProtection` failed (exit 1) → restored green.
+- **Security Gate:** `P9-03` (`HELD` in `security/FINDINGS.md`: hopper/capability immunity on Trophy Pedestal & Display Rack, spectator rejection, exact-once item drop on break, and owner-only Pet Bed/Perch release).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`349/349` green), `adventures-in-artilian-1.3.3.jar` built; live `./gradlew runClient` check pending family playtest.
+
+#### Phase 9 — Stage 4: Custom Soundscape, VFX Pass & `1.4.0` Checkpoint
+- [x] **Complete (`351/351` GameTests Green, `lint_art.py --strict` Clean, Red-Proof Confirmed, `1.4.0` JAR Built)**
+- **Art & Audio Brief:**
+  - Synthesized `12` mono `44.1 kHz` OGG Vorbis sound effects in `tools/audio/make_soundscape.py` (`<= 0.85` peak, smooth ADSR envelopes, zero clipping): 5 spell SFX (`spell/mana_crystal_chime`, `spell/frost_blossom`, `spell/bubble_bounce`, `spell/starfall_lantern`, `spell/starlight_vortex`), 3 pet SFX (`pet/pet_capture`, `pet/pet_evolve`, `pet/pet_spar_bell`), 2 boss SFX (`boss/telegraph_bell`, `boss/impact_boom`), `chester/chester_upgrade`, and `decor/trophy_chime`.
+  - Generated `3` animated `16×16` RGBA particle sprite families (`starlight_spark_0..2`, `frost_petal_0..2`, `trophy_glint_0..2`) via `tools/art/make_particle_art.py` + `particles/*.json` manifests.
+- **Why & Decisions:**
+  1. **Custom Soundscape & Particle Registries (`ArtilianSounds`, `ArtilianParticles`, `ArtilianSparkleParticle`):** Registered all 12 variable-range `SoundEvent`s, 3 `SimpleParticleType`s, fullbright `ArtilianSparkleParticle` client renderer, and `ArtilianSoundDefinitionsProvider` generating `sounds.json` with subtitles.
+  2. **Shared VFX Helper & System Wiring (`ArtilianVfx`):** Added `ArtilianVfx` (`isCustomSoundscapeEnabled`, `resolveSound`, `playSound`, `spawnRing`, `spawnSpiral`) and wired custom audio/particles into `ManaService`, `PetService`, `PetSparringService`, `BossTelegraphs`, `ArtilianBossEntity`, `ChesterUpgrades`, and `TrophyPedestalBlockEntity`.
+  3. **Field Guide Phase 9 Pages & `1.4.0` Checkpoint (`FieldGuideContent`, `Phase9SignOffGameTests`):** Expanded Field Guide from `21` to `24` pages (`chester_upgrades`, `magic_expansion`, `coop_base_decor`) and verified all 12 OGGs, 3 particle bundles, 20 Phase 9 recipes, and kid-safe defaults.
+- **Sub-stages:**
+
+  | Sub-stage | Commit | Summary & Verification |
+  |---|---|---|
+  | 1 Soundscape & Particle Art | `phase-9-stage-4-soundscape-vfx` | `tools/audio/make_soundscape.py` (12 OGGs), `tools/art/make_particle_art.py` (9 PNGs + 3 JSON manifests). |
+  | 2 Registries, `ArtilianVfx` & System Wiring | `phase-9-stage-4-soundscape-vfx` | `ArtilianSounds`, `ArtilianParticles`, `ArtilianSparkleParticle`, `ArtilianVfx`, `ArtilianMod`, `ArtilianClient`, and wiring in `ManaService`, `PetService`, `PetSparringService`, `BossTelegraphs`, `ArtilianBossEntity`, `ChesterUpgrades`, `TrophyPedestalBlockEntity`. |
+  | 3 Datagen, Field Guide & `1.4.0` Checkpoint | `phase-9-stage-4-soundscape-vfx` | `ArtilianSoundDefinitionsProvider`, `FieldGuideContent` (`21` → `24` pages), `ArtilianLanguageProvider`, `Phase9SignOffGameTests` (`2` new tests, `351/351` green), red-proof confirmed, `mod_version=1.4.0` (`adventures-in-artilian-1.4.0.jar`). |
+
+- **Tests & Red-proofs (`Phase9SignOffGameTests`, `351/351` green):**
+  - `phase9SoundscapeParticlesRecipesAndArtAssetsComplete`
+  - `phase9SoundscapeWiringVfxAndCoopSafetyInvariantsHold` (red-proof: flipped `ArtilianVfx.isCustomSoundscapeEnabled()` to `false` → `phase9soundscapewiringvfxandcoopsafetyinvariantshold` failed, exit 1 → restored green)
+- **Security Gate:** `n/a` (audio, particle VFX, Field Guide pages, and checkpoint sign-off only; `P9-01`–`P9-03` and kid-safe defaults re-verified green).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, `./gradlew runGameTestServer` (`351/351` green), `adventures-in-artilian-1.4.0.jar` built; live `./gradlew runClient` check pending family playtest.
+
+### Phase 10: Pilotable Buildable Mech Suits (`1.4.1` → `1.5.0`)
+
+- **Goal:** Let Alex & Steve design, assemble, customize, and pilot modular GeckoLib mech suits—with kid-safe non-lethal shutdown, player-bound persistence, and a pet co-pilot perch—ready to bring into the `2.0` dimension.
+- **Target Scale & Giant-Mech Feel:** **8–10 blocks tall** (towering Jaeger/kaiju scale—taller than oak trees, large chest cockpit, and prominent shoulder Pet Co-Pilot perch), auto-zoomed 3rd-person piloting camera so the whole mech fits on screen, `2.5`–`3.0`-block step height to stride effortlessly over hills and fences, and one-click `Mech Recall Beacon` fold/deploy anywhere so it never gets stuck in caves or bases.
+
+| Stage | Checkpoint | Name | Scope | Status |
+|---|---|---|---|---|
+| 1 | `1.4.1` | Mech Assembly Bay & Modular Frame Core | Placeable `MechBayBlock` + assembly UI, modular slots (Chassis, Left Arm, Right Arm, Legs/Thrusters, Power Core, Paint), player-bound `MechHangarData` (`copyOnDeath()`), one-click `Mech Recall Beacon` fold/deploy anywhere, Pass-1 Art-Gate GeckoLib mech (`512×512` + `_glowmask.png`, `9.0` blocks tall, v3-grade sculpted plates & curved cutout fins/wings), owner-only & anti-dupe security (`P10-01`) | ✅ Complete |
+| 2 | `1.4.2` | Kid-Friendly Piloting, Safe Eject & Mobility Modules | Giant-scale `2.5`–`3.0`-block step height, auto-zoomed 3rd-person piloting camera, cockpit HUD (Integrity/Energy bar non-overlapping with Boss/Locator/Mana HUD), non-lethal shutdown & safe eject (`Slow Falling`, returns to Recall Beacon with zero lost parts, `P10-02`), plus swappable `Stomp Striders`, `Hover Jets`, and `Aqua Treads` | ✅ Complete |
+| 3 | `1.4.3` | Swappable Arm Modules — Combat, Mining & Co-op Utility | Visually rendered left/right arms (`Sunsteel Shield Arm`, `Starlight Plasma Cannon`, `Prismatic Drill Arm`, `Grapple/Magnet Claw`, `Dragonfire/Frost Blaster`) with strict `KidSafeTargets` filtering, `BlockEntity` protection, and configurable terrain-mining safety (`P10-03`) | ✅ Complete |
+| 4 | `1.4.4` | Material Chassis Tiers, Liveries & Pet Co-Pilot Perch | Upgrade tiers (`Sunsteel Mk.I` → `Starlight Mk.II` → `Prismatic Mk.III` → `Dragonscale Mk.IV` → `Twin-Star Mk.V`), Eye Realm & Dragon Jungle paint liveries, shoulder Pet Co-Pilot perch (active pet rides and triggers signature abilities), plus Field Guide, Advancement & Quest Board integration | ✅ Complete |
+| 5 | `1.5.0` | Phase 10 Art Pass, Co-op Mech Playtest & `1.5.0` Checkpoint | `lint_art.py --strict` across all modular chassis/arms/legs & glowmasks, custom stomp/jet/latch SFX & VFX, dual-mech LAN co-op playtest, and `adventures-in-artilian-1.5.0.jar` | 🔨 Built; playtest outstanding |
+
+- **Key Invariants & Security Gates (`P10-01`–`P10-03`):**
+  - `P10-01`: Owner-only piloting/docking/customization by default (optional explicit co-op share toggle), zero part/mech duplication on recall/dock, hopper/capability immunity on the Mech Assembly Bay.
+  - `P10-02`: Non-lethal mech shutdown (ejects pilot with `Slow Falling` + brief `Resistance`, folds mech into Recall Beacon with all modules intact—never destroyed or lost on death).
+  - `P10-03`: All offensive arms filter through `KidSafeTargets`; Drill Arm strictly skips `BlockEntity` blocks and respects kid-safe mining config.
+
+#### Phase 10 — Stage 1 (`1.4.1`): Mech Assembly Bay & Modular Frame Core
+
+- **Status:** ✅ Complete (`phase-10-stage-1-mech-assembly-bay`, `356/356` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.4.1.jar` built)
+- **Art Brief (`artilian_mech`):**
+  - **Target Height & Scale:** `144` model units (`9.0` blocks tall, `3.2`-block collision width, `4.75`-block shoulder span) — towering Jaeger/kaiju silhouette with `2.5`-block step height and chest cockpit seat at `y = 5.6`.
+  - **Silhouette & 3D Depth:** V-tapered waist-to-chest torso with diagonal hydraulic pistons, angled beveled pec plates, chamfered 3D panoramic cockpit frame, circular Arc-Reactor core, octagonal shoulder `pet_perch`, sloped pauldrons, articulated hands, angled hip skirts/tasset, flared shin greaves with rear calf pistons, splayed 3-toe stabilizer feet, and 0-thickness curved alpha-cutout V-crest crown, ear/shoulder fins, and swept scalloped dorsal thruster wings.
+  - **Palette & Glowmask:** Forged Arcane Slate (`#161320`–`#767098`) + Gunmetal (`#101118`–`#545A6E`) base anchored against Sunsteel Gold (`#7A3E0C`–`#FFE4A8`) trim/pauldrons, with Starlight Teal (`#38D9C0` / `#A8FFF0`) `_glowmask.png` on cockpit visor, circular reactor core, optic slit, knee slits, forearm conduits, thruster nozzles, swept wing veins, and shoulder perch ring (`512×512` non-overlapping UV sheet in `tools/art/make_mech_art.py`, inspected via `qa/evidence/previews/artilian_mech.png`).
+- **Why & Decisions:**
+  - `MechHangarData` is attached to the player via `ArtilianAttachments.MECH_HANGAR` with `.copyOnDeath()` so modules, unlocked parts, and mech identity survive death without item loss.
+  - `MechRecallBeaconItem` and `MechService.toggleDeployOrFold` provide one-click fold/deploy anywhere while scanning all `ServerLevel`s via `findActiveMech` to guarantee at most one active mech entity per owner.
+  - `ArtilianMechEntity` uses `512×512` UV packing with v3-grade chamfered armor plates and 0-thickness alpha-cutout fins/wings so 1:1 texel density on `9.0`-block plates passes `lint_art.py --strict` with zero flat faces or UV overlaps.
+- **Tests & Red-proofs (`MechAssemblyBayGameTests` — `5` new tests, `356/356` total):**
+  - `mechBayCustomizationAndPersistenceAcrossDeathCopy`
+  - `mechRecallBeaconOneClickDeployFoldAndGiantScale`
+  - `p10_01_ownerOnlyPilotingCustomizationAndCoopShareToggle` (red-proof #2: bypassed owner/`coopShared` check in `MechService#canPilot` → failed, exit 1 → restored green)
+  - `p10_01_antiDuplicationOnRecallDeployAndHopperImmunity` (red-proof #1: bypassed `existing != null` check in `MechService#deployMech` → failed, exit 1 → restored green)
+  - `mechStage1RecipesAndArtAssetsExist`
+- **Security Gate:** `P10-01` logged as `FIXED` in `security/FINDINGS.md` (owner-only piloting/folding/customization with explicit `coopShared` toggle, spectator gate, zero-duplication deploy, and zero `IItemHandler` capability on `MechBayBlockEntity`).
+- **Evidence & Done When:** `qa/evidence/previews/artilian_mech.png` inspected; `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, and `./gradlew runGameTestServer` (`356/356` green) all passed; `adventures-in-artilian-1.4.1.jar` built.
+
+#### Phase 10 — Stage 2 (`1.4.2`): Kid-Friendly Piloting, Safe Eject & Mobility Modules
+
+- **Status:** ✅ Complete (`phase-10-stage-2-mech-piloting-mobility`, `361/361` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.4.2.jar` built)
+- **Why & Decisions:**
+  - `MechPilotClientEvents` auto-switches first-person pilots to `THIRD_PERSON_BACK` (restored on dismount) and pulls the detached camera back to `14.5F` via `CalculateDetachedCameraDistanceEvent` so the `9.0`-block mech fits cleanly on screen.
+  - `MechCockpitHudOverlay` renders Integrity, Energy (synced via `SynchedEntityData`), and active Legs module + mode badge in the bottom-left corner (`x = 10, y = screenHeight - 54`), non-overlapping with Boss/Locator, Hotbar, and Mana/ArmorSet overlays.
+  - `MechMobility` & `ArtilianMechEntity#travel` implement `Stomp Striders` (`3.0`-block step height + `KidSafeTargets`-filtered landing shockwave), `Hover Jets` (energy-powered climb/hover/descend with automatic safe-glide fallback when depleted), and `Aqua Treads` (brisk underwater/surface stride + pilot `Water Breathing`).
+  - `MechService#emergencyFold` & `ArtilianMechEntity#removePassenger` enforce `P10-02` non-lethal shutdown and safe eject (`fallDistance = 0`, `Slow Falling`, `Damage Resistance`, and zero lost modules in `MechHangarData`).
+- **Tests & Red-proofs (`MechPilotingMobilityGameTests` — `5` new tests, `361/361` total):**
+  - `p10_02_nonLethalShutdownSafeEjectAndZeroLostParts` (red-proof #1: disabled `MechMobility#isSafeEjectEnabled()` → `p10_02_nonlethalshutdownsafeejectandzerolostparts` & `normaldismountgrantssafeejectprotectionfromgiantcockpit` failed, exit 2 → restored green)
+  - `normalDismountGrantsSafeEjectProtectionFromGiantCockpit`
+  - `stompStridersBoostStepHeightAndTriggerKidSafeShockwave` (red-proof #2: disabled `MechMobility#isMobilityModulesEnabled()` → `stompstridersbooststepheightandtriggerkidsafeshockwave`, `hoverjetsclimbconsumeenergyandsafeglidewhendepleted`, & `aquatreadswaterstrideandpilotwaterbreathing` failed, exit 3 → restored green)
+  - `hoverJetsClimbConsumeEnergyAndSafeGlideWhenDepleted`
+  - `aquaTreadsWaterStrideAndPilotWaterBreathing`
+- **Security Gate:** `P10-02` logged as `FIXED` in `security/FINDINGS.md` (non-lethal shutdown, safe eject `Slow Falling` + `Resistance` on both emergency fold and normal dismount, zero lost modules, and `KidSafeTargets` shockwave filtering).
+- **Evidence & Done When:** `./gradlew runData`, `python tools/art/lint_art.py --strict`, `./gradlew build`, and `./gradlew runGameTestServer` (`361/361` green) all passed; `adventures-in-artilian-1.4.2.jar` built.
+
+#### Phase 10 — Stage 3 (`1.4.3`): Swappable Arm Modules — Combat, Mining & Co-op Utility
+
+- **Status:** ✅ Complete (`phase-10-stage-3-mech-arms`, `366/366` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.4.3.jar` built)
+- **Art Brief (`artilian_mech` Swappable 3D Arm Attachments, `512×1024` sheet + `_glowmask.png`):**
+  - Expanded `tools/art/make_mech_art.py` UV sheet to `512×1024` (`EMBER_RAMP` + `FROST_RAMP` added alongside `SLATE_RAMP`, `GUNMETAL_RAMP`, `GOLD_RAMP`, `TEAL_RAMP`) and refactored default hands into `left_arm_standard_fist` / `right_arm_standard_fist` child bones under `left_forearm` / `right_forearm`.
+  - Authored 5 sculpted 3D attachment child bones per arm (`sunsteel_shield_arm`, `starlight_plasma_cannon`, `prismatic_drill_arm`, `grapple_magnet_claw`, `dragonfire_frost_blaster`) with 6–8 stop shaded metal/crystal/elemental ramps, emissive `_glowmask.png` zones, zero UV overlap, and 4-angle preview inspected at `qa/evidence/previews/artilian_mech_arms.png`.
+- **Why & Decisions:**
+  - `ArtilianMechModel#setCustomAnimations` toggles visibility of `left_arm_<moduleId>` and `right_arm_<moduleId>` bones so each side renders its equipped module and animates a forearm recoil kick on `LEFT_ARM_SWING` / `RIGHT_ARM_SWING`.
+  - `MechPilotClientEvents` adds `KEY_MECH_LEFT_ARM` (`R`) and `KEY_MECH_RIGHT_ARM` (`F`) firing `MechArmFirePayload(entityId, rightArm)` to `MechArmModules#fireArm`; `MechCockpitHudOverlay` displays `[L]` and `[R]` equipped arm names in the bottom-left cockpit panel (`156×64`).
+  - `ArtilianConfig.ALLOW_MECH_TERRAIN_MINING` (`allowMechTerrainMining`, default `false`) keeps `Prismatic Drill Arm` non-destructive by default; even when enabled, it strictly skips all `BlockEntity` blocks, fluids, and unbreakable/obsidian-hard blocks (`destroySpeed < 0 || >= 50`).
+  - All combat/utility arms (`Standard Gauntlet`, `Sunsteel Shield Arm`, `Starlight Plasma Cannon`, `Prismatic Drill Arm`, `Grapple / Magnet Claw`, `Dragonfire / Frost Blaster`) filter offensive hits via `KidSafeTargets.isValidOffensiveTarget`, while `Grapple / Magnet Claw` respects `ItemEntity#getTarget()` ownership.
+- **Tests & Red-proofs (`MechArmModulesGameTests` — `5` new tests, `366/366` total):**
+  - `p10_03_allCombatArmsStrictlyFilterKidSafeTargetsAndZeroBlockGriefing` (red-proof #3: bypassed `KidSafeTargets.isValidOffensiveTarget` in `MechArmModules#fireStandardFist` → failed, exit 1 → restored green)
+  - `p10_03_prismaticDrillRespectsMiningConfigAndProtectsBlockEntities` (red-proof #2: bypassed `!ArtilianConfig.isMechTerrainMiningAllowed()` in `MechArmModules#firePrismaticDrill` → failed, exit 1 → restored green)
+  - `sunsteelShieldArmProtectsAlliesHealsMechAndRepelsHostiles`
+  - `grappleMagnetClawPullsUnownedLootRespectsTargetOwnerAndYanksHostiles`
+  - `swappableArmModulesEquipPersistAndHaveGeoBonesAndLang`
+  - Red-proof #1: returned `false` in `MechArmModules#isArmModulesEnabled()` → `4` arm module tests failed (exit 4) → restored green.
+- **Security Gate:** `P10-03` logged as `FIXED` in `security/FINDINGS.md` (`KidSafeTargets` filtering including befriended pets, `allowMechTerrainMining` default `false`, `BlockEntity` protection, `ItemEntity#getTarget()` anti-hijack, and server-side pilot validation).
+- **Evidence & Done When:** `qa/evidence/previews/artilian_mech_arms.png` inspected; `python tools/art/lint_art.py --strict`, `./gradlew runData`, `./gradlew build`, and `./gradlew runGameTestServer` (`366/366` green) all passed; `adventures-in-artilian-1.4.3.jar` built.
+
+#### Phase 10 — Stage 4 (`1.4.4`): Material Chassis Tiers, Liveries & Pet Co-Pilot Perch
+
+- **Status:** ✅ Complete (`phase-10-stage-4-mech-tiers-copilot`, `372/372` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.4.4.jar` built)
+- **Art Brief (`6` bespoke `512×1024` liveries + `_glowmask.png` & `4` upgrade kit icons):**
+  - Refactored `tools/art/make_mech_art.py` to paint 6 full `512×1024` livery sheets + matching `_glowmask.png` files over the clean non-overlapping `artilian_mech.geo.json` layout: `sunsteel_gold` (`artilian_mech`), `starlight_teal` (Astral Navy + Cyan-Star glow), `arcane_slate` (Midnight Violet + Arcane Violet glow), `eye_realm` (Ocular Plum + Twilight Magenta trim + Pupil Cyan glow), `dragon_jungle` (Canopy Jade + Ember Amber trim + Emerald glow), and `twin_star_royal` (Celestial Indigo + Twin-Gold trim + Dual Solar-Gold glow).
+  - Created 4 crisp `16×16` RGBA upgrade core module icons (`starlight_mech_upgrade`, `prismatic_mech_upgrade`, `dragonscale_mech_upgrade`, `twin_star_mech_upgrade`) and extended `lint_art.py --strict` + `preview_geo.py` to validate and preview all livery variants (`qa/evidence/previews/artilian_mech_eye_realm.png`, `artilian_mech_dragon_jungle.png`, `artilian_mech_twin_star_royal.png`).
+- **Why & Decisions:**
+  - `MechTiers` scales chassis integrity (`200` → `500`), armor (`14` → `24`), speed multiplier (`1.00×` → `1.20×`), arm damage multiplier (`1.00×` → `1.65×`), fire immunity (`Dragonscale Mk.IV` & `Twin-Star Mk.V` via `ArtilianMechEntity#fireImmune()`), core energy (`100` → `260`), regen (`0.45` → `1.10`), and passive effects (Night Vision, Fire Resistance, auto-repair, Speed).
+  - `MechModuleCatalog` locks `Mk.II`–`Mk.V` chassis and cores until unlocked via crafted `MechUpgradeItem` kits (`MechService#tryUnlockTier`), while keeping all 6 liveries, arm modules, and legs available immediately.
+  - `MechCoPilotService` + `MechCoPilotPayload` (`[C]` keybind, `[X]+[C]` dismount) seat a tamed pet on the yaw-rotated right-shoulder perch (`(-2.06, 7.75, 0.0)`), separate `getPilot()` from `getCoPilotPet()`, fire kid-safe `PetSignatureAbilities` with `+8` Mech energy synergy, and preserve both pilot and Co-Pilot safely on emergency eject (`Slow Falling` + `Resistance`, zero fainting).
+  - Integrated into Field Guide (`gear` chapter `24` → `26` pages, keeping 8 sidebar tabs), Advancements (`20` → `23`: `mech_engineer`, `copilot_buddies`, `twin_star_titan`), and Co-op Quest Board (`12` → `14`: `mech_test_drive`, `copilot_patrol`).
+- **Tests & Red-proofs (`MechTiersLiveriesCoPilotGameTests` — `6` new tests, `372/372` total):**
+  - `chassisTiersAndPowerCoresScaleStatsArmorEnergyAndArmDamage` (red-proof #1: flipped `MechTiers#isTierScalingEnabled()` to `false` → `2` tests failed, exit 2 → restored green)
+  - `lockedChassisTiersRejectForgedEquipAndUpgradeKitUnlocksPersistAcrossDeath`
+  - `petCoPilotPerchBoardsTriggersKidSafeSignatureAndSurvivesEmergencyEject` (red-proof #2: flipped `MechCoPilotService#isCoPilotEnabled()` to `false` → `3` tests failed, exit 3 → restored green)
+  - `p10_04_petCoPilotEnforcesOwnerOnlyBoardingDismountSpectatorGateAndSparProtection` (red-proof #3: bypassed `pet.isOwner(player)` in `MechCoPilotService#canBoardPet` → `EXPLOITED P10-04: Non-owner boarded Alex's pet onto Steve's mech`, exit 1 → restored green)
+  - `allSixLiveriesHaveTexturesGlowmasksLangAndUpgradeRecipesExist`
+  - `phase10FieldGuideAdvancementsAndQuestBoardIntegrationWorks`
+- **Security Gate:** `P10-04` logged as `FIXED` in `security/FINDINGS.md` (owner-only Pet Co-Pilot boarding/dismount, spectator gate on perches & tier unlocks, non-owner upgrade kit block, sparring pet exclusion, and `KidSafeTargets` exclusion for `ArtilianMechEntity`).
+- **Evidence & Done When:** `qa/evidence/previews/artilian_mech_eye_realm.png`, `qa/evidence/previews/artilian_mech_dragon_jungle.png`, and `qa/evidence/previews/artilian_mech_twin_star_royal.png` inspected; `python tools/art/lint_art.py --strict`, `./gradlew runData`, `./gradlew build`, and `./gradlew runGameTestServer` (`372/372` green) all passed; `adventures-in-artilian-1.4.4.jar` built.
+
+#### Phase 10 — Stage 5 (`1.5.0`): Phase 10 Art Pass, Co-op Mech Playtest & Checkpoint
+
+- **Status:** 🔨 Built, playtest outstanding (`phase-10-stage-5-art-pass-checkpoint`, `385/385` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.5.0.jar` built)
+- **Art Brief (3 leg modules, 12 new bones):** each has to be recognizable from its outline at piloting distance.
+  - `stomp_striders`: oversized hazard-striped boots with a pile-driver ram beside each shin.
+  - `hover_jets`: rocket nacelles outboard and behind each calf, glowing nozzles, a swept stabilizer.
+  - `aqua_treads`: a tank tread each side of the foot and a fish-tail dive fin behind the shin.
+  - Cubes are appended after every existing bone, so older geometry and UVs are unchanged. All 6 liveries regenerated. `preview_geo.py` gained `--loadout left_arm,right_arm,legs`.
+- **Sound & VFX:** six synthesized sounds (`mech.step`, `mech.stomp`, `mech.jet_ignite`, `mech.jet_hover`, `mech.latch`, `mech.power_down`) with subtitles, from `make_soundscape.py --only mech`; the 12 older tracks are unchanged. Latch plays on deploy, module swap and co-pilot boarding.
+- **Why & Decisions:**
+  - Fixed `QA-16`: jump, hover, stomp and grapple launch did nothing for a real pilot. Movement now runs on the pilot's client; energy, stomp and effects run on the server.
+  - Tests for piloted movement must go through `tickRidden` and vehicle packets. Calling `travel()` on the server tests a path the game never takes.
+- **Tests & Red-proofs (`8` new, `385/385` total):**
+  - `serverAuthoritativeHoverRunsWithoutTravel`, `stompFiresFromServerTrackedFallWithoutTravel`, `jumpAndStompRoundTripThroughVehiclePackets` (red-proof #1: removed the `tickPilotSystems` call → all three and `hoverJetsClimbConsumeEnergyAndSafeGlideWhenDepleted` failed → restored green)
+  - `jumpAndStompRoundTripThroughVehiclePackets` (red-proof #2: ignored the jump key in `travel()` → "peaked at 0.0" → restored green)
+  - `phase10MechSoundsLegArtAndRecipesComplete` (red-proof #3: renamed one leg bone → "Leg module has no 3D art: left_foot_aqua_treads" → restored green)
+  - `grappleLaunchIsSentToThePilotsClient` (red-proof #4: removed the launch velocity → "strongest was 0.0" → restored green; removing only `hurtMarked` left it green, so that flag is not what the test proves)
+  - `hoverModePrecedenceAndEnergyThresholds`, `twoMechsSideBySideStayIndependent`, `phase10KidSafeInvariantsHold` (no red-proof run)
+  - Unrelated tests also failed in 4 of the 5 broken-on-purpose runs: see `QA-18`.
+- **Evidence:** `qa/evidence/previews/artilian_mech_legs_stomp_striders.png`, `artilian_mech_legs_hover_jets.png` and `artilian_mech_legs_aqua_treads.png` inspected.
+- **Outstanding:** two real clients against one server. An automated run was tried on 2026-12-23, but the PC was locked and Minecraft could not find a monitor. Nobody has yet heard the sounds or seen the leg art in game.
+
+### Phase 11: Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale (`1.5.1` → `2.0.0`)
 
 - **Goal:** Deliver a third signature dimension chosen with Alex & Steve, culminating in the `2.0.0` Grand Finale.
 
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
-| 1 | `1.4.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P10-01`) | ⏹ Planned |
-| 2 | `1.4.2` | `2.0` Dimension Biomes, Worldgen & Structures | Custom terrain, glowing flora, hand-built 3D landmarks & loot | ⏹ Planned |
-| 3 | `1.4.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
-| 4 | `1.4.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
+| 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`406/406`) |
+| 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Dark Sky: horror-movie storm terrain, random red rain, hand-built 3D landmarks & loot | 🔨 Built (`417/417`), playtest outstanding |
+| 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
+| 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
 | 5 | `2.0.0` | `2.0.0` Final Art Pass, Full Security & Co-op Sign-Off | `lint_art.py --strict`, full GameTests, and `adventures-in-artilian-2.0.0.jar` | ⏹ Planned |
+
+#### Phase 11 — Stage 1 (`1.5.1`): Third Realm Dimension & Safe Portal Ritual
+
+- **Status:** 🔨 Built (`phase-11-stage-1-third-realm-portal`, `406/406` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.5.1.jar` built). Outstanding: the kids' theme and a look in a real client.
+- **What players get:** Build a portal frame from Gaze Stone (Eye Realm) and Primal Basalt (Dragon Jungle) in any mix, then right-click inside it with a Twin-Star Core. The Core is kept. It opens `artilian:third_realm`, a flat, bright, mob-free world for now. New Field Guide page, `Third Realm Pathfinder` advancement (24 milestones) and Player Locator label.
+- **Why & Decisions:**
+  - No theme has been picked, so everything here works with any theme. The id `third_realm` is neutral and must not change once a world has used it; a theme changes the `en_us` names, colors and terrain.
+  - The ritual needs a stone from each kid's realm plus the item made from both final bosses, so the realm opens only after the first two are beaten.
+  - `RealmPortalBlock` now holds what the three portals share. The Gazing and Primal Portals keep their frames, pads and particles; the only change is that the Primal Portal's hum is pitched very slightly higher.
+  - Chunks explored on the flat terrain will stay flat after Stage 2 changes worldgen.
+- **Tests & Red-proofs (6 new in `ThirdRealmPortalGameTests`):**
+  - `p11_01_landingPadNeverReplacesAChest` (red-proof #1: skipped `aboveBlockEntities` → `EXPLOITED P11-01: landing pad of portal 0 deleted a chest and its items` → restored green)
+  - `p11_01_arrivalIsNeverInVoidOrRockAndHasAWayBack` (red-proof #2: used the raw hint height → this, `P4-01` and `P5-01` failed → restored green)
+  - `twinStarCoreLightsMixedStoneFrameAndIsKept`, `thirdRealmPortalNeedsTheRightFrameAndKey` (red-proof #3: swapped in the Primal Portal frame tag → both failed → restored green)
+  - `thirdRealmDimensionLoadsWithSafePlaceholderTerrain`, `enteringThirdRealmGrantsPathfinder` (no red-proof run)
+- **Real server check (2026-12-23):** GameTests only create the Overworld, so a throwaway `runServer` world was used. Terrain, biome and portal loaded; a pig went through, the return portal and pad were built, and a second pig came back out of the original portal. A control pig used the Primal Portal.
+- **Security Gate:** `P11-01` logged as `FIXED` in `security/FINDINGS.md`.
+- **Not checked:** nothing was seen in a client (portal look, sounds, sky, guide page layout), and no real player has walked through.
+
+##### Follow-up in `1.5.1`: dragon flight controls (`QA-17`, `QA-22`)
+
+- **What changed:** Space climbs and C descends on an adult dragon, and hovering no longer gets the rider kicked from a server.
+- **Why it broke:** Same cause as the mechs (`QA-16`). Vanilla moves a ridden dragon only on the rider's own client, but the keys were sent only to the server, and the server never switched gravity off.
+- **Test & red-proofs:** `DragonMountGameTests.climbHoverAndDescendRoundTripWithoutAFlyingKick` flies a dragon through the real vehicle packet handler.
+  - Server gravity switch off → `Hovering must not get the rider kicked for flying`, and the log shows vanilla's own kick → restored green.
+  - Climb speed set to 0 → this test and `kidFriendlyFlightAscendHoverDescendAndSpeciesSpeeds` failed → restored green.
+- **Not checked:** the line in `DragonMountClientEvents` that hands the keys to the client's dragon. GameTests cannot run client code, and `runClient` could not open a window (no monitor attached). It needs the playtest.
+
+#### Phase 11 — Stage 2 (`1.5.2`): Dark Sky Terrain, Sky & Landmarks
+
+- **Status:** 🔨 Built (`417/417` GameTests, `./gradlew build` green, `adventures-in-artilian-1.5.2.jar`). Outstanding: the family playtest and a look at the textures changed after the critic.
+- **What players get:** 25 new blocks, jagged black hills with dead trees and pools, a storm sky with two cloud layers and far-off lightning, a face in the clouds during some flashes, and gray rain that turns red about one storm in ten. A Hollow House and a Graveyard to loot. No mobs until Stage 3.
+- **Theme:** Alex and Steve picked dark sky: storm-dark, scary like a horror movie, with a random red rain that looks like blood.
+- **Asset list and drafts:** `qa/reference/dark-sky/ASSETS.md`.
+- **Why & Decisions:**
+  - Black, ash and bone, with red saved for the red rain and the pools it turns. The first draft (gold lightning, teal grass) was dropped the same day: it looked like a fantasy storm.
+  - The scares are things you notice: a face in the clouds during a flash, handprints, a lit window with someone in it. No gore.
+  - Black pools are always there and turn to blood while the red rain falls (a kid's idea). The change is only in how they are drawn. No blocks are placed, so player builds are safe.
+  - The kids draw the creatures. The agent drafts blocks, plants, sky and landmarks, and the owner approves the pictures.
+  - Lightning in the sky is a picture far away, one flash at a time: no strobing, no damage, no fires.
+  - Every kid-safe default stays: pets faint and never die, Chester is safe, nothing breaks blocks.
+  - Red rain lasts two to three minutes and is worked out from the world's clock, so everyone in the realm sees it at once. It changes the look and sound only. Somebody with cheats can start one with `/artilian redrain`.
+  - Pools are one block deep and harmless to walk through.
+  - `showDarkSkyScares` is a setting for each player (Mods menu, Adventures in Artilian, Config). Off hides the face, the red rain and the blood pools.
+  - Both landmarks share one structure set. With a set each, the first look in the game found a house built on top of a graveyard.
+- **Tests & Red-proofs (11 new in `DarkSkyGameTests`, one replaced in `ThirdRealmPortalGameTests`).** Each control was switched off alone, only its own test failed, and all `417` passed with everything back on:
+  - `p11_02_deadTreesNeverReplaceAChestOrABuild`: branches ignore what is in the way → `EXPLOITED P11-02: a dead tree (seed 0) deleted a chest and its items`
+  - `p11_02_poolsOnlyReplaceDeadTurf`: pools ignore the ground they dig into → `EXPLOITED P11-02: a black pool (seed 0) replaced a build`
+  - `onlyCheatersCanCallTheRedRain`: permission check removed → failed
+  - `lightningNeverStrobes`: gap between flashes removed → failed, 69 ticks apart where 80 is the least allowed
+  - `landmarksOnlyGenerateInTheDarkSky`: graveyard also given its own set → failed
+  - No red-proof run on the other six.
+- **Security Gate:** `P11-02` logged as `FIXED` in `security/FINDINGS.md`.
+- **Art pipeline:** all ten texture briefs went through the checks and a critic (a fresh Claude that saw only the sheets): five passed, five needed fixes. One round of fixes was made and nobody has reviewed the result yet. Changed: Thundercloud, Charged Thunderstone, Dead Turf, Haunted Glass, Screaming Log, log ends, Tattered Leaves, Dead Sapling, both plants, Gravestone, Watcher Lantern, the portal, both pools, the rain and the particles.
+- **Seen in the real client (2026-12-25):** a throwaway creative world, by an agent and a script, not by a player. Pictures in `qa/evidence/phase-11-stage-2/`. The first look showed rain so thick it hid the world; it has a third of the drops now. About 1,600 to 2,100 frames a second on the dev PC in a small window.
+- **Art Brief, Hollow House:** 15 x 24 x 15. A rotting two-storey house with a tower whose top half sits one block out of line. Rotten planks, dead-log beams, thunderstone roof with holes. One lit window with a figure in it.
+- **Art Brief, Graveyard:** 15 x 14 x 15. A broken fence, two lantern posts, a black crypt with an open door, crooked gravestones, one open grave, one bare tree.
+- **Tools:** `make_dark_sky_art.py` (textures), `preview_blocks.py` (draws block scenes without the game), `dark_sky_scenes.py` (landmarks and pictures), `lint_blocks.py` (checks).
+- **Checks on `lint_blocks.py`:** five textures were broken on purpose on a scratch copy: a line along the edge, a flat color, a wrong size, a half see-through leaf and a missing animation file. The edge line got past the first version, which was fixed. All five are now refused.
+- **Not checked:** nobody has heard the sounds or played in the realm. The scare setting was opened but not switched in the game. A real `runServer` was not started (GameTests do run as a dedicated server). Chunks explored in `1.5.1` keep their flat ground.
 
 ---
 
-## Security Gates Summary (`P1-01`–`P6-01`)
+## Security Gates Summary (`P1-01`–`P11-02`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`284/284`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`417/417`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
@@ -1358,6 +1736,16 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P6-01` | Phase 6 Stage 4 | Phase 6 weapons/tools, armor sets, pet signatures & whistle `KidSafeTargets` / `BlockEntity` / owner audit | `Phase6SecurityProbes` | `security/abilities/README.md` |
 | `P7-01` | Phase 7 Stage 2 | Co-op Player Locator spectator privacy, config kill-switch & sneak-hide toggle | `PlayerLocatorGameTests` | `security/FINDINGS.md` |
 | `P7-02` | Phase 7 Stage 5 | Co-op Quest Board server-authoritative claim validation (uncompleted, duplicate, stale-instance, spectator) | `QuestBoardGameTests` | `security/FINDINGS.md` |
+| `P8-01` | Phase 8 Stage 4 | Pet Battle Arena non-lethal sparring knockout, zero faint/crystal cooldown, auto-heal & bystander isolation | `PetBattleArenaGameTests` | `security/FINDINGS.md` |
+| `P9-01` | Phase 9 Stage 1 | Chester upgrades/cosmetics/magnet owner-only gate & `ItemEntity#getTarget()` isolation | `ChesterUpgradesGameTests` | `security/FINDINGS.md` |
+| `P9-02` | Phase 9 Stage 2 | New Phase 9 staves/wands `KidSafeTargets` (including befriended pets) & zero block griefing | `MagicExpansionGameTests` | `security/FINDINGS.md` |
+| `P9-03` | Phase 9 Stage 3 | Base decor hopper/capability immunity, spectator gate, break drop integrity & pet rest owner-only release | `BaseDecorGameTests` | `security/FINDINGS.md` |
+| `P10-01` | Phase 10 Stage 1 | Mech owner-only piloting/docking/customization (`coopShared` toggle), spectator gate, anti-duplication deploy & Mech Bay hopper immunity | `MechAssemblyBayGameTests` | `security/FINDINGS.md` |
+| `P10-02` | Phase 10 Stage 2 | Non-lethal Mech shutdown, safe eject (`Slow Falling` + `Resistance`, zero lost parts) & `KidSafeTargets` Stomp Striders shockwave | `MechPilotingMobilityGameTests` | `security/FINDINGS.md` |
+| `P10-03` | Phase 10 Stage 3 | Mech Arm Modules `KidSafeTargets` filtering, `allowMechTerrainMining` default `false`, `BlockEntity` protection & `ItemEntity` anti-hijack | `MechArmModulesGameTests` | `security/FINDINGS.md` |
+| `P10-04` | Phase 10 Stage 4 | Pet Co-Pilot owner-only boarding/dismount, spectator gate, non-owner upgrade kit block, sparring pet exclusion & `KidSafeTargets` Mech protection | `MechTiersLiveriesCoPilotGameTests` | `security/FINDINGS.md` |
+| `P11-01` | Phase 11 Stage 1 | Third Realm safe arrival, and landing pads of all three portals never replace a chest or other block entity | `ThirdRealmPortalGameTests` | `security/FINDINGS.md` |
+| `P11-02` | Phase 11 Stage 2 | Dead trees and black pools never replace a chest or a build, and `/artilian redrain` needs cheats | `DarkSkyGameTests` | `security/FINDINGS.md` |
 
 ---
 
