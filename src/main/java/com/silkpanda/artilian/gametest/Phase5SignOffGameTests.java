@@ -169,6 +169,7 @@ public class Phase5SignOffGameTests {
         for (String lootPath : List.of(
                 "chests/dragon_roost",
                 "chests/amber_temple",
+                "chests/dragon_sanctum",
                 "entities/canopy_wyvern",
                 "entities/amber_wyvern",
                 "entities/storm_glidewing",

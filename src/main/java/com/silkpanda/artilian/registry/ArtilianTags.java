@@ -64,6 +64,8 @@ public final class ArtilianTags {
                 TagKey.create(Registries.BIOME, ArtilianMod.id("has_structure/dragon_roost"));
         public static final TagKey<Biome> HAS_AMBER_TEMPLE =
                 TagKey.create(Registries.BIOME, ArtilianMod.id("has_structure/amber_temple"));
+        public static final TagKey<Biome> HAS_DRAGON_SANCTUM =
+                TagKey.create(Registries.BIOME, ArtilianMod.id("has_structure/dragon_sanctum"));
         public static final TagKey<Biome> HAS_HOLLOW_HOUSE =
                 TagKey.create(Registries.BIOME, ArtilianMod.id("has_structure/hollow_house"));
         public static final TagKey<Biome> HAS_GRAVEYARD =

@@ -398,14 +398,15 @@ public class ArtilianBlockStateProvider extends BlockStateProvider {
             DeferredBlock<StairBlock> stairs,
             DeferredBlock<SlabBlock> slab,
             DeferredBlock<WallBlock> wall) {
-        ResourceLocation slateTexture = modLoc("block/starlight_slate");
+        String stone = BuiltInRegistries.BLOCK.getKey(stairs.get()).getPath().replace("_stairs", "");
+        ResourceLocation texture = modLoc("block/" + stone);
 
-        stairsBlock(stairs.get(), slateTexture);
-        simpleBlockItem(stairs.get(), models().getExistingFile(modLoc("block/starlight_slate_stairs")));
-        slabBlock(slab.get(), modLoc("block/starlight_slate"), slateTexture);
-        simpleBlockItem(slab.get(), models().getExistingFile(modLoc("block/starlight_slate_slab")));
-        wallBlock(wall.get(), slateTexture);
-        simpleBlockItem(wall.get(), models().wallInventory("starlight_slate_wall_inventory", slateTexture));
+        stairsBlock(stairs.get(), texture);
+        simpleBlockItem(stairs.get(), models().getExistingFile(modLoc("block/" + stone + "_stairs")));
+        slabBlock(slab.get(), texture, texture);
+        simpleBlockItem(slab.get(), models().getExistingFile(modLoc("block/" + stone + "_slab")));
+        wallBlock(wall.get(), texture);
+        simpleBlockItem(wall.get(), models().wallInventory(stone + "_wall_inventory", texture));
     }
 
     private void flowerCross(DeferredBlock<? extends Block> block) {

@@ -703,7 +703,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("guide.artilian.page.great_all_seer.title", "The Great All-Seer");
         this.add("guide.artilian.page.great_all_seer.summary", "Master of the Eye Realm, summoned with an Ocular Key.");
-        this.add("guide.artilian.page.great_all_seer.b1", "Craft an Ocular Key with Gaze Stone and use it on a Boss Altar.");
+        this.add("guide.artilian.page.great_all_seer.b1", "Craft an Ocular Key with Gaze Stone. Use it on the Boss Altar in a Gazing Sanctum.");
         this.add("guide.artilian.page.great_all_seer.b2", "Dodge its sweeping twilight beams using cover and dashes.");
         this.add("guide.artilian.page.great_all_seer.b3", "Drops the All-Seer's Lens, half of the mythic Twin-Star Core!");
         this.add("guide.artilian.page.great_all_seer.tip", "Keep All-Seer's Lens safe in Chester until you beat Dragon Jungle.");
@@ -718,7 +718,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("guide.artilian.page.embercrown_twin_star.title", "Embercrown & Twin-Star");
         this.add("guide.artilian.page.embercrown_twin_star.summary", "Defeat the Embercrown Sovereign to forge the ultimate Twin-Star set!");
-        this.add("guide.artilian.page.embercrown_twin_star.b1", "Craft a Primal Dragon Crest and use it on a Boss Altar.");
+        this.add("guide.artilian.page.embercrown_twin_star.b1", "Find the stone dragon in the Dragon Jungle. Use a Primal Dragon Crest on its Boss Altar.");
         this.add("guide.artilian.page.embercrown_twin_star.b2", "Combine Sovereign's Ember Heart + All-Seer's Lens into Twin-Star Core.");
         this.add("guide.artilian.page.embercrown_twin_star.b3", "Craft Twin-Star Blade, Staff, Tools, and Armor for co-op mastery!");
         this.add("guide.artilian.page.embercrown_twin_star.tip", "Twin-Star Harmony links Alex & Steve's teams for the grand finale!");
@@ -824,7 +824,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.all_seer_defeated.title", "All-Seer Vanquished");
         this.add("advancement.artilian.all_seer_defeated.description", "Defeat the Great All-Seer and claim the All-Seer's Lens.");
-        this.add("progression.artilian.hint.all_seer_defeated", "Craft an Ocular Key with Gaze Stone and use it on a Boss Altar.");
+        this.add("progression.artilian.hint.all_seer_defeated", "Craft an Ocular Key with Gaze Stone and use it on a Boss Altar in the Eye Realm.");
 
         this.add("advancement.artilian.dragon_jungle_traveler.title", "Dragon Jungle Explorer");
         this.add("advancement.artilian.dragon_jungle_traveler.description", "Step through a Primal Portal into Steve's Giant Dragon Jungle.");
@@ -840,7 +840,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.sovereign_slayer.title", "Sovereign Slayer");
         this.add("advancement.artilian.sovereign_slayer.description", "Defeat the Embercrown Sovereign and claim its Ember Heart.");
-        this.add("progression.artilian.hint.sovereign_slayer", "Craft a Primal Dragon Crest and use it on a Boss Altar.");
+        this.add("progression.artilian.hint.sovereign_slayer", "Use a Primal Dragon Crest on the Boss Altar at the stone dragon in the Dragon Jungle.");
 
         this.add("advancement.artilian.twin_star_legend.title", "Twin-Star Legend");
         this.add("advancement.artilian.twin_star_legend.description", "Unite both realms by forging Twin-Star endgame gear!");
@@ -945,9 +945,9 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("bestiary.artilian.tip.crystal_colossus", "Watch its glowing ground rings and strike after its slam!");
         this.add("bestiary.artilian.habitat.captain_brimstone", "Boss Altar (Emberbloom Meadows)");
         this.add("bestiary.artilian.tip.captain_brimstone", "Water and Crystal pets shine against this magma pirate!");
-        this.add("bestiary.artilian.habitat.great_all_seer", "Any Boss Altar");
+        this.add("bestiary.artilian.habitat.great_all_seer", "Boss Altar (Eye Realm)");
         this.add("bestiary.artilian.tip.great_all_seer", "Dodge its sweeping laser telegraphs and use Crystal/Sunsteel!");
-        this.add("bestiary.artilian.habitat.embercrown_sovereign", "Any Boss Altar");
+        this.add("bestiary.artilian.habitat.embercrown_sovereign", "Boss Altar (Dragon Jungle)");
         this.add("bestiary.artilian.tip.embercrown_sovereign", "Apex dragon ruler; bring Ice, Starlight, and co-op allies!");
 
         // Phase 7 Stage 5: Co-op Quest Board & Adventure Badge
