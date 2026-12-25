@@ -1,6 +1,6 @@
 # The Dark Sky mini-boss: silhouette spec
 
-From the kids' descriptions on 2026-12-24. There is no drawing. The pictures are an agent's drafts. **Nobody has said yes or no yet, nothing is animated, and nothing is in the mod.**
+From the kids' descriptions on 2026-12-24. There is no drawing. The pictures are an agent's drafts. **Nobody has said yes yet, nothing is animated, and nothing is in the mod.**
 
 ## The Spindle (placeholder name): the one to judge
 
@@ -16,11 +16,13 @@ From the kids' descriptions on 2026-12-24. There is no drawing. The pictures are
 - Four arms, with no skin on them, or open wounds.
 - Legs with a goat's bent joint, but not furry.
 
-All of it is in the model. **Added by the agent, can change:** no mouth, a slit pupil in the red eye, spines standing out from the backbone, split hooves, very long fingers, the upper arms held folded like a mantis's.
+All of it is in the model. The kids' first look at it: the face was too alien and not scary enough. The face is new since then, and **nobody has judged the new one**: a long dead face with sunken eyes, a jaw hanging much too far open, long teeth, torn cheeks and wet black hair.
+
+**Added by the agent, can change:** everything about the face except the three eyes, a slit pupil in the red eye, spines standing out from the backbone, split hooves, very long fingers, the upper arms held folded like a mantis's.
 
 - **Red:** the arms and the red eye are red because the kid asked. Otherwise red belongs to the red rain.
-- **Glow:** the red eye, and the yellow and the shine of the other two.
-- **Weight:** 941 boxes and sheets, the heaviest model so far (the mech is 211). Only one is ever out at a time, but frame rate has not been measured. Trim hidden pieces first if it drags. Blockbench reports 0 errors.
+- **Glow:** the red eye, and the yellow of the other two.
+- **Weight:** 1011 boxes and sheets, the heaviest model so far (the mech is 211). Only one is ever out at a time, but frame rate has not been measured. Trim hidden pieces first if it drags. Blockbench reports 0 errors.
 
 **Proposed, not decided:** it hunts by sound, like the Warden.
 

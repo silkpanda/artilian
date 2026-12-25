@@ -153,3 +153,10 @@ Template for an entry:
 - **Actual:** It turned the opposite way. X and Z rotations were right. Found when a face that should swing open like two doors folded back into the skull.
 - **Where:** `tools/art/preview_geo.py`, `_apply_bone_transform`; copied into `tools/art/creature_moves_picture.py`. Only the pictures were wrong: the model files and the game were not. Older models with Y rotations may have been posed by eye against the wrong picture, and **have not been looked at again**.
 - **Fix:** Y keeps its sign. Checked against GeckoLib 4.9.3's own `BakedModelFactory` (it flips x positions and X and Y rotations): 500 random points and turns now agree to within rounding, and were up to 69 units off before. No automated test covers it.
+
+### QA-24 — The sides of the sculpted eyes would flicker — FIXED (`phase-11-stage-2-dark-sky`)
+- **Steps:** Draw a Dark Sky creature's eye from the side.
+- **Expected:** Clean edges.
+- **Actual:** Speckles, because after rounding two of the eye's boxes had their sides on the same plane. The same thing would flicker in the game. Found on the Seraph; the pets, the Thunderbolt and the screamer had it too.
+- **Where:** `orb` in `tools/art/creature_sculpt.py`.
+- **Fix:** No two boxes in an eye share a side now. All the creatures were rebuilt. Nothing had shipped. No automated test covers it, and it has not been seen in the game.

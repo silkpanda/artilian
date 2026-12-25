@@ -3,6 +3,7 @@
 Used by make_night_lion.py and make_night_weaver.py. Everything is written into qa/reference/dark-sky/draft, never into the mod.
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -95,3 +96,13 @@ def draft(number, name, forms, others=()):
         for gate in report.get("moves", {}).get("gates", []):
             for v in gate["violations"][:4]: print("   ", v["message"])
     sizes(made, others).save(scenes.DRAFT / f"{number + len(forms)}-{name}-sizes.png")
+
+
+def close(name, file, yaw=28, pitch=-4, box=(0, 0, 1, .5)):
+    """A close-up under the storm. box is the part of the whole view to keep, as fractions."""
+    parts = json.loads((OUT / f"{name}.geo.json").read_text(encoding="utf-8")), *(Image.open(OUT / f"{name}{end}.png") for end in ("", "_glowmask"))
+    page = scenes.fog(scenes.sky(1500, 1000, bolts=(), rain=.5, face=None), strength=.6)
+    big = shot(None, *parts, yaw, pitch, 2600)
+    big = big.crop(tuple(round(k * v) for k, v in zip(box, big.size * 2, strict=True))); big.thumbnail((1500, 960), Image.LANCZOS)
+    page.alpha_composite(big, ((1500 - big.width) // 2, 1000 - big.height))
+    page.convert("RGB").save(scenes.DRAFT / file)

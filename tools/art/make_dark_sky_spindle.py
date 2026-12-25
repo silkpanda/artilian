@@ -8,17 +8,15 @@ ribs, a bare spine, four skinless arms, bent goat legs without fur, one red eye 
 Nothing here writes into the mod. The spec is qa/reference/dark-sky/mini-boss.md.
 """
 
-import json
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 import make_dark_sky_art as art  # noqa: E402
-from creature_draft import EYES, OUT, draft, scenes, shot  # noqa: E402
-from creature_sculpt import Sculpt  # noqa: E402
+from creature_draft import EYES, close, draft  # noqa: E402
+from creature_sculpt import Sculpt, hanging  # noqa: E402
 
 BONE = art.BONE
 BROWN = [(12, 9, 8), (21, 15, 12), (33, 24, 18), (48, 34, 25), (66, 47, 33), (87, 63, 43), (110, 82, 57)]
@@ -111,29 +109,37 @@ def spindle():
     m.both(arms)
 
     m.tube("neck", ((0, 77, -.4), (0, 81.4, -1.4), (0, 86, -4.6)), (1.7, 1.15, 1.3), BROWN, 5)
-    m.bone("head", "neck", (0, 85.4, -4.4), (6, 0, 9))
-    def hollows(p):                                                                             # sunken cheeks and temples, sockets, a bony ridge down the middle. No mouth.
-        x, y, front = np.abs(p[..., 0]), p[..., 1], p[..., 2] < -5
+    m.bone("head", "neck", (0, 85.4, -4.4), (4, 0, 11))
+    def hollows(p):                                                                             # deep sockets, a hole for a nose, sunken temples
+        x, y, front = np.abs(p[..., 0]), p[..., 1], p[..., 2] < -6
         dent = lambda cx, cy, rx, ry: np.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2))
-        return front * (-.6 * dent(1.9, 86.2, .75, 2.2) - .75 * dent(2.3, 90.4, 1.7, 1.9) - .6 * dent(0, 95.2, 1.9, 2.1) + .28 * dent(3, 88.3, .9, .5))
-    m.loft("head", "y", [(82, 0, -7.8, 1.1, 1.3), (83.8, 0, -7.4, 2, 2.3), (86.4, 0, -6.8, 2.7, 3.1), (89, 0, -6.2, 3.8, 3.9), (93.4, 0, -5.6, 4.7, 4.7), (97.4, 0, -4.8, 4.1, 4.4), (100.6, 0, -3.8, 2, 2.4)], BROWN[:6], step=1.15, fine=True, detail=.75, extra=hollows)
-    m.orb("head", 0, 95.3, -10.1, 1.9, EYES, BLACK[0], slit=True)                                              # the red one
+        return front * (-.8 * dent(1.75, 90.4, 1.35, 1.4) - .8 * dent(.35, 87.9, .45, .8) - .45 * dent(0, 94.8, 1.3, 1.6)) - .3 * dent(3.6, 92, .8, 1.6)
+    m.loft("head", "y", [(86.2, 0, -7, 2.3, 2.6), (88.4, 0, -6.6, 3, 3.3), (91.4, 0, -5.9, 3.5, 4), (95.2, 0, -5, 3.7, 4.3), (97.6, 0, -4.4, 2.8, 3.4), (98.9, 0, -4, 1.4, 1.9)], BROWN[:6], step=1.05, fine=True, detail=1.1, extra=hollows)
+    m.loft("head", "y", [(77.6, 0, -5.2, 1.5, 1.3), (82, 0, -5.4, 2.1, 1.7), (87, 0, -6, 2.2, 2)], GORE, step=1.8, light=-.2)             # down its throat
+    m.bone("jaw", "head", (0, 86.6, -4.4), (0, 0, -4))                                                        # hanging much too far open
+    m.loft("jaw", "y", [(74.6, 0, -8.4, 1.1, 1.1), (76, 0, -7.8, 2, 2.2), (77.6, 0, -7.4, 2.5, 2.7), (78.6, 0, -7.2, 2.4, 2.5)], BROWN[:6], step=1, fine=True, detail=1.1)
+    rng = np.random.default_rng(11)
+    for i, turn in enumerate(np.linspace(-72, 72, 7)):                                                     # long uneven teeth
+        x, d = np.sin(np.radians(turn)), np.cos(np.radians(turn))
+        up, low = rng.uniform(2, 3.2) + (1 if i in (1, 5) else 0), rng.uniform(1.6, 2.8) + (.9 if i in (2, 6) else 0)
+        m.horn("head", ((2.15 * x, 86.6, -7 - 2.3 * d), (2.2 * x, 86.4 - up * .5, -7.2 - 2.5 * d), (1.95 * x, 86.3 - up, -6.9 - 2.2 * d)), .36, BONE, 1.2, 3)
+        m.horn("jaw", ((2.1 * x, 78.2, -7.2 - 2.2 * d), (2.15 * x, 78.6 + low * .5, -7.4 - 2.4 * d), (1.9 * x, 78.6 + low, -7.1 - 2.1 * d)), .34, BONE, 1.2, 3)
+    m.orb("head", 0, 94.8, -9, 1.35, EYES, BLACK[0], slit=True, glint=False)                                                # the red one, in a split in the forehead
+    for dx, dy, lx, ly in ((-1.5, 1.2, -.5, 2.6), (1.5, 1.1, .4, 2.4), (-1.4, -1.2, -.3, -2.4), (1.4, -1.2, .5, -2.2)): m.horn("head", ((dx, 94.8 + dy * .2, -8.9), (dx * .9, 94.8 + dy, -9.5), (lx, 94.8 + ly, -8.8)), .42, MEAT, 1, 3)
     def eye(side, s):
-        b = f"{side}_eye"
-        m.bone(b, "head", (2.3 * s, 90.4, -8), (0, -16 * s, 0))
-        m.orb(b, 2.6 * s, 90, -9.9, 2, YELLOW, BLACK[0], pupil=.64)                                        # a black one, with yellow round it
-        m.bone(f"{side}_brow", "head", (2.4 * s, 92.3, -9), (0, -12 * s, 20 * s))                              # bone over the eye, dragged down in the middle
-        m.loft(f"{side}_brow", "z", [(-11.6, 2.3 * s, 92.4, 2, .4), (-10, 2.4 * s, 92.5, 2.6, .8), (-7, 2.8 * s, 92.5, 2.6, 1)], BROWN[:5], step=1.2, light=.02)
-        m.horn("head", ((4 * s, 87.8, -6.6), (3.5 * s, 87, -9.2), (1.9 * s, 85.6, -9.4)), .6, BROWN[2:], .8, 4)      # cheekbone
+        m.orb("head", 1.75 * s, 90.3, -9.5, 1.25, YELLOW, BLACK[0], pupil=.68, glint=False)                                   # a black one, with yellow round it
+        m.bone(f"{side}_brow", "head", (1.8 * s, 92, -9), (0, -10 * s, 17 * s))
+        m.loft(f"{side}_brow", "z", [(-10.6, 1.7 * s, 92.1, 1.5, .4), (-9.4, 1.8 * s, 92.2, 2, .7), (-7, 2.2 * s, 92.2, 2, .9)], BROWN[:5], step=1.1, light=-.05)
+        m.horn("head", ((3.2 * s, 89.4, -6.8), (3 * s, 88.4, -9.4), (1.2 * s, 87.2, -9.9)), .62, BROWN[1:], .8, 4)        # cheekbone
+        for z, x, r in ((-6.6, 2.35, .4), (-8, 2.1, .3), (-5.2, 2.2, .45)): m.tube("head", ((x * s, 87.2, z), ((x + .35) * s, 83, z + .3), ((x - .1) * s, 78.4, z)), (r, r * .6, r), MEAT, 3)    # what is left of the cheeks
+        for i, turn in enumerate((44, 72, 104, 142)):                                                       # wet black hair
+            a = np.radians(turn); x, z = 3.5 * np.sin(a) * s, -4.7 - 3.9 * np.cos(a); long = (15, 23, 25, 20)[i]
+            m.sheet_xy("head", x, 97.4 - long, z, 3.8 if i else 1.7, long, hanging(BLACK, 3 if i else 2, 70 + i * 2 + (s > 0), .12 * s), (0, -turn * s, 0), (x, 97.4, z))
     m.both(eye)
+    m.sheet_xy("head", 0, 81, -.4, 4, 16.4, hanging(BLACK, 3, 91), (0, 180, 0), (0, 97, -.4))
     return m
 
 
 if __name__ == "__main__":
     draft(28, "spindle", [(spindle(), .95, "Mini-boss")], [("Warden", .9, 2.9)])
-    parts = json.loads((OUT / "spindle.geo.json").read_text(encoding="utf-8")), *(Image.open(OUT / f"spindle{end}.png") for end in ("", "_glowmask"))
-    page = scenes.fog(scenes.sky(1500, 1000, bolts=(), rain=.5, face=None), strength=.6)
-    big = shot(None, *parts, 28, -4, 2600); w, h = big.size
-    big = big.crop((0, 0, w, round(h * .5))); big.thumbnail((1500, 960), Image.LANCZOS)
-    page.alpha_composite(big, ((1500 - big.width) // 2, 1000 - big.height))
-    page.convert("RGB").save(scenes.DRAFT / "30-spindle-close.png")
+    close("spindle", "30-spindle-close.png")

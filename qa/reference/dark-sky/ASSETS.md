@@ -35,7 +35,7 @@ Fog needs no texture. It is the biome's fog color.
 
 Sounds, made with `tools/audio` and not the asset pipeline: rain loop, a different loop for the red rain, far thunder, a creaking house, a whisper near the Screaming Log.
 
-## 1.5.3: creatures (both pets, two enemies and the mini-boss drafted, one enemy waits for the kids' ideas)
+## 1.5.3: creatures (every creature drafted)
 
 **Drafted from the kids' descriptions, not approved:**
 
@@ -45,7 +45,7 @@ Sounds, made with `tools/audio` and not the asset pipeline: rain loop, a differe
 
 | Asset | Drawing from |
 |---|---|
-| Three enemies | Two drafted: the Thunderbolt and the screamer. The third: Alex and Steve |
+| Three enemies | All drafted: the Thunderbolt, the screamer and the Seraph (`draft/31` to `draft/33`), specs in `enemies.md` |
 | Two pets | Both drafted: the night lion and the night weaver |
 | One mini-boss | Drafted: the Spindle, spec in `mini-boss.md`, pictures in `draft/28` to `draft/30` |
 | Two evolved pets | Built from the finished pets, no drawing needed |
@@ -53,15 +53,15 @@ Sounds, made with `tools/audio` and not the asset pipeline: rain loop, a differe
 
 Each creature is a model, animations, a texture and a glow layer. The counts follow the Eye Realm (three enemies) and can change with whatever the kids draw.
 
-## 1.5.4: the finale (waiting for a drawing of the boss)
+## 1.5.4: the finale (boss drafted)
 
 | Asset | Drawing from |
 |---|---|
-| The final boss | Alex and Steve |
+| The final boss | Drafted: the Blackout, spec in `final-boss.md`, pictures in `draft/34` to `draft/38` |
 | Boss summon item and trophy | No drawing needed |
 | Mythic gear that unites all three realms | Not designed yet |
 
-So the kids owe two more creatures, as drawings or descriptions: one enemy and the final boss. Photos go in `qa/reference/dark-sky/`.
+The kids have described every creature. What is left from them is yes or no on the looks, and names. Photos of any drawings go in `qa/reference/dark-sky/`.
 
 ## Rebuilding the drafts
 
@@ -72,5 +72,7 @@ So the kids owe two more creatures, as drawings or descriptions: one enemy and t
     python tools/art/make_night_weaver.py       # the night weaver
     python tools/art/make_dark_sky_enemies.py   # the Thunderbolt and the screamer
     python tools/art/make_dark_sky_spindle.py   # the mini-boss
+    python tools/art/make_dark_sky_seraph.py    # the third enemy
+    python tools/art/make_dark_sky_boss.py      # the final boss
 
 `make_dark_sky_art.py --ship` writes the textures into the mod. Run it only after the owner says yes.

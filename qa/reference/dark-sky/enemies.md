@@ -1,14 +1,15 @@
 # Dark Sky enemies: silhouette specs
 
-From the kids' descriptions on 2026-12-24. There are no drawings. The pictures are an agent's drafts. The kids like both looks. The owner has not approved shipping them, and nothing is in the mod.
+From the kids' descriptions on 2026-12-24. There are no drawings. The pictures are an agent's drafts. The kids like the first two looks; **nobody has judged the Seraph yet**. The owner has not approved shipping them, and nothing is in the mod.
 
 | Enemy | Picture | Size in the game | Boxes and sheets |
 |---|---|---|---|
 | The Thunderbolt (the kids' name) | `draft/18-thunderbolt-thunderbolt.png` | 2.5 blocks tall with antennae | 356 |
 | The screamer (placeholder name), nice | `draft/20-screamer-nice.png` | 1.0 block tall | 109 |
 | The screamer, screaming | `draft/21-screamer-screaming.png` | 1.7 blocks tall | 300 |
+| The Seraph (placeholder name) | `draft/31-seraph-enemy.png`, close up in `draft/33-seraph-close.png` | 2.8 blocks tall, hands included | 597 |
 
-`draft/19-thunderbolt-sizes.png` and `draft/22-screamer-sizes.png` show them next to a player. Blockbench reports 0 errors on all three; its warnings have not been gone through, and the parts overlap on purpose. Frame rate has not been measured, and it matters more here than for the pets, because enemies come in groups.
+`draft/19-thunderbolt-sizes.png` and `draft/22-screamer-sizes.png` show them next to a player. `draft/32-seraph-sizes.png` does the same for the Seraph. Blockbench reports 0 errors on all of them; its warnings have not been gone through, and the parts overlap on purpose. Frame rate has not been measured, and it matters more here than for the pets, because enemies come in groups.
 
 ## How they move
 
@@ -48,6 +49,27 @@ The game swaps the models when `change` ends (1.6 seconds), and `scream` starts 
 
 **Its name:** the kids pick it.
 
+## The Seraph
+
+**What the kids said:** eight arms, ten eyes, four legs, a humanoid, super scary. Think of a biblically accurate angel.
+
+**Added by the agent, can change:**
+
+- The eight arms fan out like wings, with torn feathers hanging from them.
+- Eight of the ten eyes are in the palms, one each. The other two are in the face.
+- It looks like a cracked statue: pale stone, black tears, mouth open in a scream, a ragged robe.
+- Two gold wheels stand behind the head, one inside the other, after the wheels in the Bible's own description.
+- **Glow:** the ten eyes and the wheels.
+
+**Proposed, not decided:** it stands still as a statue while you look at it, and moves when you look away.
+
+**Not animated.** At 597 boxes it is the heaviest regular enemy, and enemies come in groups, so it is the first one to trim if the game slows down.
+
+**Its name:** the kids pick it.
+
 ## Files
+
+`python tools/art/make_dark_sky_seraph.py` rebuilds the Seraph, drawn at 0.72.
+
 
 `python tools/art/make_dark_sky_enemies.py` rebuilds the models, textures, glow layers and pictures in `draft/`. The renderer draws the Thunderbolt at 0.72 and the screamer at 0.6.

@@ -150,8 +150,8 @@ class Sculpt:
                 size = np.array((r * math.cos(math.radians(deg)) * 1.08, reach, r * math.sin(math.radians(deg)) * 1.08))
                 self.box(bone, mid - size, mid + size, paint, turn, mid)
 
-    def orb(self, bone, x, y, z, r, ramp, rim, pupil=.45, slit=False):
-        """A round, bulging eye that faces forward and glows. The dark rim does not glow."""
+    def orb(self, bone, x, y, z, r, ramp, rim, pupil=.45, slit=False, glint=True):
+        """A round, bulging eye that faces forward and glows. The dark rim does not glow. Without a glint it looks dead."""
         colors, edge, x, y = np.array(ramp, np.uint8), np.array(rim, np.uint8), half(x), half(y)
 
         def paint(p, face):
@@ -161,14 +161,18 @@ class Sculpt:
             out[..., :3] = colors[np.clip(((.72 + .3 * b - .25 * d) * len(colors)).astype(int), 1, len(colors) - 1)]
             hole = (np.abs(a) < .22) & (np.abs(b) < .8) if slit else d < pupil
             out[hole, :3] = (6, 6, 8)
-            shine = np.hypot(a + .34, b - .38) < max(.2, .36 / r)
+            shine = (np.hypot(a + .34, b - .38) < max(.2, .36 / r)) & glint
             out[shine, :3] = (255, 255, 250)
             dark = (d > 1.04) | ((face != "north") & (p[..., 2] > z - .2 * r ** .5))
             out[dark, :3] = edge
             return out, ~dark & (~hole | shine)
+        seen = [set(), set()]
         for depth, size in ((0, 1.22), (.35 * r ** .5, 1), (.62 * r ** .5, .74)):
             for i, deg in enumerate((45,) if r * size < 1 else (28, 62, 45)):                    # each a hair in front of the last, so they never flicker
                 w, h = (max(.5, half(r * size * k(math.radians(deg)) * (1 if deg == 45 else 1.06))) for k in (math.cos, math.sin))
+                while w in seen[0]: w -= .03                                                      # sides on the same plane would flicker
+                while h in seen[1]: h -= .03
+                seen[0].add(w); seen[1].add(h)
                 self.box(bone, (x - w, y - h, z - depth - i * .06), (x + w, y + h, z + 2.4), paint, skip=("south",))
 
     def puff(self, bone, x, y, z, r, ramp, flat=.85, step=2.6, **look):
@@ -291,3 +295,23 @@ def locks(ramp, count, seed, bend=0.0):
                     out[h - 1 - y, x] = (*colors[int(np.clip(v * len(colors), 0, len(colors) - 1))], 255)
         return out
     return draw
+
+
+def hand(m, bone, wrist, way, face, size, ramp, claw, long=6.0, curl=.6, thumb=1, spread=.5):
+    """An open hand. way is where the fingers point, face is where the palm looks. thumb is which side the thumb is on."""
+    w, way, face = (np.array(v, float) for v in (wrist, way, face))
+    way /= np.linalg.norm(way); out = np.cross(face, way); out /= np.linalg.norm(out); face = np.cross(way, out)
+    m.tube(bone, (w - way * .5 * size, w + way * 1.4 * size, w + way * 3 * size), (.8 * size, 1.2 * size, 1.25 * size), ramp, 3)
+    for i, k in enumerate((-1.5, -.5, .5, 1.5)):
+        base, reach = w + way * 2.8 * size + out * k * .75 * size, (long * (.84, 1, .97, .8)[i]) * size
+        joint, tip = base + way * reach * .5 + out * k * spread * size - face * .6 * size, base + way * reach + out * k * spread * 1.7 * size + face * curl * size
+        m.tube(bone, (base, joint, tip), (.52 * size, .5 * size, .4 * size), ramp, 3)
+        m.horn(bone, (tip - way * .3 * size, tip + way * 1.2 * size + face * .2 * size, tip + way * 2.2 * size + face * (.4 + curl) * size), .42 * size, claw, 1, 3 if size > 1.4 else 2)
+    t = w + way * 1.2 * size + out * thumb * 1.1 * size
+    m.tube(bone, (t, t + out * thumb * 1.6 * size + way * 1.2 * size, t + out * thumb * 1.8 * size + way * 3.4 * size + face * .5 * size), (.5 * size, .5 * size, .36 * size), ramp, 3)
+
+
+def hanging(ramp, count, seed, bend=0.0):
+    """Locks that hang down instead of standing up: hair, rags, feathers."""
+    draw = locks(ramp, count, seed, bend)
+    return lambda w, h: draw(w, h)[::-1]
