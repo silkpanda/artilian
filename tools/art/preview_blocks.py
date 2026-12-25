@@ -65,6 +65,7 @@ def _sprite(lib, block, shape, k, clay):
     canvas = np.zeros((2 * HH + V, 2 * W, 4), float)
     yy, xx = np.mgrid[: canvas.shape[0], : canvas.shape[1]] + 0.5
     top_t, side_t = (lib.texture(t) for t in lib.pair(block))
+    south_t, east_t = (side_t, top_t) if shape == "grave" else (top_t, side_t) if shape == "grave_x" else (side_t, side_t)      # a headstone is written on in front only
 
     def paint(tex, u, v, inside, light):
         n = tex.shape[0]
@@ -86,9 +87,9 @@ def _sprite(lib, block, shape, k, clay):
         x, z = (total + diff) / 2, (total - diff) / 2
         paint(top_t, x, z, (x >= x0) & (x < x1) & (z >= z0) & (z < z1), LIGHT["top"])
         x = z1 + diff; y = (V + (x + z1) * HH - yy) / V                                     # the side facing south
-        paint(side_t, x, 1 - y, (x >= x0) & (x < x1) & (y >= y0) & (y < y1), LIGHT["left"])
+        paint(south_t, x, 1 - y, (x >= x0) & (x < x1) & (y >= y0) & (y < y1), LIGHT["left"])
         z = x1 - diff; y = (V + (x1 + z) * HH - yy) / V                                     # the side facing east
-        paint(side_t, 1 - z, 1 - y, (z >= z0) & (z < z1) & (y >= y0) & (y < y1), LIGHT["right"])
+        paint(east_t, 1 - z, 1 - y, (z >= z0) & (z < z1) & (y >= y0) & (y < y1), LIGHT["right"])
     return canvas
 
 

@@ -6,9 +6,9 @@ Alex and Steve picked **dark sky** on 2026-12-24: a storm-dark sky over jagged p
 
 All names are placeholders until the kids name things. The dimension's id stays `third_realm`.
 
-**Nothing here is approved yet.** The pictures in `draft/` are proposals. No texture is in the mod.
+**The 1.5.2 world is in the mod.** The owner said "Everything in 1.5 is good to go" on 2026-12-25. Many textures were changed after that because of the art critic (the list is in `PLAN.md`, Phase 11 Stage 2), and the pictures in `draft/` show the new versions.
 
-## 1.5.2: the world (27 assets, 33 texture files)
+## 1.5.2: the world (27 assets, 34 texture files)
 
 | Pipeline brief | Assets | Draft picture |
 |---|---|---|
@@ -76,4 +76,4 @@ The kids have described every creature. What is left from them is yes or no on t
     python tools/art/make_dark_sky_seraph.py    # the third enemy
     python tools/art/make_dark_sky_boss.py      # the final boss
 
-`make_dark_sky_art.py --ship` writes the textures into the mod. Run it only after the owner says yes.
+`make_dark_sky_art.py --ship` writes the textures into the mod. Run it only after the owner says yes. `dark_sky_scenes.py --export` writes the landmarks for the mod; run `./gradlew runData` after it.

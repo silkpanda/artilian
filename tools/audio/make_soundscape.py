@@ -290,6 +290,84 @@ def _synth_mech_power_down(rng: np.random.Generator) -> np.ndarray:
     return _normalize(buf)
 
 
+def _seamless(buf: np.ndarray, overlap_s: float) -> np.ndarray:
+    """Fold the tail over the start, so the end runs into the beginning with no gap. No fades: this one loops."""
+    n = int(overlap_s * SAMPLE_RATE)
+    ramp = np.linspace(0.0, 1.0, n, endpoint=False)
+    out = buf[:-n].copy()
+    out[:n] = out[:n] * np.sqrt(ramp) + buf[-n:] * np.sqrt(1.0 - ramp)
+    return out * (PEAK_LIMIT / max(1e-8, float(np.max(np.abs(out)))))
+
+
+def _drops(rng: np.random.Generator, buf: np.ndarray, count: int, low: float, high: float, length: float, gain: float) -> None:
+    for _ in range(count):
+        t = _time_axis(length)
+        pitch = rng.uniform(low, high)
+        drop = _sweep(t, pitch * 1.5, pitch, 60.0) * np.exp(-t * 5.0 / length)
+        _place_note(buf, rng.uniform(0.0, len(buf) / SAMPLE_RATE - length), drop, gain * rng.uniform(0.3, 1.0))
+
+
+def _synth_storm_rain(rng: np.random.Generator) -> np.ndarray:
+    t = _time_axis(9.0)
+    gust = 1.0 + 0.18 * np.sin(2.0 * np.pi * t / 4.0) + 0.08 * np.sin(2.0 * np.pi * t / 1.6)
+    buf = (0.55 * _band_noise(rng, len(t), 900.0, 5200.0) + 0.45 * _band_noise(rng, len(t), 180.0, 900.0)) * gust
+    _drops(rng, buf, 260, 700.0, 2200.0, 0.03, 0.16)
+    return _seamless(buf, 1.0)
+
+
+def _synth_storm_red_rain(rng: np.random.Generator) -> np.ndarray:
+    """Lower and thicker than the rain, over a slow drone that never settles on a note."""
+    t = _time_axis(9.0)
+    buf = 0.50 * _band_noise(rng, len(t), 140.0, 760.0)
+    _drops(rng, buf, 150, 130.0, 340.0, 0.09, 0.30)
+    swell = 0.6 + 0.4 * np.sin(2.0 * np.pi * t / 8.0 - 0.5 * np.pi)
+    buf += 0.20 * swell * (np.sin(2.0 * np.pi * 55.0 * t) + 0.7 * np.sin(2.0 * np.pi * 58.25 * t) + 0.3 * np.sin(2.0 * np.pi * 116.5 * t))
+    return _seamless(buf, 1.0)
+
+
+def _synth_storm_thunder(rng: np.random.Generator) -> np.ndarray:
+    dur = 5.5
+    t = _time_axis(dur)
+    buf = np.zeros(len(t), dtype=np.float64)
+    for start, gain in ((0.0, 0.6), (0.35, 1.0), (1.1, 0.7), (1.9, 0.5), (2.8, 0.3)):
+        roll = _time_axis(dur - start)
+        body = _band_noise(rng, len(roll), 32.0, 170.0) + 0.35 * _band_noise(rng, len(roll), 150.0, 480.0) * np.exp(-2.0 * roll)
+        _place_note(buf, start, body * np.minimum(1.0, roll / 0.12) * np.exp(-1.3 * roll), gain)
+    return _normalize(buf * _adsr(len(t), 0.05, 1.2))
+
+
+def _synth_storm_creak(rng: np.random.Generator) -> np.ndarray:
+    """Wood sticking and slipping: a run of tiny clicks that speeds up and slows down again."""
+    dur = 1.6
+    t = _time_axis(dur)
+    rate = 26.0 + 42.0 * np.sin(np.pi * t / dur) ** 2 + 5.0 * np.sin(2.0 * np.pi * 3.1 * t)
+    ticks = np.flatnonzero(np.diff(np.floor(np.cumsum(rate) / SAMPLE_RATE)) > 0)
+    buf = np.zeros(len(t), dtype=np.float64)
+    for at in ticks:
+        tick = _time_axis(0.05)
+        tone = np.sin(2.0 * np.pi * 410.0 * tick) + 0.6 * np.sin(2.0 * np.pi * 935.0 * tick) + 0.3 * np.sin(2.0 * np.pi * 1610.0 * tick)
+        _place_note(buf, at / SAMPLE_RATE, tone * np.exp(-85.0 * tick), rng.uniform(0.5, 1.0))
+    return _normalize(buf * np.sin(np.pi * t / dur) ** 0.5)
+
+
+def _synth_storm_whisper(rng: np.random.Generator) -> np.ndarray:
+    """Breath shaped like speech with no words in it."""
+    dur = 2.4
+    t = _time_axis(dur)
+    buf = np.zeros(len(t), dtype=np.float64)
+    start = 0.08
+    while start < dur - 0.4:
+        length = rng.uniform(0.12, 0.30)
+        part = _time_axis(length)
+        first, second = rng.uniform(380.0, 850.0), rng.uniform(1100.0, 2300.0)
+        breath = 0.7 * _band_noise(rng, len(part), first * 0.8, first * 1.25) + _band_noise(rng, len(part), second * 0.85, second * 1.2)
+        if rng.random() < 0.4:
+            breath = 0.5 * breath + 0.5 * _band_noise(rng, len(part), 3800.0, 7000.0)
+        _place_note(buf, start, breath * np.sin(np.pi * part / length) ** 1.3, rng.uniform(0.5, 1.0))
+        start += length * rng.uniform(0.75, 1.3)
+    return _normalize(buf * _adsr(len(t), 0.2, 0.7))
+
+
 def _write_ogg(samples: np.ndarray, out_path: pathlib.Path, tmp_dir: pathlib.Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     pcm16 = (samples * 32767.0).astype(np.int16)
@@ -346,6 +424,11 @@ def main() -> int:
         "mech/jet_hover.ogg": _synth_mech_jet_hover(np.random.default_rng(1004)),
         "mech/latch.ogg": _synth_mech_latch(np.random.default_rng(1005)),
         "mech/power_down.ogg": _synth_mech_power_down(np.random.default_rng(1006)),
+        "storm/rain.ogg": _synth_storm_rain(np.random.default_rng(1101)),
+        "storm/red_rain.ogg": _synth_storm_red_rain(np.random.default_rng(1102)),
+        "storm/thunder.ogg": _synth_storm_thunder(np.random.default_rng(1103)),
+        "storm/creak.ogg": _synth_storm_creak(np.random.default_rng(1104)),
+        "storm/whisper.ogg": _synth_storm_whisper(np.random.default_rng(1105)),
     }
     if args.only:
         tracks = {path: samples for path, samples in tracks.items() if path.startswith(args.only + "/")}

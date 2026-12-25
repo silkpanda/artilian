@@ -1,10 +1,12 @@
 """Dark Sky landmarks and terrain as block scenes, and the draft pictures made from them (Phase 11 Stage 2).
 
-    python tools/art/dark_sky_scenes.py       # writes the pictures into qa/reference/dark-sky/draft
+    python tools/art/dark_sky_scenes.py              # writes the pictures into qa/reference/dark-sky/draft
+    python tools/art/dark_sky_scenes.py --export     # writes the landmarks, block by block, for the mod's data generator
 
-The landmark functions are the plan for the Java builders in ArtilianStructureTemplateProvider: same size, same coordinates.
+ArtilianStructureTemplateProvider reads the exported lists, so the game gets exactly the buildings in the approved pictures.
 """
 
+import argparse
 import math
 import sys
 from pathlib import Path
@@ -20,8 +22,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DRAFT = ROOT / "qa/reference/dark-sky/draft"
 SHIPPED = ROOT / "src/main/resources/assets/artilian/textures"
 FACES = {"storm_turf": ("storm_turf_top", "storm_turf_side"), "boltwood_log": ("boltwood_log_top", "boltwood_log"),
-         "boltwood_log_face": ("boltwood_log_top", "boltwood_log_face")}
+         "boltwood_log_face": ("boltwood_log_top", "boltwood_log_face"), "gravestone": ("gravestone_side", "gravestone")}
 GLOW = ("charged_thunderstone", "storm_lantern", "bone_bloom")
+PLANS = ROOT / "src/main/resources/landmarks"
 PARTICLES = ("rain_splash", "charge_spark", "red_splash")
 
 
@@ -345,7 +348,19 @@ def world(land, red=False):
     return bg.convert("RGB")
 
 
+def export():
+    """One line per block: x y z name:shape."""
+    PLANS.mkdir(parents=True, exist_ok=True)
+    for name, build in LANDMARKS.items():
+        lines = [f"{x} {y} {z} {b}" for (x, y, z), b in sorted(build().items())]
+        (PLANS / f"{name.replace('-', '_')}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        print(name, len(lines), "blocks")
+
+
 def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--export", action="store_true", help="write the landmarks for the mod instead of the pictures")
+    if p.parse_args().export: return export()
     lib = library()
     DRAFT.mkdir(parents=True, exist_ok=True)
     board(lib).save(DRAFT / "1-blocks.png")
