@@ -154,9 +154,9 @@ public class EyeRealmSkyEffects extends DimensionSpecialEffects {
 
         // 4 horizon walls: zenith (#2B2338) -> twilight magenta-violet horizon (#5B2178)
         drawWall(tesselator, mat, -s, s, -s, s, s, -s, -s, -s, -s, s, -s, -s);
-        drawWall(tesselator, mat, s, s, s, -s, s, s, -s, -s, s, s, -s, s);
-        drawWall(tesselator, mat, -s, s, s, -s, s, -s, -s, -s, -s, -s, -s, s);
-        drawWall(tesselator, mat, s, s, -s, s, s, s, s, -s, s, s, -s, -s);
+        drawWall(tesselator, mat, s, s, s, -s, s, s, s, -s, s, -s, -s, s);
+        drawWall(tesselator, mat, -s, s, s, -s, s, -s, -s, -s, s, -s, -s, -s);
+        drawWall(tesselator, mat, s, s, -s, s, s, s, s, -s, -s, s, -s, s);
     }
 
     private static void drawWall(
