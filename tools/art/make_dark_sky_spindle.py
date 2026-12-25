@@ -134,6 +134,6 @@ if __name__ == "__main__":
     parts = json.loads((OUT / "spindle.geo.json").read_text(encoding="utf-8")), *(Image.open(OUT / f"spindle{end}.png") for end in ("", "_glowmask"))
     page = scenes.fog(scenes.sky(1500, 1000, bolts=(), rain=.5, face=None), strength=.6)
     big = shot(None, *parts, 28, -4, 2600); w, h = big.size
-    big = big.crop((round(w * .1), 0, round(w * .9), round(h * .46))); big.thumbnail((1500, 960), Image.LANCZOS)
+    big = big.crop((0, 0, w, round(h * .5))); big.thumbnail((1500, 960), Image.LANCZOS)
     page.alpha_composite(big, ((1500 - big.width) // 2, 1000 - big.height))
     page.convert("RGB").save(scenes.DRAFT / "30-spindle-close.png")
