@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "artilian:block/watcherglass_ore_shut"
+    },
+    "open=true": {
+      "model": "artilian:block/watcherglass_ore"
+    }
+  }
+}

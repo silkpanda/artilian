@@ -192,6 +192,10 @@ public class ArtilianChestLootSubProvider implements LootTableSubProvider {
         return LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.WATCHERGLASS.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(ArtilianItems.BIOME_TREAT.get())
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 5)))))
                 .withPool(LootPool.lootPool()
@@ -218,6 +222,10 @@ public class ArtilianChestLootSubProvider implements LootTableSubProvider {
 
     private static LootTable.Builder buildGazingSanctumChest() {
         return LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.WATCHERGLASS.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4)))))
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(ArtilianItems.BIOME_TREAT.get())

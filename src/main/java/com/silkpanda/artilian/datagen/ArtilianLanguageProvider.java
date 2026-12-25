@@ -421,6 +421,29 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addBlock(ArtilianBlocks.OCULAR_LEAVES, "Ocular Leaves");
         this.addBlock(ArtilianBlocks.OCULAR_SAPLING, "Ocular Sapling");
 
+        // One Road Step 4: Watcherglass
+        this.addBlock(ArtilianBlocks.WATCHERGLASS_ORE, "Watcherglass Ore");
+        this.addItem(ArtilianItems.WATCHERGLASS, "Watcherglass");
+        this.addItem(ArtilianItems.WATCHERGLASS_SWORD, "Watcherglass Sword");
+        this.add("item.artilian.watcherglass_sword.tooltip", "Hits harder from behind + Right-Click (30 Mana) Unblinking Stare!");
+        this.addItem(ArtilianItems.WATCHERGLASS_PICKAXE, "Watcherglass Pickaxe");
+        this.add("item.artilian.watcherglass_pickaxe.tooltip", "Third Eye finds the next ore + Shift+Click (25 Mana) Look Through walls!");
+        this.addItem(ArtilianItems.WATCHERGLASS_AXE, "Watcherglass Axe");
+        this.add("item.artilian.watcherglass_axe.tooltip", "Right-Click (30 Mana) Look Away + Shift+Click a far tree (20 Mana) Long Look!");
+        this.addItem(ArtilianItems.WATCHERGLASS_SHOVEL, "Watcherglass Shovel");
+        this.add("item.artilian.watcherglass_shovel.tooltip", "Soft Steps + Shift+Click (25 Mana) dig a Hide-Out and go Unseen!");
+        this.addItem(ArtilianItems.WATCHERGLASS_HOE, "Watcherglass Hoe");
+        this.add("item.artilian.watcherglass_hoe.tooltip", "Right-Click (25 Mana) Planted Eye far away | Shift+Click Crop: 5x5 Watched Pot!");
+        this.addItem(ArtilianItems.WATCHERGLASS_HELMET, "Watcherglass Hood");
+        this.addItem(ArtilianItems.WATCHERGLASS_CHESTPLATE, "Watcherglass Chestplate");
+        this.addItem(ArtilianItems.WATCHERGLASS_LEGGINGS, "Watcherglass Leggings");
+        this.addItem(ArtilianItems.WATCHERGLASS_BOOTS, "Watcherglass Boots");
+        this.add("item.artilian.watcherglass_armor.tooltip_2pc", "2/4 Eyes in the Back of Your Head — Night Vision, hunters glow!");
+        this.add("item.artilian.watcherglass_armor.tooltip_4pc", "4/4 Unwatched — Sneak to go Unseen + Hundred Eyes when hit!");
+        this.add("hud.artilian.armor_set.watcherglass", "Watcherglass %s/4");
+        this.add("effect.artilian.unseen", "Unseen");
+        this.add("message.artilian.watcherglass.nothing_hiding", "Nothing is hiding in there.");
+
         // Phase 5 Stage 1: Giant Dragon Jungle
         this.addBlock(ArtilianBlocks.PRIMAL_PORTAL, "Primal Portal");
         this.add("message.artilian.primal_portal.wrong_trophy", "This trophy can't open the Dragon Jungle. Throw in a %s!");
@@ -595,7 +618,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.ores_and_tiers.summary", "Mine glowing ores underground to climb 5 Artilian gear tiers.");
         this.add("guide.artilian.page.ores_and_tiers.b1", "Sunsteel Ore (Stone pick) shines orange-gold in caves.");
         this.add("guide.artilian.page.ores_and_tiers.b2", "Starlight Crystal Ore (Iron pick) glows deep underground.");
-        this.add("guide.artilian.page.ores_and_tiers.b3", "Boss drops unlock Prismatic, Dragonscale, and Twin-Star gear!");
+        this.add("guide.artilian.page.ores_and_tiers.b3", "Bosses open Prismatic gear and two realms: Watcherglass in one, Dragonscale in the other!");
         this.add("guide.artilian.page.ores_and_tiers.tip", "Carry Starlight Blocks for bright, kid-friendly cave lighting.");
 
         this.add("guide.artilian.page.weapon_tool_skills.title", "Weapon & Tool Skills");
@@ -700,6 +723,13 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.eye_portal_blinky.b2", "Watch out for Peepers, Oculus Slimes, and Lens Guardians.");
         this.add("guide.artilian.page.eye_portal_blinky.b3", "Befriend Blinky, a floating friendly eye pet with a gaze beam!");
         this.add("guide.artilian.page.eye_portal_blinky.tip", "Bring your Gazing Eye and some Biome Treats on your first trip.");
+
+        this.add("guide.artilian.page.watcherglass.title", "Watcherglass");
+        this.add("guide.artilian.page.watcherglass.summary", "Everything in the Eye Realm watches you. This is how you watch back.");
+        this.add("guide.artilian.page.watcherglass.b1", "Watcherglass Ore is full of eyes. They shut when you look, and open when you look away!");
+        this.add("guide.artilian.page.watcherglass.b2", "Mine it with a Diamond Pickaxe or better. Lens Guardians and the Great All-Seer drop Watcherglass too.");
+        this.add("guide.artilian.page.watcherglass.b3", "While you are Unseen, monsters forget you. Your next hit is stronger, but gives you away.");
+        this.add("guide.artilian.page.watcherglass.tip", "Wear 2 pieces and the eyes stop hiding from you. Bosses always see you.");
 
         this.add("guide.artilian.page.great_all_seer.title", "The Great All-Seer");
         this.add("guide.artilian.page.great_all_seer.summary", "Master of the Eye Realm, summoned with an Ocular Key.");
@@ -833,6 +863,10 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("advancement.artilian.dragon_hatcher.title", "Dragon Hatcher");
         this.add("advancement.artilian.dragon_hatcher.description", "Hatch a baby dragonling from a Dragon Egg.");
         this.add("progression.artilian.hint.dragon_hatcher", "Place a dragon egg on moss, or feed it Biome Treats to hatch faster.");
+
+        this.add("advancement.artilian.watcherglass_smith.title", "Look Who's Watching");
+        this.add("advancement.artilian.watcherglass_smith.description", "Craft a piece of Watcherglass gear.");
+        this.add("progression.artilian.hint.watcherglass_smith", "Find Watcherglass Ore in the Eye Realm. Try looking away.");
 
         this.add("advancement.artilian.dragonscale_smith.title", "Dragonscale Smith");
         this.add("advancement.artilian.dragonscale_smith.description", "Craft a piece of Dragonscale gear.");

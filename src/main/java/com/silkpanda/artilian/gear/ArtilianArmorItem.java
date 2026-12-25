@@ -6,6 +6,7 @@ import com.silkpanda.artilian.client.PrismaticArmorRenderer;
 import com.silkpanda.artilian.client.StarlightArmorRenderer;
 import com.silkpanda.artilian.client.SunsteelArmorRenderer;
 import com.silkpanda.artilian.client.TwinStarArmorRenderer;
+import com.silkpanda.artilian.client.WatcherglassArmorRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.core.Holder;
@@ -55,6 +56,7 @@ public final class ArtilianArmorItem extends ArmorItem implements GeoItem {
                     this.renderer = switch (ArtilianArmorItem.this.set) {
                         case "twin_star" -> new TwinStarArmorRenderer();
                         case "dragonscale" -> new DragonscaleArmorRenderer();
+                        case "watcherglass" -> new WatcherglassArmorRenderer();
                         case "prismatic" -> new PrismaticArmorRenderer();
                         case "starlight" -> new StarlightArmorRenderer();
                         case "sunsteel" -> new SunsteelArmorRenderer();
@@ -94,7 +96,7 @@ public final class ArtilianArmorItem extends ArmorItem implements GeoItem {
         ChatFormatting accent = switch (this.set) {
             case "sunsteel" -> ChatFormatting.GOLD;
             case "starlight" -> ChatFormatting.AQUA;
-            case "prismatic" -> ChatFormatting.LIGHT_PURPLE;
+            case "prismatic", "watcherglass" -> ChatFormatting.LIGHT_PURPLE;
             case "dragonscale" -> ChatFormatting.GREEN;
             case "twin_star" -> ChatFormatting.YELLOW;
             default -> ChatFormatting.GRAY;

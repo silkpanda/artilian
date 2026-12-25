@@ -42,6 +42,15 @@ public final class ArtilianTiers {
             26,
             () -> Ingredient.of(ArtilianItems.DRAGON_SCALE.get()));
 
+    /** Dragonscale's equal from the other realm: same numbers, different powers. */
+    public static final Tier WATCHERGLASS = new SimpleTier(
+            BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
+            2350,
+            10.0F,
+            5.0F,
+            26,
+            () -> Ingredient.of(ArtilianItems.WATCHERGLASS.get()));
+
     public static final Tier TWIN_STAR = new SimpleTier(
             BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
             2800,

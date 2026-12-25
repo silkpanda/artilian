@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -22,6 +23,7 @@ public final class GearEvents {
             StarlightAbilities.tickServerLevel(level);
             PrismaticAbilities.tickServerLevel(level);
             DragonscaleAbilities.tickServerLevel(level);
+            WatcherglassAbilities.tickServerLevel(level);
             TwinStarAbilities.tickServerLevel(level);
         }
     }
@@ -30,6 +32,24 @@ public final class GearEvents {
     public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
         if (event.getEntity() instanceof Player defender && defender.level() instanceof ServerLevel level) {
             SunsteelAbilities.handleSolarGuardHit(level, defender, event.getSource().getEntity());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onAttackWhileUnseen(LivingIncomingDamageEvent event) {
+        if (event.getSource().getEntity() instanceof Player attacker
+                && attacker != event.getEntity()
+                && !attacker.level().isClientSide) {
+            Unseen.reveal(attacker);
+            ArmorSetBonuses.startWaitingToHide(attacker);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onChangeTarget(LivingChangeTargetEvent event) {
+        if (event.getNewAboutToBeSetTarget() != null
+                && Unseen.cannotSee(event.getEntity(), event.getNewAboutToBeSetTarget())) {
+            event.setCanceled(true);
         }
     }
 
@@ -46,6 +66,7 @@ public final class GearEvents {
         StarlightAbilities.clearState();
         PrismaticAbilities.clearState();
         DragonscaleAbilities.clearState();
+        WatcherglassAbilities.clearState();
         TwinStarAbilities.clearState();
         ArmorSetBonuses.clearState();
     }

@@ -29,9 +29,13 @@ public class ArtilianEntityLootSubProvider extends EntityLootSubProvider {
         this.add(ArtilianEntities.PRISM_SENTINEL.get(), guardianTable(Items.AMETHYST_SHARD, 1, 2));
         this.add(ArtilianEntities.CINDER_RAIDER.get(), guardianTable(ArtilianItems.RAW_SUNSTEEL.get(), 1, 2));
         this.add(ArtilianEntities.ASTRAL_STALKER.get(), guardianTable(ArtilianItems.STARLIGHT_CRYSTAL.get(), 1, 1));
-        this.add(ArtilianEntities.PEEPER.get(), guardianTable(Items.AMETHYST_SHARD, 1, 2));
+        this.add(ArtilianEntities.PEEPER.get(), guardianTable(Items.AMETHYST_SHARD, 1, 2)
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .when(LootItemRandomChanceCondition.randomChance(0.35F))
+                        .add(LootItem.lootTableItem(ArtilianItems.WATCHERGLASS.get()))));
         this.add(ArtilianEntities.OCULUS_SLIME.get(), guardianTable(Items.SLIME_BALL, 1, 2));
-        this.add(ArtilianEntities.LENS_GUARDIAN.get(), guardianTable(ArtilianItems.STARLIGHT_CRYSTAL.get(), 1, 2));
+        this.add(ArtilianEntities.LENS_GUARDIAN.get(), guardianTable(ArtilianItems.WATCHERGLASS.get(), 1, 3));
         this.add(ArtilianEntities.CANOPY_WYVERN.get(), dragonTable(ArtilianItems.CANOPY_WYVERN_EGG_ITEM.get()));
         this.add(ArtilianEntities.AMBER_WYVERN.get(), dragonTable(ArtilianItems.AMBER_WYVERN_EGG_ITEM.get()));
         this.add(ArtilianEntities.STORM_GLIDEWING.get(), dragonTable(ArtilianItems.STORM_GLIDEWING_EGG_ITEM.get()));
@@ -67,6 +71,10 @@ public class ArtilianEntityLootSubProvider extends EntityLootSubProvider {
                         .setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(ArtilianItems.ALL_SEERS_LENS.get())
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 3)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.WATCHERGLASS.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 6)))))
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(ArtilianItems.STARLIGHT_CRYSTAL.get())
