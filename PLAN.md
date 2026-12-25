@@ -6,13 +6,13 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-12-25 by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-25 (One Road session) by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). **Built:** blocks, terrain, sky, red rain, pools, two landmarks, loot and sounds, `417/417` GameTests, jar built. Not pushed, no PR, not deployed, not played by the family. Creatures are Stage 3, the final boss Stage 4. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is built, unpushed and not deployed, and no playtest is on record. |
-| **Next** | 1. The owner looks at the textures changed after the art critic (`qa/evidence/phase-11-stage-2/`, `draft/1-blocks.png`). 2. Family playtest of `1.5.2`: walk through the portal, both landmarks, `/artilian redrain`, the sounds, and the scare setting. The same session can cover what `1.5.0` and `1.5.1` still owe: two-player mechs (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the portal. 3. Push and open the PR into `main` (carries Phases 8 to 11.2). 4. Stage 3: the creatures in Java, then a frame rate check, because the evolved pets are over twice as heavy as the mech. |
-| **Waiting on the owner** | 1. **The Dark Sky art:** the owner said "Everything in 1.5 is good to go" on 2026-12-25, which was taken as a yes to the drafts. The textures changed after that are listed in Stage 2 and need a look. Whether it also covers the `1.5.0` and `1.5.1` playtests was not said. **The two Stage 3 pets** were drafted from the kids' descriptions, each with a small and an evolved form: `night-lion.md` and `night-weaver.md` in `qa/reference/dark-sky/`. The owner found both too blocky, so all four forms were sculpted again in Blockbench. The kids love the rounded lion and night weaver. All four forms now have idle, walk, sit and attack animations (`draft/14` to `17`, the moving pictures): yes or no on those, and their names. Next for them: the Java side, then a look and a frame rate check in Minecraft, because the evolved forms are over twice as heavy as the mech. **Two enemies** are drafted from the kids' descriptions, the Thunderbolt and the screamer (`enemies.md`, `draft/18` to `24`). The kids like both looks, and both are now animated: yes or no on the moves, a name for the screamer, and what sets him off. **The mini-boss** is drafted from the kids' list, the Spindle (`mini-boss.md`, `draft/28` to `30`): with a new face after the kids found the first too alien. **The third enemy** is the Seraph (`enemies.md`, `draft/31` to `33`), and **the final boss** is the Blackout (`final-boss.md`, `draft/34` to `38`). The kids like all three looks, and all three are now animated (`draft/39` to `41`): yes or no on the moves, and names. The Seraph's halo has since been through the pipeline's critic and rebuilt (the brief is `games/artilian/seraph.json` on the pipeline's `dark-sky-blocks` branch): yes or no on the new one. A kid decided how the Spindle hunts: it peeks out from behind trees at the edge of your view and vanishes if you look too long. It has four ways to hide (`draft/43`; `draft/42` shows the idea; numbers in `mini-boss.md`), and the third time it vanishes the fight starts, which the family agreed. It needs Java. Yes or no on the four. Every Dark Sky creature is now sculpted and animated; next is the Java side and a frame rate check. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
+| **In progress** | **One Road** (see Phase 11, "One Road"), on `plan/2026-12-25-one-road`, cut from Dark Sky's `f43aa83`: five steps that make the game follow one path. Step 1 (guide text) is built, `418/418`; not pushed, not seen in a client. Steps 2 to 5 are planned only. **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). **Built:** blocks, terrain, sky, red rain, pools, two landmarks, loot and sounds, `417/417` GameTests, jar built. Pushed, PR #32 into `main` open with green checks. Not deployed, not played by the family. Creatures are Stage 3, the final boss Stage 4. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is built and not deployed (its work is also in PR #32), and no playtest is on record. |
+| **Next** | 1. The owner looks at the textures changed after the art critic (`qa/evidence/phase-11-stage-2/`, `draft/1-blocks.png`). 2. Family playtest of `1.5.2`: walk through the portal, both landmarks, `/artilian redrain`, the sounds, and the scare setting. The same session can cover what `1.5.0` and `1.5.1` still owe: two-player mechs (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the portal. 3. Merge PR #32 (carries Phases 8 to 11.2). 4. One Road step 2 (the gates), before Stage 3. 5. Stage 3: the creatures in Java, then a frame rate check, because the evolved pets are over twice as heavy as the mech. |
+| **Waiting on the owner** | 1. **The Dark Sky art:** the owner said "Everything in 1.5 is good to go" on 2026-12-25, which was taken as a yes to the drafts. The textures changed after that are listed in Stage 2 and need a look. Whether it also covers the `1.5.0` and `1.5.1` playtests was not said. **The two Stage 3 pets** were drafted from the kids' descriptions, each with a small and an evolved form: `night-lion.md` and `night-weaver.md` in `qa/reference/dark-sky/`. The owner found both too blocky, so all four forms were sculpted again in Blockbench. The kids love the rounded lion and night weaver. All four forms now have idle, walk, sit and attack animations (`draft/14` to `17`, the moving pictures): yes or no on those, and their names. Next for them: the Java side, then a look and a frame rate check in Minecraft, because the evolved forms are over twice as heavy as the mech. **Two enemies** are drafted from the kids' descriptions, the Thunderbolt and the screamer (`enemies.md`, `draft/18` to `24`). The kids like both looks, and both are now animated: yes or no on the moves, a name for the screamer, and what sets him off. **The mini-boss** is drafted from the kids' list, the Spindle (`mini-boss.md`, `draft/28` to `30`): with a new face after the kids found the first too alien. **The third enemy** is the Seraph (`enemies.md`, `draft/31` to `33`), and **the final boss** is the Blackout (`final-boss.md`, `draft/34` to `38`). The kids like all three looks, and all three are now animated (`draft/39` to `41`): yes or no on the moves, and names. The Seraph's halo has since been through the pipeline's critic and rebuilt (the brief is `games/artilian/seraph.json` on the pipeline's `dark-sky-blocks` branch): yes or no on the new one. A kid decided how the Spindle hunts: it peeks out from behind trees at the edge of your view and vanishes if you look too long. It has four ways to hide (`draft/43`; `draft/42` shows the idea; numbers in `mini-boss.md`), and the third time it vanishes the fight starts, which the family agreed. It needs Java. Yes or no on the four. Every Dark Sky creature is now sculpted and animated; next is the Java side and a frame rate check. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. 7. One Road: the three questions at the end of its section. |
 | **Other work in flight** | `cleanup/2026-12-23-tech-debt` (another session, may still be moving): merged here up to `6a48f11`. Its `QA-16` and `QA-17` are `QA-19` and `QA-20` on this branch, because Phase 10 Stage 5 used those numbers first. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
 | **Loose ends** | `QA-11`, `QA-19` and `QA-20` need a look in a real client. `QA-23`: `preview_geo.py` drew Y rotations backwards; fixed, but older models have not been looked at again with it. `QA-18` showed up once in 14 full runs of this stage. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in the main checkout left untouched. |
 
@@ -1654,6 +1654,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 |---|---|---|---|---|
 | 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`406/406`) |
 | 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Dark Sky: horror-movie storm terrain, random red rain, hand-built 3D landmarks & loot | 🔨 Built (`417/417`), playtest outstanding |
+| One Road | set when built | One path through the whole mod | Five steps: guide text, realm gates, boss homes, Eye Realm material, side systems | 🔨 Step 1 built (`418/418`) |
 | 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
 | 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
 | 5 | `2.0.0` | `2.0.0` Final Art Pass, Full Security & Co-op Sign-Off | `lint_art.py --strict`, full GameTests, and `adventures-in-artilian-2.0.0.jar` | ⏹ Planned |
@@ -1718,11 +1719,67 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 - **Checks on `lint_blocks.py`:** five textures were broken on purpose on a scratch copy: a line along the edge, a flat color, a wrong size, a half see-through leaf and a missing animation file. The edge line got past the first version, which was fixed. All five are now refused.
 - **Not checked:** nobody has heard the sounds or played in the realm. The scare setting was opened but not switched in the game. A real `runServer` was not started (GameTests do run as a dedicated server). Chunks explored in `1.5.1` keep their flat ground.
 
+#### Phase 11 — One Road: make the game follow one path
+
+- **Status:** 🔨 Step 1 built on `plan/2026-12-25-one-road`. Steps 2 to 5 planned; each gets its own branch, PR and jar.
+- **Why:** The owner said the mod feels disjointed. A read-through of the code (2026-12-25) agreed: the path exists in the advancement tree and the Field Guide, but recipes, gates and drops mostly ignore it. Dark Sky is the exception, because its portal needs both realms, and the other steps copy that idea.
+- **The road:** Overworld → Crystal Colossus → Eye Realm → Captain Brimstone → Dragon Jungle → Twin-Star Core → Dark Sky.
+- **Order:** step 2 lands before Stage 3, so new Dark Sky creatures are not added on top of loose gates.
+
+| Step | What changes | Status |
+|---|---|---|
+| 1 | Guide, hints and bestiary say what the game really does | 🔨 Built (`418/418`) |
+| 2 | The gates enforce the road | ⏹ Planned |
+| 3 | Every boss has a home with an altar | ⏹ Planned |
+| 4 | The Eye Realm gets its own material and gear | ⏹ Planned |
+| 5 | Mechs, magic, pets and quests hang off the road | ⏹ Planned |
+
+##### Step 1: guide text
+
+- **What changed (`QA-29`):** 30 lines of `en_us` text. Three Overworld biomes with their real names, real structure names, summon items and Boss Altars named on every boss page and hint, how to open the Dragon Jungle, where eggs come from, and Dark Sky called Dark Sky everywhere players can see. Ids are unchanged. Counts that had gone stale ("18 pets", "20 milestones") are gone rather than updated.
+- **Test & red-proof:** `FieldGuideGameTests.fieldGuideUsesTheNamesPlayersSeeInTheGame`, written first and run against the old text → `17 wrong names in the Field Guide text`, only this test failed → green after the fix. It checks names, not whether every sentence is true.
+- **Security Gate:** n/a, text only.
+- **Not checked:** the pages have not been seen in a client.
+- **Left for later:** Dark Sky pages sit in the Dragon Jungle chapter and mech pages in Gear & Ores. Ember Drake evolves into "Solarwing Drake", which clashes with the pet Solarwing. `PRODUCT.md` still describes two dimensions, and `DESIGN.md` has no Dark Sky colors.
+
+##### Step 2: gates
+
+- **Now:** the Gazing Eye needs no boss drop. Any `artilian:boss_drops` item opens the Dragon Jungle, so one Prism Core skips Captain Brimstone.
+- **Change:** add a Prism Core to the Gazing Eye recipe. Only a Brimstone Doubloon turns a Nether Portal into a Primal Portal. Steve's throw-it-in-the-portal ritual stays.
+- **Watch for:** the Ocular Key is crafted from a Gazing Eye, so every All-Seer rematch would cost a Prism Core unless that recipe changes too.
+- **Existing worlds:** portals that are already open and Gazing Eyes already crafted must keep working.
+- **Tests:** each wrong trophy leaves the Nether Portal alone; the recipe needs the core; an open portal still works. Update the guide page and hint in the same PR.
+
+##### Step 3: boss homes
+
+- **Now:** only the Crystal Colossus arena and Brimstone Bastion contain a Boss Altar. The altar in the Gazing Sanctum is decoration, and no Dragon Sanctum exists.
+- **Change:** put a working altar in the Gazing Sanctum and build a Dragon Sanctum in the Dragon Jungle (Art Brief first). Crafted altars keep working anywhere, so rematches at home stay possible.
+- **Existing worlds:** only newly explored chunks get the new buildings.
+- **Tests:** each boss's structure contains an altar and generates only in its own biome.
+
+##### Step 4: Eye Realm material and gear
+
+- **Now:** the Dragon Jungle has Dragon Scales and a full gear set. The Eye Realm's mobs drop amethyst, slime balls and Starlight Crystals.
+- **Change:** one material found only in the Eye Realm, used for its own gear, at the same strength as Dragonscale but with a different style of power. Alex decides what it is and what it does.
+- **Also check here:** Prismatic gear takes about 10 Colossus and 4 Brimstone kills for the full set and tools (worked out from recipes and drops, not played), so it is easily skipped for Dragonscale.
+
+##### Step 5: side systems
+
+- **Mechs:** every arm, leg and paint is unlocked from the start. Unlock them with the gear tier or realm they are named after. Anything already unlocked or installed in a saved world stays.
+- **Magic and pets:** later staves and evolutions use realm materials.
+- **Quests:** the board only offers quests for places somebody in the world has reached, and gets its first Dark Sky quest.
+
+##### Questions for the owner
+
+1. **Step 2:** does Captain Brimstone have to wait until after the Eye Realm? Nothing in step 2 forces that. Suggested: no, so each kid's realm has its own boss and key and they can go in either order.
+2. **Step 4:** what does Alex want the Eye Realm material and gear to be?
+3. **Step 5:** is it fine for new worlds to start with fewer mech parts?
+
 ---
 
 ## Security Gates Summary (`P1-01`–`P11-02`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`417/417`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`418/418`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
