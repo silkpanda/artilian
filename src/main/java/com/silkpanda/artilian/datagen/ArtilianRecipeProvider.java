@@ -238,6 +238,8 @@ public class ArtilianRecipeProvider extends RecipeProvider {
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, primalBasaltSlab, primalBasalt, 2);
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, primalBasaltWall, primalBasalt);
 
+        darkSkyRecipes(output);
+
         ItemLike ocularPlanks = ArtilianBlocks.OCULAR_PLANKS.get();
         stairBuilder(ArtilianBlocks.OCULAR_STAIRS.get(), Ingredient.of(ocularPlanks))
                 .unlockedBy(getHasName(ocularPlanks), has(ocularPlanks))
@@ -652,6 +654,60 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .define('P', prism)
                 .define('D', doubloon)
                 .unlockedBy(hasPrism, has(prism))
+                .save(output);
+    }
+
+    private static void darkSkyRecipes(RecipeOutput output) {
+        ItemLike planks = ArtilianBlocks.BOLTWOOD_PLANKS.get();
+        logToPlanks(output, ArtilianBlocks.BOLTWOOD_LOG.get(), planks);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, planks, 4)
+                .requires(ArtilianBlocks.BOLTWOOD_LOG_FACE.get())
+                .unlockedBy("has_screaming_log", has(ArtilianBlocks.BOLTWOOD_LOG_FACE.get()))
+                .save(output, ArtilianMod.id("boltwood_planks_from_screaming_log"));
+        stairBuilder(ArtilianBlocks.BOLTWOOD_STAIRS.get(), Ingredient.of(planks))
+                .unlockedBy(getHasName(planks), has(planks))
+                .save(output);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.BOLTWOOD_SLAB.get(), planks);
+        fenceBuilder(ArtilianBlocks.BOLTWOOD_FENCE.get(), Ingredient.of(planks))
+                .unlockedBy(getHasName(planks), has(planks))
+                .save(output);
+
+        ItemLike stone = ArtilianBlocks.THUNDERSTONE.get();
+        ItemLike charged = ArtilianBlocks.CHARGED_THUNDERSTONE.get();
+        ItemLike stormglass = ArtilianBlocks.STORMGLASS.get();
+        stairBuilder(ArtilianBlocks.THUNDERSTONE_STAIRS.get(), Ingredient.of(stone))
+                .unlockedBy(getHasName(stone), has(stone))
+                .save(output);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_SLAB.get(), stone);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.STORM_TURF_SLAB.get(), ArtilianBlocks.STORM_TURF.get());
+        wall(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_WALL.get(), stone);
+        wall(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.CHARGED_THUNDERSTONE_WALL.get(), charged);
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_STAIRS.get(), stone);
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_SLAB.get(), stone, 2);
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_WALL.get(), stone);
+        stonecutterResultFromBase(output, RecipeCategory.DECORATIONS, ArtilianBlocks.GRAVESTONE.get(), stone);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, stormglass, 8)
+                .pattern("GGG")
+                .pattern("GCG")
+                .pattern("GGG")
+                .define('G', Items.GLASS)
+                .define('C', charged)
+                .unlockedBy(getHasName(charged), has(charged))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianBlocks.STORMGLASS_PANE.get(), 16)
+                .pattern("GGG")
+                .pattern("GGG")
+                .define('G', stormglass)
+                .unlockedBy(getHasName(stormglass), has(stormglass))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianBlocks.STORM_LANTERN.get())
+                .pattern(" P ")
+                .pattern("PCP")
+                .pattern(" P ")
+                .define('P', planks)
+                .define('C', charged)
+                .unlockedBy(getHasName(charged), has(charged))
                 .save(output);
     }
 

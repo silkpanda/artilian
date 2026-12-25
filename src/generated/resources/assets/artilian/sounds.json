@@ -106,5 +106,35 @@
       "artilian:spell/starlight_vortex"
     ],
     "subtitle": "subtitle.artilian.spell.starlight_vortex"
+  },
+  "storm.creak": {
+    "sounds": [
+      "artilian:storm/creak"
+    ],
+    "subtitle": "subtitle.artilian.storm.creak"
+  },
+  "storm.rain": {
+    "sounds": [
+      "artilian:storm/rain"
+    ],
+    "subtitle": "subtitle.artilian.storm.rain"
+  },
+  "storm.red_rain": {
+    "sounds": [
+      "artilian:storm/red_rain"
+    ],
+    "subtitle": "subtitle.artilian.storm.red_rain"
+  },
+  "storm.thunder": {
+    "sounds": [
+      "artilian:storm/thunder"
+    ],
+    "subtitle": "subtitle.artilian.storm.thunder"
+  },
+  "storm.whisper": {
+    "sounds": [
+      "artilian:storm/whisper"
+    ],
+    "subtitle": "subtitle.artilian.storm.whisper"
   }
 }

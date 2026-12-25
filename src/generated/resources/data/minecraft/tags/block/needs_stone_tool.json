@@ -7,6 +7,13 @@
     "artilian:primal_basalt_stairs",
     "artilian:primal_basalt_slab",
     "artilian:primal_basalt_wall",
-    "artilian:pet_battle_arena"
+    "artilian:pet_battle_arena",
+    "artilian:thunderstone",
+    "artilian:thunderstone_stairs",
+    "artilian:thunderstone_slab",
+    "artilian:thunderstone_wall",
+    "artilian:charged_thunderstone",
+    "artilian:charged_thunderstone_wall",
+    "artilian:gravestone"
   ]
 }

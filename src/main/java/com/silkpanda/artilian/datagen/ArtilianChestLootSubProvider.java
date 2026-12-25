@@ -47,6 +47,76 @@ public class ArtilianChestLootSubProvider implements LootTableSubProvider {
         output.accept(ArtilianStructures.GAZING_SANCTUM_CHEST, buildGazingSanctumChest());
         output.accept(ArtilianStructures.DRAGON_ROOST_CHEST, buildDragonRoostChest());
         output.accept(ArtilianStructures.AMBER_TEMPLE_CHEST, buildAmberTempleChest());
+        output.accept(ArtilianStructures.HOLLOW_HOUSE_CHEST, buildHollowHouseChest());
+        output.accept(ArtilianStructures.GRAVEYARD_CHEST, buildGraveyardChest());
+    }
+
+    private static LootTable.Builder buildHollowHouseChest() {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.BIOME_TREAT.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 5)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.CAPTURE_CRYSTAL.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(UniformGenerator.between(3, 4))
+                        .add(LootItem.lootTableItem(ArtilianBlocks.STORM_LANTERN.get())
+                                .setWeight(3)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))))
+                        .add(LootItem.lootTableItem(ArtilianBlocks.STORMGLASS.get())
+                                .setWeight(2)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(4, 8))))
+                        .add(LootItem.lootTableItem(ArtilianBlocks.BOLTWOOD_SAPLING.get())
+                                .setWeight(2)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
+                        .add(LootItem.lootTableItem(Items.GOLD_INGOT)
+                                .setWeight(3)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 6))))
+                        .add(LootItem.lootTableItem(Items.DIAMOND)
+                                .setWeight(2)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))))
+                        .add(LootItem.lootTableItem(ArtilianItems.STARLIGHT_CRYSTAL.get())
+                                .setWeight(2)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
+                        .add(LootItem.lootTableItem(Items.GOLDEN_APPLE)
+                                .setWeight(1)));
+    }
+
+    private static LootTable.Builder buildGraveyardChest() {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.BIOME_TREAT.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 5)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.CAPTURE_CRYSTAL.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(UniformGenerator.between(3, 4))
+                        .add(LootItem.lootTableItem(Items.BONE)
+                                .setWeight(3)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 8))))
+                        .add(LootItem.lootTableItem(ArtilianBlocks.CHARGED_THUNDERSTONE.get())
+                                .setWeight(3)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 5))))
+                        .add(LootItem.lootTableItem(ArtilianBlocks.BONE_BLOOM.get())
+                                .setWeight(2)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))))
+                        .add(LootItem.lootTableItem(Items.GOLD_INGOT)
+                                .setWeight(3)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 6))))
+                        .add(LootItem.lootTableItem(Items.DIAMOND)
+                                .setWeight(2)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))))
+                        .add(LootItem.lootTableItem(ArtilianItems.STARLIGHT_CRYSTAL.get())
+                                .setWeight(2)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
+                        .add(LootItem.lootTableItem(Items.GOLDEN_APPLE)
+                                .setWeight(1)));
     }
 
     private static LootTable.Builder buildDragonRoostChest() {

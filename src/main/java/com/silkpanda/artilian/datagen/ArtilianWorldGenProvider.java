@@ -28,6 +28,7 @@ public class ArtilianWorldGenProvider extends DatapackBuiltinEntriesProvider {
             .add(Registries.NOISE_SETTINGS, context -> {
                 EyeRealmDimension.bootstrapNoiseSettings(context);
                 DragonJungleDimension.bootstrapNoiseSettings(context);
+                ThirdRealmDimension.bootstrapNoiseSettings(context);
             })
             .add(Registries.DIMENSION_TYPE, context -> {
                 EyeRealmDimension.bootstrapDimensionType(context);

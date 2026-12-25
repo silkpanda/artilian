@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.gametest;
 
 import com.google.gson.JsonParser;
+import com.mojang.logging.LogUtils;
 import com.mojang.serialization.JsonOps;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
@@ -14,6 +15,7 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -23,19 +25,23 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.dimension.LevelStem;
-import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -51,7 +57,7 @@ import java.nio.charset.StandardCharsets;
 public class ThirdRealmPortalGameTests {
 
     @GameTest(template = "empty")
-    public static void thirdRealmDimensionLoadsWithSafePlaceholderTerrain(GameTestHelper helper) {
+    public static void darkSkyLoadsWithSolidJaggedTerrainAndNoMobs(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         DimensionType type = registries.registryOrThrow(Registries.DIMENSION_TYPE).get(ThirdRealmDimension.THIRD_REALM_TYPE);
         helper.assertTrue(type != null, "artilian:third_realm DimensionType should be registered");
@@ -60,6 +66,10 @@ public class ThirdRealmPortalGameTests {
 
         var biome = registries.registryOrThrow(Registries.BIOME).get(ThirdRealmDimension.THIRD_REALM_BIOME);
         helper.assertTrue(biome != null, "artilian:third_realm biome should be registered");
+        for (MobCategory category : MobCategory.values()) {
+            helper.assertTrue(biome.getMobSettings().getMobs(category).isEmpty(), "No mobs live here until Stage 3");
+        }
+        helper.assertTrue(type.fixedTime().isPresent(), "The Dark Sky should never see daylight");
 
         // The GameTest server only creates the Overworld, so decode the shipped dimension the way a real server does.
         String path = "/data/artilian/dimension/third_realm.json";
@@ -68,16 +78,42 @@ public class ThirdRealmPortalGameTests {
             var json = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8));
             LevelStem stem = LevelStem.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries), json).getOrThrow();
             helper.assertTrue(stem.type().is(ThirdRealmDimension.THIRD_REALM_TYPE), "Dimension should use its own type");
-            helper.assertTrue(stem.generator() instanceof FlatLevelSource flat
-                            && flat.settings().getLayers().size() == 128
-                            && flat.settings().getLayers().getFirst().is(Blocks.BEDROCK)
-                            && flat.settings().getLayers().getLast().is(Blocks.GRASS_BLOCK),
-                    "Placeholder terrain should be solid from bedrock up to grass at Y 63");
+            helper.assertTrue(stem.generator() instanceof NoiseBasedChunkGenerator, "The Dark Sky should have real terrain");
+            NoiseBasedChunkGenerator generator = (NoiseBasedChunkGenerator) stem.generator();
+            NoiseGeneratorSettings settings = generator.generatorSettings().value();
+            helper.assertTrue(settings.defaultBlock().is(ArtilianBlocks.THUNDERSTONE.get()), "The rock should be Thunderstone");
+            helper.assertTrue(settings.defaultFluid().isAir() && !settings.isAquifersEnabled(),
+                    "There should be no sea to drown in");
+            checkRelief(helper, generator, settings, registries);
         } catch (IOException e) {
             helper.fail("Could not read " + path + ": " + e.getMessage());
             return;
         }
         helper.succeed();
+    }
+
+    /** Samples the shape of the land over a few seeds: always ground to stand on, with real peaks. */
+    private static void checkRelief(
+            GameTestHelper helper,
+            NoiseBasedChunkGenerator generator,
+            NoiseGeneratorSettings settings,
+            RegistryAccess registries) {
+        LevelHeightAccessor heights = LevelHeightAccessor.create(-64, 384);
+        for (long seed = 1; seed <= 3; seed++) {
+            RandomState random = RandomState.create(settings, registries.lookupOrThrow(Registries.NOISE), seed);
+            int low = Integer.MAX_VALUE;
+            int high = Integer.MIN_VALUE;
+            for (int x = -1600; x <= 1600; x += 160) {
+                for (int z = -1600; z <= 1600; z += 160) {
+                    int y = generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, heights, random);
+                    low = Math.min(low, y);
+                    high = Math.max(high, y);
+                }
+            }
+            LogUtils.getLogger().info("Dark Sky relief, seed {}: {} to {}", seed, low, high);
+            helper.assertTrue(low > -60, "There should be ground everywhere, lowest was " + low);
+            helper.assertTrue(high - low >= 50, "The Dark Sky should have peaks, got " + low + " to " + high);
+        }
     }
 
     @GameTest(template = "empty")

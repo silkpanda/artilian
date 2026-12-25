@@ -152,6 +152,9 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         flatBlockItem("emberwood_sapling");
         flatBlockItem("ember_bloom");
         flatBlockItem("starlight_blossom");
+        flatBlockItem("boltwood_sapling");
+        flatBlockItem("bone_bloom");
+        flatBlockItem("rain_reed");
         this.basicItem(ArtilianItems.GAZING_EYE.get());
         this.basicItem(ArtilianItems.CRYSTAL_LANTERN_ITEM.get());
         this.basicItem(ArtilianItems.EMBER_LANTERN_ITEM.get());

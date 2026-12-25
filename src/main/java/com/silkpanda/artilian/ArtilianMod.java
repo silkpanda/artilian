@@ -3,6 +3,7 @@ package com.silkpanda.artilian;
 import com.mojang.logging.LogUtils;
 import com.silkpanda.artilian.bestiary.BestiarySyncPayload;
 import com.silkpanda.artilian.config.ArtilianConfig;
+import com.silkpanda.artilian.darksky.RedRainPayload;
 import com.silkpanda.artilian.locator.PlayerLocatorSyncPayload;
 import com.silkpanda.artilian.mana.ManaSyncPayload;
 import com.silkpanda.artilian.mech.MechActionPayload;
@@ -21,6 +22,7 @@ import com.silkpanda.artilian.registry.ArtilianBlocks;
 import com.silkpanda.artilian.registry.ArtilianCreativeTabs;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
 import com.silkpanda.artilian.registry.ArtilianEntities;
+import com.silkpanda.artilian.registry.ArtilianFeatures;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import com.silkpanda.artilian.registry.ArtilianParticles;
 import com.silkpanda.artilian.registry.ArtilianSounds;
@@ -46,6 +48,7 @@ public class ArtilianMod {
 
     public ArtilianMod(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.COMMON, ArtilianConfig.COMMON_SPEC);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ArtilianConfig.CLIENT_SPEC);
         ArtilianBlocks.register(modEventBus);
         ArtilianBlockEntities.register(modEventBus);
         ArtilianArmorMaterials.register(modEventBus);
@@ -56,6 +59,7 @@ public class ArtilianMod {
         ArtilianEntities.register(modEventBus);
         ArtilianSounds.register(modEventBus);
         ArtilianParticles.register(modEventBus);
+        ArtilianFeatures.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         modEventBus.addListener(this::registerPayloads);
         LOGGER.info("Adventures in Artilian is loading");
@@ -91,6 +95,7 @@ public class ArtilianMod {
                 QuestBoardSyncPayload.TYPE,
                 QuestBoardSyncPayload.STREAM_CODEC,
                 QuestBoardSyncPayload::handleOnClient);
+        registrar.playToClient(RedRainPayload.TYPE, RedRainPayload.STREAM_CODEC, RedRainPayload::handleOnClient);
         registrar.playToServer(
                 QuestActionPayload.TYPE,
                 QuestActionPayload.STREAM_CODEC,

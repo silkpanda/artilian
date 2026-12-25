@@ -82,7 +82,7 @@ public class MechAssemblyBayGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "structure_arena")
     public static void mechRecallBeaconOneClickDeployFoldAndGiantScale(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         ServerPlayer alex = spawnTestPlayer(helper, "AlexBeacon", new Vec3(3.5, 2.0, 3.5));

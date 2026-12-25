@@ -2,20 +2,46 @@
   "carvers": {},
   "downfall": 0.2,
   "effects": {
-    "fog_color": 16774870,
-    "foliage_color": 11839944,
-    "grass_color": 11839944,
+    "fog_color": 3553852,
+    "foliage_color": 5593434,
+    "grass_color": 5593434,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
     "music": {
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
       "sound": "minecraft:music.end"
     },
-    "sky_color": 11839944,
-    "water_color": 3725760,
-    "water_fog_color": 2827064
+    "sky_color": 592396,
+    "water_color": 1382426,
+    "water_fog_color": 526602
   },
-  "features": [],
+  "features": [
+    [],
+    [],
+    [
+      "artilian:thundercloud_clump_placed"
+    ],
+    [],
+    [],
+    [],
+    [
+      "artilian:charged_vein_placed"
+    ],
+    [],
+    [],
+    [
+      "artilian:black_pool_placed",
+      "artilian:boltwood_tree_placed",
+      "artilian:lone_gravestone_placed",
+      "artilian:storm_plant_patch_placed"
+    ]
+  ],
   "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {

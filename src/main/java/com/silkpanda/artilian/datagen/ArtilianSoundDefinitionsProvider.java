@@ -57,6 +57,17 @@ public class ArtilianSoundDefinitionsProvider extends SoundDefinitionsProvider {
                 "subtitle.artilian.mech.latch");
         registerSingle(ArtilianSounds.MECH_POWER_DOWN, "mech/power_down",
                 "subtitle.artilian.mech.power_down");
+
+        registerSingle(ArtilianSounds.STORM_RAIN, "storm/rain",
+                "subtitle.artilian.storm.rain");
+        registerSingle(ArtilianSounds.STORM_RED_RAIN, "storm/red_rain",
+                "subtitle.artilian.storm.red_rain");
+        registerSingle(ArtilianSounds.STORM_THUNDER, "storm/thunder",
+                "subtitle.artilian.storm.thunder");
+        registerSingle(ArtilianSounds.STORM_CREAK, "storm/creak",
+                "subtitle.artilian.storm.creak");
+        registerSingle(ArtilianSounds.STORM_WHISPER, "storm/whisper",
+                "subtitle.artilian.storm.whisper");
     }
 
     private void registerSingle(

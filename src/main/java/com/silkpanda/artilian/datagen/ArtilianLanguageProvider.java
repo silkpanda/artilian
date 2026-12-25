@@ -425,7 +425,49 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addBlock(ArtilianBlocks.PRIMAL_PORTAL, "Primal Portal");
         this.add("biome.artilian.dragon_jungle", "Dragon Jungle");
         this.addBlock(ArtilianBlocks.THIRD_REALM_PORTAL, "Third Realm Portal");
-        this.add("biome.artilian.third_realm", "The Third Realm");
+        this.add("biome.artilian.third_realm", "Dark Sky");
+        this.addBlock(ArtilianBlocks.STORM_TURF, "Dead Turf");
+        this.addBlock(ArtilianBlocks.STORM_TURF_SLAB, "Dead Turf Slab");
+        this.addBlock(ArtilianBlocks.THUNDERSTONE, "Thunderstone");
+        this.addBlock(ArtilianBlocks.THUNDERSTONE_STAIRS, "Thunderstone Stairs");
+        this.addBlock(ArtilianBlocks.THUNDERSTONE_SLAB, "Thunderstone Slab");
+        this.addBlock(ArtilianBlocks.THUNDERSTONE_WALL, "Thunderstone Wall");
+        this.addBlock(ArtilianBlocks.CHARGED_THUNDERSTONE, "Charged Thunderstone");
+        this.addBlock(ArtilianBlocks.CHARGED_THUNDERSTONE_WALL, "Charged Thunderstone Wall");
+        this.addBlock(ArtilianBlocks.THUNDERCLOUD, "Thundercloud");
+        this.addBlock(ArtilianBlocks.STORMGLASS, "Haunted Glass");
+        this.addBlock(ArtilianBlocks.STORMGLASS_PANE, "Haunted Glass Pane");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_LOG, "Dead Log");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_LOG_FACE, "Screaming Log");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_PLANKS, "Rotten Planks");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_STAIRS, "Rotten Plank Stairs");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_SLAB, "Rotten Plank Slab");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_FENCE, "Dead Log Fence");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_LEAVES, "Tattered Leaves");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_RAGS, "Hanging Rags");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_SAPLING, "Dead Sapling");
+        this.addBlock(ArtilianBlocks.STORM_LANTERN, "Watcher Lantern");
+        this.addBlock(ArtilianBlocks.GRAVESTONE, "Gravestone");
+        this.addBlock(ArtilianBlocks.BONE_BLOOM, "Bone Bloom");
+        this.addBlock(ArtilianBlocks.RAIN_REED, "Rain Reed");
+        this.addBlock(ArtilianBlocks.BLACK_POOL, "Black Pool");
+        this.add("commands.artilian.redrain.started", "The sky turns red...");
+        this.add("commands.artilian.redrain.nobody", "Nobody is in the Dark Sky to see it");
+        this.add("artilian.configuration.title", "Adventures in Artilian");
+        this.add("artilian.configuration.section.artilian.client.toml", "Just for me");
+        this.add("artilian.configuration.section.artilian.client.toml.title", "Just for me");
+        this.add("artilian.configuration.section.artilian.common.toml", "The whole world");
+        this.add("artilian.configuration.section.artilian.common.toml.title", "The whole world");
+        this.add("artilian.configuration.darkSky", "Dark Sky");
+        this.add("artilian.configuration.showDarkSkyScares", "Show the scary parts");
+        this.add("artilian.configuration.showDarkSkyScares.tooltip", "Off hides the face in the clouds, the red rain and the blood pools. It only changes your own screen.");
+        this.add("artilian.configuration.tnt", "Custom TNT");
+        this.add("artilian.configuration.allowDestructiveCustomTnt", "Custom TNT breaks blocks");
+        this.add("artilian.configuration.locator", "Player Locator");
+        this.add("artilian.configuration.enablePlayerLocator", "Show the Player Locator bar");
+        this.add("artilian.configuration.hideSneakingPlayersOnLocator", "Hide sneaking players");
+        this.add("artilian.configuration.mech", "Mechs");
+        this.add("artilian.configuration.allowMechTerrainMining", "Mech drills break blocks");
         this.add("tooltip.artilian.twin_star_core.portal", "Right-click a Gaze Stone and Primal Basalt portal frame to open the Third Realm!");
 
         // Phase 5 Stage 2: Mega-Jungle Worldgen
@@ -679,12 +721,18 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.embercrown_twin_star.b2", "Combine Sovereign's Ember Heart + All-Seer's Lens into Twin-Star Core.");
         this.add("guide.artilian.page.embercrown_twin_star.b3", "Craft Twin-Star Blade, Staff, Tools, and Armor for co-op mastery!");
         this.add("guide.artilian.page.embercrown_twin_star.tip", "Twin-Star Harmony links Alex & Steve's teams for the grand finale!");
+        this.add("guide.artilian.page.dark_sky.title", "Dark Sky");
+        this.add("guide.artilian.page.dark_sky.summary", "A storm that never ends, over black peaks and dead trees.");
+        this.add("guide.artilian.page.dark_sky.b1", "Look for the Hollow House and the Graveyard. Both hide a chest.");
+        this.add("guide.artilian.page.dark_sky.b2", "Sometimes the rain turns red and the black pools look like blood.");
+        this.add("guide.artilian.page.dark_sky.b3", "Pools and lightning are only spooky. They never hurt you or your builds.");
+        this.add("guide.artilian.page.dark_sky.tip", "Too scary? Open Mods, Artilian, Config and turn off the scary parts.");
         this.add("guide.artilian.page.third_realm_portal.title", "The Third Realm");
         this.add("guide.artilian.page.third_realm_portal.summary", "Join a stone from each realm to open the way to a brand-new world.");
         this.add("guide.artilian.page.third_realm_portal.b1", "Bring Gaze Stone from the Eye Realm and Primal Basalt from the Jungle.");
         this.add("guide.artilian.page.third_realm_portal.b2", "Build a 4x5 portal frame from the two stones, in any mix.");
         this.add("guide.artilian.page.third_realm_portal.b3", "Right-click inside the frame with a Twin-Star Core. You keep the Core!");
-        this.add("guide.artilian.page.third_realm_portal.tip", "It is quiet and empty for now. More of this world is on the way!");
+        this.add("guide.artilian.page.third_realm_portal.tip", "Bring a friend. It is always storming on the other side.");
 
         this.add("guide.artilian.page.rideable_dragon_mounts.title", "Rideable Dragon Mounts");
         this.add("guide.artilian.page.rideable_dragon_mounts.summary", "Grow hatched dragonlings into giant flying mounts you can ride together!");
@@ -701,7 +749,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("hud.artilian.locator.dim.the_end", "The End");
         this.add("hud.artilian.locator.dim.eye_realm", "Eye Realm");
         this.add("hud.artilian.locator.dim.dragon_jungle", "Dragon Jungle");
-        this.add("hud.artilian.locator.dim.third_realm", "Third Realm");
+        this.add("hud.artilian.locator.dim.third_realm", "Dark Sky");
 
         // Phase 7 Stage 3: Advancement Tree & Field Guide Progression Tracker
         this.add("gui.artilian.field_guide.progress_tab", "Progress");
@@ -993,6 +1041,11 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("subtitle.artilian.boss.impact_boom", "Boss attack impacts");
         this.add("subtitle.artilian.chester.upgrade", "Chester upgraded");
         this.add("subtitle.artilian.decor.trophy_chime", "Trophy placed on pedestal");
+        this.add("subtitle.artilian.storm.rain", "Rain falls");
+        this.add("subtitle.artilian.storm.red_rain", "Something heavier falls");
+        this.add("subtitle.artilian.storm.thunder", "Thunder rolls far away");
+        this.add("subtitle.artilian.storm.creak", "Old boards creak");
+        this.add("subtitle.artilian.storm.whisper", "Something whispers");
         this.add("subtitle.artilian.mech.step", "Mech stomps along");
         this.add("subtitle.artilian.mech.stomp", "Mech slams the ground");
         this.add("subtitle.artilian.mech.jet_ignite", "Hover Jets ignite");

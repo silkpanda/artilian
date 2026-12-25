@@ -200,6 +200,11 @@ public final class FieldGuideContent {
                                     ArtilianItems.GAZE_STONE_ITEM::get,
                                     ArtilianItems.PRIMAL_BASALT_ITEM::get,
                                     ArtilianItems.TWIN_STAR_CORE::get)),
+                            page("dark_sky", List.of(
+                                    ArtilianItems.STORM_LANTERN_ITEM::get,
+                                    ArtilianItems.CHARGED_THUNDERSTONE_ITEM::get,
+                                    ArtilianItems.GRAVESTONE_ITEM::get,
+                                    ArtilianItems.BONE_BLOOM_ITEM::get)),
                             page("rideable_dragon_mounts", List.of(
                                     ArtilianItems.DRAGON_SADDLE::get,
                                     ArtilianItems.CANOPY_DRAGONLING_SPAWN_EGG::get,

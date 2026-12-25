@@ -1,29 +1,11 @@
 {
   "type": "artilian:third_realm",
   "generator": {
-    "type": "minecraft:flat",
-    "settings": {
-      "biome": "artilian:third_realm",
-      "features": false,
-      "lakes": false,
-      "layers": [
-        {
-          "block": "minecraft:bedrock",
-          "height": 1
-        },
-        {
-          "block": "minecraft:stone",
-          "height": 123
-        },
-        {
-          "block": "minecraft:dirt",
-          "height": 3
-        },
-        {
-          "block": "minecraft:grass_block",
-          "height": 1
-        }
-      ]
-    }
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "artilian:third_realm"
+    },
+    "settings": "artilian:third_realm"
   }
 }

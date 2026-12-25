@@ -109,6 +109,37 @@ public class ArtilianBlockLootSubProvider extends BlockLootSubProvider {
                 block -> createLeavesDrops(block, ArtilianBlocks.DRAGONWOOD_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(ArtilianBlocks.DRAGONWOOD_SAPLING.get());
 
+        // Phase 11 Stage 2: Dark Sky
+        add(ArtilianBlocks.STORM_TURF.get(),
+                block -> createSingleItemTableWithSilkTouch(block, net.minecraft.world.level.block.Blocks.DIRT));
+        dropSelf(ArtilianBlocks.THUNDERSTONE.get());
+        dropSelf(ArtilianBlocks.THUNDERSTONE_STAIRS.get());
+        dropSelf(ArtilianBlocks.THUNDERSTONE_WALL.get());
+        dropSelf(ArtilianBlocks.CHARGED_THUNDERSTONE.get());
+        dropSelf(ArtilianBlocks.CHARGED_THUNDERSTONE_WALL.get());
+        dropSelf(ArtilianBlocks.THUNDERCLOUD.get());
+        dropSelf(ArtilianBlocks.BOLTWOOD_LOG.get());
+        dropSelf(ArtilianBlocks.BOLTWOOD_LOG_FACE.get());
+        dropSelf(ArtilianBlocks.BOLTWOOD_PLANKS.get());
+        dropSelf(ArtilianBlocks.BOLTWOOD_STAIRS.get());
+        dropSelf(ArtilianBlocks.BOLTWOOD_FENCE.get());
+        dropSelf(ArtilianBlocks.BOLTWOOD_SAPLING.get());
+        dropSelf(ArtilianBlocks.STORM_LANTERN.get());
+        dropSelf(ArtilianBlocks.GRAVESTONE.get());
+        dropSelf(ArtilianBlocks.BONE_BLOOM.get());
+        dropSelf(ArtilianBlocks.RAIN_REED.get());
+        dropSelf(ArtilianBlocks.BLACK_POOL.get());
+        add(ArtilianBlocks.STORM_TURF_SLAB.get(), block -> createSlabItemTable(block));
+        add(ArtilianBlocks.THUNDERSTONE_SLAB.get(), block -> createSlabItemTable(block));
+        add(ArtilianBlocks.BOLTWOOD_SLAB.get(), block -> createSlabItemTable(block));
+        dropWhenSilkTouch(ArtilianBlocks.STORMGLASS.get());
+        dropWhenSilkTouch(ArtilianBlocks.STORMGLASS_PANE.get());
+        add(ArtilianBlocks.BOLTWOOD_LEAVES.get(),
+                block -> createLeavesDrops(block, ArtilianBlocks.BOLTWOOD_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        // The trees grow rags instead of leaves, so rags are where saplings come from
+        add(ArtilianBlocks.BOLTWOOD_RAGS.get(),
+                block -> createLeavesDrops(block, ArtilianBlocks.BOLTWOOD_SAPLING.get(), 0.25F, 0.3F, 0.35F, 0.4F));
+
         // Phase 5 Stage 6: Hatchable Dragon Eggs
         dropSelf(ArtilianBlocks.CANOPY_WYVERN_EGG.get());
         dropSelf(ArtilianBlocks.AMBER_WYVERN_EGG.get());

@@ -256,7 +256,7 @@ public class MechPilotingMobilityGameTests {
     }
 
     /** QA-16 regression: the stomp must fire from positions the pilot's client reports. */
-    @GameTest(template = "empty")
+    @GameTest(template = "structure_arena")
     public static void stompFiresFromServerTrackedFallWithoutTravel(GameTestHelper helper) {
         ServerPlayer alex = spawnTestPlayer(helper, "AlexServerStomp", new Vec3(3.5, 2.0, 3.5));
         helper.assertTrue(MechService.tryEquipModule(alex, MechSlot.LEGS, MechMobility.LEGS_STOMP_STRIDERS),

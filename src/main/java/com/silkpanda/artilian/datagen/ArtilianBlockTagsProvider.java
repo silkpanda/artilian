@@ -238,6 +238,91 @@ public class ArtilianBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.LEAVES).add(ArtilianBlocks.DRAGONWOOD_LEAVES.get());
         tag(BlockTags.SAPLINGS).add(ArtilianBlocks.DRAGONWOOD_SAPLING.get());
 
+        // Phase 11 Stage 2: Dark Sky
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+                ArtilianBlocks.THUNDERSTONE.get(),
+                ArtilianBlocks.THUNDERSTONE_STAIRS.get(),
+                ArtilianBlocks.THUNDERSTONE_SLAB.get(),
+                ArtilianBlocks.THUNDERSTONE_WALL.get(),
+                ArtilianBlocks.CHARGED_THUNDERSTONE.get(),
+                ArtilianBlocks.CHARGED_THUNDERSTONE_WALL.get(),
+                ArtilianBlocks.GRAVESTONE.get(),
+                ArtilianBlocks.STORM_LANTERN.get()
+        );
+        tag(BlockTags.NEEDS_STONE_TOOL).add(
+                ArtilianBlocks.THUNDERSTONE.get(),
+                ArtilianBlocks.THUNDERSTONE_STAIRS.get(),
+                ArtilianBlocks.THUNDERSTONE_SLAB.get(),
+                ArtilianBlocks.THUNDERSTONE_WALL.get(),
+                ArtilianBlocks.CHARGED_THUNDERSTONE.get(),
+                ArtilianBlocks.CHARGED_THUNDERSTONE_WALL.get(),
+                ArtilianBlocks.GRAVESTONE.get()
+        );
+        tag(BlockTags.STAIRS).add(
+                ArtilianBlocks.THUNDERSTONE_STAIRS.get()
+        );
+        tag(BlockTags.SLABS).add(
+                ArtilianBlocks.THUNDERSTONE_SLAB.get(),
+                ArtilianBlocks.STORM_TURF_SLAB.get()
+        );
+        tag(BlockTags.WALLS).add(
+                ArtilianBlocks.THUNDERSTONE_WALL.get(),
+                ArtilianBlocks.CHARGED_THUNDERSTONE_WALL.get()
+        );
+        tag(BlockTags.DIRT).add(
+                ArtilianBlocks.STORM_TURF.get()
+        );
+        tag(BlockTags.ANIMALS_SPAWNABLE_ON).add(
+                ArtilianBlocks.STORM_TURF.get()
+        );
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
+                ArtilianBlocks.STORM_TURF.get(),
+                ArtilianBlocks.STORM_TURF_SLAB.get(),
+                ArtilianBlocks.BLACK_POOL.get()
+        );
+        tag(BlockTags.MINEABLE_WITH_HOE).add(
+                ArtilianBlocks.BOLTWOOD_LEAVES.get(),
+                ArtilianBlocks.BOLTWOOD_RAGS.get(),
+                ArtilianBlocks.THUNDERCLOUD.get()
+        );
+        tag(BlockTags.MINEABLE_WITH_AXE).add(
+                ArtilianBlocks.BOLTWOOD_LOG.get(),
+                ArtilianBlocks.BOLTWOOD_LOG_FACE.get(),
+                ArtilianBlocks.BOLTWOOD_PLANKS.get(),
+                ArtilianBlocks.BOLTWOOD_STAIRS.get(),
+                ArtilianBlocks.BOLTWOOD_SLAB.get(),
+                ArtilianBlocks.BOLTWOOD_FENCE.get()
+        );
+        tag(BlockTags.WOODEN_STAIRS).add(
+                ArtilianBlocks.BOLTWOOD_STAIRS.get()
+        );
+        tag(BlockTags.WOODEN_SLABS).add(
+                ArtilianBlocks.BOLTWOOD_SLAB.get()
+        );
+        tag(BlockTags.WOODEN_FENCES).add(
+                ArtilianBlocks.BOLTWOOD_FENCE.get()
+        );
+        tag(BlockTags.LOGS_THAT_BURN).add(
+                ArtilianBlocks.BOLTWOOD_LOG.get(),
+                ArtilianBlocks.BOLTWOOD_LOG_FACE.get()
+        );
+        tag(BlockTags.PLANKS).add(
+                ArtilianBlocks.BOLTWOOD_PLANKS.get()
+        );
+        tag(BlockTags.LEAVES).add(
+                ArtilianBlocks.BOLTWOOD_LEAVES.get()
+        );
+        tag(BlockTags.SAPLINGS).add(
+                ArtilianBlocks.BOLTWOOD_SAPLING.get()
+        );
+        tag(BlockTags.SMALL_FLOWERS).add(
+                ArtilianBlocks.BONE_BLOOM.get(),
+                ArtilianBlocks.RAIN_REED.get()
+        );
+        tag(BlockTags.IMPERMEABLE).add(
+                ArtilianBlocks.STORMGLASS.get()
+        );
+
         // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
                 ArtilianBlocks.TROPHY_PEDESTAL.get(),

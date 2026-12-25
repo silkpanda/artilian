@@ -540,6 +540,58 @@ public class ArtilianItems {
                     "item.artilian.all_seers_lens.tooltip",
                     ChatFormatting.AQUA));
 
+    // Phase 11 Stage 2: Dark Sky
+    public static final DeferredItem<BlockItem> STORM_TURF_ITEM =
+            ITEMS.registerSimpleBlockItem("storm_turf", ArtilianBlocks.STORM_TURF);
+    public static final DeferredItem<BlockItem> STORM_TURF_SLAB_ITEM =
+            ITEMS.registerSimpleBlockItem("storm_turf_slab", ArtilianBlocks.STORM_TURF_SLAB);
+    public static final DeferredItem<BlockItem> THUNDERSTONE_ITEM =
+            ITEMS.registerSimpleBlockItem("thunderstone", ArtilianBlocks.THUNDERSTONE);
+    public static final DeferredItem<BlockItem> THUNDERSTONE_STAIRS_ITEM =
+            ITEMS.registerSimpleBlockItem("thunderstone_stairs", ArtilianBlocks.THUNDERSTONE_STAIRS);
+    public static final DeferredItem<BlockItem> THUNDERSTONE_SLAB_ITEM =
+            ITEMS.registerSimpleBlockItem("thunderstone_slab", ArtilianBlocks.THUNDERSTONE_SLAB);
+    public static final DeferredItem<BlockItem> THUNDERSTONE_WALL_ITEM =
+            ITEMS.registerSimpleBlockItem("thunderstone_wall", ArtilianBlocks.THUNDERSTONE_WALL);
+    public static final DeferredItem<BlockItem> CHARGED_THUNDERSTONE_ITEM =
+            ITEMS.registerSimpleBlockItem("charged_thunderstone", ArtilianBlocks.CHARGED_THUNDERSTONE);
+    public static final DeferredItem<BlockItem> CHARGED_THUNDERSTONE_WALL_ITEM =
+            ITEMS.registerSimpleBlockItem("charged_thunderstone_wall", ArtilianBlocks.CHARGED_THUNDERSTONE_WALL);
+    public static final DeferredItem<BlockItem> THUNDERCLOUD_ITEM =
+            ITEMS.registerSimpleBlockItem("thundercloud", ArtilianBlocks.THUNDERCLOUD);
+    public static final DeferredItem<BlockItem> STORMGLASS_ITEM =
+            ITEMS.registerSimpleBlockItem("stormglass", ArtilianBlocks.STORMGLASS);
+    public static final DeferredItem<BlockItem> STORMGLASS_PANE_ITEM =
+            ITEMS.registerSimpleBlockItem("stormglass_pane", ArtilianBlocks.STORMGLASS_PANE);
+    public static final DeferredItem<BlockItem> BOLTWOOD_LOG_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_log", ArtilianBlocks.BOLTWOOD_LOG);
+    public static final DeferredItem<BlockItem> BOLTWOOD_LOG_FACE_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_log_face", ArtilianBlocks.BOLTWOOD_LOG_FACE);
+    public static final DeferredItem<BlockItem> BOLTWOOD_PLANKS_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_planks", ArtilianBlocks.BOLTWOOD_PLANKS);
+    public static final DeferredItem<BlockItem> BOLTWOOD_STAIRS_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_stairs", ArtilianBlocks.BOLTWOOD_STAIRS);
+    public static final DeferredItem<BlockItem> BOLTWOOD_SLAB_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_slab", ArtilianBlocks.BOLTWOOD_SLAB);
+    public static final DeferredItem<BlockItem> BOLTWOOD_FENCE_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_fence", ArtilianBlocks.BOLTWOOD_FENCE);
+    public static final DeferredItem<BlockItem> BOLTWOOD_LEAVES_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_leaves", ArtilianBlocks.BOLTWOOD_LEAVES);
+    public static final DeferredItem<BlockItem> BOLTWOOD_RAGS_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_rags", ArtilianBlocks.BOLTWOOD_RAGS);
+    public static final DeferredItem<BlockItem> BOLTWOOD_SAPLING_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_sapling", ArtilianBlocks.BOLTWOOD_SAPLING);
+    public static final DeferredItem<BlockItem> STORM_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("storm_lantern", ArtilianBlocks.STORM_LANTERN);
+    public static final DeferredItem<BlockItem> GRAVESTONE_ITEM =
+            ITEMS.registerSimpleBlockItem("gravestone", ArtilianBlocks.GRAVESTONE);
+    public static final DeferredItem<BlockItem> BONE_BLOOM_ITEM =
+            ITEMS.registerSimpleBlockItem("bone_bloom", ArtilianBlocks.BONE_BLOOM);
+    public static final DeferredItem<BlockItem> RAIN_REED_ITEM =
+            ITEMS.registerSimpleBlockItem("rain_reed", ArtilianBlocks.RAIN_REED);
+    public static final DeferredItem<BlockItem> BLACK_POOL_ITEM =
+            ITEMS.registerSimpleBlockItem("black_pool", ArtilianBlocks.BLACK_POOL);
+
     // Phase 5 Stage 2: Mega-Jungle Worldgen
     public static final DeferredItem<BlockItem> JUNGLE_TURF_ITEM =
             ITEMS.registerSimpleBlockItem("jungle_turf", ArtilianBlocks.JUNGLE_TURF);

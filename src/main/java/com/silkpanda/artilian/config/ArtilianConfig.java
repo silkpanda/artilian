@@ -8,6 +8,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class ArtilianConfig {
     public static final ModConfigSpec COMMON_SPEC;
+    public static final ModConfigSpec CLIENT_SPEC;
+    public static final ModConfigSpec.BooleanValue SHOW_DARK_SKY_SCARES;
     public static final ModConfigSpec.BooleanValue ALLOW_DESTRUCTIVE_CUSTOM_TNT;
     public static final ModConfigSpec.BooleanValue ENABLE_PLAYER_LOCATOR;
     public static final ModConfigSpec.BooleanValue HIDE_SNEAKING_PLAYERS_ON_LOCATOR;
@@ -46,9 +48,22 @@ public final class ArtilianConfig {
         builder.pop();
 
         COMMON_SPEC = builder.build();
+
+        ModConfigSpec.Builder client = new ModConfigSpec.Builder();
+        client.push("darkSky");
+        SHOW_DARK_SKY_SCARES = client
+                .comment("When false, this player never sees the face in the clouds, the red rain or the blood pools.")
+                .define("showDarkSkyScares", true);
+        client.pop();
+        CLIENT_SPEC = client.build();
     }
 
     private ArtilianConfig() {}
+
+    /** Whether this player's own screen shows the scariest parts of the Dark Sky. Only read on the client. */
+    public static boolean showDarkSkyScares() {
+        return !CLIENT_SPEC.isLoaded() || SHOW_DARK_SKY_SCARES.getAsBoolean();
+    }
 
     /**
      * Returns whether destructive-capable custom TNTs (e.g., Cluster Quarry TNT) may break blocks.

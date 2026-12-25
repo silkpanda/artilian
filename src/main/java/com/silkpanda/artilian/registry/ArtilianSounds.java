@@ -53,6 +53,17 @@ public final class ArtilianSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> MECH_POWER_DOWN =
             register("mech.power_down");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> STORM_RAIN =
+            register("storm.rain");
+    public static final DeferredHolder<SoundEvent, SoundEvent> STORM_RED_RAIN =
+            register("storm.red_rain");
+    public static final DeferredHolder<SoundEvent, SoundEvent> STORM_THUNDER =
+            register("storm.thunder");
+    public static final DeferredHolder<SoundEvent, SoundEvent> STORM_CREAK =
+            register("storm.creak");
+    public static final DeferredHolder<SoundEvent, SoundEvent> STORM_WHISPER =
+            register("storm.whisper");
+
     private ArtilianSounds() {}
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
