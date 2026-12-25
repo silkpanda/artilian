@@ -6,13 +6,13 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-12-24 by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-25 by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). The kids picked the theme on 2026-12-24, which ends the hold. The asset list, draft textures and draft pictures are in `qa/reference/dark-sky/`; start at `ASSETS.md`. **Nothing is approved, nothing is in the mod, and no Java has changed.** Not pushed. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is still built, unplayed, unpushed and not deployed. |
-| **Next** | 1. The owner says yes or no to the Dark Sky drafts. 2. On yes: `make_dark_sky_art.py --ship`, then run the ten texture briefs in `asset-pipeline/games/artilian-blocks/` (branch `dark-sky-blocks`) through sheets and the critic. 3. Blocks, terrain, sky and the two landmarks in Java. Port the landmarks from `tools/art/dark_sky_scenes.py`, then teach the pipeline's `camera.py` to read their `.nbt`. 4. Family playtest of `1.5.1`: the two-player mech session still owed from `1.5.0` (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the Third Realm portal. 5. Push Stage 1 and open one PR into `main` (carries all of Phases 8 to 11.1). |
-| **Waiting on the owner** | 1. **Yes or no on the Dark Sky drafts**, and **the two Stage 3 pets**, drafted from the kids' descriptions, each with a small and an evolved form: `night-lion.md` and `night-weaver.md` in `qa/reference/dark-sky/`. The owner found both too blocky, so all four forms were sculpted again in Blockbench. The kids love the rounded lion and night weaver. All four forms now have idle, walk, sit and attack animations (`draft/14` to `17`, the moving pictures): yes or no on those, and their names. Next for them: the Java side, then a look and a frame rate check in Minecraft, because the evolved forms are over twice as heavy as the mech. **Two enemies** are drafted from the kids' descriptions, the Thunderbolt and the screamer (`enemies.md`, `draft/18` to `24`). The kids like both looks, and both are now animated: yes or no on the moves, a name for the screamer, and what sets him off. **The mini-boss** is drafted from the kids' list, the Spindle (`mini-boss.md`, `draft/28` to `30`): with a new face after the kids found the first too alien. **The third enemy** is the Seraph (`enemies.md`, `draft/31` to `33`), and **the final boss** is the Blackout (`final-boss.md`, `draft/34` to `38`). The kids like all three looks, and all three are now animated (`draft/39` to `41`): yes or no on the moves, and names. The Seraph's halo has since been through the pipeline's critic and rebuilt (the brief is `games/artilian/seraph.json` on the pipeline's `dark-sky-blocks` branch): yes or no on the new one. A kid decided how the Spindle hunts: it peeks out from behind trees at the edge of your view and vanishes if you look too long. It has four ways to hide (`draft/43`; `draft/42` shows the idea; numbers in `mini-boss.md`), and the third time it vanishes the fight starts, which the family agreed. It needs Java. Yes or no on the four. Every Dark Sky creature is now sculpted and animated; next is the Java side and a frame rate check. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
+| **In progress** | **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). **Built:** blocks, terrain, sky, red rain, pools, two landmarks, loot and sounds, `417/417` GameTests, jar built. Not pushed, no PR, not deployed, not played by the family. Creatures are Stage 3, the final boss Stage 4. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is built, unpushed and not deployed, and no playtest is on record. |
+| **Next** | 1. The owner looks at the textures changed after the art critic (`qa/evidence/phase-11-stage-2/`, `draft/1-blocks.png`). 2. Family playtest of `1.5.2`: walk through the portal, both landmarks, `/artilian redrain`, the sounds, and the scare setting. The same session can cover what `1.5.0` and `1.5.1` still owe: two-player mechs (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the portal. 3. Push and open the PR into `main` (carries Phases 8 to 11.2). 4. Stage 3: the creatures in Java, then a frame rate check, because the evolved pets are over twice as heavy as the mech. |
+| **Waiting on the owner** | 1. **The Dark Sky art:** the owner said "Everything in 1.5 is good to go" on 2026-12-25, which was taken as a yes to the drafts. The textures changed after that are listed in Stage 2 and need a look. Whether it also covers the `1.5.0` and `1.5.1` playtests was not said. **The two Stage 3 pets** were drafted from the kids' descriptions, each with a small and an evolved form: `night-lion.md` and `night-weaver.md` in `qa/reference/dark-sky/`. The owner found both too blocky, so all four forms were sculpted again in Blockbench. The kids love the rounded lion and night weaver. All four forms now have idle, walk, sit and attack animations (`draft/14` to `17`, the moving pictures): yes or no on those, and their names. Next for them: the Java side, then a look and a frame rate check in Minecraft, because the evolved forms are over twice as heavy as the mech. **Two enemies** are drafted from the kids' descriptions, the Thunderbolt and the screamer (`enemies.md`, `draft/18` to `24`). The kids like both looks, and both are now animated: yes or no on the moves, a name for the screamer, and what sets him off. **The mini-boss** is drafted from the kids' list, the Spindle (`mini-boss.md`, `draft/28` to `30`): with a new face after the kids found the first too alien. **The third enemy** is the Seraph (`enemies.md`, `draft/31` to `33`), and **the final boss** is the Blackout (`final-boss.md`, `draft/34` to `38`). The kids like all three looks, and all three are now animated (`draft/39` to `41`): yes or no on the moves, and names. The Seraph's halo has since been through the pipeline's critic and rebuilt (the brief is `games/artilian/seraph.json` on the pipeline's `dark-sky-blocks` branch): yes or no on the new one. A kid decided how the Spindle hunts: it peeks out from behind trees at the edge of your view and vanishes if you look too long. It has four ways to hide (`draft/43`; `draft/42` shows the idea; numbers in `mini-boss.md`), and the third time it vanishes the fight starts, which the family agreed. It needs Java. Yes or no on the four. Every Dark Sky creature is now sculpted and animated; next is the Java side and a frame rate check. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. |
 | **Other work in flight** | `cleanup/2026-12-23-tech-debt` (another session, may still be moving): merged here up to `6a48f11`. Its `QA-16` and `QA-17` are `QA-19` and `QA-20` on this branch, because Phase 10 Stage 5 used those numbers first. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
 | **Loose ends** | `QA-11`, `QA-19` and `QA-20` need a look in a real client. `QA-23`: `preview_geo.py` drew Y rotations backwards; fixed, but older models have not been looked at again with it. `QA-18` showed up once in 14 full runs of this stage. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in the main checkout left untouched. |
 
@@ -35,7 +35,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ✅ Complete (`1.3.0`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ✅ Complete (`1.4.0`) |
 | 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | 🔨 Stage 5 built; co-op playtest outstanding |
-| 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | 🔨 Stage 1 built; theme pick and playtest outstanding |
+| 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | 🔨 Stages 1 and 2 built; playtest outstanding |
 
 ---
 
@@ -1653,7 +1653,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | Stage | Checkpoint | Name | Scope | Status |
 |---|---|---|---|---|
 | 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`406/406`) |
-| 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Dark Sky: horror-movie storm terrain, random red rain, hand-built 3D landmarks & loot | 🔨 Art drafted, waiting for the owner's yes |
+| 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Dark Sky: horror-movie storm terrain, random red rain, hand-built 3D landmarks & loot | 🔨 Built (`417/417`), playtest outstanding |
 | 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
 | 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
 | 5 | `2.0.0` | `2.0.0` Final Art Pass, Full Security & Co-op Sign-Off | `lint_art.py --strict`, full GameTests, and `adventures-in-artilian-2.0.0.jar` | ⏹ Planned |
@@ -1687,7 +1687,8 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 #### Phase 11 — Stage 2 (`1.5.2`): Dark Sky Terrain, Sky & Landmarks
 
-- **Status:** 🔨 Art drafted, waiting for the owner's yes. No gameplay code yet.
+- **Status:** 🔨 Built (`417/417` GameTests, `./gradlew build` green, `adventures-in-artilian-1.5.2.jar`). Outstanding: the family playtest and a look at the textures changed after the critic.
+- **What players get:** 25 new blocks, jagged black hills with dead trees and pools, a storm sky with two cloud layers and far-off lightning, a face in the clouds during some flashes, and gray rain that turns red about one storm in ten. A Hollow House and a Graveyard to loot. No mobs until Stage 3.
 - **Theme:** Alex and Steve picked dark sky: storm-dark, scary like a horror movie, with a random red rain that looks like blood.
 - **Asset list and drafts:** `qa/reference/dark-sky/ASSETS.md`.
 - **Why & Decisions:**
@@ -1697,22 +1698,31 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
   - The kids draw the creatures. The agent drafts blocks, plants, sky and landmarks, and the owner approves the pictures.
   - Lightning in the sky is a picture far away, one flash at a time: no strobing, no damage, no fires.
   - Every kid-safe default stays: pets faint and never die, Chester is safe, nothing breaks blocks.
-  - Drafts stay out of `src/main/resources` until they are approved.
-- **Proposed, not decided:**
-  - Red rain: about one storm in ten, two to three minutes, the same for every player in the realm at once. It changes the look and sound only.
-  - Pools are shallow, one block deep, and harmless to walk through.
-  - A per-player setting that turns off the face, the red rain and the blood pools, for anyone who finds them too scary.
+  - Red rain lasts two to three minutes and is worked out from the world's clock, so everyone in the realm sees it at once. It changes the look and sound only. Somebody with cheats can start one with `/artilian redrain`.
+  - Pools are one block deep and harmless to walk through.
+  - `showDarkSkyScares` is a setting for each player (Mods menu, Adventures in Artilian, Config). Off hides the face, the red rain and the blood pools.
+  - Both landmarks share one structure set. With a set each, the first look in the game found a house built on top of a graveyard.
+- **Tests & Red-proofs (11 new in `DarkSkyGameTests`, one replaced in `ThirdRealmPortalGameTests`).** Each control was switched off alone, only its own test failed, and all `417` passed with everything back on:
+  - `p11_02_deadTreesNeverReplaceAChestOrABuild`: branches ignore what is in the way → `EXPLOITED P11-02: a dead tree (seed 0) deleted a chest and its items`
+  - `p11_02_poolsOnlyReplaceDeadTurf`: pools ignore the ground they dig into → `EXPLOITED P11-02: a black pool (seed 0) replaced a build`
+  - `onlyCheatersCanCallTheRedRain`: permission check removed → failed
+  - `lightningNeverStrobes`: gap between flashes removed → failed, 69 ticks apart where 80 is the least allowed
+  - `landmarksOnlyGenerateInTheDarkSky`: graveyard also given its own set → failed
+  - No red-proof run on the other six.
+- **Security Gate:** `P11-02` logged as `FIXED` in `security/FINDINGS.md`.
+- **Art pipeline:** all ten texture briefs went through the checks and a critic (a fresh Claude that saw only the sheets): five passed, five needed fixes. One round of fixes was made and nobody has reviewed the result yet. Changed: Thundercloud, Charged Thunderstone, Dead Turf, Haunted Glass, Screaming Log, log ends, Tattered Leaves, Dead Sapling, both plants, Gravestone, Watcher Lantern, the portal, both pools, the rain and the particles.
+- **Seen in the real client (2026-12-25):** a throwaway creative world, by an agent and a script, not by a player. Pictures in `qa/evidence/phase-11-stage-2/`. The first look showed rain so thick it hid the world; it has a third of the drops now. About 1,600 to 2,100 frames a second on the dev PC in a small window.
 - **Art Brief, Hollow House:** 15 x 24 x 15. A rotting two-storey house with a tower whose top half sits one block out of line. Rotten planks, dead-log beams, thunderstone roof with holes. One lit window with a figure in it.
 - **Art Brief, Graveyard:** 15 x 14 x 15. A broken fence, two lantern posts, a black crypt with an open door, crooked gravestones, one open grave, one bare tree.
 - **Tools:** `make_dark_sky_art.py` (textures), `preview_blocks.py` (draws block scenes without the game), `dark_sky_scenes.py` (landmarks and pictures), `lint_blocks.py` (checks).
 - **Checks on `lint_blocks.py`:** five textures were broken on purpose on a scratch copy: a line along the edge, a flat color, a wrong size, a half see-through leaf and a missing animation file. The edge line got past the first version, which was fixed. All five are now refused.
-- **Not checked:** nothing has been seen in Minecraft. The pictures come from our own renderer.
+- **Not checked:** nobody has heard the sounds or played in the realm. The scare setting was opened but not switched in the game. A real `runServer` was not started (GameTests do run as a dedicated server). Chunks explored in `1.5.1` keep their flat ground.
 
 ---
 
-## Security Gates Summary (`P1-01`–`P11-01`)
+## Security Gates Summary (`P1-01`–`P11-02`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`406/406`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`417/417`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
@@ -1735,6 +1745,7 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P10-03` | Phase 10 Stage 3 | Mech Arm Modules `KidSafeTargets` filtering, `allowMechTerrainMining` default `false`, `BlockEntity` protection & `ItemEntity` anti-hijack | `MechArmModulesGameTests` | `security/FINDINGS.md` |
 | `P10-04` | Phase 10 Stage 4 | Pet Co-Pilot owner-only boarding/dismount, spectator gate, non-owner upgrade kit block, sparring pet exclusion & `KidSafeTargets` Mech protection | `MechTiersLiveriesCoPilotGameTests` | `security/FINDINGS.md` |
 | `P11-01` | Phase 11 Stage 1 | Third Realm safe arrival, and landing pads of all three portals never replace a chest or other block entity | `ThirdRealmPortalGameTests` | `security/FINDINGS.md` |
+| `P11-02` | Phase 11 Stage 2 | Dead trees and black pools never replace a chest or a build, and `/artilian redrain` needs cheats | `DarkSkyGameTests` | `security/FINDINGS.md` |
 
 ---
 

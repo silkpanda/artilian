@@ -160,3 +160,28 @@ Template for an entry:
 - **Actual:** Speckles, because after rounding two of the eye's boxes had their sides on the same plane. The same thing would flicker in the game. Found on the Seraph; the pets, the Thunderbolt and the screamer had it too.
 - **Where:** `orb` in `tools/art/creature_sculpt.py`.
 - **Fix:** No two boxes in an eye share a side now. All the creatures were rebuilt. Nothing had shipped. No automated test covers it, and it has not been seen in the game.
+
+### QA-25 — A haunted house generated on top of a graveyard — FIXED (`phase-11-stage-2-dark-sky`)
+- **Steps:** Make a world with the seed `20261225` and look at the landmarks nearest the middle of the Dark Sky.
+- **Expected:** A house or a graveyard.
+- **Actual:** Both on the same spot, one through the other. Each had its own structure set, and two sets can pick the same chunk.
+- **Where:** `worldgen/ArtilianStructures.java`
+- **Fix:** Both share the set `dark_sky_landmarks`. Test: `DarkSkyGameTests.landmarksOnlyGenerateInTheDarkSky` (red-proven).
+- **Still open:** the other realms also give each landmark its own set, so the same could happen there. Not looked for.
+
+### QA-26 — Gaze Stone and Primal Basalt stairs, slabs and walls look like Starlight Slate — OPEN
+- **Steps:** Place Gaze Stone Stairs next to Gaze Stone.
+- **Expected:** The same stone.
+- **Actual:** By the code, they get the Starlight Slate texture. Found by reading it, not seen in the game.
+- **Where:** `slateVariants` in `datagen/ArtilianBlockStateProvider.java` always uses `starlight_slate`.
+
+### QA-27 — Ocular Sapling and Dragonwood Sapling have no item picture — OPEN
+- **Steps:** Start the client and read the log.
+- **Actual:** `Unable to load model: 'artilian:item/ocular_sapling'`, and the same for `dragonwood_sapling`. Such items show as purple and black squares.
+- **Where:** `datagen/ArtilianItemModelProvider.java`
+
+### QA-28 — Two mech tests failed now and then — cause not proven (`phase-11-stage-2-dark-sky`)
+- **Steps:** Run the whole GameTest suite several times with the Dark Sky tests added.
+- **Actual:** `mechRecallBeaconOneClickDeployFoldAndGiantScale` and `stompFiresFromServerTrackedFallWithoutTravel` failed once each in about six runs. The branch without the Dark Sky tests passed 10 out of 10.
+- **Likely cause:** both run in the 3-block `empty` arena but use a mech and mobs that reach outside it, into whichever test is next door. New tests change the neighbors.
+- **Done:** both now use the larger `structure_arena`. No mech failure in the 16 full runs since. The exact neighbor was never identified, so if either fails again, look at the mech code too.

@@ -361,3 +361,13 @@ Template for an entry:
 - **Impact:** Chests and other containers inside that space were replaced, and everything in them was lost. This was already possible with the Gazing and Primal Portals. Without a safe height, players could arrive in the void.
 - **Fix:** `aboveBlockEntities` raises the pad until it and its air pocket contain no block entity. Safe height, solid pad, headroom and a working return portal come from the same shared code as `P4-01` and `P5-01`. Phase 11 Stage 1 (`phase-11-stage-1-third-realm-portal`). Ordinary blocks at the surface, such as a roof, are still replaced.
 - **Proof:** GameTests `ThirdRealmPortalGameTests.p11_01_landingPadNeverReplacesAChest` (all three portals) and `p11_01_arrivalIsNeverInVoidOrRockAndHasAWayBack`. Red-proof #1: skipped `aboveBlockEntities` → `EXPLOITED P11-01: landing pad of portal 0 deleted a chest and its items`. Red-proof #2: used the raw hint height → the arrival test failed along with `P4-01` and `P5-01`. HELD with controls on (`405/405` tests passing).
+
+---
+
+### P11-02 — Growing a Dark Sky tree or pool deletes a chest or part of a build — FIXED
+- **Severity:** High
+- **Where:** `darksky/BoltwoodTreeFeature.java` (`twig`), `darksky/BlackPoolFeature.java` (`holdsWater`), `darksky/RedRainCommand.java`
+- **Attack:** A player grows a Dead Sapling next to a chest or a house, or a pool forms where somebody built. Also: a player without cheats runs `/artilian redrain`.
+- **Impact:** Branches reach up to five blocks sideways, so a careless tree would delete chests with everything in them. The command would let anyone turn the sky red for the whole family.
+- **Fix:** A tree starts only when its trunk space is empty, and every branch piece goes into an empty block or stops there. A pool replaces only Dead Turf with solid ground around it. The command needs permission level 2. Phase 11 Stage 2 (`phase-11-stage-2-dark-sky`).
+- **Proof:** GameTests `DarkSkyGameTests.p11_02_deadTreesNeverReplaceAChestOrABuild`, `p11_02_poolsOnlyReplaceDeadTurf` and `onlyCheatersCanCallTheRedRain`. Red-proof #1: branches ignored what was in the way → `EXPLOITED P11-02: a dead tree (seed 0) deleted a chest and its items`. Red-proof #2: pools ignored the ground → `EXPLOITED P11-02: a black pool (seed 0) replaced a build`. Red-proof #3: permission check removed → the command test failed. HELD with controls on (`417/417` tests passing).
