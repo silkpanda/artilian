@@ -1,20 +1,25 @@
 package com.silkpanda.artilian.gear;
 
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
+import com.silkpanda.artilian.registry.ArtilianEffects;
 import com.silkpanda.artilian.safety.KidSafeTargets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -32,7 +37,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Server-side 2-piece and 4-piece passive, visual, and reactive armor set bonuses across all
- * five Artilian armor tiers (Sunsteel, Starlight, Prismatic, Dragonscale, Twin-Star).
+ * Artilian armor sets (Sunsteel, Starlight, Prismatic, Dragonscale, Watcherglass, Twin-Star).
  *
  * <p>All offensive damage/knockback/debuff skills filter strictly through {@link KidSafeTargets},
  * place zero fire blocks, break zero blocks, and only place {@code minecraft:light} in air.
@@ -58,6 +63,14 @@ public final class ArmorSetBonuses {
     public static final double DRAGON_VORTEX_RADIUS = 6.0;
     public static final float DRAGON_VORTEX_DAMAGE = 7.0F;
     public static final double DRAGON_PET_PROTECT_RADIUS = 10.0;
+
+    public static final double HUNTER_SENSE_RADIUS = 20.0;
+    public static final int SNEAK_TO_HIDE_TICKS = 30;
+    public static final int HIDE_AFTER_ATTACK_TICKS = 60;
+    public static final int HUNDRED_EYES_COOLDOWN_TICKS = 200;
+    public static final double HUNDRED_EYES_RADIUS = 6.0;
+    public static final float HUNDRED_EYES_DAMAGE = 7.0F;
+    public static final int HUNDRED_EYES_HIDE_TICKS = 60;
 
     public static final int TWIN_STAR_SUPERNOVA_COOLDOWN_TICKS = 200;
     public static final double TWIN_STAR_SUPERNOVA_RADIUS = 7.0;
@@ -91,6 +104,9 @@ public final class ArmorSetBonuses {
     private static final Map<UUID, Long> PRISM_DOME_COOLDOWN_UNTIL = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> PRISM_ZAP_NEXT_TICK = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> DRAGON_VORTEX_COOLDOWN_UNTIL = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> HUNDRED_EYES_COOLDOWN_UNTIL = new ConcurrentHashMap<>();
+    /** When each sneaking Watcherglass wearer may become Unseen. */
+    private static final Map<UUID, Long> HIDE_AT = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> TWIN_STAR_SUPERNOVA_COOLDOWN_UNTIL = new ConcurrentHashMap<>();
 
     /** Regeneration I heals every 50 ticks, so an effect has to run that long between refreshes. */
@@ -194,7 +210,21 @@ public final class ArmorSetBonuses {
             }
         }
 
-        // 5. Twin-Star: 2pc Night Vision + Fire Resistance + Halo + Sibling Tether; 4pc Strength I + Regen I
+        // 5. Watcherglass: 2pc Night Vision + hunters glow; 4pc Speed I + sneak to become Unseen
+        if (ArtilianArmorItem.hasTwoPieceSet(player, WatcherglassAbilities.SET)) {
+            refreshEffect(player, MobEffects.NIGHT_VISION, 260, 0);
+            if (gameTime % 10 == 0) {
+                senseHunters(level, player, gameTime % 60 == 0);
+            }
+        }
+        if (ArtilianArmorItem.hasFullSet(player, WatcherglassAbilities.SET)) {
+            refreshEffect(player, MobEffects.MOVEMENT_SPEED, 60, 0);
+            tickSneakToHide(level, player, gameTime);
+        } else {
+            HIDE_AT.remove(player.getUUID());
+        }
+
+        // 6. Twin-Star: 2pc Night Vision + Fire Resistance + Halo + Sibling Tether; 4pc Strength I + Regen I
         if (ArtilianArmorItem.hasTwoPieceSet(player, "twin_star")) {
             refreshEffect(player, MobEffects.NIGHT_VISION, 260, 0);
             refreshEffect(player, MobEffects.FIRE_RESISTANCE, 60, 0);
@@ -281,6 +311,9 @@ public final class ArmorSetBonuses {
             }
             if (ArtilianArmorItem.hasFullSet(wearer, "dragonscale")) {
                 triggerDragonVortex(level, wearer);
+            }
+            if (ArtilianArmorItem.hasFullSet(wearer, WatcherglassAbilities.SET)) {
+                triggerHundredEyes(level, wearer);
             }
             if (ArtilianArmorItem.hasFullSet(wearer, "twin_star")) {
                 triggerTwinStarSupernova(level, wearer);
@@ -470,6 +503,69 @@ public final class ArmorSetBonuses {
                 knockOutward(wearer, target, 0.85, 0.32);
             }
         }
+        return true;
+    }
+
+    /** Watcherglass 2-piece: whatever is hunting you glows through walls, and clicks if it is behind you. */
+    private static void senseHunters(ServerLevel level, Player player, boolean mayClick) {
+        for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(HUNTER_SENSE_RADIUS))) {
+            if (mob.getTarget() != player || !KidSafeTargets.isValidOffensiveTarget(player, mob)) {
+                continue;
+            }
+            mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 30, 0, false, false));
+            if (mayClick && player instanceof ServerPlayer wearer && !WatcherglassAbilities.isFacing(player, mob)) {
+                wearer.connection.send(new ClientboundSoundPacket(
+                        BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SCULK_CLICKING), SoundSource.PLAYERS,
+                        mob.getX(), mob.getEyeY(), mob.getZ(), 0.5F, 0.8F, level.random.nextLong()));
+                mayClick = false;
+            }
+        }
+    }
+
+    /** Watcherglass 4-piece: sneaking for 1.5 seconds makes the wearer Unseen for as long as they keep sneaking. */
+    private static void tickSneakToHide(ServerLevel level, Player player, long gameTime) {
+        UUID id = player.getUUID();
+        long hideAt = HIDE_AT.getOrDefault(id, gameTime + SNEAK_TO_HIDE_TICKS);
+        if (!player.isShiftKeyDown()) {
+            if (hideAt - gameTime <= SNEAK_TO_HIDE_TICKS) {
+                HIDE_AT.remove(id);
+            }
+            return;
+        }
+        HIDE_AT.put(id, hideAt);
+        MobEffectInstance unseen = player.getEffect(ArtilianEffects.UNSEEN);
+        if (gameTime >= hideAt && (unseen == null || unseen.endsWithin(20))) {
+            Unseen.hide(level, player, 60);
+        }
+    }
+
+    /** After an attack the wearer has to sneak for longer before they are Unseen again. */
+    static void startWaitingToHide(Player attacker) {
+        if (ArtilianArmorItem.hasFullSet(attacker, WatcherglassAbilities.SET)) {
+            HIDE_AT.put(attacker.getUUID(), attacker.level().getGameTime() + HIDE_AFTER_ATTACK_TICKS);
+        }
+    }
+
+    /** Watcherglass 4-piece: eyes open all around the wearer. Foes are hurt and held, and the wearer slips away. */
+    public static boolean triggerHundredEyes(ServerLevel level, Player wearer) {
+        if (!ArtilianArmorItem.hasFullSet(wearer, WatcherglassAbilities.SET)
+                || !tryStartCooldown(HUNDRED_EYES_COOLDOWN_UNTIL, wearer.getUUID(), level.getGameTime(),
+                        HUNDRED_EYES_COOLDOWN_TICKS)) {
+            return false;
+        }
+        for (int i = 0; i < 8; i++) {
+            double angle = Math.PI * 2.0 * i / 8.0;
+            Vec3 out = new Vec3(Math.cos(angle), 0, Math.sin(angle));
+            WatcherglassAbilities.openEye(level, wearer.position().add(out.scale(2.4)).add(0, 0.8 + (i % 2) * 0.9, 0), out);
+        }
+        level.playSound(null, wearer.getX(), wearer.getY(), wearer.getZ(),
+                SoundEvents.ENDER_EYE_DEATH, SoundSource.PLAYERS, 1.0F, 0.6F);
+        for (LivingEntity foe : WatcherglassAbilities.foesNear(level, wearer, wearer.position(), HUNDRED_EYES_RADIUS)) {
+            foe.hurt(level.damageSources().playerAttack(wearer), HUNDRED_EYES_DAMAGE);
+            WatcherglassAbilities.hold(foe, 40);
+        }
+        wearer.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 0));
+        Unseen.hide(level, wearer, HUNDRED_EYES_HIDE_TICKS);
         return true;
     }
 
@@ -670,6 +766,8 @@ public final class ArmorSetBonuses {
         PRISM_DOME_COOLDOWN_UNTIL.remove(id);
         PRISM_ZAP_NEXT_TICK.remove(id);
         DRAGON_VORTEX_COOLDOWN_UNTIL.remove(id);
+        HUNDRED_EYES_COOLDOWN_UNTIL.remove(id);
+        HIDE_AT.remove(id);
         TWIN_STAR_SUPERNOVA_COOLDOWN_UNTIL.remove(id);
     }
 
@@ -693,6 +791,8 @@ public final class ArmorSetBonuses {
         PRISM_DOME_COOLDOWN_UNTIL.clear();
         PRISM_ZAP_NEXT_TICK.clear();
         DRAGON_VORTEX_COOLDOWN_UNTIL.clear();
+        HUNDRED_EYES_COOLDOWN_UNTIL.clear();
+        HIDE_AT.clear();
         TWIN_STAR_SUPERNOVA_COOLDOWN_UNTIL.clear();
     }
 }

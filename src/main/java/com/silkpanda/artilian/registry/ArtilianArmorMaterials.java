@@ -57,6 +57,15 @@ public class ArtilianArmorMaterials {
             3.5F,
             0.20F);
 
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> WATCHERGLASS = register(
+            "watcherglass",
+            4, 8, 10, 4, 12,
+            26,
+            SoundEvents.ARMOR_EQUIP_NETHERITE,
+            () -> ArtilianItems.WATCHERGLASS.get(),
+            3.5F,
+            0.20F);
+
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> TWIN_STAR = register(
             "twin_star",
             5, 9, 11, 5, 14,

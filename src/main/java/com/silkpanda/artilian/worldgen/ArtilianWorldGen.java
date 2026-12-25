@@ -44,6 +44,7 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.MegaJungleTrunkPl
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
+import net.minecraft.world.level.levelgen.placement.EnvironmentScanPlacement;
 import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -99,6 +100,8 @@ public final class ArtilianWorldGen {
             ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("lone_gravestone"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> THUNDERCLOUD_CLUMP =
             ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("thundercloud_clump"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WATCHERGLASS_VEIN =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("watcherglass_vein"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHARGED_VEIN =
             ResourceKey.create(Registries.CONFIGURED_FEATURE, ArtilianMod.id("charged_vein"));
 
@@ -112,6 +115,10 @@ public final class ArtilianWorldGen {
             ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("lone_gravestone_placed"));
     public static final ResourceKey<PlacedFeature> THUNDERCLOUD_CLUMP_PLACED =
             ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("thundercloud_clump_placed"));
+    public static final ResourceKey<PlacedFeature> WATCHERGLASS_VEIN_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("watcherglass_vein_placed"));
+    public static final ResourceKey<PlacedFeature> WATCHERGLASS_WATCHERS_PLACED =
+            ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("watcherglass_watchers_placed"));
     public static final ResourceKey<PlacedFeature> CHARGED_VEIN_PLACED =
             ResourceKey.create(Registries.PLACED_FEATURE, ArtilianMod.id("charged_vein_placed"));
     public static final ResourceKey<PlacedFeature> ORE_SUNSTEEL_PLACED =
@@ -299,6 +306,12 @@ public final class ArtilianWorldGen {
         context.register(THUNDERCLOUD_CLUMP, new ConfiguredFeature<>(
                 Feature.FOREST_ROCK,
                 new BlockStateConfiguration(ArtilianBlocks.THUNDERCLOUD.get().defaultBlockState())));
+        context.register(WATCHERGLASS_VEIN, new ConfiguredFeature<>(
+                Feature.ORE,
+                new OreConfiguration(
+                        new BlockMatchTest(ArtilianBlocks.GAZE_STONE.get()),
+                        ArtilianBlocks.WATCHERGLASS_ORE.get().defaultBlockState(),
+                        5)));
         context.register(CHARGED_VEIN, new ConfiguredFeature<>(
                 Feature.ORE,
                 new OreConfiguration(
@@ -399,6 +412,19 @@ public final class ArtilianWorldGen {
                 configured.getOrThrow(LONE_GRAVESTONE), rareSurfacePatch(9)));
         context.register(THUNDERCLOUD_CLUMP_PLACED, new PlacedFeature(
                 configured.getOrThrow(THUNDERCLOUD_CLUMP), rareSurfacePatch(12)));
+        context.register(WATCHERGLASS_VEIN_PLACED, new PlacedFeature(
+                configured.getOrThrow(WATCHERGLASS_VEIN),
+                orePlacement(4, HeightRangePlacement.uniform(
+                        VerticalAnchor.absolute(0), VerticalAnchor.absolute(90)))));
+        // The ones that watch you: the same veins, but only where a cave has a ceiling to look down from.
+        context.register(WATCHERGLASS_WATCHERS_PLACED, new PlacedFeature(
+                configured.getOrThrow(WATCHERGLASS_VEIN),
+                List.of(CountPlacement.of(40),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(90)),
+                        EnvironmentScanPlacement.scanningFor(
+                                Direction.UP, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 12),
+                        BiomeFilter.biome())));
         context.register(CHARGED_VEIN_PLACED, new PlacedFeature(
                 configured.getOrThrow(CHARGED_VEIN),
                 orePlacement(14, HeightRangePlacement.uniform(

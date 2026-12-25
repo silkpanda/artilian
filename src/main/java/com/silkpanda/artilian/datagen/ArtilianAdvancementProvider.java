@@ -275,6 +275,23 @@ public final class ArtilianAdvancementProvider extends AdvancementProvider {
                     .addCriterion("has_lens", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.ALL_SEERS_LENS.get()))
                     .save(saver, ArtilianAdvancements.ALL_SEER_DEFEATED, existingFileHelper);
 
+            Advancement.Builder.advancement()
+                    .parent(eyeRealmTraveler)
+                    .display(
+                            ArtilianItems.WATCHERGLASS_SWORD.get(),
+                            title(ArtilianAdvancements.WATCHERGLASS_SMITH),
+                            desc(ArtilianAdvancements.WATCHERGLASS_SMITH),
+                            null,
+                            AdvancementType.TASK,
+                            true,
+                            true,
+                            false)
+                    .requirements(AdvancementRequirements.Strategy.OR)
+                    .addCriterion("has_sword", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.WATCHERGLASS_SWORD.get()))
+                    .addCriterion("has_pickaxe", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.WATCHERGLASS_PICKAXE.get()))
+                    .addCriterion("has_chestplate", InventoryChangeTrigger.TriggerInstance.hasItems(ArtilianItems.WATCHERGLASS_CHESTPLATE.get()))
+                    .save(saver, ArtilianAdvancements.WATCHERGLASS_SMITH, existingFileHelper);
+
             AdvancementHolder dragonJungleTraveler = Advancement.Builder.advancement()
                     .parent(brimstoneBreaker)
                     .display(

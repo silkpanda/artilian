@@ -155,6 +155,7 @@ public class ArtilianCreativeTabs {
                         output.accept(ArtilianItems.GAZE_STONE_STAIRS_ITEM.get());
                         output.accept(ArtilianItems.GAZE_STONE_SLAB_ITEM.get());
                         output.accept(ArtilianItems.GAZE_STONE_WALL_ITEM.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_ORE_ITEM.get());
                         output.accept(ArtilianItems.BLINKING_EYE_BLOCK_ITEM.get());
                         output.accept(ArtilianItems.OCULAR_LOG_ITEM.get());
                         output.accept(ArtilianItems.OCULAR_PLANKS_ITEM.get());
@@ -165,6 +166,16 @@ public class ArtilianCreativeTabs {
                         output.accept(ArtilianItems.GREAT_ALL_SEER_SPAWN_EGG.get());
                         output.accept(ArtilianItems.OCULAR_KEY.get());
                         output.accept(ArtilianItems.ALL_SEERS_LENS.get());
+                        output.accept(ArtilianItems.WATCHERGLASS.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_SWORD.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_PICKAXE.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_AXE.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_SHOVEL.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_HOE.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_HELMET.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_CHESTPLATE.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_LEGGINGS.get());
+                        output.accept(ArtilianItems.WATCHERGLASS_BOOTS.get());
                         output.accept(ArtilianItems.STORM_TURF_ITEM.get());
                         output.accept(ArtilianItems.STORM_TURF_SLAB_ITEM.get());
                         output.accept(ArtilianItems.THUNDERSTONE_ITEM.get());

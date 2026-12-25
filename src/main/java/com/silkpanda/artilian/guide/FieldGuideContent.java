@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 26 illustrated pages
+ * Server- and client-safe data model for the Artilian Field Guide (8 chapters, 29 illustrated pages
  * covering Phases 1-10). Uses {@link Supplier} for item references so static initialization never
  * touches {@code DeferredItem.get()} before registries bind.
  */
@@ -175,6 +175,11 @@ public final class FieldGuideContent {
                                     ArtilianItems.GAZING_EYE::get,
                                     ArtilianItems.OCULAR_LOG_ITEM::get,
                                     ArtilianItems.BLINKY_SPAWN_EGG::get)),
+                            page("watcherglass", List.of(
+                                    ArtilianItems.WATCHERGLASS_ORE_ITEM::get,
+                                    ArtilianItems.WATCHERGLASS::get,
+                                    ArtilianItems.WATCHERGLASS_SWORD::get,
+                                    ArtilianItems.WATCHERGLASS_HELMET::get)),
                             page("great_all_seer", List.of(
                                     ArtilianItems.OCULAR_KEY::get,
                                     ArtilianItems.ALL_SEERS_LENS::get,

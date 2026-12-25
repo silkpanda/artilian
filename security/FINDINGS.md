@@ -372,3 +372,14 @@ Template for an entry:
 - **Impact:** Branches reach up to five blocks sideways, so a careless tree would delete chests with everything in them. The command would let anyone turn the sky red for the whole family.
 - **Fix:** A tree starts only when its trunk space is empty, and every branch piece goes into an empty block or stops there. A pool replaces only Dead Turf with solid ground around it. The command needs permission level 2. Phase 11 Stage 2 (`phase-11-stage-2-dark-sky`).
 - **Proof:** GameTests `DarkSkyGameTests.p11_02_deadTreesNeverReplaceAChestOrABuild`, `p11_02_poolsOnlyReplaceDeadTurf` and `onlyCheatersCanCallTheRedRain`. Red-proof #1: branches ignored what was in the way → `EXPLOITED P11-02: a dead tree (seed 0) deleted a chest and its items`. Red-proof #2: pools ignored the ground → `EXPLOITED P11-02: a black pool (seed 0) replaced a build`. Red-proof #3: permission check removed → the command test failed. HELD with controls on (`417/417` tests passing).
+
+---
+
+### P11-03 — A Watcherglass skill hurts a friend, digs up a chest or takes down a log house — FIXED
+- **Severity:** High
+- **Where:** `gear/WatcherglassAbilities.java`, `gear/ArmorSetBonuses.java` (`triggerHundredEyes`), `gear/Unseen.java`
+- **Attack:** A player uses the sword, axe, hoe or armor skill next to family, pets, Chester or a villager, uses Hide-Out beside a chest, or uses Long Look on a log house. Also: a player hides to make a boss lose them and reset its fight.
+- **Impact:** Hurt pets, lost chests and a wrecked build from up to 20 blocks away.
+- **Fix:** Every skill picks targets through `KidSafeTargets`. Hide-Out digs only shovel blocks without a block entity. Long Look takes only logs joined to natural leaves, 24 at most. Bosses ignore Unseen. One Road step 4 (`one-road-step-4-eye-realm-gear`).
+- **Left as is:** a log house that touches a natural tree of the same wood can still lose some logs.
+- **Proof:** GameTests `WatcherglassSecurityProbes.p11_03_*` (3) and `WatcherglassGameTests.monstersCannotTargetTheUnseenButBossesCan`. Red-proof with the protections off → `EXPLOITED P11-03: a Watcherglass skill hurt or slowed` a villager, two players and Chester, `EXPLOITED P11-03: Hide-Out dug up a chest`, `EXPLOITED P11-03: Long Look took down a log house from 10 blocks away`, and "A boss must always see you, or its fight could be reset". HELD with controls on (`453/453` tests passing).
