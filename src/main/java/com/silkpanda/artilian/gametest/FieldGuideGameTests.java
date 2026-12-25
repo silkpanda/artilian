@@ -163,11 +163,13 @@ public class FieldGuideGameTests {
         String altar = ArtilianBlocks.BOSS_ALTAR.get().getDescriptionId();
         expectNames(lang, problems, "guide.artilian.page.crystal_colossus", ArtilianItems.COLOSSUS_HEART.get().getDescriptionId(), altar);
         expectNames(lang, problems, "guide.artilian.page.captain_brimstone", ArtilianItems.BRIMSTONE_COMPASS.get().getDescriptionId(), altar);
-        expectNames(lang, problems, "guide.artilian.page.great_all_seer", ArtilianItems.OCULAR_KEY.get().getDescriptionId(), altar);
+        expectNames(lang, problems, "guide.artilian.page.great_all_seer", ArtilianItems.OCULAR_KEY.get().getDescriptionId(), altar,
+                ArtilianBlocks.GAZE_STONE.get().getDescriptionId());
         expectNames(lang, problems, "guide.artilian.page.embercrown_twin_star", ArtilianItems.PRIMAL_DRAGON_CREST.get().getDescriptionId(), altar);
         expectNames(lang, problems, "progression.artilian.hint.colossus_vanquisher", ArtilianItems.COLOSSUS_HEART.get().getDescriptionId(), altar);
         expectNames(lang, problems, "progression.artilian.hint.brimstone_breaker", ArtilianItems.BRIMSTONE_COMPASS.get().getDescriptionId(), altar);
-        expectNames(lang, problems, "progression.artilian.hint.all_seer_defeated", ArtilianItems.OCULAR_KEY.get().getDescriptionId(), altar);
+        expectNames(lang, problems, "progression.artilian.hint.all_seer_defeated", ArtilianItems.OCULAR_KEY.get().getDescriptionId(), altar,
+                ArtilianBlocks.GAZE_STONE.get().getDescriptionId());
         expectNames(lang, problems, "progression.artilian.hint.sovereign_slayer", ArtilianItems.PRIMAL_DRAGON_CREST.get().getDescriptionId(), altar);
         for (String boss : List.of("crystal_colossus", "captain_brimstone", "great_all_seer", "embercrown_sovereign")) {
             expectNames(lang, problems, "bestiary.artilian.habitat." + boss, altar);
@@ -175,8 +177,14 @@ public class FieldGuideGameTests {
         expectNames(lang, problems, "guide.artilian.page.overworld_biomes",
                 "biome.artilian.crystal_canopy_woods", "biome.artilian.emberbloom_meadows", "biome.artilian.starlight_highlands");
         expectNames(lang, problems, "guide.artilian.page.eye_portal_blinky",
-                ArtilianBlocks.STARLIGHT_SLATE.get().getDescriptionId(), ArtilianItems.GAZING_EYE.get().getDescriptionId());
-        expectNames(lang, problems, "guide.artilian.page.dragon_portal_hatchlings", "block.minecraft.nether_portal");
+                ArtilianBlocks.STARLIGHT_SLATE.get().getDescriptionId(), ArtilianItems.GAZING_EYE.get().getDescriptionId(),
+                ArtilianItems.PRISM_CORE.get().getDescriptionId());
+        expectNames(lang, problems, "guide.artilian.page.dragon_portal_hatchlings",
+                "block.minecraft.nether_portal", ArtilianItems.BRIMSTONE_DOUBLOON.get().getDescriptionId());
+        expectNames(lang, problems, "progression.artilian.hint.eye_realm_traveler",
+                ArtilianItems.GAZING_EYE.get().getDescriptionId(), ArtilianItems.PRISM_CORE.get().getDescriptionId());
+        expectNames(lang, problems, "progression.artilian.hint.dragon_jungle_traveler",
+                "block.minecraft.nether_portal", ArtilianItems.BRIMSTONE_DOUBLOON.get().getDescriptionId());
         expectNames(lang, problems, "guide.artilian.page.third_realm_portal.title", "biome.artilian.third_realm");
         expectNames(lang, problems, ArtilianBlocks.THIRD_REALM_PORTAL.get().getDescriptionId(), "biome.artilian.third_realm");
         expectNames(lang, problems, "advancement.artilian.third_realm_traveler", "biome.artilian.third_realm");

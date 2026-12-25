@@ -272,7 +272,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addItem(ArtilianItems.COLOSSUS_HEART, "Colossus Heart");
         this.add("item.artilian.colossus_heart.tooltip", "Use on a Boss Altar to summon the Crystal Colossus!");
         this.addItem(ArtilianItems.PRISM_CORE, "Prism Core");
-        this.add("item.artilian.prism_core.tooltip", "Boss Trophy — Forges Tier 3 Crystal gear!");
+        this.add("item.artilian.prism_core.tooltip", "Boss Trophy — Makes a Gazing Eye and Tier 3 Crystal gear!");
         this.add("message.artilian.crystal_colossus.overcharged", "The Crystal Colossus shines with Starlight power!");
         // Phase 3 Stage 3: Captain Brimstone
         this.addEntityType(ArtilianEntities.CAPTAIN_BRIMSTONE, "Captain Brimstone");
@@ -280,7 +280,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addItem(ArtilianItems.BRIMSTONE_COMPASS, "Brimstone Compass");
         this.add("item.artilian.brimstone_compass.tooltip", "Use on a Boss Altar to summon Captain Brimstone!");
         this.addItem(ArtilianItems.BRIMSTONE_DOUBLOON, "Brimstone Doubloon");
-        this.add("item.artilian.brimstone_doubloon.tooltip", "Boss Trophy — Forges Tier 3 Brimstone gear!");
+        this.add("item.artilian.brimstone_doubloon.tooltip", "Boss Trophy — Opens the Dragon Jungle and forges Tier 3 gear!");
         this.add("message.artilian.captain_brimstone.broadside", "Captain Brimstone bellows: All hands, fire the broadside!");
         this.addItem(ArtilianItems.PRISM_SENTINEL_SPAWN_EGG, "Prism Sentinel Spawn Egg");
         this.addItem(ArtilianItems.CINDER_RAIDER_SPAWN_EGG, "Cinder Raider Spawn Egg");
@@ -423,6 +423,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         // Phase 5 Stage 1: Giant Dragon Jungle
         this.addBlock(ArtilianBlocks.PRIMAL_PORTAL, "Primal Portal");
+        this.add("message.artilian.primal_portal.wrong_trophy", "This trophy can't open the Dragon Jungle. Throw in a %s!");
         this.add("biome.artilian.dragon_jungle", "Dragon Jungle");
         this.addBlock(ArtilianBlocks.THIRD_REALM_PORTAL, "Dark Sky Portal");
         this.add("biome.artilian.third_realm", "Dark Sky");
@@ -682,27 +683,27 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.crystal_colossus.summary", "A towering stone-and-prism guardian summoned with a Colossus Heart.");
         this.add("guide.artilian.page.crystal_colossus.b1", "Craft a Colossus Heart and use it on a Boss Altar.");
         this.add("guide.artilian.page.crystal_colossus.b2", "Watch the red ground telegraph rings before its shockwave slams.");
-        this.add("guide.artilian.page.crystal_colossus.b3", "Drops Prism Cores to forge Tier 3 Prismatic gear and staves.");
+        this.add("guide.artilian.page.crystal_colossus.b3", "Drops Prism Cores for the Gazing Eye and Tier 3 Prismatic gear.");
         this.add("guide.artilian.page.crystal_colossus.tip", "Dash sideways with Zephyr Dash or Starstep Dash when the ring glows.");
 
         this.add("guide.artilian.page.captain_brimstone.title", "Captain Brimstone");
         this.add("guide.artilian.page.captain_brimstone.summary", "A fiery pirate boss who rains ember volleys on his Brimstone Bastion.");
         this.add("guide.artilian.page.captain_brimstone.b1", "Craft a Brimstone Compass and use it on a Boss Altar.");
         this.add("guide.artilian.page.captain_brimstone.b2", "Fire Resistance from Prismatic Armor or potions helps a ton!");
-        this.add("guide.artilian.page.captain_brimstone.b3", "Drops Brimstone Doubloons for the Brimstone Meteor Staff.");
+        this.add("guide.artilian.page.captain_brimstone.b3", "Drops Brimstone Doubloons, which open the way to the Dragon Jungle.");
         this.add("guide.artilian.page.captain_brimstone.tip", "Combine Prism Cores + Brimstone Doubloons for full Tier 3 gear.");
 
         // Chapter 7: Eye Realm
         this.add("guide.artilian.page.eye_portal_blinky.title", "The Eye Realm & Blinky");
         this.add("guide.artilian.page.eye_portal_blinky.summary", "Alex's twilight dimension of floating ocular islands and glowing eyes.");
-        this.add("guide.artilian.page.eye_portal_blinky.b1", "Build a 4x5 Starlight Slate frame and light it with a Gazing Eye.");
+        this.add("guide.artilian.page.eye_portal_blinky.b1", "A Prism Core makes a Gazing Eye, which lights a 4x5 Starlight Slate frame.");
         this.add("guide.artilian.page.eye_portal_blinky.b2", "Watch out for Peepers, Oculus Slimes, and Lens Guardians.");
         this.add("guide.artilian.page.eye_portal_blinky.b3", "Befriend Blinky, a floating friendly eye pet with a gaze beam!");
-        this.add("guide.artilian.page.eye_portal_blinky.tip", "Bring a spare Gazing Eye and Biome Treats on your first trip.");
+        this.add("guide.artilian.page.eye_portal_blinky.tip", "Bring your Gazing Eye and some Biome Treats on your first trip.");
 
         this.add("guide.artilian.page.great_all_seer.title", "The Great All-Seer");
         this.add("guide.artilian.page.great_all_seer.summary", "Master of the Eye Realm, summoned with an Ocular Key.");
-        this.add("guide.artilian.page.great_all_seer.b1", "Craft an Ocular Key and use it on a Boss Altar.");
+        this.add("guide.artilian.page.great_all_seer.b1", "Craft an Ocular Key with Gaze Stone and use it on a Boss Altar.");
         this.add("guide.artilian.page.great_all_seer.b2", "Dodge its sweeping twilight beams using cover and dashes.");
         this.add("guide.artilian.page.great_all_seer.b3", "Drops the All-Seer's Lens, half of the mythic Twin-Star Core!");
         this.add("guide.artilian.page.great_all_seer.tip", "Keep All-Seer's Lens safe in Chester until you beat Dragon Jungle.");
@@ -710,7 +711,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         // Chapter 8: Dragon Jungle
         this.add("guide.artilian.page.dragon_portal_hatchlings.title", "Dragon Jungle & Hatchlings");
         this.add("guide.artilian.page.dragon_portal_hatchlings.summary", "Steve's giant jungle dimension of towering wyverns and dragon eggs.");
-        this.add("guide.artilian.page.dragon_portal_hatchlings.b1", "Throw a boss trophy into a lit Nether Portal to open the way.");
+        this.add("guide.artilian.page.dragon_portal_hatchlings.b1", "Throw a Brimstone Doubloon into a lit Nether Portal to open the way.");
         this.add("guide.artilian.page.dragon_portal_hatchlings.b2", "Wild dragons drop Dragon Scales for gear, and sometimes an egg.");
         this.add("guide.artilian.page.dragon_portal_hatchlings.b3", "Place eggs on moss to hatch dragonlings that fight beside you!");
         this.add("guide.artilian.page.dragon_portal_hatchlings.tip", "Dragonscale Armor gives dragon wings for safe gliding in the canopy.");
@@ -815,7 +816,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.eye_realm_traveler.title", "Eye Realm Traveler");
         this.add("advancement.artilian.eye_realm_traveler.description", "Step through a Gazing Portal into Alex's Eye Realm.");
-        this.add("progression.artilian.hint.eye_realm_traveler", "Light a Starlight Slate portal frame with a Gazing Eye.");
+        this.add("progression.artilian.hint.eye_realm_traveler", "Make a Gazing Eye with a Prism Core and light a Starlight Slate frame.");
 
         this.add("advancement.artilian.blinky_friend.title", "Blinky's Buddy");
         this.add("advancement.artilian.blinky_friend.description", "Befriend and capture Blinky in the Eye Realm.");
@@ -823,11 +824,11 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.all_seer_defeated.title", "All-Seer Vanquished");
         this.add("advancement.artilian.all_seer_defeated.description", "Defeat the Great All-Seer and claim the All-Seer's Lens.");
-        this.add("progression.artilian.hint.all_seer_defeated", "Craft an Ocular Key and use it on a Boss Altar.");
+        this.add("progression.artilian.hint.all_seer_defeated", "Craft an Ocular Key with Gaze Stone and use it on a Boss Altar.");
 
         this.add("advancement.artilian.dragon_jungle_traveler.title", "Dragon Jungle Explorer");
         this.add("advancement.artilian.dragon_jungle_traveler.description", "Step through a Primal Portal into Steve's Giant Dragon Jungle.");
-        this.add("progression.artilian.hint.dragon_jungle_traveler", "Throw a boss trophy into a lit Nether Portal.");
+        this.add("progression.artilian.hint.dragon_jungle_traveler", "Throw a Brimstone Doubloon into a lit Nether Portal.");
 
         this.add("advancement.artilian.dragon_hatcher.title", "Dragon Hatcher");
         this.add("advancement.artilian.dragon_hatcher.description", "Hatch a baby dragonling from a Dragon Egg.");

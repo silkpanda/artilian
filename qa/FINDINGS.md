@@ -118,6 +118,7 @@ Template for an entry:
 - **Where:** Cause unknown. Each time, the entity that was missed stood across a chunk border from the test's corner, and one `5ea4999` run showed pets standing in chunks that were not ticking yet, so chunk timing is the first thing to check.
 - **Fix:** None yet.
 - **Update 2026-12-23 (Phase 11 Stage 1):** It also happens with nothing switched off. `sunsteelShieldArmProtectsAlliesHealsMechAndRepelsHostiles` failed once ("Pilot must receive Absorption") in 14 full runs of the intact branch; the 12 runs after it all passed. Same shape: an area scan missed an entity that was there.
+- **Update 2026-12-25 (One Road step 2):** 3 of 22 full runs with nothing switched off. `p9_03_baseDecorEnforcesHopperImmunitySpectatorGateBreakIntegrityAndPetOwnerProtection` ("Alex must assign pet to Pet Bed") failed in 2 of 10 runs of the step 2 code, and `jumpAndStompRoundTripThroughVehiclePackets` ("must stomp the Zombie") in 1 of 12 runs of `20a652e`. In all three the missed entity stood across a chunk border from the test's corner.
 
 ### QA-19 — Field Guide, Quest Board and Mech Bay panels are blurred and dark — FIXED (`cleanup/2026-12-23-tech-debt`) — needs a look in game
 - **Steps:** Open any of the three screens.
@@ -192,3 +193,10 @@ Template for an entry:
 - **Actual:** Four Overworld biomes were listed, three of them made up or misnamed (there are three biomes). The last boss was at a "Dragon Sanctum" that does not exist, and the All-Seer at the Gazing Sanctum, where the altar is decoration. The Colossus Heart was called a "Crystal Colossus Core", the Brimstone Compass was said to point the way, and dragon eggs were said to be in nests (wild dragons drop them). Found by reading the code.
 - **Where:** `datagen/ArtilianLanguageProvider.java`
 - **Fix:** 30 lines of text. Test: `fieldGuideUsesTheNamesPlayersSeeInTheGame`, seen red first with 17 wrong names. Not seen in the game.
+
+### QA-30 — One boss opens both realms, and the Eye Realm needs no boss at all — FIXED (`one-road-step-2-gates`)
+- **Steps:** Craft a Gazing Eye without fighting anything. Beat the Crystal Colossus and throw its Prism Core into a Nether Portal.
+- **Expected:** Each realm is opened by its own boss.
+- **Actual:** The Gazing Eye needed no boss drop, and any boss trophy opened the Dragon Jungle, so Captain Brimstone could be skipped. Found by reading the code.
+- **Where:** `datagen/ArtilianRecipeProvider.java`, `dimension/PrimalPortalEvents.java`
+- **Fix:** The Gazing Eye needs a Prism Core, and only a Brimstone Doubloon opens the Dragon Jungle. Tests: `RealmGateGameTests`, seen red first. Not seen in the game.
