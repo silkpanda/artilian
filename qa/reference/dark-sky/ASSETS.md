@@ -35,16 +35,17 @@ Fog needs no texture. It is the biome's fog color.
 
 Sounds, made with `tools/audio` and not the asset pipeline: rain loop, a different loop for the red rain, far thunder, a creaking house, a whisper near the Screaming Log.
 
-## 1.5.3: creatures (both pets drafted, the rest wait for the kids' ideas)
+## 1.5.3: creatures (both pets and two enemies drafted, the rest wait for the kids' ideas)
 
 **Drafted from the kids' descriptions, not approved:**
 
 - The night lion (placeholder name), a pet, as a cub and evolved. Spec in `night-lion.md`, pictures in `draft/8` to `draft/10`.
 - The night weaver (placeholder name), a pet, as a hatchling and evolved. Spec in `night-weaver.md`, pictures in `draft/11` to `draft/13`.
+- The Thunderbolt and the screamer (placeholder name), two enemies. Specs in `enemies.md`, pictures in `draft/18` to `draft/22`.
 
 | Asset | Drawing from |
 |---|---|
-| Three enemies | Alex and Steve |
+| Three enemies | Two drafted: the Thunderbolt and the screamer. The third: Alex and Steve |
 | Two pets | Both drafted: the night lion and the night weaver |
 | One mini-boss | Alex or Steve |
 | Two evolved pets | Built from the finished pets, no drawing needed |
@@ -60,7 +61,7 @@ Each creature is a model, animations, a texture and a glow layer. The counts fol
 | Boss summon item and trophy | No drawing needed |
 | Mythic gear that unites all three realms | Not designed yet |
 
-So the kids owe five more creatures, as drawings or descriptions: three enemies, a mini-boss and a boss. Photos go in `qa/reference/dark-sky/`.
+So the kids owe three more creatures, as drawings or descriptions: one enemy, a mini-boss and a boss. Photos go in `qa/reference/dark-sky/`.
 
 ## Rebuilding the drafts
 
@@ -69,5 +70,6 @@ So the kids owe five more creatures, as drawings or descriptions: three enemies,
     python tools/art/lint_blocks.py --draft     # checks
     python tools/art/make_night_lion.py         # the night lion
     python tools/art/make_night_weaver.py       # the night weaver
+    python tools/art/make_dark_sky_enemies.py   # the Thunderbolt and the screamer
 
 `make_dark_sky_art.py --ship` writes the textures into the mod. Run it only after the owner says yes.

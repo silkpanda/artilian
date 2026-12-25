@@ -171,6 +171,25 @@ class Sculpt:
                 w, h = (max(.5, half(r * size * k(math.radians(deg)) * (1 if deg == 45 else 1.06))) for k in (math.cos, math.sin))
                 self.box(bone, (x - w, y - h, z - depth - i * .06), (x + w, y + h, z + 2.4), paint, skip=("south",))
 
+    def puff(self, bone, x, y, z, r, ramp, flat=.85, step=2.6, **look):
+        """A round billow of cloud."""
+        self.loft(bone, "y", [(y + k * r * flat, x, z, r * w, r * w) for k, w in ((-1, .42), (-.6, .82), (0, 1), (.6, .82), (1, .42))], ramp, step=step, **look)
+
+    def bolt(self, bone, points, widths, ramp, deep=.45):
+        """A jagged streak of lightning through the points. All of it glows, whitest down the middle."""
+        colors = np.array(ramp, np.uint8)
+        for i, (p0, p1) in enumerate(zip(points, points[1:], strict=False)):
+            p0, p1 = np.array(p0, float), np.array(p1, float)
+            long = np.linalg.norm(p1 - p0); way, mid, r = (p1 - p0) / long, (p0 + p1) / 2, max(.3, widths[i])
+
+            def paint(p, face, mid=mid, r=r):
+                k = 1 - np.abs(p[..., 0] - mid[0]) / r
+                out = np.full((*k.shape, 4), 255, np.uint8)
+                out[..., :3] = colors[np.clip(((.3 + .95 * k) * len(colors)).astype(int), 0, len(colors) - 1)]
+                return out, np.ones(k.shape, bool)
+            size = np.array((r, long / 2 + r * .55, max(.27, r * deep) + i * .02))
+            self.box(bone, mid - size, mid + size, paint, (math.degrees(math.asin(way[2])), 0, math.degrees(math.atan2(-way[0], way[1]))), mid)
+
     def both(self, fn):
         """Call fn(side name, sign) for each side."""
         for side, s in (("left", 1), ("right", -1)): fn(side, s)
