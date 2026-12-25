@@ -156,6 +156,7 @@ public class Phase10SignOffGameTests {
     private static ServerPlayer spawnPilot(GameTestHelper helper, String name, Vec3 pos) {
         ServerPlayer player = CustomTntGameTests.spawnSurvivalPlayer(helper, name, pos);
         NetworkRegistry.configureMockConnection(player.connection.getConnection());
+        SideSystemsGameTests.unlockAllMechParts(player);
         return player;
     }
 

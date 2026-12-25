@@ -1,6 +1,9 @@
 package com.silkpanda.artilian.quest;
 
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.dimension.DragonJungleDimension;
+import com.silkpanda.artilian.dimension.EyeRealmDimension;
+import com.silkpanda.artilian.dimension.ThirdRealmDimension;
 import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
@@ -12,7 +15,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Authoritative catalog of all 14 repeatable kid-friendly Co-op Quest Board bounties.
+ * Authoritative catalog of all 15 repeatable kid-friendly Co-op Quest Board bounties.
  */
 public final class QuestCatalog {
     private static final List<QuestDefinition> ALL = List.of(
@@ -105,7 +108,8 @@ public final class QuestCatalog {
                     ArtilianItems.GAZING_EYE::get,
                     List.of(
                             new QuestReward(ArtilianItems.BIOME_TREAT::get, 4),
-                            new QuestReward(ArtilianItems.PARTY_TNT_ITEM::get, 2))),
+                            new QuestReward(ArtilianItems.PARTY_TNT_ITEM::get, 2)),
+                    EyeRealmDimension.EYE_REALM_LEVEL),
             new QuestDefinition(
                     ArtilianMod.id("jungle_explorers"),
                     QuestCategory.EXPLORATION,
@@ -114,7 +118,8 @@ public final class QuestCatalog {
                     ArtilianItems.CANOPY_WYVERN_EGG_ITEM::get,
                     List.of(
                             new QuestReward(ArtilianItems.BIOME_TREAT::get, 5),
-                            new QuestReward(ArtilianItems.ADVENTURE_BADGE::get, 1))),
+                            new QuestReward(ArtilianItems.ADVENTURE_BADGE::get, 1)),
+                    DragonJungleDimension.DRAGON_JUNGLE_LEVEL),
             new QuestDefinition(
                     ArtilianMod.id("dragon_caretaker"),
                     QuestCategory.PET_CARE,
@@ -123,7 +128,18 @@ public final class QuestCatalog {
                     ArtilianItems.AMBER_WYVERN_EGG_ITEM::get,
                     List.of(
                             new QuestReward(ArtilianItems.BIOME_TREAT::get, 6),
-                            new QuestReward(ArtilianItems.CAPTURE_CRYSTAL::get, 2))),
+                            new QuestReward(ArtilianItems.CAPTURE_CRYSTAL::get, 2)),
+                    DragonJungleDimension.DRAGON_JUNGLE_LEVEL),
+            new QuestDefinition(
+                    ArtilianMod.id("lightning_collectors"),
+                    QuestCategory.GATHERING,
+                    QuestObjectiveType.MINE_CHARGED_THUNDERSTONE,
+                    8,
+                    ArtilianItems.CHARGED_THUNDERSTONE_ITEM::get,
+                    List.of(
+                            new QuestReward(ArtilianItems.BIOME_TREAT::get, 6),
+                            new QuestReward(ArtilianItems.ADVENTURE_BADGE::get, 2)),
+                    ThirdRealmDimension.THIRD_REALM_LEVEL),
             new QuestDefinition(
                     ArtilianMod.id("mech_test_drive"),
                     QuestCategory.COMBAT,
@@ -165,15 +181,24 @@ public final class QuestCatalog {
         return id == null ? null : BY_ID.get(id);
     }
 
-    public static QuestDefinition pickNextQuest(long seed, Set<ResourceLocation> excludedIds) {
-        List<QuestDefinition> candidates = new ArrayList<>();
+    /** Switch for the red-proof of quests by place. */
+    public static boolean isPlaceCheckEnabled() {
+        return true;
+    }
+
+    /** Picks a quest that is not excluded and only uses places in {@code reachedPlaces}. */
+    public static QuestDefinition pickNextQuest(
+            long seed, Set<ResourceLocation> excludedIds, Set<ResourceLocation> reachedPlaces) {
+        List<QuestDefinition> offered = new ArrayList<>();
         for (QuestDefinition def : ALL) {
-            if (!excludedIds.contains(def.id())) {
-                candidates.add(def);
+            if (!isPlaceCheckEnabled() || def.isOfferedWith(reachedPlaces)) {
+                offered.add(def);
             }
         }
+        List<QuestDefinition> candidates = new ArrayList<>(offered);
+        candidates.removeIf(def -> excludedIds.contains(def.id()));
         if (candidates.isEmpty()) {
-            candidates = ALL;
+            candidates = offered;
         }
         int idx = Math.floorMod(Long.hashCode(seed), candidates.size());
         return candidates.get(idx);

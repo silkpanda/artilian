@@ -22,6 +22,7 @@ public final class QuestEvents {
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            QuestBoardService.rememberReachedPlaces(player);
             QuestBoardService.deliverOwedRewards(player);
             QuestBoardService.syncToPlayer(player);
         }

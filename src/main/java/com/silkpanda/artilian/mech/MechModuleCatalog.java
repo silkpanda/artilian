@@ -34,10 +34,14 @@ public final class MechModuleCatalog {
         return modulesForSlot(slot).contains(moduleId);
     }
 
+    /** What a new player starts with. {@link MechPartSource} says how the rest is earned. */
     public static Set<String> defaultUnlockedModules() {
-        Set<String> unlocked = new LinkedHashSet<>();
-        unlocked.add(MechTiers.CHASSIS_SUNSTEEL);
-        unlocked.add(MechTiers.CORE_SUNSTEEL);
+        return new LinkedHashSet<>(MechPartSource.STARTER.parts());
+    }
+
+    /** Every arm, leg and paint. Hangars saved before parts were earned had all of these, and keep them. */
+    public static Set<String> modulesUnlockedBeforePartsWereEarned() {
+        Set<String> unlocked = new LinkedHashSet<>(defaultUnlockedModules());
         unlocked.addAll(modulesForSlot(MechSlot.LEFT_ARM));
         unlocked.addAll(modulesForSlot(MechSlot.RIGHT_ARM));
         unlocked.addAll(modulesForSlot(MechSlot.LEGS));

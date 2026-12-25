@@ -129,7 +129,11 @@ public class CaptureCrystalItem extends Item {
         } else if (PetEvolution.canSpeciesEvolve(data.entityType())
                 && data.level() >= PetEvolution.MIN_EVOLUTION_LEVEL
                 && data.friendship() >= PetEvolution.MIN_EVOLUTION_FRIENDSHIP) {
-            tooltip.add(Component.translatable("tooltip.artilian.crystal.ready_to_evolve")
+            Item realmMaterial = PetEvolution.realmMaterialFor(data.entityType());
+            tooltip.add((realmMaterial == null
+                    ? Component.translatable("tooltip.artilian.crystal.ready_to_evolve")
+                    : Component.translatable("tooltip.artilian.crystal.ready_to_evolve_with_realm_material",
+                            PetEvolution.REALM_MATERIAL_COUNT, realmMaterial.getDescription()))
                     .withStyle(ChatFormatting.LIGHT_PURPLE));
         } else if (DragonMount.isDragonMountSpecies(data.entityType())
                 && data.level() >= DragonMount.MIN_MOUNT_LEVEL
