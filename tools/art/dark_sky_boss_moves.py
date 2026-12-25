@@ -1,12 +1,12 @@
-"""How the two Dark Sky bosses move: idle, walk, attack and telegraph, like the mod's other bosses. The Spindle also has peek and hide, for when
-it watches you from behind a tree.
+"""How the two Dark Sky bosses move: idle, walk, attack and telegraph, like the mod's other bosses. The Spindle also has peek, hang, wave and rise, for
+when it watches you from behind something, and a quick way to hide again from each.
 
 The arms are posed by where each part points, as seen from the chest: x is out to the side, y is up, and minus z is forward. The feet are planted.
 """
 
 import numpy as np
 
-from creature_motion import clip, keys, sin, step, turn
+from creature_motion import clip, keys, sin, step, swing, turn
 from dark_sky_enemy_moves import SIDES, shake, snap
 
 
@@ -37,15 +37,20 @@ class Limbs:
                 row.append((point[0], way / np.linalg.norm(way)))
             p.aim(bone, still, keys(t, *row), "torso")
 
-    def reach(self, p, n, wrist, elbow, way):
-        """Put a wrist at a spot in the world. elbow is roughly the way the elbow sticks out, and way is where the hand points."""
+    def reach(self, p, n, wrist, elbow, way, steady=False):
+        """Put a wrist at a spot in the world. elbow is roughly the way the elbow sticks out, and way is where the hand points.
+
+        steady works each turn out from the world, not from the part before it. Use it when the body is lying down, or an arm can roll right over in one key.
+        """
         upper, fore, hand = f"{n}_arm", f"{n}_forearm", f"{n}_hand"
         first, second = self.rest[fore] - self.rest[upper], self.rest[hand] - self.rest[fore]
         a, b, start = np.linalg.norm(first), np.linalg.norm(second), p.where("torso", self.rest[upper])
         line = np.array(wrist, float) - start; far = np.linalg.norm(line); line /= far; far = min(max(far, abs(a - b) + .1), a + b - .1)
         along = (a * a - b * b + far * far) / (2 * far); side = np.array(elbow, float); side -= line * (side @ line); side /= np.linalg.norm(side)
         bend = start + line * along + side * max(a * a - along * along, 0) ** .5
-        p.aim(upper, first, bend - start); p.aim(fore, second, start + line * far - bend); p.aim(hand, np.array(self.ways[n.split("_")[-1]], float) * (np.sign(self.rest[upper][0]), 1, 1), way)
+        for bone, along, to in ((upper, first, bend - start), (fore, second, start + line * far - bend), (hand, np.array(self.ways[n.split("_")[-1]], float) * (np.sign(self.rest[upper][0]), 1, 1), way)):
+            if steady: p.face(bone, swing(along, to))
+            else: p.aim(bone, along, to)
 
 
 def spindle_moves(m):
@@ -127,6 +132,56 @@ def spindle_moves(m):
             behind(p, s, keys(t, (0, 1), (.4, 0), (1, 0)), 34 - 26 * t, [keys(t, (0, 1), (a, 1), (a + .5, 0), (1, 0)) for a in (.35, .25, .45)])
         return motion
 
+    def hang(p, s, out, tilt, grips, drop):
+        """The same, but upside down on the back of the trunk. It is worked out standing up, then the whole creature is turned over, which swaps its sides."""
+        behind(p, -s, out, tilt, grips); body.stand(p, {side: (0, -9) for side, _ in SIDES})
+        p.set("root", (0, 0, 180), (0, 112 - 7 * drop, 0))
+
+    def hanging(s):
+        def motion(t, p):
+            """Hands come round, then the face, upside down. Then the head turns right way up while the rest of it stays where it is."""
+            grips = [keys(t, (0, 0), (a, 0), (a + .1, 1), (b, 1), (b + .06, 0), (1, 0)) for a, b in ((.1, .92), (.03, .9), (.16, .91))]
+            hang(p, s, keys(t, (0, 0), (.24, 0), (.38, 1), (.86, 1), (.93, 0), (1, 0)), keys(t, (0, 8), (.5, 8), (.56, 60), (.62, 60), (.76, 172), (.86, 172), (1, 8)), grips, keys(t, (0, 0), (.38, 0), (.5, 1), (.86, 1), (1, 0)))
+        return motion
+
+    def hang_hide(s):
+        def motion(t, p): hang(p, s, keys(t, (0, 1), (.4, 0), (1, 0)), keys(t, (0, 172), (.5, 8), (1, 8)), [keys(t, (0, 1), (a, 1), (a + .5, 0), (1, 0)) for a in (.35, .25, .45)], 1 - t)
+        return motion
+
+    def waving(p, s, up, rock, out):
+        """Only one hand, out past the edge of the trunk, and later an eye."""
+        behind(p, s, out, 8, (0, 0, 0)); n = f"{'left' if s > 0 else 'right'}_upper"
+        spot = keys(up, (0, np.array((6.2 * s, 36, -7.0))), (.45, np.array((13.5 * s, 50, -8))), (1, np.array((19.5 * s, 64, -12))))
+        body.reach(p, n, spot, (.8 * s, -.5, .3) if up else (0, -.3, 1), (0, -1, -.1)); p.face(f"{n}_hand", turn(170 * up - 8 * up * rock, 0, (-14 * up + 20 * rock) * s))
+
+    def wave(s):
+        def motion(t, p):
+            """One long hand comes out and waves, much too slowly. It stops. Then an eye comes out to see if you waved back."""
+            waving(p, s, keys(t, (0, 0), (.05, 0), (.18, 1), (.88, 1), (.96, 0), (1, 0)), keys(t, (0, 0), (.2, 0), (.26, 1), (.33, -1), (.4, 1), (.47, -1), (.54, 0), (1, 0)), keys(t, (0, 0), (.6, 0), (.72, .8), (.84, .8), (.9, 0), (1, 0)))
+        return motion
+
+    def wave_hide(s):
+        def motion(t, p): waving(p, s, keys(t, (0, 1), (.3, 1), (1, 0)), 0, .8 * keys(t, (0, 1), (.4, 0), (1, 0)))
+        return motion
+
+    def low(p, up, grip, tilt, near):
+        """On all fours behind something two blocks tall, whose middle is 68 in front of it. up is how far the head is over the top, and near is how far it has crawled in."""
+        p.set("hips", (0, 0, 0), (0, -27 + 4 * up, 0)); body.stand(p); p.set("root", None, (0, 0, -17 * near)); p.set("torso", (-78 + 18 * up, 0, 0)); p.set("neck", (-6 + 16 * up, 0, 0))
+        p.face("head", turn(-84 * (1 - up) + 4 * up, 0, -tilt)); p.set("jaw", (4, 0, 0))
+        for (n, side, wide, g) in (("left_upper", 1, 19, grip[0]), ("right_upper", -1, 19, grip[1]), ("left_lower", 1, 9, 0), ("right_lower", -1, 9, 0)):
+            down, edge, over = np.array((wide * side, 14, -40)), np.array((wide * side, 33, -55)), np.array((wide * side, 37.5, -70))
+            way = keys(g, (0, np.array((0, -.6, -.8))), (.5, np.array((0, .5, -.9))), (1, np.array((-.12 * side, -.62, -.78))))
+            body.reach(p, n, keys(g, (0, down), (.5, edge), (1, over)), (side, .1, .4), way, steady=True)
+
+    def rise(t, p):
+        """Fingers hook over the top, one hand at a time. Then the eyes come up over the edge, stop, and tip to one side."""
+        low(p, keys(t, (0, 0), (.24, 0), (.42, .8), (.56, .8), (.66, 1), (.86, 1), (.94, 0), (1, 0)), [keys(t, (0, 0), (a, 0), (a + .11, 1), (b, 1), (b + .06, 0), (1, 0)) for a, b in ((.03, .92), (.14, .9))], keys(t, (0, 0), (.62, 0), (.8, 24), (.88, 24), (1, 0)), keys(t, (0, 0), (.09, 1), (.93, 1), (1, 0)))
+
+    def rise_hide(t, p): low(p, keys(t, (0, 1), (.45, 0), (1, 0)), [keys(t, (0, 1), (a, 1), (a + .5, 0), (1, 0)) for a in (.3, .45)], 24 * keys(t, (0, 1), (.4, 0), (1, 0)), keys(t, (0, 1), (.6, 1), (1, 0)))
+
+    for side, s in SIDES:
+        for kind, out, away in (("hang", hanging, hang_hide), ("wave", wave, wave_hide)): clip(m, f"{name}{kind}_{side}", 6.0, out(s), 20); clip(m, f"{name}{kind}_hide_{side}", .5, away(s), 40, loop=False)
+    clip(m, name + "rise", 6.0, rise, 20); clip(m, name + "rise_hide", .5, rise_hide, 40, loop=False)
     for side, s in SIDES: clip(m, f"{name}peek_{side}", 6.0, peek(s), 20); clip(m, f"{name}hide_{side}", .5, hide(s), 40, loop=False)
     clip(m, name + "idle", 4.0, idle, 20); clip(m, name + "walk", 1.6, walk, 20); clip(m, name + "attack", 1.0, attack, 40, loop=False); clip(m, name + "telegraph", 2.0, telegraph, 40, loop=False)
 
