@@ -174,6 +174,10 @@ public class FieldGuideGameTests {
         for (String boss : List.of("crystal_colossus", "captain_brimstone", "great_all_seer", "embercrown_sovereign")) {
             expectNames(lang, problems, "bestiary.artilian.habitat." + boss, altar);
         }
+        expectNames(lang, problems, "bestiary.artilian.habitat.great_all_seer", "biome.artilian.eye_realm");
+        expectNames(lang, problems, "bestiary.artilian.habitat.embercrown_sovereign", "biome.artilian.dragon_jungle");
+        expectNames(lang, problems, "progression.artilian.hint.all_seer_defeated", "biome.artilian.eye_realm");
+        expectNames(lang, problems, "progression.artilian.hint.sovereign_slayer", "biome.artilian.dragon_jungle");
         expectNames(lang, problems, "guide.artilian.page.overworld_biomes",
                 "biome.artilian.crystal_canopy_woods", "biome.artilian.emberbloom_meadows", "biome.artilian.starlight_highlands");
         expectNames(lang, problems, "guide.artilian.page.eye_portal_blinky",
