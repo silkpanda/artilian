@@ -59,6 +59,14 @@ public final class ProgressionService {
         return awardedAny;
     }
 
+    public static boolean hasMilestone(ServerPlayer player, ResourceLocation advancementId) {
+        if (player.getServer() == null) {
+            return false;
+        }
+        AdvancementHolder holder = player.getServer().getAdvancements().get(advancementId);
+        return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
+    }
+
     /** Collects the player's current completion snapshot across all 20 Artilian milestones. */
     public static ProgressionSnapshot collectSnapshot(ServerPlayer player) {
         if (player.getServer() == null) {

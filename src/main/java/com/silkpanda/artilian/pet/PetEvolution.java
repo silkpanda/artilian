@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.pet;
 
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -10,9 +11,12 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Core pet evolution rules, flagship species specs, and idempotent evolved stat modifiers
@@ -134,7 +138,24 @@ public final class PetEvolution {
                     ArtilianMod.id("animations/entity/fangwing_evolved.animation.json")))
     );
 
+    /** How many of its realm material a pet needs, on top of one Evolution Stone. */
+    public static final int REALM_MATERIAL_COUNT = 2;
+
+    private static final Set<ResourceLocation> WATCHERGLASS_PETS = Set.of(
+            ArtilianMod.id("blinky"), ArtilianMod.id("shadow_wisp"), ArtilianMod.id("fangwing"));
+    private static final Set<ResourceLocation> DRAGON_SCALE_PETS = Set.of(
+            ArtilianMod.id("ember_drake"), ArtilianMod.id("cinder_crag"));
+
     private PetEvolution() {}
+
+    /** The realm material this pet needs to evolve, or null when an Evolution Stone alone is enough. */
+    @Nullable
+    public static Item realmMaterialFor(ResourceLocation entityTypeId) {
+        if (WATCHERGLASS_PETS.contains(entityTypeId)) {
+            return ArtilianItems.WATCHERGLASS.get();
+        }
+        return DRAGON_SCALE_PETS.contains(entityTypeId) ? ArtilianItems.DRAGON_SCALE.get() : null;
+    }
 
     /** Control hook for pet evolution (toggled in red-proof #1). */
     public static boolean isEvolutionEnabled() {

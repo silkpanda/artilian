@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "A": {
-      "item": "minecraft:amethyst_shard"
+      "item": "artilian:dragon_scale"
     },
     "C": {
       "item": "artilian:starlight_crystal"

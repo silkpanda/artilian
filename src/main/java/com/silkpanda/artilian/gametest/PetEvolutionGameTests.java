@@ -216,6 +216,7 @@ public class PetEvolutionGameTests {
         ZaphoxEntity zaphox = spawnTamedPet(helper, ArtilianEntities.ZAPHOX.get(), alex, new Vec3(10.0, 2.0, 6.5));
 
         ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 5);
+        alex.getInventory().add(new ItemStack(ArtilianItems.DRAGON_SCALE.get(), 4));
         for (ArtilianPetEntity pet : new ArtilianPetEntity[]{fox, drake, galecorn, crag, zaphox}) {
             pet.setProgression(10, 0, 50);
             PetService.tryEvolvePet(alex, pet, stones);
@@ -309,6 +310,7 @@ public class PetEvolutionGameTests {
         double preVinerHp = viner.getAttributeValue(Attributes.MAX_HEALTH);
 
         ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 2);
+        alex.getInventory().add(new ItemStack(ArtilianItems.WATCHERGLASS.get(), 4));
         for (ArtilianPetEntity pet : new ArtilianPetEntity[]{blinky, viner}) {
             pet.setProgression(10, 0, 50);
             PetService.tryEvolvePet(alex, pet, stones);
@@ -492,6 +494,7 @@ public class PetEvolutionGameTests {
         double preFangwingHp = fangwing.getAttributeValue(Attributes.MAX_HEALTH);
 
         ItemStack stones = new ItemStack(ArtilianItems.EVOLUTION_STONE.get(), 2);
+        alex.getInventory().add(new ItemStack(ArtilianItems.WATCHERGLASS.get(), 4));
         for (ArtilianPetEntity pet : new ArtilianPetEntity[]{shadowWisp, fangwing}) {
             pet.setProgression(10, 0, 50);
             PetService.tryEvolvePet(alex, pet, stones);
