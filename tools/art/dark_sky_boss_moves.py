@@ -1,5 +1,5 @@
-"""How the two Dark Sky bosses move: idle, walk, attack and telegraph, like the mod's other bosses. The Spindle also has lurk and vanish, for when
-it hides at the edge of your view.
+"""How the two Dark Sky bosses move: idle, walk, attack and telegraph, like the mod's other bosses. The Spindle also has peek and hide, for when
+it watches you from behind a tree.
 
 The arms are posed by where each part points, as seen from the chest: x is out to the side, y is up, and minus z is forward. The feet are planted.
 """
@@ -36,6 +36,16 @@ class Limbs:
                 way = still if point[i + 1] is None else np.array(point[i + 1], float) * (s, 1, 1)
                 row.append((point[0], way / np.linalg.norm(way)))
             p.aim(bone, still, keys(t, *row), "torso")
+
+    def reach(self, p, n, wrist, elbow, way):
+        """Put a wrist at a spot in the world. elbow is roughly the way the elbow sticks out, and way is where the hand points."""
+        upper, fore, hand = f"{n}_arm", f"{n}_forearm", f"{n}_hand"
+        first, second = self.rest[fore] - self.rest[upper], self.rest[hand] - self.rest[fore]
+        a, b, start = np.linalg.norm(first), np.linalg.norm(second), p.where("torso", self.rest[upper])
+        line = np.array(wrist, float) - start; far = np.linalg.norm(line); line /= far; far = min(max(far, abs(a - b) + .1), a + b - .1)
+        along = (a * a - b * b + far * far) / (2 * far); side = np.array(elbow, float); side -= line * (side @ line); side /= np.linalg.norm(side)
+        bend = start + line * along + side * max(a * a - along * along, 0) ** .5
+        p.aim(upper, first, bend - start); p.aim(fore, second, start + line * far - bend); p.aim(hand, np.array(self.ways[n.split("_")[-1]], float) * (np.sign(self.rest[upper][0]), 1, 1), way)
 
 
 def spindle_moves(m):
@@ -90,21 +100,34 @@ def spindle_moves(m):
             body.arm(p, f"{side}_lower", s, t, (0, None, None, None), (.2, (.7, -.7, -.1), (-.75, .1, -.65), (-.95, .2, 0)), (.46, (.65, -.75, -.1), (-.8, .15, -.6), (-.95, .25, .1)),
                      (.58, (.9, -.35, .1), (.8, .1 - j, -.5), (.6, .3, -.7)), (.88, (.95, -.3, .15), (.85, .15 + j, -.45), (.65, .35, -.65)), (1, None, None, None))
 
-    def lurk(t, p):
-        """At the edge of your view. It stands dead still, except that the head is slowly tipping over."""
-        tip = .5 - .5 * sin(t + .25)
-        p.set("hips", (0, 0, 0), (0, -1, 0)); body.stand(p); p.set("neck", (-3, 0, 6 * tip)); p.set("head", (0, 0, -11 + 30 * tip)); p.set("jaw", (4 - 7 * tip, 0, 0))
-        for side, s in SIDES: p.set(f"{side}_upper_arm", (0, 0, -9 * s)); p.set(f"{side}_lower_arm", (0, 0, -6 * s))
+    def behind(p, s, out, tilt, grips):
+        """Standing behind a one-block trunk whose middle is 22.7 in front of it. out is how far the face is past the edge, s is which edge.
 
-    def vanish(t, p):
-        """You looked too long. The head snaps straight, and it folds itself thinner and thinner until there is nothing there."""
-        seen = keys(t, (0, 0), (.14, 1), (1, 1)); fold = keys(t, (0, 0), (.4, 0), (1, 1)); thin = 1 - .98 * fold
-        p.set("hips", None, (.35 * fold * (1 - fold) * 4 * shake(2 * t), -1, 0)); body.stand(p)
-        p.set("neck", (-3, 0, 0)); p.set("head", (8 * seen, 0, -11)); p.set("jaw", (4 - 18 * seen, 0, 0))
-        for side, s in SIDES: p.set(f"{side}_upper_arm", (0, 0, -9 * s - 24 * s * fold)); p.set(f"{side}_lower_arm", (0, 0, -6 * s - 14 * s * fold))
-        p.set("root", None, None, (thin, 1 + .22 * fold, thin))
+        grips is how far round the trunk each hand is, from 0 (tucked in) to 1: top hand, bottom hand, then the top hand on the far edge.
+        """
+        p.set("hips", (0, 0, -3 * s * out), (3.5 * s * out, -13, 0)); p.set("torso", (0, 0, -9 * s * out)); body.stand(p); p.set("neck", (0, 0, -12 * s * out))          # crouched, to stay under the branches
+        p.face("head", turn(3, 0, -s * out * tilt)); p.set("jaw", (4, 0, 0))
+        near, far = ("left", "right") if s > 0 else ("right", "left")
+        for n, side, grip, high in ((f"{near}_upper", s, grips[0], 56), (f"{near}_lower", s, grips[1], 36), (f"{far}_upper", -s, grips[2], 66), (f"{far}_lower", -s, 0, 0)):
+            tucked = np.array((6.2 * side, 36 if "upper" in n else 25, -7.0)); beside = np.array((14.0 * side, high - 3, -17)); round_ = np.array((11.2 * side, high, -29.5))
+            wrist = keys(grip, (0, tucked), (.5, beside), (1, round_))
+            body.reach(p, n, wrist, (.8 * side, -.5, .3) if grip else (0, -.3, 1), keys(grip, (0, np.array((0, -1, -.1))), (.5, np.array((.15 * side, .2, -1))), (1, np.array((-.93 * side, .12, -.3)))))
 
-    clip(m, name + "lurk", 6.0, lurk, 20); clip(m, name + "vanish", .7, vanish, 40, loop=False)
+    def peek(s):
+        def motion(t, p):
+            """Fingers come round the trunk, one hand at a time. Then an eye. Then the rest of the face, and the head slowly tips over. Then it slips back."""
+            grips = [keys(t, (0, 0), (a, 0), (a + .1, 1), (b, 1), (b + .06, 0), (1, 0)) for a, b in ((.03, .92), (.12, .9), (.2, .91))]
+            out = keys(t, (0, 0), (.26, 0), (.36, .55), (.48, .55), (.58, 1), (.86, 1), (.93, 0), (1, 0))
+            behind(p, s, out, keys(t, (0, 8), (.6, 8), (.84, 34), (1, 8)), grips)
+        return motion
+
+    def hide(s):
+        def motion(t, p):
+            """You looked too long. The face is gone at once, and the fingers go after it."""
+            behind(p, s, keys(t, (0, 1), (.4, 0), (1, 0)), 34 - 26 * t, [keys(t, (0, 1), (a, 1), (a + .5, 0), (1, 0)) for a in (.35, .25, .45)])
+        return motion
+
+    for side, s in SIDES: clip(m, f"{name}peek_{side}", 6.0, peek(s), 20); clip(m, f"{name}hide_{side}", .5, hide(s), 40, loop=False)
     clip(m, name + "idle", 4.0, idle, 20); clip(m, name + "walk", 1.6, walk, 20); clip(m, name + "attack", 1.0, attack, 40, loop=False); clip(m, name + "telegraph", 2.0, telegraph, 40, loop=False)
 
 

@@ -12,66 +12,105 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
-from creature_motion import keys  # noqa: E402
-from creature_moves_picture import _one, load  # noqa: E402
-from dark_sky_scenes import DRAFT, fog, font, sky  # noqa: E402
+from creature_motion import keys, turn  # noqa: E402
+from creature_moves_picture import load, pose, raster  # noqa: E402
+from dark_sky_scenes import DRAFT, dead_tree, fog, font, sky  # noqa: E402
 
-W, H, FPS, EYE = 720, 405, 14, 1.62
+W, H, FPS, EYE = 720, 405, 14, 1.62 * 16
 ZOOM = H / 2 / math.tan(math.radians(35))                                      # Minecraft's normal view is 70 degrees from top to bottom
-FAR, NEAR = (46, 13), (-43, 10)                                                 # (degrees to the side, blocks away): where it stands first, and after it vanishes
-LOOKED, GONE, AGAIN, END = 3.4, 5.2, 7.2, 10.2                                 # when you are looking at it, when it goes, when it is back, when the picture ends
+STAND, SCALE, CORNER = 22.7 * .95, .95, 2.6                                    # how far behind the middle of the trunk it stands, how big the game draws it, and its step to the side when you see the trunk corner on
+FOG = np.array((58, 60, 66))
 
 
-def look(t): return keys(t, (0, 0), (2.6, 0), (LOOKED, 46), (6.2, 46), (AGAIN, 2), (END, 2))
+def spot(deg, away): return np.array((math.sin(math.radians(deg)), 0, math.cos(math.radians(deg)))) * away * 16
 
 
-def place(deg, away, up, facing):
-    """Where a spot lands in the picture, or None if it is behind you."""
-    a = math.radians(deg - facing)
-    if math.cos(a) < .25: return None
-    d = away * math.cos(a)
-    return W / 2 + ZOOM * math.tan(a), H / 2 + ZOOM * (EYE - up) / d, ZOOM / d
+FIRST, SECOND = (40, 6.5, 8), (-37, 4.4, 8)                                    # its trees: (degrees to the side, blocks away, how tall)
+LOOKED, GONE, ROUND, AGAIN, END = 5.4, 7.0, 9.2, 11.0, 16.6                    # you are looking at it, it goes, you see nobody is there, you turn back, the end
 
 
-def world(facing, back):
-    """The storm, the ground and some dead trees, turned to where you are looking."""
-    x = round((facing + 70) * 7); page = back.crop((x, 0, x + W, H)); d = ImageDraw.Draw(page)
-    for y in range(H // 2, H):
-        k = (y - H / 2) / (H / 2); d.line([(0, y), (W, y)], fill=tuple(round(v * (.8 + .7 * k)) for v in (50, 51, 52)))
-    rng = np.random.default_rng(4)
-    for deg, away in sorted(((rng.uniform(-110, 130), rng.uniform(11, 34)) for _ in range(46)), key=lambda v: -v[1]):
-        tall, lean, arms = rng.uniform(5, 9), rng.uniform(-.5, .5), [(rng.uniform(.45, .95), rng.choice((-1, 1)), rng.uniform(.8, 2)) for _ in range(5)]
-        spot = place(deg, away, 0, facing)
-        if spot is None: continue
-        x, y, k = spot; dim = tuple(round(v + (46 - v) * min(1, away / 38)) for v in (9, 9, 11)); at = lambda u, side=0, x=x, y=y, k=k, lean=lean: (x + (lean * u / 6 + side) * k, y - u * k)
-        d.line([at(0), at(tall)], fill=dim, width=max(2, round(.45 * k)))
-        for u, side, long in arms: d.line([at(u * tall), at(u * tall + long * .6, side * long)], fill=dim, width=max(1, round(.18 * k)))
-    return page
+def look(t): return keys(t, (0, 0), (4.4, 0), (LOOKED, 38), (7.6, 38), (ROUND, 104), (9.8, 104), (AGAIN, 0), (14.4, 0), (15.2, -31), (END, -31))
+def walk(t): return np.array((keys(t, (0, 0), (7.6, 0), (ROUND, -1), (9.8, -1), (AGAIN, 0), (END, 0)), 0, keys(t, (0, 0), (7.6, 0), (ROUND, 7.5), (9.8, 7.5), (AGAIN, 0), (END, 0)))) * 16
+
+def near(t): return keys(t, (0, 1), (5.0, 1), (6.2, 2.1), (GONE + .7, 2.1), (8.4, 1), (14.8, 1), (15.8, 1.9), (END, 1.9))                  # leaning in to see
+def lift(t): return keys(t, (0, 30), (4.4, 30), (5.0, 60), (6.2, 150), (GONE + .7, 150), (8.4, 30), (14.4, 40), (15.2, 90), (15.8, 157), (END, 157))      # looking up
+
+
+def acting(t):
+    """(clip, moment, tree, which way it faces the picture) or None while it is not there at all."""
+    if t < GONE: return "peek_left", min(max(0, t - .5), 5.04), FIRST
+    if t < GONE + .5: return "hide_left", t - GONE, FIRST
+    if t < AGAIN - .4: return None
+    return "peek_right", min((t - AGAIN + .4) * 1.05, 5.04), SECOND
+
+
+def tree(where, tall, seed, sheet):
+    """The faces of one of the realm's own trees, as raster wants them."""
+    blocks = {}; dead_tree(blocks, 0, 0, 0, tall, seed); out = []
+    for (x, y, z), kind in blocks.items():
+        side = (32 if "face" in kind else 0, sheet, 16, 16); boxes = [((0, 0, 0), (8, 8, 8))]
+        if ":fence" in kind: boxes = [((0, 0, 0), (2, 8, 2))] + [((5 * i, up, 5 * j), (3 if i else 1, 1.5, 3 if j else 1)) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + i, y, z + j) in blocks for up in (-1, 5)]
+        for (off, size), (n, u, shade) in ((b, f) for b in boxes for f in (((0, 0, -1), (1, 0, 0), .8), ((0, 0, 1), (-1, 0, 0), .8), ((1, 0, 0), (0, 0, 1), .6), ((-1, 0, 0), (0, 0, -1), .6), ((0, 1, 0), (1, 0, 0), 1), ((0, -1, 0), (1, 0, 0), .5))):
+            mid = np.array((x * 16, y * 16 + 8, z * 16)) + off + where
+            if len(boxes) == 1 and ":fence" not in blocks.get((x + n[0], y + n[1], z + n[2]), ":fence"): continue                  # between two logs, never seen
+            n, u = np.array(n), np.array(u); v = np.cross(n, u) if n[1] else np.array((0, 1, 0)); size = np.array(size)
+            corner = lambda a, b, n=n, u=u, v=v, size=size, mid=mid: mid + (n + a * u + b * v) * size
+            out.append((np.array([corner(-1, 1), corner(1, 1), corner(1, -1), corner(-1, -1)]), (16, sheet, 16, 16) if n[1] else side, 1, 1, False, False, shade))
+    return out
+
+
+def scene():
+    """The Spindle, and a wood to hide in. Its sheet gets the log textures added at the bottom."""
+    model = load("spindle"); tex, lit = model[3], model[5]; high, wide = tex.shape[:2]
+    more = np.zeros((16, wide, 4), np.uint8)
+    for i, n in enumerate(("boltwood_log", "boltwood_log_top", "boltwood_log_face")): more[:, i * 16:i * 16 + 16] = np.array(Image.open(DRAFT / f"textures/block/{n}.png").convert("RGBA"))[:16, :16]
+    rng = np.random.default_rng(11); wood = []
+    for i, (deg, away, tall) in enumerate((FIRST, SECOND)): wood += tree(spot(deg, away), tall, i + 3, high)
+    for i in range(34):
+        deg, away = rng.uniform(-115, 150), rng.uniform(14, 34)
+        if min(abs(deg - FIRST[0] + 6), abs(deg - SECOND[0] - 6)) > 13: wood += tree(spot(deg, away), int(rng.integers(5, 9)), i, high)
+    return model, np.concatenate((tex, more)), np.concatenate((lit, np.zeros((16, wide), bool))), wood
+
+
+def shot(t):
+    model, tex, lit, wood = shot.__dict__.setdefault("made", None) or shot.__dict__.update(made=scene()) or shot.made
+    a = math.radians(look(t)); right, ahead = np.array((math.cos(a), 0, -math.sin(a))), np.array((math.sin(a), 0, math.cos(a))); eye = walk(t) + (0, EYE, 0)
+    spots, faces, act = [], list(wood), acting(t)
+    if act:
+        name, at, (deg, away, _) = act; clip = model[1][f"animation.spindle.{name}"]; where = pose(model[0], clip, at); toward = turn(0, deg, 0); home = spot(deg, away) + toward @ np.array(((-CORNER if "left" in name else CORNER), 0, 0))
+        faces = [((toward @ ((rot @ np.array(pts, float).T + shift[:, None]) * SCALE + np.array(((0,), (0,), (STAND,))))).T + home, *rest) for bone, pts, *rest in model[2] for rot, shift in (where[bone],)] + faces
+    for pts, *rest in faces:
+        q = pts - eye; far = q @ ahead
+        if far.min() < 6: continue
+        spots.append((np.stack((W / 2 + ZOOM * near(t) * (q @ right) / far, W / 2 - ZOOM * near(t) * q[:, 1] / far, far), 1), *rest))
+    out, depth = raster(spots, tex, lit, W)
+    haze = np.clip((depth / 16 - 4) / 34, 0, .85)[..., None]; out = np.minimum(out * (1.3, 1.3, 1.3, 1), 255); out[..., :3] = out[..., :3] * (1 - haze) + FOG * haze
+    top = (W - H) // 2 - round(lift(t))
+    return out[top:top + H].astype(np.uint8)
+
+
+def words(t):
+    if t < 1.6: return "You are alone. Probably."
+    if t < 4.4: return "Something is behind that tree..."
+    if t < GONE: return "Look too long..."
+    if t < ROUND - .4: return "and it slips away"
+    return "Nobody there" if t < AGAIN - .6 else "" if t < AGAIN + 1.4 else "It followed you"
 
 
 def main():
-    clips = load("spindle")[1]; long = clips["animation.spindle.vanish"]["animation_length"]
-    jobs, plan = [], []
-    for i in range(round(END * FPS)):
-        t = i / FPS; spot = FAR if t < GONE + long else NEAR
-        if GONE + long <= t < AGAIN - .5: plan.append((t, None)); continue
-        clip, at = ("vanish", t - GONE) if GONE <= t < GONE + long else ("lurk", (t * .9) % 6)
-        plan.append((t, spot)); jobs.append(("spindle", f"animation.spindle.{clip}", at, 0, 0, (0, 60, 3.4), 512))
-    with ProcessPoolExecutor() as pool: shots = iter(list(pool.map(_one, jobs, chunksize=4)))
-    back = fog(sky(1700, H, bolts=(), rain=0, face=None), strength=.6).convert("RGBA"); pages = []
-    for t, spot in plan:
-        page = world(look(t), back)
-        if spot:
-            shot, here = Image.fromarray(next(shots)), place(spot[0], spot[1], 0, look(t))
-            if here:
-                x, y, k = here; size = round(512 / 3.4 / 16 * .95 * k)                  # it is drawn at .95 in the game
-                small = np.array(shot.resize((size, size), Image.LANCZOS)); small[..., :3] = small[..., :3] * (.85 if spot is FAR else 1)
-                floor = (256 + 60 * 3.4) / 512 * size
-                page.paste(Image.fromarray(small), (round(x - size / 2), round(y - floor)), Image.fromarray(small))
-        d = ImageDraw.Draw(page); d.line([(W / 2 - 7, H / 2), (W / 2 + 7, H / 2)], fill=(200, 200, 200), width=2); d.line([(W / 2, H / 2 - 7), (W / 2, H / 2 + 7)], fill=(200, 200, 200), width=2)
-        words = ("Something is standing there..." if t < 2.6 else "Look at it" if t < LOOKED + .3 else "Look too long..." if t < GONE + long else "Gone" if t < AGAIN - .5 else "Closer")
-        d.text((W / 2, H - 34), words, font=font(28), fill="white", anchor="mm"); pages.append(page.convert("RGB"))
-    colors = Image.fromarray(np.concatenate([np.array(p)[::3, ::3] for p in pages[::12]])).quantize(224, method=Image.Quantize.MEDIANCUT)
+    times = [i / FPS for i in range(round(END * FPS))]
+    with ProcessPoolExecutor() as pool: shots = list(pool.map(shot, times, chunksize=4))
+    back = fog(sky(2100, H, bolts=(), rain=0, face=None), strength=.6).convert("RGBA"); pages = []
+    for t, picture in zip(times, shots, strict=True):
+        x = round((look(t) + 70) * 7); page = back.crop((x, 0, x + W, H)); d = ImageDraw.Draw(page)
+        low = H // 2 + round(lift(t))
+        for y in range(low, H): d.line([(0, y), (W, y)], fill=tuple(round(v * (.85 - .35 * (y - low) / (H / 2))) for v in FOG))
+        page.alpha_composite(Image.fromarray(picture)); d = ImageDraw.Draw(page)
+        for line in ([(W / 2 - 7, H / 2), (W / 2 + 7, H / 2)], [(W / 2, H / 2 - 7), (W / 2, H / 2 + 7)]): d.line(line, fill=(200, 200, 200), width=2)
+        d.text((W / 2, H - 34), words(t), font=font(28), fill="white", anchor="mm"); pages.append(page.convert("RGB"))
+    dots = np.concatenate([np.array(p).reshape(-1, 3)[::5] for p in pages[::4]]); bright = dots[np.ptp(dots.astype(int), axis=1) > 45]          # its reds and yellows get their own share of the colors
+    pick = lambda some, n: Image.fromarray(some[None].copy()).quantize(n, method=Image.Quantize.MEDIANCUT).getpalette()[:n * 3]
+    colors = Image.new("P", (1, 1)); colors.putpalette(pick(dots, 176) + pick(bright, 72))
     pages = [p.quantize(palette=colors, dither=Image.Dither.NONE) for p in pages]
     pages[0].save(DRAFT / "42-spindle-stalking.gif", save_all=True, append_images=pages[1:], duration=round(1000 / FPS), loop=0, optimize=True)
 

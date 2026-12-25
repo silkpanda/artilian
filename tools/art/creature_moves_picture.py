@@ -68,11 +68,19 @@ def frame(model, clip, t, yaw, pitch, view, size):
     where = pose(bones, clip, t)
     a, b = math.radians(yaw), math.radians(pitch)
     cam = np.array(((1, 0, 0), (0, math.cos(b), -math.sin(b)), (0, math.sin(b), math.cos(b)))) @ np.array(((math.cos(a), 0, math.sin(a)), (0, 1, 0), (-math.sin(a), 0, math.cos(a))))
-    out, depth = np.zeros((size, size, 4), np.uint8), np.full((size, size), 1e9)
-    for bone, pts, rect, sx, sy, fu, fv, shade in faces:
+    spots = []
+    for bone, pts, *look in faces:
         rot, shift = where[bone]
         p = (cam @ (rot @ np.array(pts, float).T + shift[:, None])).T
-        x, y = size / 2 + (p[:, 0] - view[0]) * view[2], size / 2 - (p[:, 1] - view[1]) * view[2]
+        spots.append((np.stack((size / 2 + (p[:, 0] - view[0]) * view[2], size / 2 - (p[:, 1] - view[1]) * view[2], p[:, 2]), 1), *look))
+    return raster(spots, tex, lit, size)[0]
+
+
+def raster(spots, tex, lit, size):
+    """Paint faces, nearest on top. Each is (corners as x, y and depth on the picture, then the rest of what _cube_quads gives). Returns picture and depth."""
+    out, depth = np.zeros((size, size, 4), np.uint8), np.full((size, size), 1e9)
+    for p, rect, sx, sy, fu, fv, shade in spots:
+        x, y = p[:, 0], p[:, 1]
         ux, uy, vx, vy = x[1] - x[0], y[1] - y[0], x[3] - x[0], y[3] - y[0]                      # every face is flat with square corners, so two edges say it all
         det = ux * vy - uy * vx
         if abs(det) < 1e-6: continue
@@ -90,7 +98,7 @@ def frame(model, clip, t, yaw, pitch, view, size):
         light = np.where(lit[ty, tx], 1, shade)[..., None]
         out[y0:y1, x0:x1][see] = np.concatenate((np.clip(c[..., :3] * light, 0, 255), c[..., 3:]), -1)[see].astype(np.uint8)
         depth[y0:y1, x0:x1][see] = z[see]
-    return out
+    return out, depth
 
 
 def fit(model, yaw, pitch, size, room=.74):
