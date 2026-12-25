@@ -24,7 +24,7 @@ import java.util.Set;
 /**
  * Bidirectional jungle portal linking the Overworld (or Nether) and {@code artilian:dragon_jungle}.
  *
- * <p>Created when a player throws any {@code artilian:boss_drops} item into a lit Nether Portal.
+ * <p>Created when a player throws a Brimstone Doubloon into a lit Nether Portal.
  */
 public class PrimalPortalBlock extends RealmPortalBlock {
     private static final int MAX_TRANSFORM_BLOCKS = 512;

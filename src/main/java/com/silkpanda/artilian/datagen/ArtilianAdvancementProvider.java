@@ -191,7 +191,7 @@ public final class ArtilianAdvancementProvider extends AdvancementProvider {
                     .save(saver, ArtilianAdvancements.COLOSSUS_VANQUISHER, existingFileHelper);
 
             AdvancementHolder brimstoneBreaker = Advancement.Builder.advancement()
-                    .parent(colossusVanquisher)
+                    .parent(starlightSeeker)
                     .display(
                             ArtilianItems.BRIMSTONE_DOUBLOON.get(),
                             title(ArtilianAdvancements.BRIMSTONE_BREAKER),

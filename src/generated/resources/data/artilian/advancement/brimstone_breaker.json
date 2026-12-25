@@ -1,5 +1,5 @@
 {
-  "parent": "artilian:colossus_vanquisher",
+  "parent": "artilian:starlight_seeker",
   "criteria": {
     "has_doubloon": {
       "conditions": {
