@@ -1,6 +1,8 @@
 """Draw a creature's animations as one looping picture, from the exported geometry and animation files.
 
     python tools/art/creature_moves_picture.py night_lion_cub qa/reference/dark-sky/draft/14-night-lion-cub-moves.gif
+
+story() plays clips one after another in a single view instead. make_dark_sky_enemies.py uses it.
 """
 
 import copy
@@ -50,7 +52,9 @@ def pose(bones, clip, t):
         if name not in done:
             b, moves = bones[name], clip.get("bones", {}).get(name, {})
             o, r = np.array(b["pivot"], float), np.array(b.get("rotation", (0, 0, 0)), float) + value(moves.get("rotation"), t)
-            rot = turn(*-r); shift = o - rot @ o + value(moves.get("position"), t)
+            rot = turn(*-r)
+            if "scale" in moves: rot = rot * value(moves["scale"], t)
+            shift = o - rot @ o + value(moves.get("position"), t)
             if b.get("parent"): up, move = get(b["parent"]); rot, shift = up @ rot, up @ shift + move
             done[name] = rot, shift
         return done[name]
@@ -131,6 +135,30 @@ def moves(name, path):
             d.text((x + 14, y + 10), key.split(".")[-1].capitalize(), font=scenes.font(24), fill="white")
         pages.append(page.convert("RGB").quantize(96, dither=Image.Dither.NONE))
     pages[0].save(path, save_all=True, append_images=pages[1:], duration=round(1000 / FPS), loop=0, optimize=True)
+
+
+def story(scenes_, path, yaw=30, pitch=-8, size=520, fps=16, room=.7, up=0.0, fit_to=None):
+    """Clips one after another, under the storm. scenes_ is [(model name, clip's last word, how many times, caption)]."""
+    models = {n: load(n) for n, *_ in scenes_}
+    x, y, zoom = fit(models[fit_to or scenes_[-1][0]], yaw, pitch, size, room)
+    view = x, y + up, zoom                                                    # up leaves more sky over the creature
+    jobs, words = [], []
+    for name, move, times, caption in scenes_:
+        key = next(k for k in models[name][1] if k.endswith("." + move)); long = models[name][1][key]["animation_length"]
+        count = max(2, round(long * times * fps))
+        for i in range(count): jobs.append((name, key, i / count * long * times % long, yaw, pitch, view, size)); words.append(caption)
+    with ProcessPoolExecutor() as pool: shots = list(pool.map(_one, jobs, chunksize=4))
+    back = scenes.fog(scenes.sky(size, size, bolts=(), rain=0, face=None), strength=.6).convert("RGBA")
+    seen = np.concatenate([s[s[..., 3] > 0][::7] for s in shots[::3]] + [np.full((400, 4), 255, np.uint8)])                      # most of the colors go to the creature, not the sky
+    colors = Image.new("P", (1, 1))
+    pick = lambda pixels, n: Image.fromarray(pixels[None, :, :3].copy()).quantize(n, method=Image.Quantize.MAXCOVERAGE).getpalette()[:n * 3]
+    colors.putpalette((pick(seen, 208) + pick(np.array(back).reshape(-1, 4)[::5], 44)))
+    pages = []
+    for shot, caption in zip(shots, words, strict=True):
+        page = back.copy(); page.alpha_composite(Image.fromarray(shot))
+        ImageDraw.Draw(page).text((16, 12), caption, font=scenes.font(26), fill="white")
+        pages.append(page.convert("RGB").quantize(palette=colors, dither=Image.Dither.NONE))
+    pages[0].save(path, save_all=True, append_images=pages[1:], duration=round(1000 / fps), loop=0, optimize=True)
 
 
 if __name__ == "__main__": moves(sys.argv[1], sys.argv[2])

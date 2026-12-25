@@ -17,7 +17,10 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import make_dark_sky_art as art  # noqa: E402
 from creature_draft import EYES, HIDE, MANE, MOUTH, MUZZLE, draft  # noqa: E402
+from creature_moves_picture import story  # noqa: E402
 from creature_sculpt import Sculpt, locks  # noqa: E402
+from dark_sky_enemy_moves import mad_moves, nice_moves, thunderbolt_moves  # noqa: E402
+from dark_sky_scenes import DRAFT  # noqa: E402
 
 BONE, BOLT = art.BONE, art.BOLT
 CLOUD = [(20, 22, 27), (30, 33, 39), (43, 47, 55), (59, 64, 73), (78, 84, 94), (101, 107, 117), (128, 134, 143), (156, 161, 168)]
@@ -166,5 +169,10 @@ def screamer_mad():
 
 
 if __name__ == "__main__":
-    draft(18, "thunderbolt", [(thunderbolt(), .72, "Thunderbolt")])
-    draft(20, "screamer", [(screamer_nice(), .6, "Nice"), (screamer_mad(), .6, "Screaming")])
+    bolt, nice, mad = thunderbolt(), screamer_nice(), screamer_mad()
+    thunderbolt_moves(bolt); nice_moves(nice); mad_moves(mad)
+    draft(18, "thunderbolt", [(bolt, .72, "Thunderbolt")])
+    draft(20, "screamer", [(nice, .6, "Nice"), (mad, .6, "Screaming")])
+    a, b, c = "thunderbolt", "screamer_nice", "screamer_mad"
+    story([(a, "idle", 1, "Idle"), (a, "walk", 3, "Chasing"), (a, "attack", 1, "Attack"), (a, "idle", .25, "Idle"), (a, "attack", 1, "Attack")], DRAFT / "23-thunderbolt-moves.gif", room=.62, up=6)
+    story([(b, "idle", 1, "Hello!"), (b, "walk", 3, "Coming to say hi"), (b, "change", 1, "Uh oh"), (c, "scream", 1, "SCREAM"), (c, "idle", 1, "Not nice"), (c, "walk", 4, "Chasing"), (c, "attack", 1, "Attack"), (c, "idle", .3, "Not nice"), (c, "attack", 1, "Attack")], DRAFT / "24-screamer-moves.gif", room=.62, up=7)

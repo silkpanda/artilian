@@ -83,7 +83,7 @@ def draft(number, name, forms):
         geo, tex, glow, report = m.build(OUT)
         made.append(((m, geo, tex, glow), scale, label))
         picture(made[-1][0]).save(scenes.DRAFT / f"{number + i}-{name}-{label.lower()}.png")
-        print(f"{m.name}: {len(m.groups)} bones, {len(m.cubes)} boxes and sheets, {m.used:.0%} of a {m.sheet} sheet. Blockbench: {report['summary']}" + (f". Moves: {report['moves']['summary']}, worst foot miss {m.missed:.2f}" if m.clips else ""))
+        print(f"{m.name}: {len(m.groups)} bones, {len(m.cubes)} boxes and sheets, {m.used:.0%} of a {m.sheet} sheet. Blockbench: {report['summary']}" + (f". Moves: {report['moves']['summary']}" + (f", worst foot miss {m.missed:.2f}" if hasattr(m, "missed") else "") if m.clips else ""))
         for gate in report.get("moves", {}).get("gates", []):
             for v in gate["violations"][:4]: print("   ", v["message"])
     sizes(made).save(scenes.DRAFT / f"{number + len(forms)}-{name}-sizes.png")

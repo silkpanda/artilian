@@ -1,6 +1,6 @@
 # Dark Sky enemies: silhouette specs
 
-From the kids' descriptions on 2026-12-24. There are no drawings. The pictures are an agent's drafts. **Nobody has said yes or no to them yet, and nothing is in the mod.** They have no animations yet.
+From the kids' descriptions on 2026-12-24. There are no drawings. The pictures are an agent's drafts. The kids like both looks. The owner has not approved shipping them, and nothing is in the mod.
 
 | Enemy | Picture | Size in the game | Boxes and sheets |
 |---|---|---|---|
@@ -9,6 +9,16 @@ From the kids' descriptions on 2026-12-24. There are no drawings. The pictures a
 | The screamer, screaming | `draft/21-screamer-screaming.png` | 1.7 blocks tall | 300 |
 
 `draft/19-thunderbolt-sizes.png` and `draft/22-screamer-sizes.png` show them next to a player. Blockbench reports 0 errors on all three; its warnings have not been gone through, and the parts overlap on purpose. Frame rate has not been measured, and it matters more here than for the pets, because enemies come in groups.
+
+## How they move
+
+Written in `tools/art/dark_sky_enemy_moves.py`, keyed and exported by Blockbench into `draft/creatures/*.animation.json`, and drawn from those files into `draft/23-thunderbolt-moves.gif` and `draft/24-screamer-moves.gif`. Every loop closes. Blockbench's animation checks report 0 errors and one warning: the screamer's hat leaves his head, which is on purpose. **Not yet seen in Minecraft.** The clips hold both enemies off the ground, so the hitbox has to allow for it.
+
+- **The Thunderbolt** (`animation.thunderbolt.`): `idle` stares, then snaps its head round while its hands spark; `walk` leans in with the funnel streaming behind; `attack` swells up with both bolts overhead, then hurls them forward.
+- **The screamer, nice** (`animation.screamer.`): `idle` bobs and waves; `walk` bounces over; `change` stops, grabs his head, shakes harder and harder, and crushes down.
+- **The screamer, screaming** (`animation.screamer.`): `scream` bursts up from the crushed shape and throws his head back, and his hat pops off and lands again; `idle` heaves and twitches; `walk` claws the air; `attack` lunges and bites.
+
+The game swaps the models when `change` ends (1.6 seconds), and `scream` starts at once. Both models are squashed at that moment. There is no clip for changing back yet.
 
 ## The Thunderbolt
 

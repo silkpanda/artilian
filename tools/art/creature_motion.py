@@ -33,11 +33,13 @@ class Pose:
     """One moment. rot and pos map a bone to three numbers. Bones the creature does not have are ignored, so two forms can share a motion."""
 
     def __init__(self, m):
-        self.m, self.rot, self.pos = m, {}, {}
+        self.m, self.rot, self.pos, self.size = m, {}, {}, {}
         self.rest = {g["name"]: g for g in m.groups}
 
-    def set(self, bone, rot=None, pos=None):
+    def set(self, bone, rot=None, pos=None, size=None):
+        """Add to a bone's turn and shift. size stretches it, and everything on it, from its pivot. plant does not know about size."""
         if bone not in self.rest: return
+        if size is not None: self.size[bone] = [a * b for a, b in zip(self.size.get(bone, (1, 1, 1)), size, strict=True)]
         if rot is not None: self.rot[bone] = [a + b for a, b in zip(self.rot.get(bone, (0, 0, 0)), rot, strict=True)]
         if pos is not None: self.pos[bone] = [a + b for a, b in zip(self.pos.get(bone, (0, 0, 0)), pos, strict=True)]
 
@@ -92,10 +94,10 @@ def clip(m, name, seconds, motion, fps, loop=True):
         t = i / frames
         p = Pose(m); motion(t % 1 if loop else t, p); poses.append((round(t * seconds, 4), p))
     ops = [{"op": "add_animation", "name": name, "length": seconds, "loop": "loop" if loop else "once", "snapping": GRID}]
-    for kind, channel in (("rot", "rotation"), ("pos", "position")):
+    for kind, channel, still in (("rot", "rotation", [0, 0, 0]), ("pos", "position", [0, 0, 0]), ("size", "scale", [1, 1, 1])):
         for bone in {b: 0 for _, p in poses for b in getattr(p, kind)}:
-            row = [(t, [round(v, 2) for v in getattr(p, kind).get(bone, (0, 0, 0))]) for t, p in poses]
-            if all(v == [0, 0, 0] for _, v in row): continue
+            row = [(t, [round(v, 2 if kind != "size" else 3) for v in getattr(p, kind).get(bone, still)]) for t, p in poses]
+            if all(v == still for _, v in row): continue
             if all(v == row[0][1] for _, v in row): row = row[:1]
             row = [r for i, r in enumerate(row) if i in (0, len(row) - 1) or not (row[i - 1][1] == r[1] == row[i + 1][1])]      # a held value needs only its ends
             ops += [{"op": "set_keyframe", "animation": name, "bone": bone, "channel": channel, "time": t, "value": v} for t, v in row]

@@ -41,7 +41,7 @@ Sounds, made with `tools/audio` and not the asset pipeline: rain loop, a differe
 
 - The night lion (placeholder name), a pet, as a cub and evolved. Spec in `night-lion.md`, pictures in `draft/8` to `draft/10`.
 - The night weaver (placeholder name), a pet, as a hatchling and evolved. Spec in `night-weaver.md`, pictures in `draft/11` to `draft/13`.
-- The Thunderbolt and the screamer (placeholder name), two enemies. Specs in `enemies.md`, pictures in `draft/18` to `draft/22`.
+- The Thunderbolt and the screamer (placeholder name), two enemies. Specs in `enemies.md`, pictures in `draft/18` to `draft/22`, moving pictures in `draft/23` and `draft/24`.
 
 | Asset | Drawing from |
 |---|---|
