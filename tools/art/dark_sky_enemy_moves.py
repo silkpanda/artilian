@@ -94,7 +94,7 @@ def nice_moves(m):
         jerk = snap(t, (0, 0), (.4, 24), (.52, -28), (.62, 20), (.7, -30), (.77, 26), (.84, 0))
         p.set("head", (-20 * stop + 14 * crush, 14 * mad * shake(2 * t, 3), jerk)); p.set("tail", (0, 0, 24 * mad * shake(2 * t, 4)))
         p.set("hat", (0, 0, -14 * mad + 8 * mad * shake(2 * t, 5)))
-        for side, s in SIDES: p.set(f"{side}_arm", (0, 24 * s * grab, s * (100 * grab + 5 * mad * shake(3 * t, s))), (.5 * s * grab, 0, -1.4 * grab), (1 + .6 * grab,) * 3)
+        for side, s in SIDES: p.set(f"{side}_arm", (0, -24 * s * grab, s * (100 * grab + 5 * mad * shake(3 * t, s))), (.5 * s * grab, 0, -1.4 * grab), (1 + .6 * grab,) * 3)
 
     clip(m, NAME + "idle", 4.0, afloat(3, idle), 40); clip(m, NAME + "walk", .8, afloat(3, walk), 40); clip(m, NAME + "change", 1.6, afloat(3, change), 40, loop=False)
 

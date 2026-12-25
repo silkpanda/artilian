@@ -46,13 +46,13 @@ def value(track, t):
 
 
 def pose(bones, clip, t):
-    """Where each bone is at a moment: (rotation, shift). Bedrock files turn the other way on every axis."""
+    """Where each bone is at a moment: (rotation, shift). Bedrock files turn the other way on x and z (see preview_geo.py)."""
     done = {}
     def get(name):
         if name not in done:
             b, moves = bones[name], clip.get("bones", {}).get(name, {})
             o, r = np.array(b["pivot"], float), np.array(b.get("rotation", (0, 0, 0)), float) + value(moves.get("rotation"), t)
-            rot = turn(*-r)
+            rot = turn(-r[0], r[1], -r[2])
             if "scale" in moves: rot = rot * value(moves["scale"], t)
             shift = o - rot @ o + value(moves.get("position"), t)
             if b.get("parent"): up, move = get(b["parent"]); rot, shift = up @ rot, up @ shift + move

@@ -57,15 +57,23 @@ def length(geo):
     return (max(z) - min(z)) / 16
 
 
-def sizes(forms):
-    """Every form from the side next to a player, all to the same scale. forms is [(form, scale, name)]."""
-    block = 205
+def height(geo):
+    y = [p[1] for q in _cube_quads(geo, (512, 512)) for p in q[0]]
+    return (max(y) - min(y)) / 16
+
+
+def sizes(forms, others=()):
+    """Every form from the side next to a player, all to the same scale. forms is [(form, scale, name)]. others is [(name, wide, tall)], drawn as plain blocks."""
+    block = min(205, 520 / max(height(f[1]) * scale for f, scale, _ in forms))
     bg = scenes.fog(scenes.sky(1500, 620, bolts=(), rain=.3, face=None), strength=.6)
     d, x, floor = ImageDraw.Draw(bg), 60, 560
     d.line([(0, floor), (1500, floor)], fill=(120, 122, 124), width=3)
     for w, lo, hi in ((.5, 1.35, 1.8), (.25, .65, 1.35), (.25, 0, .65)):                 # a player is 1.8 blocks tall
         d.rectangle([x + (.5 - w) / 2 * block, floor - hi * block, x + (.5 + w) / 2 * block, floor - lo * block], fill=(104, 110, 118))
     x += 170
+    for name, w, h in others:
+        d.rectangle([x, floor - h * block, x + w * block, floor], fill=(72, 78, 88)); d.text((x + w * block / 2, floor + 28), name, font=scenes.font(24), fill="white", anchor="mm")
+        x += round(w * block) + 110
     for form, scale, name in forms:
         im, wide = shot(*form, 90, 0, 900), round(length(form[1]) * scale * block)
         im = im.resize((wide, round(im.height * wide / im.width)), Image.LANCZOS)
@@ -76,7 +84,7 @@ def sizes(forms):
     return bg.convert("RGB")
 
 
-def draft(number, name, forms):
+def draft(number, name, forms, others=()):
     """Write the files and pictures. forms is [(model, scale, label)]. Pictures are numbered from number on."""
     made = []
     for i, (m, scale, label) in enumerate(forms):
@@ -86,4 +94,4 @@ def draft(number, name, forms):
         print(f"{m.name}: {len(m.groups)} bones, {len(m.cubes)} boxes and sheets, {m.used:.0%} of a {m.sheet} sheet. Blockbench: {report['summary']}" + (f". Moves: {report['moves']['summary']}" + (f", worst foot miss {m.missed:.2f}" if hasattr(m, "missed") else "") if m.clips else ""))
         for gate in report.get("moves", {}).get("gates", []):
             for v in gate["violations"][:4]: print("   ", v["message"])
-    sizes(made).save(scenes.DRAFT / f"{number + len(forms)}-{name}-sizes.png")
+    sizes(made, others).save(scenes.DRAFT / f"{number + len(forms)}-{name}-sizes.png")

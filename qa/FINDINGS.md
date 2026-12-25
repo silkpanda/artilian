@@ -146,3 +146,10 @@ Template for an entry:
 - **Actual:** Vanilla disconnects the rider ("kicked for floating a vehicle too long!"). Reproduced in a GameTest through the real packet handler. LAN worlds allow flight, so they were not affected.
 - **Where:** `pet/PetDragonEntity.java`: gravity was switched off only in `travel`, which the server never runs for a ridden dragon.
 - **Fix:** `tickRidden` now sets no-gravity on the server while the dragon is airborne. Test: `DragonMountGameTests.climbHoverAndDescendRoundTripWithoutAFlyingKick` (red-proven).
+
+### QA-23 — The art preview turned parts the wrong way round the upright axis — FIXED (`phase-11-stage-2-dark-sky`)
+- **Steps:** Draw any model that has a bone or cube with a Y rotation using `tools/art/preview_geo.py`.
+- **Expected:** The part turns the way it does in the game.
+- **Actual:** It turned the opposite way. X and Z rotations were right. Found when a face that should swing open like two doors folded back into the skull.
+- **Where:** `tools/art/preview_geo.py`, `_apply_bone_transform`; copied into `tools/art/creature_moves_picture.py`. Only the pictures were wrong: the model files and the game were not. Older models with Y rotations may have been posed by eye against the wrong picture, and **have not been looked at again**.
+- **Fix:** Y keeps its sign. Checked against GeckoLib 4.9.3's own `BakedModelFactory` (it flips x positions and X and Y rotations): 500 random points and turns now agree to within rounding, and were up to 69 units off before. No automated test covers it.
