@@ -6,13 +6,13 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-12-25 (One Road step 3 session) by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-25 (One Road step 4 session) by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **One Road** (see Phase 11, "One Road"), five steps that make the game follow one path. Step 1 (guide text) is on `plan/2026-12-25-one-road`, cut from Dark Sky's `f43aa83`. Step 2 (the gates) is on `one-road-step-2-gates`, cut from step 1. Step 3 (boss homes) is on `one-road-step-3-boss-homes`, cut from step 2, `431/431`, and its two buildings were looked at in a client. None of the three is pushed. Steps 4 and 5 are planned only. **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). **Built:** blocks, terrain, sky, red rain, pools, two landmarks, loot and sounds, `417/417` GameTests, jar built. Pushed, PR #32 into `main` open with green checks. Not deployed, not played by the family. Creatures are Stage 3, the final boss Stage 4. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is built and not deployed (its work is also in PR #32), and no playtest is on record. |
-| **Next** | 1. The owner looks at the textures changed after the art critic (`qa/evidence/phase-11-stage-2/`, `draft/1-blocks.png`). 2. Family playtest of `1.5.2`: walk through the portal, both landmarks, `/artilian redrain`, the sounds, and the scare setting. The same session can cover what `1.5.0` and `1.5.1` still owe: two-player mechs (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the portal. 3. Merge PR #32 (carries Phases 8 to 11.2). 4. Look at One Road steps 1 and 2 in a client: throw a Prism Core, then a Doubloon, into a Nether Portal; craft a Gazing Eye and an Ocular Key; read the changed pages. For step 3, fight the All-Seer in a Gazing Sanctum and the Sovereign at the stone dragon. Then step 4, once Alex has answered. 5. Stage 3: the creatures in Java, then a frame rate check, because the evolved pets are over twice as heavy as the mech. |
-| **Waiting on the owner** | 1. **The Dark Sky art:** the owner said "Everything in 1.5 is good to go" on 2026-12-25, which was taken as a yes to the drafts. The textures changed after that are listed in Stage 2 and need a look. Whether it also covers the `1.5.0` and `1.5.1` playtests was not said. **The two Stage 3 pets** were drafted from the kids' descriptions, each with a small and an evolved form: `night-lion.md` and `night-weaver.md` in `qa/reference/dark-sky/`. The owner found both too blocky, so all four forms were sculpted again in Blockbench. The kids love the rounded lion and night weaver. All four forms now have idle, walk, sit and attack animations (`draft/14` to `17`, the moving pictures): yes or no on those, and their names. Next for them: the Java side, then a look and a frame rate check in Minecraft, because the evolved forms are over twice as heavy as the mech. **Two enemies** are drafted from the kids' descriptions, the Thunderbolt and the screamer (`enemies.md`, `draft/18` to `24`). The kids like both looks, and both are now animated: yes or no on the moves, a name for the screamer, and what sets him off. **The mini-boss** is drafted from the kids' list, the Spindle (`mini-boss.md`, `draft/28` to `30`): with a new face after the kids found the first too alien. **The third enemy** is the Seraph (`enemies.md`, `draft/31` to `33`), and **the final boss** is the Blackout (`final-boss.md`, `draft/34` to `38`). The kids like all three looks, and all three are now animated (`draft/39` to `41`): yes or no on the moves, and names. The Seraph's halo has since been through the pipeline's critic and rebuilt (the brief is `games/artilian/seraph.json` on the pipeline's `dark-sky-blocks` branch): yes or no on the new one. A kid decided how the Spindle hunts: it peeks out from behind trees at the edge of your view and vanishes if you look too long. It has four ways to hide (`draft/43`; `draft/42` shows the idea; numbers in `mini-boss.md`), and the third time it vanishes the fight starts, which the family agreed. It needs Java. Yes or no on the four. Every Dark Sky creature is now sculpted and animated; next is the Java side and a frame rate check. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. 7. One Road: the two questions at the end of its section, a yes or no from Steve on the Dragon Sanctum (`qa/evidence/one-road-step-3/`), and whether the Gazing Sanctum chest should hold an Ocular Key. |
+| **In progress** | **One Road** (see Phase 11, "One Road"), five steps that make the game follow one path. Step 1 (guide text) is on `plan/2026-12-25-one-road`, cut from Dark Sky's `f43aa83`. Step 2 (the gates) is on `one-road-step-2-gates`, cut from step 1. Step 3 (boss homes) is on `one-road-step-3-boss-homes`, cut from step 2, `431/431`, and its two buildings were looked at in a client. Step 4 (Watcherglass gear, new tool icons for every set) is on `one-road-step-4-eye-realm-gear`, cut from step 3, `453/453`, looked at in a client. None of the four is pushed. Step 5 is planned only. **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). **Built:** blocks, terrain, sky, red rain, pools, two landmarks, loot and sounds, `417/417` GameTests, jar built. Pushed, PR #32 into `main` open with green checks. Not deployed, not played by the family. Creatures are Stage 3, the final boss Stage 4. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is built and not deployed (its work is also in PR #32), and no playtest is on record. |
+| **Next** | 1. The owner looks at the textures changed after the art critic (`qa/evidence/phase-11-stage-2/`, `draft/1-blocks.png`). 2. Family playtest of `1.5.2`: walk through the portal, both landmarks, `/artilian redrain`, the sounds, and the scare setting. The same session can cover what `1.5.0` and `1.5.1` still owe: two-player mechs (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the portal. 3. Merge PR #32 (carries Phases 8 to 11.2). 4. Look at One Road steps 1 and 2 in a client: throw a Prism Core, then a Doubloon, into a Nether Portal; craft a Gazing Eye and an Ocular Key; read the changed pages. For step 3, fight the All-Seer in a Gazing Sanctum and the Sovereign at the stone dragon. For step 4, put on the Watcherglass set and try each power, and let the kids look at the tools. 5. Stage 3: the creatures in Java, then a frame rate check, because the evolved pets are over twice as heavy as the mech. |
+| **Waiting on the owner** | 0. **One Road:** the kids' verdict on the new tools and the Watcherglass set, and for step 5, whether new worlds may start with fewer mech parts. 1. **The Dark Sky art:** the owner said "Everything in 1.5 is good to go" on 2026-12-25, which was taken as a yes to the drafts. The textures changed after that are listed in Stage 2 and need a look. Whether it also covers the `1.5.0` and `1.5.1` playtests was not said. **The two Stage 3 pets** were drafted from the kids' descriptions, each with a small and an evolved form: `night-lion.md` and `night-weaver.md` in `qa/reference/dark-sky/`. The owner found both too blocky, so all four forms were sculpted again in Blockbench. The kids love the rounded lion and night weaver. All four forms now have idle, walk, sit and attack animations (`draft/14` to `17`, the moving pictures): yes or no on those, and their names. Next for them: the Java side, then a look and a frame rate check in Minecraft, because the evolved forms are over twice as heavy as the mech. **Two enemies** are drafted from the kids' descriptions, the Thunderbolt and the screamer (`enemies.md`, `draft/18` to `24`). The kids like both looks, and both are now animated: yes or no on the moves, a name for the screamer, and what sets him off. **The mini-boss** is drafted from the kids' list, the Spindle (`mini-boss.md`, `draft/28` to `30`): with a new face after the kids found the first too alien. **The third enemy** is the Seraph (`enemies.md`, `draft/31` to `33`), and **the final boss** is the Blackout (`final-boss.md`, `draft/34` to `38`). The kids like all three looks, and all three are now animated (`draft/39` to `41`): yes or no on the moves, and names. The Seraph's halo has since been through the pipeline's critic and rebuilt (the brief is `games/artilian/seraph.json` on the pipeline's `dark-sky-blocks` branch): yes or no on the new one. A kid decided how the Spindle hunts: it peeks out from behind trees at the edge of your view and vanishes if you look too long. It has four ways to hide (`draft/43`; `draft/42` shows the idea; numbers in `mini-boss.md`), and the third time it vanishes the fight starts, which the family agreed. It needs Java. Yes or no on the four. Every Dark Sky creature is now sculpted and animated; next is the Java side and a frame rate check. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. 7. One Road: the two questions at the end of its section, a yes or no from Steve on the Dragon Sanctum (`qa/evidence/one-road-step-3/`), and whether the Gazing Sanctum chest should hold an Ocular Key. |
 | **Other work in flight** | `cleanup/2026-12-23-tech-debt` (another session, may still be moving): merged here up to `6a48f11`. Its `QA-16` and `QA-17` are `QA-19` and `QA-20` on this branch, because Phase 10 Stage 5 used those numbers first. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
 | **Loose ends** | `QA-11`, `QA-19` and `QA-20` need a look in a real client. `QA-23`: `preview_geo.py` drew Y rotations backwards; fixed, but older models have not been looked at again with it. `QA-18` (tests that fail now and then) showed up once in 14 full runs of Dark Sky and in 3 of 22 runs on 2026-12-25, so CI can go red for no real reason. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in the main checkout left untouched. |
 
@@ -1654,7 +1654,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 |---|---|---|---|---|
 | 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`406/406`) |
 | 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Dark Sky: horror-movie storm terrain, random red rain, hand-built 3D landmarks & loot | 🔨 Built (`417/417`), playtest outstanding |
-| One Road | set when built | One path through the whole mod | Five steps: guide text, realm gates, boss homes, Eye Realm material, side systems | 🔨 Steps 1 to 3 built (`431/431`) |
+| One Road | set when built | One path through the whole mod | Five steps: guide text, realm gates, boss homes, Eye Realm material, side systems | 🔨 Steps 1 to 4 built (`453/453`) |
 | 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
 | 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
 | 5 | `2.0.0` | `2.0.0` Final Art Pass, Full Security & Co-op Sign-Off | `lint_art.py --strict`, full GameTests, and `adventures-in-artilian-2.0.0.jar` | ⏹ Planned |
@@ -1721,7 +1721,7 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 #### Phase 11 — One Road: make the game follow one path
 
-- **Status:** 🔨 Step 1 built on `plan/2026-12-25-one-road`, step 2 on `one-road-step-2-gates`. Steps 3 to 5 planned; each gets its own branch, PR and jar.
+- **Status:** 🔨 Step 1 built on `plan/2026-12-25-one-road`, step 2 on `one-road-step-2-gates`, step 3 on `one-road-step-3-boss-homes`, step 4 on `one-road-step-4-eye-realm-gear`. Step 5 planned. Each gets its own branch, PR and jar.
 - **Why:** The owner said the mod feels disjointed. A read-through of the code (2026-12-25) agreed: the path exists in the advancement tree and the Field Guide, but recipes, gates and drops mostly ignore it. Dark Sky is the exception, because its portal needs both realms, and the other steps copy that idea.
 - **The road:** Overworld, then two branches in either order (Crystal Colossus → Eye Realm, and Captain Brimstone → Dragon Jungle), then Twin-Star Core → Dark Sky.
 - **Order:** step 2 lands before Stage 3, so new Dark Sky creatures are not added on top of loose gates.
@@ -1730,8 +1730,8 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 |---|---|---|
 | 1 | Guide, hints and bestiary say what the game really does | 🔨 Built (`418/418`) |
 | 2 | The gates enforce the road | 🔨 Built (`424/424`) |
-| 3 | Every boss has a home with an altar | ⏹ Planned |
-| 4 | The Eye Realm gets its own material and gear | ⏹ Planned |
+| 3 | Every boss has a home with an altar | 🔨 Built (`431/431`) |
+| 4 | The Eye Realm gets its own material and gear | 🔨 Built (`453/453`) |
 | 5 | Mechs, magic, pets and quests hang off the road | ⏹ Planned |
 
 ##### Step 1: guide text
@@ -1788,8 +1788,52 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 ##### Step 4: Eye Realm material and gear
 
 - **Now:** the Dragon Jungle has Dragon Scales and a full gear set. The Eye Realm's mobs drop amethyst, slime balls and Starlight Crystals.
-- **Change:** one material found only in the Eye Realm, used for its own gear, at the same strength as Dragonscale but with a different style of power. Alex decides what it is and what it does.
-- **Also check here:** Prismatic gear takes about 10 Colossus and 4 Brimstone kills for the full set and tools (worked out from recipes and drops, not played), so it is easily skipped for Dragonscale.
+- **Change:** one material found only in the Eye Realm, used for its own gear, at the same strength as Dragonscale but with a different style of power.
+- **The brief (owner, 2026-12-25):** "This is very mysterious, always being watched paranoia dimension so go ahead and take that and make something with the eye domension".
+- **The idea:** in the Eye Realm everything watches you. The gear turns that round: you see everything, and nothing sees you. Dragonscale is fire and force; this is watching and hiding.
+- **The material: Watcherglass.** Its ore is Gaze Stone full of open eyes. Look straight at a vein and every eye in it shuts, so it looks like plain stone. Look away and they open again behind you. Wearing two pieces of the armor, the eyes stop hiding from you. Needs a diamond pickaxe. Also dropped by Lens Guardians, sometimes by Peepers, by the Great All-Seer (3 to 6), and found in both Eye Realm chests.
+- **Unseen:** a new effect with its own icon. Monsters cannot pick you as a target and forget you if they already had. Your next hit does 6 more damage and ends it. Bosses always see you.
+
+| Piece | Power | Dragonscale's match |
+|---|---|---|
+| Sword | Hits from outside a foe's view do 4 more. Right-Click (30 Mana) **Unblinking Stare**: 12 damage to foes you can see in a narrow 10-block cone, and they cannot move for 2 seconds | Burn on hit, Dragonfire Breath (12) |
+| Pickaxe | Mining an ore gives Haste II, pulls drops in, and a trail points to the next ore within 8 blocks. Shift + Right-Click (25) **Look Through**: pulls up to 9 ores out of the rock behind a wall and leaves the wall standing | Auto-smelt, 3x3 tunnel |
+| Axe | Right-Click (30) **Look Away**: 11.5 damage around you, foes forget you, and you and friends nearby are Unseen for 4 seconds. Shift + Right-Click (20) **Long Look**: fells a tree you look at from up to 20 blocks away | Wingbeat Roar (11.5), Canopy Fell |
+| Shovel | Speed II, Haste I, pulls drops in. Shift + Right-Click (25) **Hide-Out**: digs 3x3x2 and leaves you Unseen for 5 seconds | Terra Rake |
+| Hoe | Right-Click (25) **Planted Eye**: 5 damage, slows, weakens and marks foes around the spot you look at, up to 16 blocks away. Shift + Right-Click crops **Watched Pot**: grows a 5x5 patch | Primal Vines (5), instant sapling |
+| Armor, 2 pieces | **Eyes in the Back of Your Head**: Night Vision, and anything hunting you glows through walls. A quiet click comes from its direction if it is behind you | Fire Resistance, glide |
+| Armor, 4 pieces | **Unwatched**: Speed I, and sneaking for 1.5 seconds makes you Unseen. When hit, **A Hundred Eyes** opens: 7 damage around you, foes cannot move, you get Resistance and are Unseen for 3 seconds | Strength I, Dragon Vortex (7) |
+
+- **Kid-safe rules:** every power picks targets through `KidSafeTargets`. Long Look only takes trees with natural leaves, so nobody's log cabin comes down from 20 blocks away. Look Through leaves gaps and never refills them, because refilling would copy blocks. Spooky, not scary: no jump scares, and the click is quiet.
+- **Art Brief (armor):**
+  1. **Scale:** player-sized, 256x256 sheet, same builder as the other late sets.
+  2. **Silhouette:** the Watcher, a hooded figure with one big eye where the face should be. No horns, wings or halo: a crown of lashes, an eye on each shoulder, and one on the back.
+  3. **Colors:** violet-black glass (`#120C1E` to `#6A4E94`) as the anchor, Twilight Magenta `#D946EF` lids, Pupil Glow `#7DF9FF` eyes.
+  4. **Depth:** cut-out hood over a black inner face, angled lash planes, shoulder eyes as real cubes with lids, a trailing cloak plane down the back.
+  5. **Glow:** irises and pupil rings only, so in the dark all you see is eyes.
+- **Left out:** no mech part, Chester paint, block set or extra mob. They can follow if Alex wants them.
+- **Also check here:** Prismatic gear takes about 10 Colossus and 4 Brimstone kills for the full set and tools (worked out from recipes and drops, not played), so it is easily skipped for Dragonscale. Not changed in this step.
+- **Built** (`one-road-step-4-eye-realm-gear`, cut from step 3's `a477e68`): everything in the table, a Field Guide page, an advancement and its hint, recipes and loot.
+- **Tool icons (all sets):**
+  - The owner found the old weapons had "weird curves and parts that don't look sharp", so swords, staves and tools were redrawn with straight edges.
+  - The asset pipeline's art critic saw that redraw once and said FIX on all three sheets (tools, swords and staves, Watcherglass). One round of fixes followed. It has not judged anything since.
+  - One of the kids then called the new pickaxes and axes "funky", and one of them Christmas themed (most likely Prismatic: colored gems on a red stick).
+  - **Decision (owner, 2026-12-25):** tools are "exact color reskins of the tools already in the game", with something added. `tools/art/make_tool_icons_art.py` reads the shape from Minecraft's diamond tools and changes only colors, then adds one moving extra per set: flames, a twinkling star, sliding crystal colors, bone claws with an ember, a blinking eye, or a gold and an ice star.
+  - The swords and staves keep the straight-edged redraw. The Prismatic sword lost its gems and red handle to match its tools.
+- **Found in the real client and fixed:**
+  - The ore's eyes shut only if you looked exactly at an ore block. Now a look within two blocks counts.
+  - About 5 ore blocks per chunk, nearly all buried. Now about 9 per chunk between y 0 and 90, with extra veins placed where a cave has a ceiling. Counted in 25 chunks of one world.
+  - The Eye Realm sky had big flat purple shapes in it (`QA-31`, older than this step).
+- **Tests & red-proofs:** `WatcherglassGameTests` (19 new) and `WatcherglassSecurityProbes` (3 new).
+  - With the powers, Unseen, the ore's blinking and the biome and loot entries off, 16 went red: `attackingFromHidingHitsHarderAndGivesYouAway`, `eyeRealmMobsAndChestsGiveWatcherglass`, `fullSetHidesWhileSneakingButNotRightAway`, `longLookFellsAFarTree`, `lookAwayMakesFoesForgetYouAndHidesFriends`, `monstersCannotTargetTheUnseenButBossesCan`, `oreEyesDoNotHideFromTwoPiecesOfTheArmor`, `oreEyesShutWhileLookedAtAndOpenBehindYou`, `p11_03_everySkillSparesFriends`, `p11_03_hideOutDigsOnlyItsOwnKindOfBlock`, `pickaxeFindsTheNextOreAndPullsOresThroughAWall`, `plantedEyeReachesFarFoesAndWatchedPotGrowsCrops`, `stareHurtsAndHoldsOnlyFoesItCanSee`, `swordHitsHarderWhenTheTargetIsNotLooking`, `twoPiecesShowWhateverIsHuntingYou`, `watcherglassIsFoundOnlyInTheEyeRealm`.
+  - With only the protections off, 6 went red: the three `p11_03_*` probes, `attackingFromHiding...` ("Attacking must give you away"), `monstersCannotTarget...` ("A boss must always see you") and `oreEyesDoNotHide...`.
+  - `oreEyesShutWhenYouLookRightBesideThem` was written before its fix and was red.
+  - Not red-proven: needing a diamond pickaxe, matching Dragonscale's numbers, the recipes, and Look Through costing nothing on an empty wall.
+- **Security Gate:** `P11-03`.
+- **Seen in the real client (2026-12-25):** throwaway creative worlds driven by a script, not a player. The ore open and shut in real terrain, the armor worn, all the tools held, the swords, and the sky from four sides. Pictures in `qa/evidence/one-road-step-4/`.
+- **Result:** `453/453`, `runData` and `build` pass.
+- **Not checked:** nobody has played with it. The powers, the Unseen icon, the quiet click and the new guide page have been tested by code only, not seen or heard. Not tried in an existing world, where only new chunks get the ore. The jar still says `1.5.2`.
+- **Known limit:** Long Look can take up to 24 matching logs that touch a natural tree, so a log house built against one could lose some.
 
 ##### Step 5: side systems
 
@@ -1799,14 +1843,14 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 
 ##### Questions for the owner
 
-1. **Step 4:** what does Alex want the Eye Realm material and gear to be?
+1. **Step 4:** answered 2026-12-25, see the brief under step 4. Alex has not seen the result yet.
 2. **Step 5:** is it fine for new worlds to start with fewer mech parts?
 
 ---
 
-## Security Gates Summary (`P1-01`–`P11-02`)
+## Security Gates Summary (`P1-01`–`P11-03`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`431/431`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`453/453`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
@@ -1830,6 +1874,7 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P10-04` | Phase 10 Stage 4 | Pet Co-Pilot owner-only boarding/dismount, spectator gate, non-owner upgrade kit block, sparring pet exclusion & `KidSafeTargets` Mech protection | `MechTiersLiveriesCoPilotGameTests` | `security/FINDINGS.md` |
 | `P11-01` | Phase 11 Stage 1 | Third Realm safe arrival, and landing pads of all three portals never replace a chest or other block entity | `ThirdRealmPortalGameTests` | `security/FINDINGS.md` |
 | `P11-02` | Phase 11 Stage 2 | Dead trees and black pools never replace a chest or a build, and `/artilian redrain` needs cheats | `DarkSkyGameTests` | `security/FINDINGS.md` |
+| `P11-03` | Phase 11 One Road step 4 | Watcherglass skills spare friends, chests and log houses | `WatcherglassSecurityProbes` | `security/FINDINGS.md` |
 
 ---
 

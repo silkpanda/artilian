@@ -80,6 +80,8 @@ public class ArtilianBlockLootSubProvider extends BlockLootSubProvider {
         // Phase 4 Stage 2: Eye Realm Terrain & Trees
         add(ArtilianBlocks.EYE_TURF.get(),
                 block -> createSingleItemTableWithSilkTouch(block, ArtilianBlocks.GAZE_STONE.get()));
+        add(ArtilianBlocks.WATCHERGLASS_ORE.get(),
+                block -> createOreDrop(block, ArtilianItems.WATCHERGLASS.get()));
         dropSelf(ArtilianBlocks.GAZE_STONE.get());
         dropSelf(ArtilianBlocks.GAZE_STONE_STAIRS.get());
         add(ArtilianBlocks.GAZE_STONE_SLAB.get(), block -> createSlabItemTable(block));

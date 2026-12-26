@@ -21,6 +21,7 @@ import com.silkpanda.artilian.registry.ArtilianBlockEntities;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
 import com.silkpanda.artilian.registry.ArtilianCreativeTabs;
 import com.silkpanda.artilian.registry.ArtilianDataComponents;
+import com.silkpanda.artilian.registry.ArtilianEffects;
 import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianFeatures;
 import com.silkpanda.artilian.registry.ArtilianItems;
@@ -53,6 +54,7 @@ public class ArtilianMod {
         ArtilianBlockEntities.register(modEventBus);
         ArtilianArmorMaterials.register(modEventBus);
         ArtilianDataComponents.register(modEventBus);
+        ArtilianEffects.register(modEventBus);
         ArtilianItems.register(modEventBus);
         ArtilianCreativeTabs.register(modEventBus);
         ArtilianAttachments.register(modEventBus);

@@ -204,6 +204,19 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 ArtilianItems.DRAGONSCALE_LEGGINGS.get(),
                 ArtilianItems.DRAGONSCALE_BOOTS.get());
 
+        gearSet(
+                output,
+                ArtilianItems.WATCHERGLASS.get(),
+                ArtilianItems.WATCHERGLASS_SWORD.get(),
+                ArtilianItems.WATCHERGLASS_PICKAXE.get(),
+                ArtilianItems.WATCHERGLASS_AXE.get(),
+                ArtilianItems.WATCHERGLASS_SHOVEL.get(),
+                ArtilianItems.WATCHERGLASS_HOE.get(),
+                ArtilianItems.WATCHERGLASS_HELMET.get(),
+                ArtilianItems.WATCHERGLASS_CHESTPLATE.get(),
+                ArtilianItems.WATCHERGLASS_LEGGINGS.get(),
+                ArtilianItems.WATCHERGLASS_BOOTS.get());
+
         customTntRecipe(output, ArtilianBlocks.PARTY_TNT.get(), Items.SUGAR, ArtilianItems.SUNSTEEL_INGOT.get());
         customTntRecipe(output, ArtilianBlocks.BOUNCE_TNT.get(), Items.SLIME_BALL, ArtilianItems.SUNSTEEL_INGOT.get());
         customTntRecipe(output, ArtilianBlocks.FROST_NOVA_TNT.get(), Items.SNOWBALL, ArtilianItems.STARLIGHT_CRYSTAL.get());

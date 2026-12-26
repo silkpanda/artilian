@@ -32,44 +32,53 @@ public class ArtilianItemTagsProvider extends ItemTagsProvider {
 
         tag(Tags.Items.RAW_MATERIALS).add(ArtilianItems.RAW_SUNSTEEL.get());
         tag(Tags.Items.INGOTS).add(ArtilianItems.SUNSTEEL_INGOT.get());
-        tag(Tags.Items.GEMS).add(ArtilianItems.STARLIGHT_CRYSTAL.get());
+        tag(Tags.Items.GEMS).add(ArtilianItems.STARLIGHT_CRYSTAL.get(), ArtilianItems.WATCHERGLASS.get());
 
         tag(ItemTags.SWORDS).add(
                 ArtilianItems.SUNSTEEL_SWORD.get(), ArtilianItems.STARLIGHT_SWORD.get(),
                 ArtilianItems.PRISMATIC_SWORD.get(), ArtilianItems.DRAGONSCALE_SWORD.get(),
+                ArtilianItems.WATCHERGLASS_SWORD.get(),
                 ArtilianItems.TWIN_STAR_BLADE.get());
         tag(ItemTags.PICKAXES).add(
                 ArtilianItems.SUNSTEEL_PICKAXE.get(), ArtilianItems.STARLIGHT_PICKAXE.get(),
                 ArtilianItems.PRISMATIC_PICKAXE.get(), ArtilianItems.DRAGONSCALE_PICKAXE.get(),
+                ArtilianItems.WATCHERGLASS_PICKAXE.get(),
                 ArtilianItems.TWIN_STAR_PICKAXE.get());
         tag(ItemTags.AXES).add(
                 ArtilianItems.SUNSTEEL_AXE.get(), ArtilianItems.STARLIGHT_AXE.get(),
                 ArtilianItems.PRISMATIC_AXE.get(), ArtilianItems.DRAGONSCALE_AXE.get(),
+                ArtilianItems.WATCHERGLASS_AXE.get(),
                 ArtilianItems.TWIN_STAR_AXE.get());
         tag(ItemTags.SHOVELS).add(
                 ArtilianItems.SUNSTEEL_SHOVEL.get(), ArtilianItems.STARLIGHT_SHOVEL.get(),
                 ArtilianItems.PRISMATIC_SHOVEL.get(), ArtilianItems.DRAGONSCALE_SHOVEL.get(),
+                ArtilianItems.WATCHERGLASS_SHOVEL.get(),
                 ArtilianItems.TWIN_STAR_SHOVEL.get());
         tag(ItemTags.HOES).add(
                 ArtilianItems.SUNSTEEL_HOE.get(), ArtilianItems.STARLIGHT_HOE.get(),
                 ArtilianItems.PRISMATIC_HOE.get(), ArtilianItems.DRAGONSCALE_HOE.get(),
+                ArtilianItems.WATCHERGLASS_HOE.get(),
                 ArtilianItems.TWIN_STAR_HOE.get());
 
         tag(ItemTags.HEAD_ARMOR).add(
                 ArtilianItems.SUNSTEEL_HELMET.get(), ArtilianItems.STARLIGHT_HELMET.get(),
                 ArtilianItems.PRISMATIC_HELMET.get(), ArtilianItems.DRAGONSCALE_HELMET.get(),
+                ArtilianItems.WATCHERGLASS_HELMET.get(),
                 ArtilianItems.TWIN_STAR_HELMET.get());
         tag(ItemTags.CHEST_ARMOR).add(
                 ArtilianItems.SUNSTEEL_CHESTPLATE.get(), ArtilianItems.STARLIGHT_CHESTPLATE.get(),
                 ArtilianItems.PRISMATIC_CHESTPLATE.get(), ArtilianItems.DRAGONSCALE_CHESTPLATE.get(),
+                ArtilianItems.WATCHERGLASS_CHESTPLATE.get(),
                 ArtilianItems.TWIN_STAR_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(
                 ArtilianItems.SUNSTEEL_LEGGINGS.get(), ArtilianItems.STARLIGHT_LEGGINGS.get(),
                 ArtilianItems.PRISMATIC_LEGGINGS.get(), ArtilianItems.DRAGONSCALE_LEGGINGS.get(),
+                ArtilianItems.WATCHERGLASS_LEGGINGS.get(),
                 ArtilianItems.TWIN_STAR_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR).add(
                 ArtilianItems.SUNSTEEL_BOOTS.get(), ArtilianItems.STARLIGHT_BOOTS.get(),
                 ArtilianItems.PRISMATIC_BOOTS.get(), ArtilianItems.DRAGONSCALE_BOOTS.get(),
+                ArtilianItems.WATCHERGLASS_BOOTS.get(),
                 ArtilianItems.TWIN_STAR_BOOTS.get());
 
         copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);

@@ -39,6 +39,11 @@ import com.silkpanda.artilian.gear.TwinStarHoeItem;
 import com.silkpanda.artilian.gear.TwinStarPickaxeItem;
 import com.silkpanda.artilian.gear.TwinStarShovelItem;
 import com.silkpanda.artilian.gear.TwinStarStaffItem;
+import com.silkpanda.artilian.gear.WatcherglassAxeItem;
+import com.silkpanda.artilian.gear.WatcherglassHoeItem;
+import com.silkpanda.artilian.gear.WatcherglassPickaxeItem;
+import com.silkpanda.artilian.gear.WatcherglassShovelItem;
+import com.silkpanda.artilian.gear.WatcherglassSwordItem;
 import com.silkpanda.artilian.guide.FieldGuideItem;
 import com.silkpanda.artilian.mech.MechRecallBeaconItem;
 import com.silkpanda.artilian.mech.MechTiers;
@@ -682,6 +687,43 @@ public class ArtilianItems {
             armor("dragonscale_leggings", "dragonscale", ArtilianArmorMaterials.DRAGONSCALE, ArmorItem.Type.LEGGINGS, 40, true);
     public static final DeferredItem<ArmorItem> DRAGONSCALE_BOOTS =
             armor("dragonscale_boots", "dragonscale", ArtilianArmorMaterials.DRAGONSCALE, ArmorItem.Type.BOOTS, 40, true);
+
+    // One Road Step 4: Watcherglass, the Eye Realm's own material and gear
+    public static final DeferredItem<BlockItem> WATCHERGLASS_ORE_ITEM =
+            ITEMS.registerSimpleBlockItem("watcherglass_ore", ArtilianBlocks.WATCHERGLASS_ORE);
+    public static final DeferredItem<Item> WATCHERGLASS =
+            ITEMS.register("watcherglass", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SwordItem> WATCHERGLASS_SWORD = ITEMS.register("watcherglass_sword",
+            () -> new WatcherglassSwordItem(
+                    ArtilianTiers.WATCHERGLASS,
+                    new Item.Properties().fireResistant().rarity(Rarity.EPIC)
+                            .attributes(SwordItem.createAttributes(ArtilianTiers.WATCHERGLASS, 4, -2.1F)),
+                    "item.artilian.watcherglass_sword.tooltip",
+                    ChatFormatting.LIGHT_PURPLE));
+    public static final DeferredItem<PickaxeItem> WATCHERGLASS_PICKAXE = ITEMS.register("watcherglass_pickaxe",
+            () -> new WatcherglassPickaxeItem(ArtilianTiers.WATCHERGLASS,
+                    new Item.Properties().fireResistant().rarity(Rarity.RARE)
+                            .attributes(PickaxeItem.createAttributes(ArtilianTiers.WATCHERGLASS, 1.0F, -2.8F))));
+    public static final DeferredItem<AxeItem> WATCHERGLASS_AXE = ITEMS.register("watcherglass_axe",
+            () -> new WatcherglassAxeItem(ArtilianTiers.WATCHERGLASS,
+                    new Item.Properties().fireResistant().rarity(Rarity.RARE)
+                            .attributes(AxeItem.createAttributes(ArtilianTiers.WATCHERGLASS, 5.0F, -3.0F))));
+    public static final DeferredItem<ShovelItem> WATCHERGLASS_SHOVEL = ITEMS.register("watcherglass_shovel",
+            () -> new WatcherglassShovelItem(ArtilianTiers.WATCHERGLASS,
+                    new Item.Properties().fireResistant().rarity(Rarity.RARE)
+                            .attributes(ShovelItem.createAttributes(ArtilianTiers.WATCHERGLASS, 1.5F, -3.0F))));
+    public static final DeferredItem<HoeItem> WATCHERGLASS_HOE = ITEMS.register("watcherglass_hoe",
+            () -> new WatcherglassHoeItem(ArtilianTiers.WATCHERGLASS,
+                    new Item.Properties().fireResistant().rarity(Rarity.RARE)
+                            .attributes(HoeItem.createAttributes(ArtilianTiers.WATCHERGLASS, -4.0F, 0.0F))));
+    public static final DeferredItem<ArmorItem> WATCHERGLASS_HELMET =
+            armor("watcherglass_helmet", "watcherglass", ArtilianArmorMaterials.WATCHERGLASS, ArmorItem.Type.HELMET, 40, true);
+    public static final DeferredItem<ArmorItem> WATCHERGLASS_CHESTPLATE =
+            armor("watcherglass_chestplate", "watcherglass", ArtilianArmorMaterials.WATCHERGLASS, ArmorItem.Type.CHESTPLATE, 40, true);
+    public static final DeferredItem<ArmorItem> WATCHERGLASS_LEGGINGS =
+            armor("watcherglass_leggings", "watcherglass", ArtilianArmorMaterials.WATCHERGLASS, ArmorItem.Type.LEGGINGS, 40, true);
+    public static final DeferredItem<ArmorItem> WATCHERGLASS_BOOTS =
+            armor("watcherglass_boots", "watcherglass", ArtilianArmorMaterials.WATCHERGLASS, ArmorItem.Type.BOOTS, 40, true);
 
     // Phase 5 Stage 8: Apex Dragon Boss
     public static final DeferredItem<DeferredSpawnEggItem> EMBERCROWN_SOVEREIGN_SPAWN_EGG =

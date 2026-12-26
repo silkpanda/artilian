@@ -36,7 +36,7 @@ PHASE5_ENTITIES = (
     "storm_dragonling",
     "embercrown_sovereign",
 )
-PHASE5_ARMORS = ("dragonscale_armor", "twin_star_armor")
+PHASE5_ARMORS = ("dragonscale_armor", "watcherglass_armor", "twin_star_armor")
 BOSS_ENTITIES = ("training_golem", "crystal_colossus", "captain_brimstone", "great_all_seer", "embercrown_sovereign")
 MECH_LIVERY_VARIANTS = (
     "artilian_mech_starlight_teal",

@@ -25,6 +25,7 @@ public final class ArmorSetHudOverlay {
     private static final SetBadgeSpec[] SETS = new SetBadgeSpec[] {
             new SetBadgeSpec("twin_star", "hud.artilian.armor_set.twin_star", 0xFFFACC15),
             new SetBadgeSpec("dragonscale", "hud.artilian.armor_set.dragonscale", 0xFF22C55E),
+            new SetBadgeSpec("watcherglass", "hud.artilian.armor_set.watcherglass", 0xFF7DF9FF),
             new SetBadgeSpec("prismatic", "hud.artilian.armor_set.prismatic", 0xFFD946EF),
             new SetBadgeSpec("starlight", "hud.artilian.armor_set.starlight", 0xFF38D9C0),
             new SetBadgeSpec("sunsteel", "hud.artilian.armor_set.sunsteel", 0xFFFF9F38)

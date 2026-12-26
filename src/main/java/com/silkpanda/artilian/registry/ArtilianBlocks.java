@@ -19,6 +19,7 @@ import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
 import com.silkpanda.artilian.dimension.ThirdRealmPortalBlock;
 import com.silkpanda.artilian.dragon.DragonEggBlock;
+import com.silkpanda.artilian.gear.WatcherglassOreBlock;
 import com.silkpanda.artilian.pet.PetBattleArenaBlock;
 import com.silkpanda.artilian.quest.QuestBoardBlock;
 import com.silkpanda.artilian.tnt.ArtilianTntBlock;
@@ -294,6 +295,14 @@ public class ArtilianBlocks {
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(1.8F, 6.0F)));
+
+    public static final DeferredBlock<WatcherglassOreBlock> WATCHERGLASS_ORE = BLOCKS.register("watcherglass_ore",
+            () -> new WatcherglassOreBlock(UniformInt.of(3, 7), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F, 6.0F)
+                    .lightLevel(state -> state.getValue(WatcherglassOreBlock.OPEN) ? 6 : 0)));
 
     public static final DeferredBlock<StairBlock> GAZE_STONE_STAIRS = BLOCKS.register("gaze_stone_stairs",
             () -> new StairBlock(GAZE_STONE.get().defaultBlockState(),

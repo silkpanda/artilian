@@ -201,3 +201,10 @@ Template for an entry:
 - **Actual:** The Gazing Eye needed no boss drop, and any boss trophy opened the Dragon Jungle, so Captain Brimstone could be skipped. Found by reading the code.
 - **Where:** `datagen/ArtilianRecipeProvider.java`, `dimension/PrimalPortalEvents.java`
 - **Fix:** The Gazing Eye needs a Prism Core, and only a Brimstone Doubloon opens the Dragon Jungle. Tests: `RealmGateGameTests`, seen red first. Not seen in the game.
+
+### QA-31 — Big flat purple shapes in the Eye Realm sky — FIXED (`one-road-step-4-eye-realm-gear`)
+- **Steps:** Stand somewhere high in the Eye Realm and look at the horizon in each direction.
+- **Expected:** An even twilight sky all round.
+- **Actual:** Three of the four sky walls were folded or left open, so bright purple fog showed through as slabs and a triangle. There since Eye Realm Stage 2.
+- **Where:** the corner order in `drawTwilightSkybox`, `client/EyeRealmSkyEffects.java`
+- **Fix:** The corners go round each wall in order. No GameTest, because the sky is only drawn in a client. Seen before and after in the real client, from four sides.

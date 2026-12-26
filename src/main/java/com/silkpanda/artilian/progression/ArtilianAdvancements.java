@@ -10,7 +10,7 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
- * Authoritative catalog of all 24 Artilian progression milestones (advancements) spanning Phases 1-11
+ * Authoritative catalog of all 25 Artilian progression milestones (advancements) spanning Phases 1-11
  * and Pet Progression. Server- and client-safe: uses {@link Supplier} for item icons so static init
  * never touches {@code DeferredItem.get()} before registries bind.
  */
@@ -31,6 +31,7 @@ public final class ArtilianAdvancements {
     public static final ResourceLocation PRISMATIC_CHAMPION = ArtilianMod.id("prismatic_champion");
     public static final ResourceLocation EYE_REALM_TRAVELER = ArtilianMod.id("eye_realm_traveler");
     public static final ResourceLocation BLINKY_FRIEND = ArtilianMod.id("blinky_friend");
+    public static final ResourceLocation WATCHERGLASS_SMITH = ArtilianMod.id("watcherglass_smith");
     public static final ResourceLocation ALL_SEER_DEFEATED = ArtilianMod.id("all_seer_defeated");
     public static final ResourceLocation DRAGON_JUNGLE_TRAVELER = ArtilianMod.id("dragon_jungle_traveler");
     public static final ResourceLocation DRAGON_HATCHER = ArtilianMod.id("dragon_hatcher");
@@ -90,6 +91,7 @@ public final class ArtilianAdvancements {
             milestone(PRISMATIC_CHAMPION, Category.BOSSES, ArtilianItems.PRISMATIC_SWORD::get),
             milestone(EYE_REALM_TRAVELER, Category.EYE_REALM, ArtilianItems.GAZING_EYE::get),
             milestone(BLINKY_FRIEND, Category.EYE_REALM, ArtilianItems.BLINKY_SPAWN_EGG::get),
+            milestone(WATCHERGLASS_SMITH, Category.EYE_REALM, ArtilianItems.WATCHERGLASS_SWORD::get),
             milestone(ALL_SEER_DEFEATED, Category.EYE_REALM, ArtilianItems.ALL_SEERS_LENS::get),
             milestone(DRAGON_JUNGLE_TRAVELER, Category.DRAGON_JUNGLE, ArtilianItems.DRAGON_SCALE::get),
             milestone(DRAGON_HATCHER, Category.DRAGON_JUNGLE, ArtilianItems.CANOPY_WYVERN_EGG_ITEM::get),

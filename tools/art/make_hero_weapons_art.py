@@ -24,6 +24,9 @@ from __future__ import annotations
 from pathlib import Path
 from PIL import Image
 
+from make_gear_icons_art import NAMES as SWORDS_AND_STAVES
+from make_tool_icons_art import NAMES as TOOLS_REDRAWN
+
 OUT_DIR = Path("src/main/resources/assets/artilian/textures/item")
 
 PALETTES: dict[str, dict[str, tuple[int, int, int, int]]] = {
@@ -410,6 +413,8 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     count = 0
     for item_name, (pal_name, grid) in ICONS.items():
+        if item_name in SWORDS_AND_STAVES | TOOLS_REDRAWN:
+            continue  # make_gear_icons_art.py draws these now
         pal = PALETTES[pal_name]
         out_path = OUT_DIR / f"{item_name}.png"
         render_icon(grid, pal).save(out_path)

@@ -5,6 +5,7 @@ import com.silkpanda.artilian.decor.BiomeLanternBlock;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
 import com.silkpanda.artilian.dimension.ThirdRealmPortalBlock;
+import com.silkpanda.artilian.gear.WatcherglassOreBlock;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.core.Direction;
@@ -25,6 +26,8 @@ import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -95,6 +98,11 @@ public class ArtilianBlockStateProvider extends BlockStateProvider {
         // Phase 4 Stage 2: Eye Realm Terrain & Trees
         turfBlock(ArtilianBlocks.EYE_TURF, "eye_turf", modLoc("block/gaze_stone"));
         simpleCube(ArtilianBlocks.GAZE_STONE);
+        ModelFile eyesOpen = cubeAll(ArtilianBlocks.WATCHERGLASS_ORE.get());
+        ModelFile eyesShut = models().cubeAll("watcherglass_ore_shut", modLoc("block/watcherglass_ore_shut"));
+        getVariantBuilder(ArtilianBlocks.WATCHERGLASS_ORE.get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(state.getValue(WatcherglassOreBlock.OPEN) ? eyesOpen : eyesShut).build());
+        simpleBlockItem(ArtilianBlocks.WATCHERGLASS_ORE.get(), eyesOpen);
         slateVariants(
                 ArtilianBlocks.GAZE_STONE_STAIRS,
                 ArtilianBlocks.GAZE_STONE_SLAB,

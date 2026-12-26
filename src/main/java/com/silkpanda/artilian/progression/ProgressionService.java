@@ -26,7 +26,7 @@ import java.util.Set;
  */
 public final class ProgressionService {
     private static final List<String> ARMOR_SET_NAMES = List.of(
-            "sunsteel", "starlight", "prismatic", "dragonscale", "twin_star");
+            "sunsteel", "starlight", "prismatic", "dragonscale", "watcherglass", "twin_star");
 
     private ProgressionService() {}
 

@@ -69,6 +69,7 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.withExistingParent("amber_dragonling_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.withExistingParent("storm_dragonling_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.basicItem(ArtilianItems.DRAGON_SCALE.get());
+        this.basicItem(ArtilianItems.WATCHERGLASS.get());
         this.withExistingParent("embercrown_sovereign_spawn_egg", mcLoc("item/template_spawn_egg"));
         this.basicItem(ArtilianItems.PRIMAL_DRAGON_CREST.get());
         this.basicItem(ArtilianItems.SOVEREIGNS_EMBER_HEART.get());
@@ -101,6 +102,12 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.handheldItem(ArtilianItems.DRAGONSCALE_SHOVEL.get());
         this.handheldItem(ArtilianItems.DRAGONSCALE_HOE.get());
 
+        this.handheldItem(ArtilianItems.WATCHERGLASS_SWORD.get());
+        this.handheldItem(ArtilianItems.WATCHERGLASS_PICKAXE.get());
+        this.handheldItem(ArtilianItems.WATCHERGLASS_AXE.get());
+        this.handheldItem(ArtilianItems.WATCHERGLASS_SHOVEL.get());
+        this.handheldItem(ArtilianItems.WATCHERGLASS_HOE.get());
+
         this.basicItem(ArtilianItems.SUNSTEEL_HELMET.get());
         this.basicItem(ArtilianItems.SUNSTEEL_CHESTPLATE.get());
         this.basicItem(ArtilianItems.SUNSTEEL_LEGGINGS.get());
@@ -120,6 +127,11 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.basicItem(ArtilianItems.DRAGONSCALE_CHESTPLATE.get());
         this.basicItem(ArtilianItems.DRAGONSCALE_LEGGINGS.get());
         this.basicItem(ArtilianItems.DRAGONSCALE_BOOTS.get());
+
+        this.basicItem(ArtilianItems.WATCHERGLASS_HELMET.get());
+        this.basicItem(ArtilianItems.WATCHERGLASS_CHESTPLATE.get());
+        this.basicItem(ArtilianItems.WATCHERGLASS_LEGGINGS.get());
+        this.basicItem(ArtilianItems.WATCHERGLASS_BOOTS.get());
 
         this.basicItem(ArtilianItems.TWIN_STAR_CORE.get());
         this.handheldItem(ArtilianItems.TWIN_STAR_BLADE.get());

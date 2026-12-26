@@ -86,6 +86,8 @@ public final class EyeRealmDimension {
                 context.lookup(Registries.PLACED_FEATURE),
                 context.lookup(Registries.CONFIGURED_CARVER));
 
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ArtilianWorldGen.WATCHERGLASS_VEIN_PLACED);
+        generation.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ArtilianWorldGen.WATCHERGLASS_WATCHERS_PLACED);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ArtilianWorldGen.OCULAR_TREE_PLACED);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ArtilianWorldGen.BLINKING_EYE_PATCH_PLACED);
 

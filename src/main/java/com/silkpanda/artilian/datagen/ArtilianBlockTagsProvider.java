@@ -36,6 +36,10 @@ public class ArtilianBlockTagsProvider extends BlockTagsProvider {
                 ArtilianBlocks.BOSS_ALTAR.get()
         );
 
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ArtilianBlocks.WATCHERGLASS_ORE.get());
+        tag(BlockTags.NEEDS_DIAMOND_TOOL).add(ArtilianBlocks.WATCHERGLASS_ORE.get());
+        tag(Tags.Blocks.ORES).add(ArtilianBlocks.WATCHERGLASS_ORE.get());
+
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 ArtilianBlocks.SUNSTEEL_ORE.get(),
                 ArtilianBlocks.DEEPSLATE_SUNSTEEL_ORE.get(),
