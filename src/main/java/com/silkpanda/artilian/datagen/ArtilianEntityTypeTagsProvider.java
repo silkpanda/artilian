@@ -39,6 +39,11 @@ public class ArtilianEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 ArtilianEntities.OCULUS_SLIME.get(),
                 ArtilianEntities.LENS_GUARDIAN.get()
         );
+        tag(ArtilianTags.EntityTypes.DARK_SKY_ENEMIES).add(
+                ArtilianEntities.THUNDERBOLT.get(),
+                ArtilianEntities.SCREAMER.get(),
+                ArtilianEntities.SERAPH.get()
+        );
         tag(ArtilianTags.EntityTypes.WILD_DRAGONS).add(
                 ArtilianEntities.CANOPY_WYVERN.get(),
                 ArtilianEntities.AMBER_WYVERN.get(),
@@ -49,7 +54,9 @@ public class ArtilianEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 ArtilianEntities.CRYSTAL_COLOSSUS.get(),
                 ArtilianEntities.CAPTAIN_BRIMSTONE.get(),
                 ArtilianEntities.GREAT_ALL_SEER.get(),
-                ArtilianEntities.EMBERCROWN_SOVEREIGN.get()
+                ArtilianEntities.EMBERCROWN_SOVEREIGN.get(),
+                ArtilianEntities.SPINDLE.get(),
+                ArtilianEntities.BLACKOUT.get()
         );
     }
 }

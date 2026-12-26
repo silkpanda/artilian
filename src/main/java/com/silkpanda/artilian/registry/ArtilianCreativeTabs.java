@@ -201,6 +201,17 @@ public class ArtilianCreativeTabs {
                         output.accept(ArtilianItems.BONE_BLOOM_ITEM.get());
                         output.accept(ArtilianItems.RAIN_REED_ITEM.get());
                         output.accept(ArtilianItems.BLACK_POOL_ITEM.get());
+                        output.accept(ArtilianItems.NIGHT_LION_SPAWN_EGG.get());
+                        output.accept(ArtilianItems.NIGHT_WEAVER_SPAWN_EGG.get());
+                        output.accept(ArtilianItems.THUNDERBOLT_SPAWN_EGG.get());
+                        output.accept(ArtilianItems.SCREAMER_SPAWN_EGG.get());
+                        output.accept(ArtilianItems.SERAPH_SPAWN_EGG.get());
+                        output.accept(ArtilianItems.SPINDLE_SPAWN_EGG.get());
+                        output.accept(ArtilianItems.BLACKOUT_SPAWN_EGG.get());
+                        output.accept(ArtilianItems.SPINDLE_EFFIGY.get());
+                        output.accept(ArtilianItems.SPINDLE_TROPHY.get());
+                        output.accept(ArtilianItems.BLACKOUT_CORE.get());
+                        output.accept(ArtilianItems.BLACKOUT_TROPHY.get());
                         output.accept(ArtilianItems.JUNGLE_TURF_ITEM.get());
                         output.accept(ArtilianItems.PRIMAL_BASALT_ITEM.get());
                         output.accept(ArtilianItems.PRIMAL_BASALT_STAIRS_ITEM.get());

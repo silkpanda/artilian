@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spindle_trophy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:spindle_trophy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "artilian:blackout_core"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spindle_trophy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "artilian:blackout_core"
+    ]
+  }
+}

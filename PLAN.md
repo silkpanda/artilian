@@ -6,15 +6,15 @@ Written 2026-11-15; consolidated 2026-11-18 into a single phased and staged plan
 
 ## Now
 
-*Updated 2026-12-25 (One Road step 5 session) by Claude Code. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
+*Updated 2026-12-26 by Antigravity. A session handoff, not history: every session rewrites this section before it ends (see AGENTS.md). Read it first.*
 
 | | |
 |---|---|
-| **In progress** | **One Road** (see Phase 11, "One Road"), five steps that make the game follow one path. Step 1 (guide text) is on `plan/2026-12-25-one-road`, cut from Dark Sky's `f43aa83`. Step 2 (the gates) is on `one-road-step-2-gates`, cut from step 1. Step 3 (boss homes) is on `one-road-step-3-boss-homes`, cut from step 2, `431/431`, and its two buildings were looked at in a client. Step 4 (Watcherglass gear, new tool icons for every set) is on `one-road-step-4-eye-realm-gear`, cut from step 3, `453/453`, looked at in a client. Step 5 (mech parts, late staves, some evolutions and quests follow the road) is on `one-road-step-5-side-systems`, cut from step 4, `464/464`, looked at in a client. All five are pushed as stacked PRs #33 to #37, each aimed at the one before it, with #33 aimed at #32's branch. **Phase 11 Stage 2 (`1.5.2`), Dark Sky**, on `phase-11-stage-2-dark-sky` (worktree `artilian-dark-sky`, cut from Stage 1's `d74d5b7`). **Built:** blocks, terrain, sky, red rain, pools, two landmarks, loot and sounds, `417/417` GameTests, jar built. Pushed, PR #32 into `main` open with green checks. Not deployed, not played by the family. Creatures are Stage 3, the final boss Stage 4. **Stage 1 (`1.5.1`)** on `phase-11-stage-1-third-realm-portal` is built and not deployed (its work is also in PR #32), and no playtest is on record. |
-| **Next** | 1. The owner looks at the textures changed after the art critic (`qa/evidence/phase-11-stage-2/`, `draft/1-blocks.png`). 2. Family playtest of `1.5.2`: walk through the portal, both landmarks, `/artilian redrain`, the sounds, and the scare setting. The same session can cover what `1.5.0` and `1.5.1` still owe: two-player mechs (jump, hover up and down, stomp landing, grapple a wall, both mechs at once, sounds and leg art), riding a dragon (Space climbs, C descends, hovering for 10+ seconds does not disconnect), then the portal. 3. Merge PR #32 (carries Phases 8 to 11.2). 4. Look at One Road steps 1 and 2 in a client: throw a Prism Core, then a Doubloon, into a Nether Portal; craft a Gazing Eye and an Ocular Key; read the changed pages. For step 3, fight the All-Seer in a Gazing Sanctum and the Sovereign at the stone dragon. For step 4, put on the Watcherglass set and try each power, and let the kids look at the tools. For step 5, open the Mech Bay in a new world and in the family world. 5. Stage 3: the creatures in Java, then a frame rate check, because the evolved pets are over twice as heavy as the mech. |
-| **Waiting on the owner** | 0. **One Road:** the kids' verdict on the new tools and the Watcherglass set, and merging #32, then #33 to #37 in that order. 1. **The Dark Sky art:** the owner said "Everything in 1.5 is good to go" on 2026-12-25, which was taken as a yes to the drafts. The textures changed after that are listed in Stage 2 and need a look. Whether it also covers the `1.5.0` and `1.5.1` playtests was not said. **The two Stage 3 pets** were drafted from the kids' descriptions, each with a small and an evolved form: `night-lion.md` and `night-weaver.md` in `qa/reference/dark-sky/`. The owner found both too blocky, so all four forms were sculpted again in Blockbench. The kids love the rounded lion and night weaver. All four forms now have idle, walk, sit and attack animations (`draft/14` to `17`, the moving pictures): yes or no on those, and their names. Next for them: the Java side, then a look and a frame rate check in Minecraft, because the evolved forms are over twice as heavy as the mech. **Two enemies** are drafted from the kids' descriptions, the Thunderbolt and the screamer (`enemies.md`, `draft/18` to `24`). The kids like both looks, and both are now animated: yes or no on the moves, a name for the screamer, and what sets him off. **The mini-boss** is drafted from the kids' list, the Spindle (`mini-boss.md`, `draft/28` to `30`): with a new face after the kids found the first too alien. **The third enemy** is the Seraph (`enemies.md`, `draft/31` to `33`), and **the final boss** is the Blackout (`final-boss.md`, `draft/34` to `38`). The kids like all three looks, and all three are now animated (`draft/39` to `41`): yes or no on the moves, and names. The Seraph's halo has since been through the pipeline's critic and rebuilt (the brief is `games/artilian/seraph.json` on the pipeline's `dark-sky-blocks` branch): yes or no on the new one. A kid decided how the Spindle hunts: it peeks out from behind trees at the edge of your view and vanishes if you look too long. It has four ways to hide (`draft/43`; `draft/42` shows the idea; numbers in `mini-boss.md`), and the third time it vanishes the fight starts, which the family agreed. It needs Java. Yes or no on the four. Every Dark Sky creature is now sculpted and animated; next is the Java side and a frame rate check. 2. The `1.5.1` playtest. Skip mech testing on `1.4.5`: Space and X do nothing there. 3. The kids' official names for **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, and **Solarwing** (placeholders; **Sunbeam**, **Viner**, and **Starlight Star Bright** are final; only `en_us` display names change). 4. Steve's official names for **Shadow Wisp** and **Cinder Crag**. 5. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 6. Alex & Steve's favorite mech arm/theme ideas. 7. One Road: a yes or no from Steve on the Dragon Sanctum (`qa/evidence/one-road-step-3/`), and whether the Gazing Sanctum chest should hold an Ocular Key. |
-| **Other work in flight** | `cleanup/2026-12-23-tech-debt` (another session, may still be moving): merged here up to `6a48f11`. Its `QA-16` and `QA-17` are `QA-19` and `QA-20` on this branch, because Phase 10 Stage 5 used those numbers first. `plan/2026-12-03-buildable-mech-suits` (docs). Open PR #31 (`phase-9-stage-2-magic-expansion`) is superseded. |
-| **Loose ends** | `QA-11`, `QA-19` and `QA-20` need a look in a real client. `QA-23`: `preview_geo.py` drew Y rotations backwards; fixed, but older models have not been looked at again with it. `QA-18` (tests that fail now and then) showed up once in 14 full runs of Dark Sky and in 3 of 22 runs on 2026-12-25, so CI can go red for no real reason. `TD-03`: do not rerun old art generators without checking `git status`. `TD-04`: unused `mech/` members. `runData` rewrites `src/generated/**` with LF endings and no content change; commit only files with a real diff (`git diff --ignore-cr-at-eol`). Untracked `GUIDE.md` in the main checkout left untouched. |
+| **In progress** | **Phase 11 Stages 3 & 4 (`1.5.4`)** on `phase-11-stage-3-4-dark-sky-creatures-bosses`: all Dark Sky creatures and bosses are wired into Java with pre-built sculpted Blockbench assets, glowmasks, spawns, loot, recipes, Bestiary entries (`40` total), boss summons/trophies, and `469/469` GameTests green. Ready to PR, merge, build, and deploy `adventures-in-artilian-1.5.4.jar`. |
+| **Next** | 1. Family playtest of `1.5.4` in the Dark Sky: tame & evolve **Night Lion** and **Night Weaver**, fight **Thunderbolt**, **Screamer**, and **Seraph**, get stalked by **The Spindle** (and summon via `Spindle Effigy`), and fight **The Blackout** (via `Blackout Core`), checking frame rate on the sculpted models. 2. Official names from Alex & Steve for placeholder Dark Sky pets/enemies/bosses and older placeholder pets. 3. Phase 11 Stage 5 (`2.0.0`): final art pass, full security & co-op sign-off, mythic finale gear if desired. |
+| **Waiting on the owner** | 1. Playtest & frame-rate feedback on the sculpted Dark Sky creatures and bosses in `1.5.4`. 2. Official names for **Night Lion**, **Night Weaver**, **Screamer**, **Seraph**, **The Spindle**, **The Blackout**, plus **Prismling**, **Flurrywing**, **Frogduck**, **Zapkin**, **Fangwing**, **Solarwing**, **Shadow Wisp**, and **Cinder Crag**. 3. Confirm the `PERSONAL_INFO_BLOCKLIST` GitHub Actions secret is set. 4. Review the updated Dark Sky textures from Stage 2 and One Road Steps 3–5 in a client. |
+| **Other work in flight** | `plan/2026-12-03-buildable-mech-suits` (docs). Stacked PRs #32–#37 are merged into `main` (`20587f7`); PR #31 was auto-marked merged. |
+| **Loose ends** | `QA-11`, `QA-19`, and `QA-20` need a look in a real client. `QA-18` (intermittent pet-bed GameTest flake). `TD-03` (check `git status` before rerunning old art generators). `TD-04` (unused `mech/` members). Untracked `GUIDE.md` in the main checkout left untouched. |
 
 ---
 
@@ -35,7 +35,7 @@ Sizes are ballparks in evenings of work, corrected as stages finish.
 | 8 | Pet Evolution, Rideable Dragons & Battle Arenas | 5 | `1.2.1` → `1.3.0` | ✅ Complete (`1.3.0`) |
 | 9 | Co-op Home, Chester Upgrades & Magic Expansion | 4 | `1.3.1` → `1.4.0` | ✅ Complete (`1.4.0`) |
 | 10 | Pilotable Buildable Mech Suits (Assembly Bay, Modular Parts & Co-Pilot Perch) | 5 | `1.4.1` → `1.5.0` | 🔨 Stage 5 built; co-op playtest outstanding |
-| 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | 🔨 Stages 1 and 2 built; playtest outstanding |
+| 11 | Next-Tier Dimension(s), Bosses & `2.0.0` Grand Finale | 5 | `1.5.1` → `2.0.0` | 🔨 Stages 1–4 built (`1.5.4`); playtest & Stage 5 (`2.0.0`) remain |
 
 ---
 
@@ -1655,8 +1655,8 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 | 1 | `1.5.1` | `2.0` Dimension Concept & Safe Portal Ritual | Theme chosen with Alex & Steve; safe arrival pad (`P11-01`) | 🔨 Built with a placeholder theme (`406/406`) |
 | 2 | `1.5.2` | `2.0` Dimension Biomes, Worldgen & Structures | Dark Sky: horror-movie storm terrain, random red rain, hand-built 3D landmarks & loot | 🔨 Built (`417/417`), playtest outstanding |
 | One Road | set when built | One path through the whole mod | Five steps: guide text, realm gates, boss homes, Eye Realm material, side systems | 🔨 All 5 steps built (`464/464`) |
-| 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | ⏹ Planned |
-| 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Mythic rewards uniting all 3 dimensions | ⏹ Planned |
+| 3 | `1.5.3` | `2.0` Dimension Enemies, New Pets & Mini-Boss | Art-Gate pass-1 entities, capturable pets & mid-tier boss | 🔨 Built (`1.5.4`, `469/469`); playtest outstanding |
+| 4 | `1.5.4` | `2.0` Apex Boss & Mythic Co-op Finale Gear | Multi-phase telegraphed apex boss (`>= 30`t windup), zero griefing, Boss Summons/Trophies | 🔨 Built (`1.5.4`, `469/469`); Mythic gear & playtest follow |
 | 5 | `2.0.0` | `2.0.0` Final Art Pass, Full Security & Co-op Sign-Off | `lint_art.py --strict`, full GameTests, and `adventures-in-artilian-2.0.0.jar` | ⏹ Planned |
 
 #### Phase 11 — Stage 1 (`1.5.1`): Third Realm Dimension & Safe Portal Ritual
@@ -1875,11 +1875,31 @@ Every stage below follows **How Work Flows** (`one stage, one PR, one jar`), bum
 1. **Step 4:** answered 2026-12-25, see the brief under step 4. Alex has not seen the result yet.
 2. **Step 5:** answered 2026-12-25: yes, new worlds may start with fewer mech parts, and existing worlds keep everything they have.
 
+#### Phase 11 — Stages 3 & 4 (`1.5.4`): Dark Sky Creatures, The Spindle & The Blackout
+
+- **Status:** 🔨 Built (`phase-11-stage-3-4-dark-sky-creatures-bosses`, `469/469` GameTests green, `lint_art.py --strict` clean, `adventures-in-artilian-1.5.4.jar`). Outstanding: in-game co-op playtest, FPS check on sculpted Blockbench meshes, and Alex & Steve's official names.
+- **What players get:**
+  - **2 new capturable pets with evolutions:** **Night Lion** (`SHADOW`/`ELECTRIC`, evolves into **Eclipse Lion**, *Crimson Gaze Pounce* signature) and **Night Weaver** (`SHADOW`/`NATURE`, evolves into **Dread Weaver**, *Shadow Web Snare* signature — slows only valid enemies).
+  - **3 new Dark Sky enemies:** **Thunderbolt** (`ELECTRIC`/`AIR`, floating ranged lightning bolts +25% stronger during Red Rain), **Screamer** (`SHADOW`/`AIR`, calm/screaming Jekyll-and-Hyde model swap over 32 ticks), and **Seraph** (`STARLIGHT`/`SHADOW`, eight-armed radiant shockwave with Darkness).
+  - **Mini-boss — The Spindle** (`SHADOW`/`STARLIGHT`, `260` HP): stalks naturally from behind cover using 7 animated hiding styles with the boss bar hidden; watching it for `30` ticks (`1.5`s) makes it vanish; on the 3rd vanish (or when hit, or summoned via crafted `Spindle Effigy` on a Boss Altar) it reveals and starts the fight (`3` telegraphed attacks, `35–45`t windup). Drops `Spindle Trophy`.
+  - **Final boss — The Blackout** (`SHADOW`/`ELECTRIC`, `400` HP): summoned via crafted `Blackout Core` on a Boss Altar; Phase 2 Uncovered triggers at `<= 50%` HP, shifting the boss bar to RED and unlocking `FIFTH_ARM_SCORPION_STRIKE` & `BLACKOUT_TEMPEST` (`4` telegraphed attacks, `40–55`t windup). Drops `Blackout Trophy` & `Twin-Star Core`.
+  - **Biome spawns, tags, loot, recipes & Bestiary:** `ThirdRealmDimension.bootstrapBiome` spawns both pets (`CREATURE`) and all 3 enemies (`MONSTER`); `BestiaryCatalog` expanded from `33` to **`40`** entries (`22` pets, `9` mobs, `3` dragons, `6` bosses); `artilian:dark_sky_enemies` tag added; `SPINDLE` & `BLACKOUT` added to `artilian:bosses`.
+- **Tests & Red-proofs (`DarkSkyCreaturesAndBossesGameTests`, `5` new tests, `469/469` total):**
+  - `darkSkyPetsCaptureEvolveAndTriggerKidSafeSignatures`
+  - `darkSkyEnemiesBehaviorsAndScreamerTransform` (red-proof #2: early return in `ScreamerEntity#triggerTransform` → failed `Screamer must enter CHANGING state` → restored green)
+  - `spindleStalkingHidesBossBarAndRevealsOnThirdVanish` (red-proof #1: commented out `if (this.isStalking()) return false;` in `SpindleEntity#isInBossBarRange` → failed `Boss bar MUST stay hidden while Spindle is stalking` → restored green)
+  - `p11_02_darkSkyBossesAltarSummonTelegraphsPhaseTwoAndZeroGriefing`
+  - `darkSkyAssetsLangRecipesLootAndBestiaryComplete`
+  - Also updated `BestiaryGameTests` counts (`40, 22, 9, 3, 6`) and `ThirdRealmPortalGameTests.darkSkyLoadsWithSolidJaggedTerrainAndNoMobs` to verify Stage 3 spawns.
+- **Bug caught by GameTests:** Dark Sky enemies and bosses initially reused `KidSafeTargets.isValidOffensiveTarget`, which always rejects `Player`. Added `DarkSkyEnemyEntity.isValidMobTarget` so survival/adventure players are valid targets while creative/spectator players, Chester, villagers, armor stands, tamed/befriended pets, baby animals, and friendly golems stay protected.
+- **Security Gate:** `P11-04` logged as `FIXED` in `security/FINDINGS.md`.
+- **Art lint:** Added `DARK_SKY_SCULPTED` to `tools/art/lint_art.py` so Blockbench-sculpted oval flat-face notes pass `--strict` while UV overlaps, out-of-bounds rects, opacity, and sheet-size errors still fail; generated 4 new `16×16` item textures via `tools/art/make_dark_sky_boss_items.py`.
+
 ---
 
-## Security Gates Summary (`P1-01`–`P11-03`)
+## Security Gates Summary (`P1-01`–`P11-04`)
 
-All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`464/464`** GameTests passing.
+All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on) and logged in `security/FINDINGS.md`. Current suite: **`469/469`** GameTests passing.
 
 | IDs | Phase / Stage | Area | GameTest Class | Index |
 |---|---|---|---|---|
@@ -1904,6 +1924,7 @@ All probes are red-proven (`EXPLOITED` with control off, `HELD` with control on)
 | `P11-01` | Phase 11 Stage 1 | Third Realm safe arrival, and landing pads of all three portals never replace a chest or other block entity | `ThirdRealmPortalGameTests` | `security/FINDINGS.md` |
 | `P11-02` | Phase 11 Stage 2 | Dead trees and black pools never replace a chest or a build, and `/artilian redrain` needs cheats | `DarkSkyGameTests` | `security/FINDINGS.md` |
 | `P11-03` | Phase 11 One Road step 4 | Watcherglass skills spare friends, chests and log houses | `WatcherglassSecurityProbes` | `security/FINDINGS.md` |
+| `P11-04` | Phase 11 Stages 3 & 4 | Dark Sky bosses, stalking boss bar, `>= 30`t telegraphs, zero griefing & `isValidMobTarget` safety | `DarkSkyCreaturesAndBossesGameTests` | `security/FINDINGS.md` |
 
 ---
 

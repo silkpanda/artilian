@@ -94,6 +94,10 @@ public final class BestiaryCatalog {
                 PetElement.DRAGON, Optional.of(PetElement.FIRE), false, true));
         list.add(pet("storm_dragonling", ArtilianEntities.STORM_DRAGONLING, ArtilianItems.STORM_DRAGONLING_SPAWN_EGG,
                 PetElement.DRAGON, Optional.of(PetElement.ELECTRIC), false, true));
+        list.add(pet("night_lion", ArtilianEntities.NIGHT_LION, ArtilianItems.NIGHT_LION_SPAWN_EGG,
+                PetElement.SHADOW, Optional.of(PetElement.ELECTRIC), false, false));
+        list.add(pet("night_weaver", ArtilianEntities.NIGHT_WEAVER, ArtilianItems.NIGHT_WEAVER_SPAWN_EGG,
+                PetElement.SHADOW, Optional.of(PetElement.NATURE), false, false));
 
         // Mobs (6)
         list.add(entry("prism_sentinel", BestiaryCategory.MOBS, ArtilianEntities.PRISM_SENTINEL,
@@ -108,6 +112,12 @@ public final class BestiaryCatalog {
                 ArtilianItems.OCULUS_SLIME_SPAWN_EGG, PetElement.SHADOW, Optional.of(PetElement.CRYSTAL)));
         list.add(entry("lens_guardian", BestiaryCategory.MOBS, ArtilianEntities.LENS_GUARDIAN,
                 ArtilianItems.LENS_GUARDIAN_SPAWN_EGG, PetElement.STARLIGHT, Optional.of(PetElement.SHADOW)));
+        list.add(entry("thunderbolt", BestiaryCategory.MOBS, ArtilianEntities.THUNDERBOLT,
+                ArtilianItems.THUNDERBOLT_SPAWN_EGG, PetElement.ELECTRIC, Optional.of(PetElement.AIR)));
+        list.add(entry("screamer", BestiaryCategory.MOBS, ArtilianEntities.SCREAMER,
+                ArtilianItems.SCREAMER_SPAWN_EGG, PetElement.SHADOW, Optional.of(PetElement.AIR)));
+        list.add(entry("seraph", BestiaryCategory.MOBS, ArtilianEntities.SERAPH,
+                ArtilianItems.SERAPH_SPAWN_EGG, PetElement.STARLIGHT, Optional.of(PetElement.SHADOW)));
 
         // Wild Dragons (3)
         list.add(entry("canopy_wyvern", BestiaryCategory.DRAGONS, ArtilianEntities.CANOPY_WYVERN,
@@ -126,6 +136,10 @@ public final class BestiaryCatalog {
                 ArtilianItems.GREAT_ALL_SEER_SPAWN_EGG, PetElement.SHADOW, Optional.of(PetElement.STARLIGHT)));
         list.add(entry("embercrown_sovereign", BestiaryCategory.BOSSES, ArtilianEntities.EMBERCROWN_SOVEREIGN,
                 ArtilianItems.EMBERCROWN_SOVEREIGN_SPAWN_EGG, PetElement.DRAGON, Optional.of(PetElement.FIRE)));
+        list.add(entry("spindle", BestiaryCategory.BOSSES, ArtilianEntities.SPINDLE,
+                ArtilianItems.SPINDLE_SPAWN_EGG, PetElement.SHADOW, Optional.of(PetElement.STARLIGHT)));
+        list.add(entry("blackout", BestiaryCategory.BOSSES, ArtilianEntities.BLACKOUT,
+                ArtilianItems.BLACKOUT_SPAWN_EGG, PetElement.SHADOW, Optional.of(PetElement.ELECTRIC)));
 
         ALL_ENTRIES = Collections.unmodifiableList(list);
 

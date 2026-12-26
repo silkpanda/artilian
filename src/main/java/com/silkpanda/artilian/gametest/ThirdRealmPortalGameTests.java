@@ -66,9 +66,10 @@ public class ThirdRealmPortalGameTests {
 
         var biome = registries.registryOrThrow(Registries.BIOME).get(ThirdRealmDimension.THIRD_REALM_BIOME);
         helper.assertTrue(biome != null, "artilian:third_realm biome should be registered");
-        for (MobCategory category : MobCategory.values()) {
-            helper.assertTrue(biome.getMobSettings().getMobs(category).isEmpty(), "No mobs live here until Stage 3");
-        }
+        helper.assertFalse(biome.getMobSettings().getMobs(MobCategory.CREATURE).isEmpty(),
+                "Stage 3 Dark Sky pets should spawn in third_realm");
+        helper.assertFalse(biome.getMobSettings().getMobs(MobCategory.MONSTER).isEmpty(),
+                "Stage 3 Dark Sky enemies should spawn in third_realm");
         helper.assertTrue(type.fixedTime().isPresent(), "The Dark Sky should never see daylight");
 
         // The GameTest server only creates the Overworld, so decode the shipped dimension the way a real server does.

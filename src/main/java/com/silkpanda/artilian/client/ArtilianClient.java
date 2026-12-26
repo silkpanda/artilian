@@ -114,6 +114,15 @@ public final class ArtilianClient {
                 ctx -> new PetDragonRenderer<>(ctx, "storm_dragonling"));
         event.registerEntityRenderer(ArtilianEntities.EMBERCROWN_SOVEREIGN.get(), EmbercrownSovereignRenderer::new);
         event.registerEntityRenderer(ArtilianEntities.ARTILIAN_MECH.get(), ArtilianMechRenderer::new);
+        event.registerEntityRenderer(ArtilianEntities.NIGHT_LION.get(), NightLionRenderer::new);
+        event.registerEntityRenderer(ArtilianEntities.NIGHT_WEAVER.get(), NightWeaverRenderer::new);
+        event.registerEntityRenderer(ArtilianEntities.THUNDERBOLT.get(),
+                ctx -> new DarkSkyEnemyRenderer<>(ctx, "thunderbolt", 0.7F, 0.72F));
+        event.registerEntityRenderer(ArtilianEntities.SCREAMER.get(), ScreamerRenderer::new);
+        event.registerEntityRenderer(ArtilianEntities.SERAPH.get(),
+                ctx -> new DarkSkyEnemyRenderer<>(ctx, "seraph", 0.85F, 0.72F));
+        event.registerEntityRenderer(ArtilianEntities.SPINDLE.get(), SpindleRenderer::new);
+        event.registerEntityRenderer(ArtilianEntities.BLACKOUT.get(), BlackoutRenderer::new);
         event.registerBlockEntityRenderer(ArtilianBlockEntities.TROPHY_PEDESTAL.get(), TrophyPedestalRenderer::new);
         event.registerBlockEntityRenderer(ArtilianBlockEntities.DISPLAY_RACK.get(), DisplayRackRenderer::new);
     }

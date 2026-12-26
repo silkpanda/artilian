@@ -1272,5 +1272,54 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("quest.artilian.mech_test_drive.desc", "Fire Mech arms or Co-Pilot strikes 6 times");
         this.add("quest.artilian.copilot_patrol.title", "Co-Pilot Patrol");
         this.add("quest.artilian.copilot_patrol.desc", "Team up with a perched Pet Co-Pilot 2 times");
+
+        // Phase 11 Stages 3 & 4: Dark Sky Pets, Enemies, Mini-Boss & Final Boss
+        this.addEntityType(ArtilianEntities.NIGHT_LION, "Night Lion");
+        this.add("entity.artilian.night_lion.evolved", "Eclipse Lion");
+        this.addEntityType(ArtilianEntities.NIGHT_WEAVER, "Night Weaver");
+        this.add("entity.artilian.night_weaver.evolved", "Dread Weaver");
+        this.addEntityType(ArtilianEntities.THUNDERBOLT, "Thunderbolt");
+        this.addEntityType(ArtilianEntities.SCREAMER, "Screamer");
+        this.addEntityType(ArtilianEntities.SERAPH, "Seraph");
+        this.addEntityType(ArtilianEntities.SPINDLE, "The Spindle");
+        this.addEntityType(ArtilianEntities.BLACKOUT, "The Blackout");
+
+        this.addItem(ArtilianItems.NIGHT_LION_SPAWN_EGG, "Night Lion Spawn Egg");
+        this.addItem(ArtilianItems.NIGHT_WEAVER_SPAWN_EGG, "Night Weaver Spawn Egg");
+        this.addItem(ArtilianItems.THUNDERBOLT_SPAWN_EGG, "Thunderbolt Spawn Egg");
+        this.addItem(ArtilianItems.SCREAMER_SPAWN_EGG, "Screamer Spawn Egg");
+        this.addItem(ArtilianItems.SERAPH_SPAWN_EGG, "Seraph Spawn Egg");
+        this.addItem(ArtilianItems.SPINDLE_SPAWN_EGG, "The Spindle Spawn Egg");
+        this.addItem(ArtilianItems.BLACKOUT_SPAWN_EGG, "The Blackout Spawn Egg");
+
+        this.addItem(ArtilianItems.SPINDLE_EFFIGY, "Spindle Effigy");
+        this.add("item.artilian.spindle_effigy.tooltip", "Use on a Boss Altar to summon The Spindle.");
+        this.addItem(ArtilianItems.SPINDLE_TROPHY, "Spindle Trophy");
+        this.add("item.artilian.spindle_trophy.tooltip", "Trophy of The Spindle, stalker of the Dark Sky.");
+        this.addItem(ArtilianItems.BLACKOUT_CORE, "Blackout Core");
+        this.add("item.artilian.blackout_core.tooltip", "Use on a Boss Altar to summon The Blackout.");
+        this.addItem(ArtilianItems.BLACKOUT_TROPHY, "Blackout Trophy");
+        this.add("item.artilian.blackout_trophy.tooltip", "Trophy of The Blackout, ruler of the endless storm.");
+
+        this.add("message.artilian.spindle.revealed", "The Spindle stops hiding!");
+        this.add("message.artilian.blackout.uncovered", "The Blackout lowers its fifth arm!");
+
+        this.add("signature.artilian.night_lion", "Crimson Gaze Pounce");
+        this.add("signature.artilian.night_weaver", "Shadow Web Snare");
+
+        this.add("bestiary.artilian.habitat.night_lion", "Dark Sky");
+        this.add("bestiary.artilian.tip.night_lion", "Three-eyed shadow lion with a weakening Crimson Gaze Pounce.");
+        this.add("bestiary.artilian.habitat.night_weaver", "Dark Sky");
+        this.add("bestiary.artilian.tip.night_weaver", "Eight-legged buddy whose Shadow Web Snare slows only enemies.");
+        this.add("bestiary.artilian.habitat.thunderbolt", "Dark Sky");
+        this.add("bestiary.artilian.tip.thunderbolt", "Floating storm moth that strikes harder during Red Rain!");
+        this.add("bestiary.artilian.habitat.screamer", "Dark Sky");
+        this.add("bestiary.artilian.tip.screamer", "Looks friendly until you get too close — watch the top hat!");
+        this.add("bestiary.artilian.habitat.seraph", "Dark Sky");
+        this.add("bestiary.artilian.tip.seraph", "Eight-armed stone angel with a blinding radiant shockwave.");
+        this.add("bestiary.artilian.habitat.spindle", "Dark Sky (Stalker / Boss Altar)");
+        this.add("bestiary.artilian.tip.spindle", "Peeks from cover; stare at it three times to start the fight!");
+        this.add("bestiary.artilian.habitat.blackout", "Dark Sky (Boss Altar)");
+        this.add("bestiary.artilian.tip.blackout", "Five-armed storm titan; beware its fifth arm at half health!");
     }
 }

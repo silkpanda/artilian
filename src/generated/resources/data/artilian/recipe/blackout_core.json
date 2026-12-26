@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "artilian:charged_thunderstone"
+    },
+    "E": {
+      "item": "artilian:spindle_trophy"
+    },
+    "G": {
+      "item": "artilian:stormglass"
+    },
+    "S": {
+      "item": "artilian:twin_star_core"
+    },
+    "T": {
+      "item": "artilian:thundercloud"
+    }
+  },
+  "pattern": [
+    "CGC",
+    "ESE",
+    "CTC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:blackout_core"
+  }
+}

@@ -48,6 +48,8 @@ public final class PetEvents {
             event.put(ArtilianEntities.CANOPY_DRAGONLING.get(), CanopyDragonlingEntity.createAttributes().build());
             event.put(ArtilianEntities.AMBER_DRAGONLING.get(), AmberDragonlingEntity.createAttributes().build());
             event.put(ArtilianEntities.STORM_DRAGONLING.get(), StormDragonlingEntity.createAttributes().build());
+            event.put(ArtilianEntities.NIGHT_LION.get(), NightLionEntity.createAttributes().build());
+            event.put(ArtilianEntities.NIGHT_WEAVER.get(), NightWeaverEntity.createAttributes().build());
         }
 
         @SubscribeEvent
@@ -169,6 +171,20 @@ public final class PetEvents {
                     SpawnPlacementTypes.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     StarlightStarBrightEntity::checkStarlightStarBrightSpawnRules,
+                    RegisterSpawnPlacementsEvent.Operation.REPLACE
+            );
+            event.register(
+                    ArtilianEntities.NIGHT_LION.get(),
+                    SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    NightLionEntity::checkDarkSkyPetSpawnRules,
+                    RegisterSpawnPlacementsEvent.Operation.REPLACE
+            );
+            event.register(
+                    ArtilianEntities.NIGHT_WEAVER.get(),
+                    SpawnPlacementTypes.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    NightWeaverEntity::checkDarkSkyPetSpawnRules,
                     RegisterSpawnPlacementsEvent.Operation.REPLACE
             );
         }

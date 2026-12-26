@@ -1,5 +1,6 @@
 {
   "carvers": {},
+  "creature_spawn_probability": 0.18,
   "downfall": 0.2,
   "effects": {
     "fog_color": 3553852,
@@ -47,9 +48,41 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "artilian:night_lion",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
+        "type": "artilian:night_weaver",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 10
+      }
+    ],
     "misc": [],
-    "monster": [],
+    "monster": [
+      {
+        "type": "artilian:thunderbolt",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 30
+      },
+      {
+        "type": "artilian:screamer",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 28
+      },
+      {
+        "type": "artilian:seraph",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 18
+      }
+    ],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
