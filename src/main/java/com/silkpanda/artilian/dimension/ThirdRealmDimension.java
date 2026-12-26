@@ -2,6 +2,7 @@ package com.silkpanda.artilian.dimension;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
+import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.worldgen.ArtilianWorldGen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +13,7 @@ import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.AmbientMoodSettings;
 import net.minecraft.world.level.biome.Biome;
@@ -96,6 +98,14 @@ public final class ThirdRealmDimension {
                 .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_END))
                 .build();
 
+        MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder()
+                .creatureGenerationProbability(0.18F)
+                .addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(ArtilianEntities.NIGHT_LION.get(), 10, 1, 2))
+                .addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(ArtilianEntities.NIGHT_WEAVER.get(), 10, 1, 2))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ArtilianEntities.THUNDERBOLT.get(), 30, 1, 2))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ArtilianEntities.SCREAMER.get(), 28, 1, 2))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ArtilianEntities.SERAPH.get(), 18, 1, 2));
+
         context.register(
                 THIRD_REALM_BIOME,
                 new Biome.BiomeBuilder()
@@ -103,7 +113,7 @@ public final class ThirdRealmDimension {
                         .temperature(0.7F)
                         .downfall(0.2F)
                         .specialEffects(effects)
-                        .mobSpawnSettings(MobSpawnSettings.EMPTY)
+                        .mobSpawnSettings(spawns.build())
                         .generationSettings(generation.build())
                         .build());
     }

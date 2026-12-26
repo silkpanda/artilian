@@ -26,6 +26,9 @@ public final class EnemyEvents {
             event.put(ArtilianEntities.PEEPER.get(), PeeperEntity.createAttributes().build());
             event.put(ArtilianEntities.OCULUS_SLIME.get(), OculusSlimeEntity.createAttributes().build());
             event.put(ArtilianEntities.LENS_GUARDIAN.get(), LensGuardianEntity.createAttributes().build());
+            event.put(ArtilianEntities.THUNDERBOLT.get(), ThunderboltEntity.createAttributes().build());
+            event.put(ArtilianEntities.SCREAMER.get(), ScreamerEntity.createAttributes().build());
+            event.put(ArtilianEntities.SERAPH.get(), SeraphEntity.createAttributes().build());
         }
 
         @SubscribeEvent
@@ -57,6 +60,21 @@ public final class EnemyEvents {
                         SpawnPlacementTypes.ON_GROUND,
                         Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                         EyeRealmEnemyEntity::checkEyeRealmSpawnRules,
+                        RegisterSpawnPlacementsEvent.Operation.REPLACE
+                );
+            }
+            for (var type : new net.minecraft.world.entity.EntityType[]{
+                    ArtilianEntities.THUNDERBOLT.get(),
+                    ArtilianEntities.SCREAMER.get(),
+                    ArtilianEntities.SERAPH.get()
+            }) {
+                @SuppressWarnings("unchecked")
+                var monsterType = (net.minecraft.world.entity.EntityType<Monster>) type;
+                event.register(
+                        monsterType,
+                        SpawnPlacementTypes.ON_GROUND,
+                        Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        DarkSkyEnemyEntity::checkDarkSkySpawnRules,
                         RegisterSpawnPlacementsEvent.Operation.REPLACE
                 );
             }

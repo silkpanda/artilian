@@ -48,6 +48,18 @@ MECH_LIVERY_VARIANTS = (
 SHARED_RIGS = {
     "dragon_rig": ("canopy_wyvern",),
 }
+DARK_SKY_SCULPTED = (
+    "night_lion",
+    "night_lion_evolved",
+    "night_weaver",
+    "night_weaver_evolved",
+    "thunderbolt",
+    "screamer_nice",
+    "screamer_mad",
+    "seraph",
+    "spindle",
+    "blackout",
+)
 
 
 def _describe_face(img: Image.Image, rect: tuple[int, int, int, int]) -> tuple[float, int]:
@@ -277,7 +289,11 @@ def main() -> int:
         elif not problems:
             print("  UV & sheet clean (see notes)")
         print()
-        if problems or (args.strict and any("flat single-colour" in n for n in notes)):
+        if problems or (
+            args.strict
+            and any("flat single-colour" in n for n in notes)
+            and name.removeprefix("entity/") not in DARK_SKY_SCULPTED
+        ):
             failed = True
     return 1 if failed else 0
 

@@ -947,6 +947,30 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .define('S', ArtilianItems.STARLIGHT_CRYSTAL.get())
                 .unlockedBy("has_twin_star_core", has(ArtilianItems.TWIN_STAR_CORE.get()))
                 .save(output);
+
+        // Phase 11 Stages 3 & 4: Dark Sky Boss Summons
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.SPINDLE_EFFIGY.get())
+                .pattern(" B ")
+                .pattern("CSC")
+                .pattern(" T ")
+                .define('B', Items.BONE)
+                .define('C', ArtilianItems.CHARGED_THUNDERSTONE_ITEM.get())
+                .define('S', ArtilianItems.STORM_LANTERN_ITEM.get())
+                .define('T', ArtilianItems.THUNDERSTONE_ITEM.get())
+                .unlockedBy("has_charged_thunderstone", has(ArtilianItems.CHARGED_THUNDERSTONE_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.BLACKOUT_CORE.get())
+                .pattern("CGC")
+                .pattern("ESE")
+                .pattern("CTC")
+                .define('C', ArtilianItems.CHARGED_THUNDERSTONE_ITEM.get())
+                .define('G', ArtilianItems.STORMGLASS_ITEM.get())
+                .define('E', ArtilianItems.SPINDLE_TROPHY.get())
+                .define('S', ArtilianItems.TWIN_STAR_CORE.get())
+                .define('T', ArtilianItems.THUNDERCLOUD_ITEM.get())
+                .unlockedBy("has_spindle_trophy", has(ArtilianItems.SPINDLE_TROPHY.get()))
+                .save(output);
     }
 
     private static void customTntRecipe(

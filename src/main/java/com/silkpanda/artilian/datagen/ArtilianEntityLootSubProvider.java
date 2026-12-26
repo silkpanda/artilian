@@ -44,6 +44,52 @@ public class ArtilianEntityLootSubProvider extends EntityLootSubProvider {
         this.add(ArtilianEntities.CAPTAIN_BRIMSTONE.get(), captainBrimstoneTable());
         this.add(ArtilianEntities.GREAT_ALL_SEER.get(), greatAllSeerTable());
         this.add(ArtilianEntities.EMBERCROWN_SOVEREIGN.get(), embercrownSovereignTable());
+        this.add(ArtilianEntities.THUNDERBOLT.get(), guardianTable(ArtilianItems.CHARGED_THUNDERSTONE_ITEM.get(), 1, 2));
+        this.add(ArtilianEntities.SCREAMER.get(), guardianTable(ArtilianItems.BONE_BLOOM_ITEM.get(), 1, 2));
+        this.add(ArtilianEntities.SERAPH.get(), guardianTable(ArtilianItems.WATCHERGLASS.get(), 1, 2)
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                        .add(LootItem.lootTableItem(ArtilianItems.STARLIGHT_CRYSTAL.get()))));
+        this.add(ArtilianEntities.SPINDLE.get(), spindleTable());
+        this.add(ArtilianEntities.BLACKOUT.get(), blackoutTable());
+    }
+
+    private static LootTable.Builder spindleTable() {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.SPINDLE_TROPHY.get())))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.CHARGED_THUNDERSTONE_ITEM.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 6)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.STARLIGHT_CRYSTAL.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.BIOME_TREAT.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4)))));
+    }
+
+    private static LootTable.Builder blackoutTable() {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.BLACKOUT_TROPHY.get())))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.TWIN_STAR_CORE.get())))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.CHARGED_THUNDERSTONE_ITEM.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(6, 10)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.DRAGON_SCALE.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 5)))));
     }
 
     private static LootTable.Builder embercrownSovereignTable() {
@@ -169,7 +215,12 @@ public class ArtilianEntityLootSubProvider extends EntityLootSubProvider {
                 ArtilianEntities.CRYSTAL_COLOSSUS.get(),
                 ArtilianEntities.CAPTAIN_BRIMSTONE.get(),
                 ArtilianEntities.GREAT_ALL_SEER.get(),
-                ArtilianEntities.EMBERCROWN_SOVEREIGN.get()
+                ArtilianEntities.EMBERCROWN_SOVEREIGN.get(),
+                ArtilianEntities.THUNDERBOLT.get(),
+                ArtilianEntities.SCREAMER.get(),
+                ArtilianEntities.SERAPH.get(),
+                ArtilianEntities.SPINDLE.get(),
+                ArtilianEntities.BLACKOUT.get()
         );
     }
 }

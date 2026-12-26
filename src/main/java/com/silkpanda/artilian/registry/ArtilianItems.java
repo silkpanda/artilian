@@ -597,6 +597,52 @@ public class ArtilianItems {
     public static final DeferredItem<BlockItem> BLACK_POOL_ITEM =
             ITEMS.registerSimpleBlockItem("black_pool", ArtilianBlocks.BLACK_POOL);
 
+    // Phase 11 Stages 3 & 4: Dark Sky Pets, Enemies, Mini-Boss & Final Boss
+    public static final DeferredItem<DeferredSpawnEggItem> NIGHT_LION_SPAWN_EGG =
+            ITEMS.register("night_lion_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.NIGHT_LION, 0x1A1B22, 0xD93838, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> NIGHT_WEAVER_SPAWN_EGG =
+            ITEMS.register("night_weaver_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.NIGHT_WEAVER, 0x161D2E, 0xE8F4FF, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> THUNDERBOLT_SPAWN_EGG =
+            ITEMS.register("thunderbolt_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.THUNDERBOLT, 0x262B36, 0xF0F7FF, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SCREAMER_SPAWN_EGG =
+            ITEMS.register("screamer_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.SCREAMER, 0xD8CEBE, 0xE8B24A, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SERAPH_SPAWN_EGG =
+            ITEMS.register("seraph_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.SERAPH, 0xC8C4BC, 0xF2D15B, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPINDLE_SPAWN_EGG =
+            ITEMS.register("spindle_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.SPINDLE, 0x3A2420, 0xD93838, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> BLACKOUT_SPAWN_EGG =
+            ITEMS.register("blackout_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.BLACKOUT, 0x0B0B10, 0xEBF6FF, new Item.Properties()));
+
+    public static final DeferredItem<BossSummonItem> SPINDLE_EFFIGY =
+            ITEMS.register("spindle_effigy", () -> new BossSummonItem(
+                    ArtilianEntities.SPINDLE,
+                    new Item.Properties().stacksTo(16).rarity(Rarity.RARE),
+                    "item.artilian.spindle_effigy.tooltip",
+                    ChatFormatting.GRAY));
+    public static final DeferredItem<BossTrophyItem> SPINDLE_TROPHY =
+            ITEMS.register("spindle_trophy", () -> new BossTrophyItem(
+                    new Item.Properties().stacksTo(16).rarity(Rarity.EPIC),
+                    "item.artilian.spindle_trophy.tooltip",
+                    ChatFormatting.RED));
+    public static final DeferredItem<BossSummonItem> BLACKOUT_CORE =
+            ITEMS.register("blackout_core", () -> new BossSummonItem(
+                    ArtilianEntities.BLACKOUT,
+                    new Item.Properties().stacksTo(16).rarity(Rarity.EPIC),
+                    "item.artilian.blackout_core.tooltip",
+                    ChatFormatting.DARK_PURPLE));
+    public static final DeferredItem<BossTrophyItem> BLACKOUT_TROPHY =
+            ITEMS.register("blackout_trophy", () -> new BossTrophyItem(
+                    new Item.Properties().stacksTo(16).rarity(Rarity.EPIC),
+                    "item.artilian.blackout_trophy.tooltip",
+                    ChatFormatting.AQUA));
+
     // Phase 5 Stage 2: Mega-Jungle Worldgen
     public static final DeferredItem<BlockItem> JUNGLE_TURF_ITEM =
             ITEMS.registerSimpleBlockItem("jungle_turf", ArtilianBlocks.JUNGLE_TURF);

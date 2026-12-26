@@ -135,7 +135,19 @@ public final class PetEvolution {
                     "entity.artilian.fangwing.evolved",
                     ArtilianMod.id("geo/entity/fangwing_evolved.geo.json"),
                     ArtilianMod.id("textures/entity/fangwing_evolved.png"),
-                    ArtilianMod.id("animations/entity/fangwing_evolved.animation.json")))
+                    ArtilianMod.id("animations/entity/fangwing_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("night_lion"), new Spec(
+                    ArtilianMod.id("night_lion"),
+                    "entity.artilian.night_lion.evolved",
+                    ArtilianMod.id("geo/entity/night_lion_evolved.geo.json"),
+                    ArtilianMod.id("textures/entity/night_lion_evolved.png"),
+                    ArtilianMod.id("animations/entity/night_lion_evolved.animation.json"))),
+            Map.entry(ArtilianMod.id("night_weaver"), new Spec(
+                    ArtilianMod.id("night_weaver"),
+                    "entity.artilian.night_weaver.evolved",
+                    ArtilianMod.id("geo/entity/night_weaver_evolved.geo.json"),
+                    ArtilianMod.id("textures/entity/night_weaver_evolved.png"),
+                    ArtilianMod.id("animations/entity/night_weaver_evolved.animation.json")))
     );
 
     /** How many of its realm material a pet needs, on top of one Evolution Stone. */

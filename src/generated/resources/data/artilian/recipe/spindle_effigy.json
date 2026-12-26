@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "C": {
+      "item": "artilian:charged_thunderstone"
+    },
+    "S": {
+      "item": "artilian:storm_lantern"
+    },
+    "T": {
+      "item": "artilian:thunderstone"
+    }
+  },
+  "pattern": [
+    " B ",
+    "CSC",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:spindle_effigy"
+  }
+}

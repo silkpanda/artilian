@@ -75,6 +75,10 @@ public final class PetSignatureAbilities {
             triggerSolarScreech(pet, target, level, owner);
         } else if (pet instanceof StarlightStarBrightEntity) {
             triggerSevenfoldStarlightGaze(pet, target, level);
+        } else if (pet instanceof NightLionEntity) {
+            triggerCrimsonGazePounce(pet, target, level);
+        } else if (pet instanceof NightWeaverEntity) {
+            triggerShadowWebSnare(pet, target, level);
         } else {
             pet.attackElementAgainst(target).applySignatureEffect(pet, target, level);
         }
@@ -101,6 +105,8 @@ public final class PetSignatureAbilities {
         if (pet instanceof VinerEntity) return "signature.artilian.viner";
         if (pet instanceof SolarwingEntity) return "signature.artilian.solarwing";
         if (pet instanceof StarlightStarBrightEntity) return "signature.artilian.starlight_star_bright";
+        if (pet instanceof NightLionEntity) return "signature.artilian.night_lion";
+        if (pet instanceof NightWeaverEntity) return "signature.artilian.night_weaver";
         return "signature.artilian.default";
     }
 
@@ -544,6 +550,40 @@ public final class PetSignatureAbilities {
             hurtWithMagic(pet, enemy, 2.0F);
             enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
             enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        }
+    }
+
+    private static void triggerCrimsonGazePounce(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        boolean evolved = pet.isEvolved();
+        spawnRing(level, ParticleTypes.SMOKE, target.position().add(0, 0.7, 0), 3.0, 14);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+                target.getX(), target.getY(0.6), target.getZ(), 10, 0.5, 0.4, 0.5, 0.06);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.RAVAGER_ROAR, SoundSource.NEUTRAL, 0.65F, 1.35F);
+        int maxTargets = evolved ? 4 : 3;
+        float damage = evolved ? 4.5F : 2.5F;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.0, maxTargets)) {
+            hurtWithMagic(pet, enemy, damage);
+            enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, evolved ? 90 : 60, 0));
+            enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
+        }
+    }
+
+    private static void triggerShadowWebSnare(
+            ArtilianPetEntity pet, LivingEntity target, ServerLevel level) {
+        boolean evolved = pet.isEvolved();
+        spawnRing(level, ParticleTypes.WHITE_ASH, target.position().add(0, 0.6, 0), 3.2, 18);
+        level.sendParticles(ParticleTypes.ITEM_SNOWBALL,
+                target.getX(), target.getY(0.5), target.getZ(), 12, 0.6, 0.35, 0.6, 0.04);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.COBWEB_PLACE, SoundSource.NEUTRAL, 0.9F, 0.9F);
+        int maxTargets = evolved ? 4 : 2;
+        float damage = evolved ? 3.5F : 2.0F;
+        int slowTicks = evolved ? 80 : 60;
+        for (LivingEntity enemy : findValidHostiles(pet, level, target.position(), 4.5, maxTargets)) {
+            hurtWithMagic(pet, enemy, damage);
+            enemy.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, 3));
         }
     }
 

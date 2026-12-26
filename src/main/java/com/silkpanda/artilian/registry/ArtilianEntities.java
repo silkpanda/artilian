@@ -1,10 +1,12 @@
 package com.silkpanda.artilian.registry;
 
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.boss.BlackoutEntity;
 import com.silkpanda.artilian.boss.CaptainBrimstoneEntity;
 import com.silkpanda.artilian.boss.CrystalColossusEntity;
 import com.silkpanda.artilian.boss.EmbercrownSovereignEntity;
 import com.silkpanda.artilian.boss.GreatAllSeerEntity;
+import com.silkpanda.artilian.boss.SpindleEntity;
 import com.silkpanda.artilian.boss.TrainingGolemEntity;
 import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.dragon.AmberWyvernEntity;
@@ -16,6 +18,9 @@ import com.silkpanda.artilian.enemy.LensGuardianEntity;
 import com.silkpanda.artilian.enemy.OculusSlimeEntity;
 import com.silkpanda.artilian.enemy.PeeperEntity;
 import com.silkpanda.artilian.enemy.PrismSentinelEntity;
+import com.silkpanda.artilian.enemy.ScreamerEntity;
+import com.silkpanda.artilian.enemy.SeraphEntity;
+import com.silkpanda.artilian.enemy.ThunderboltEntity;
 import com.silkpanda.artilian.mech.ArtilianMechEntity;
 import com.silkpanda.artilian.pet.AmberDragonlingEntity;
 import com.silkpanda.artilian.pet.BlinkyEntity;
@@ -27,6 +32,8 @@ import com.silkpanda.artilian.pet.FangwingEntity;
 import com.silkpanda.artilian.pet.FlurrywingEntity;
 import com.silkpanda.artilian.pet.FrogduckEntity;
 import com.silkpanda.artilian.pet.GalecornEntity;
+import com.silkpanda.artilian.pet.NightLionEntity;
+import com.silkpanda.artilian.pet.NightWeaverEntity;
 import com.silkpanda.artilian.pet.PeepkinEntity;
 import com.silkpanda.artilian.pet.PrismlingEntity;
 import com.silkpanda.artilian.pet.SolarwingEntity;
@@ -348,6 +355,58 @@ public class ArtilianEntities {
                     .fireImmune()
                     .clientTrackingRange(16)
                     .build("artilian_mech"));
+
+    // Phase 11 Stage 3: Dark Sky Pets, Enemies & Stalking Mini-Boss
+    public static final DeferredHolder<EntityType<?>, EntityType<NightLionEntity>> NIGHT_LION =
+            ENTITY_TYPES.register("night_lion", () -> EntityType.Builder.of(NightLionEntity::new, MobCategory.CREATURE)
+                    .sized(1.25F, 1.15F)
+                    .eyeHeight(0.85F)
+                    .clientTrackingRange(10)
+                    .build("night_lion"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<NightWeaverEntity>> NIGHT_WEAVER =
+            ENTITY_TYPES.register("night_weaver", () -> EntityType.Builder.of(NightWeaverEntity::new, MobCategory.CREATURE)
+                    .sized(1.15F, 1.25F)
+                    .eyeHeight(0.95F)
+                    .clientTrackingRange(10)
+                    .build("night_weaver"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ThunderboltEntity>> THUNDERBOLT =
+            ENTITY_TYPES.register("thunderbolt", () -> EntityType.Builder.of(ThunderboltEntity::new, MobCategory.MONSTER)
+                    .sized(1.1F, 2.4F)
+                    .eyeHeight(1.85F)
+                    .clientTrackingRange(10)
+                    .build("thunderbolt"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ScreamerEntity>> SCREAMER =
+            ENTITY_TYPES.register("screamer", () -> EntityType.Builder.of(ScreamerEntity::new, MobCategory.MONSTER)
+                    .sized(0.85F, 1.65F)
+                    .eyeHeight(1.25F)
+                    .clientTrackingRange(10)
+                    .build("screamer"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SeraphEntity>> SERAPH =
+            ENTITY_TYPES.register("seraph", () -> EntityType.Builder.of(SeraphEntity::new, MobCategory.MONSTER)
+                    .sized(1.25F, 2.7F)
+                    .eyeHeight(2.15F)
+                    .clientTrackingRange(10)
+                    .build("seraph"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SpindleEntity>> SPINDLE =
+            ENTITY_TYPES.register("spindle", () -> EntityType.Builder.of(SpindleEntity::new, MobCategory.MONSTER)
+                    .sized(1.4F, 5.6F)
+                    .eyeHeight(5.0F)
+                    .clientTrackingRange(14)
+                    .build("spindle"));
+
+    // Phase 11 Stage 4: Dark Sky Final Boss
+    public static final DeferredHolder<EntityType<?>, EntityType<BlackoutEntity>> BLACKOUT =
+            ENTITY_TYPES.register("blackout", () -> EntityType.Builder.of(BlackoutEntity::new, MobCategory.MONSTER)
+                    .sized(2.4F, 8.5F)
+                    .eyeHeight(7.4F)
+                    .fireImmune()
+                    .clientTrackingRange(16)
+                    .build("blackout"));
 
     public static void register(IEventBus bus) {
         ENTITY_TYPES.register(bus);

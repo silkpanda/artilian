@@ -37,6 +37,8 @@ public final class ArtilianTags {
                 TagKey.create(Registries.ENTITY_TYPE, ArtilianMod.id("structure_enemies"));
         public static final TagKey<EntityType<?>> EYE_REALM_ENEMIES =
                 TagKey.create(Registries.ENTITY_TYPE, ArtilianMod.id("eye_realm_enemies"));
+        public static final TagKey<EntityType<?>> DARK_SKY_ENEMIES =
+                TagKey.create(Registries.ENTITY_TYPE, ArtilianMod.id("dark_sky_enemies"));
         public static final TagKey<EntityType<?>> WILD_DRAGONS =
                 TagKey.create(Registries.ENTITY_TYPE, ArtilianMod.id("wild_dragons"));
         public static final TagKey<EntityType<?>> BOSSES =

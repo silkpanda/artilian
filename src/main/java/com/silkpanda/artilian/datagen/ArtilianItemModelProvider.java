@@ -177,6 +177,17 @@ public class ArtilianItemModelProvider extends ItemModelProvider {
         this.basicItem(ArtilianItems.PRISMATIC_MECH_UPGRADE.get());
         this.basicItem(ArtilianItems.DRAGONSCALE_MECH_UPGRADE.get());
         this.basicItem(ArtilianItems.TWIN_STAR_MECH_UPGRADE.get());
+        this.withExistingParent("night_lion_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.withExistingParent("night_weaver_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.withExistingParent("thunderbolt_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.withExistingParent("screamer_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.withExistingParent("seraph_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.withExistingParent("spindle_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.withExistingParent("blackout_spawn_egg", mcLoc("item/template_spawn_egg"));
+        this.basicItem(ArtilianItems.SPINDLE_EFFIGY.get());
+        this.basicItem(ArtilianItems.SPINDLE_TROPHY.get());
+        this.basicItem(ArtilianItems.BLACKOUT_CORE.get());
+        this.basicItem(ArtilianItems.BLACKOUT_TROPHY.get());
     }
 
     private void flatBlockItem(String name) {
