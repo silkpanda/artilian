@@ -348,9 +348,9 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .pattern(" P ")
                 .define('A', Items.AMETHYST_SHARD)
                 .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
-                .define('G', ArtilianItems.GAZING_EYE.get())
+                .define('G', ArtilianBlocks.GAZE_STONE.get())
                 .define('P', Items.ENDER_PEARL)
-                .unlockedBy("has_gazing_eye", has(ArtilianItems.GAZING_EYE.get()))
+                .unlockedBy("has_gaze_stone", has(ArtilianBlocks.GAZE_STONE.get()))
                 .save(output);
 
         // Phase 5 Stage 8: Embercrown Sovereign summon item
@@ -818,10 +818,11 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .save(output);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ArtilianItems.GAZING_EYE.get())
+                .requires(ArtilianItems.PRISM_CORE.get())
                 .requires(Items.ENDER_EYE)
                 .requires(ArtilianItems.STARLIGHT_CRYSTAL.get())
                 .requires(Items.AMETHYST_SHARD)
-                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .unlockedBy("has_prism_core", has(ArtilianItems.PRISM_CORE.get()))
                 .save(output);
 
         // Phase 5 Stage 9: Twin-Star Endgame Rewards (uniting Alex's Eye Realm & Steve's Dragon Jungle)

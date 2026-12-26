@@ -69,14 +69,14 @@ public class DragonJunglePortalGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void throwingBossDropIntoNetherPortalTransformsItToPrimalPortalAndConsumesOne(GameTestHelper helper) {
+    public static void throwingDoubloonIntoNetherPortalTransformsItToPrimalPortalAndConsumesOne(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos base = helper.absolutePos(new BlockPos(2, 2, 4));
         buildLitNetherPortal(level, base, Direction.Axis.X);
 
-        ItemStack stack = new ItemStack(ArtilianItems.PRISM_CORE.get(), 2);
+        ItemStack stack = new ItemStack(ArtilianItems.BRIMSTONE_DOUBLOON.get(), 2);
         helper.assertTrue(stack.is(ArtilianTags.Items.BOSS_DROPS),
-                "Prism Core must be in artilian:boss_drops");
+                "Brimstone Doubloon must be in artilian:boss_drops");
 
         BlockPos interiorPos = base.offset(1, 1, 0);
         ItemEntity dropped = new ItemEntity(
@@ -87,8 +87,8 @@ public class DragonJunglePortalGameTests {
                 stack);
         level.addFreshEntity(dropped);
 
-        boolean transformed = PrimalPortalEvents.tryTransformIfBossDropInNetherPortal(level, dropped);
-        helper.assertTrue(transformed, "Throwing a boss drop into a Nether Portal must transform it");
+        boolean transformed = PrimalPortalEvents.tryTransformIfDoubloonInNetherPortal(level, dropped);
+        helper.assertTrue(transformed, "Throwing a Brimstone Doubloon into a Nether Portal must transform it");
 
         for (int dx = 1; dx <= 2; dx++) {
             for (int dy = 1; dy <= 3; dy++) {
@@ -101,7 +101,7 @@ public class DragonJunglePortalGameTests {
         }
 
         helper.assertTrue(dropped.getItem().getCount() == 1,
-                "Transforming a Nether Portal should consume exactly 1 boss drop item");
+                "Transforming a Nether Portal should consume exactly 1 Doubloon");
 
         helper.succeed();
     }
@@ -121,7 +121,7 @@ public class DragonJunglePortalGameTests {
                 new ItemStack(Items.COBBLESTONE, 1));
         level.addFreshEntity(nonBoss);
 
-        boolean transformed = PrimalPortalEvents.tryTransformIfBossDropInNetherPortal(level, nonBoss);
+        boolean transformed = PrimalPortalEvents.tryTransformIfDoubloonInNetherPortal(level, nonBoss);
         helper.assertTrue(!transformed, "Non-boss-drop items must NOT transform a Nether Portal");
         helper.assertTrue(level.getBlockState(interiorPos).is(Blocks.NETHER_PORTAL),
                 "Nether Portal should remain NETHER_PORTAL for non-boss-drop items");
@@ -213,7 +213,7 @@ public class DragonJunglePortalGameTests {
         }
     }
 
-    private static void buildLitNetherPortal(Level level, BlockPos bottomLeft, Direction.Axis axis) {
+    static void buildLitNetherPortal(Level level, BlockPos bottomLeft, Direction.Axis axis) {
         buildObsidianFrame(level, bottomLeft, axis);
         Direction right = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
         BlockState netherPortal = Blocks.NETHER_PORTAL.defaultBlockState().setValue(NetherPortalBlock.AXIS, axis);

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_gazing_eye": {
+    "has_gaze_stone": {
       "conditions": {
         "items": [
           {
-            "items": "artilian:gazing_eye"
+            "items": "artilian:gaze_stone"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_gazing_eye"
+      "has_gaze_stone"
     ]
   ],
   "rewards": {

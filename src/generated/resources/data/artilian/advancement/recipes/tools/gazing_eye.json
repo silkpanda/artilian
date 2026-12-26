@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_starlight_crystal": {
+    "has_prism_core": {
       "conditions": {
         "items": [
           {
-            "items": "artilian:starlight_crystal"
+            "items": "artilian:prism_core"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_starlight_crystal"
+      "has_prism_core"
     ]
   ],
   "rewards": {

@@ -3,6 +3,9 @@
   "category": "equipment",
   "ingredients": [
     {
+      "item": "artilian:prism_core"
+    },
+    {
       "item": "minecraft:ender_eye"
     },
     {
