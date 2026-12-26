@@ -55,6 +55,8 @@ public final class ArtilianStructures {
             ResourceKey.create(Registries.LOOT_TABLE, ArtilianMod.id("chests/dragon_roost"));
     public static final ResourceKey<LootTable> AMBER_TEMPLE_CHEST =
             ResourceKey.create(Registries.LOOT_TABLE, ArtilianMod.id("chests/amber_temple"));
+    public static final ResourceKey<LootTable> DRAGON_SANCTUM_CHEST =
+            ResourceKey.create(Registries.LOOT_TABLE, ArtilianMod.id("chests/dragon_sanctum"));
 
     public static final ResourceKey<LootTable> HOLLOW_HOUSE_CHEST =
             ResourceKey.create(Registries.LOOT_TABLE, ArtilianMod.id("chests/hollow_house"));
@@ -91,6 +93,8 @@ public final class ArtilianStructures {
             ResourceKey.create(Registries.TEMPLATE_POOL, ArtilianMod.id("dragon_roost"));
     public static final ResourceKey<StructureTemplatePool> AMBER_TEMPLE_POOL =
             ResourceKey.create(Registries.TEMPLATE_POOL, ArtilianMod.id("amber_temple"));
+    public static final ResourceKey<StructureTemplatePool> DRAGON_SANCTUM_POOL =
+            ResourceKey.create(Registries.TEMPLATE_POOL, ArtilianMod.id("dragon_sanctum"));
 
     public static final ResourceKey<Structure> CRYSTAL_GROVE_SHRINE =
             ResourceKey.create(Registries.STRUCTURE, ArtilianMod.id("crystal_grove_shrine"));
@@ -110,6 +114,8 @@ public final class ArtilianStructures {
             ResourceKey.create(Registries.STRUCTURE, ArtilianMod.id("dragon_roost"));
     public static final ResourceKey<Structure> AMBER_TEMPLE =
             ResourceKey.create(Registries.STRUCTURE, ArtilianMod.id("amber_temple"));
+    public static final ResourceKey<Structure> DRAGON_SANCTUM =
+            ResourceKey.create(Registries.STRUCTURE, ArtilianMod.id("dragon_sanctum"));
 
     public static final ResourceKey<StructureSet> CRYSTAL_GROVE_SHRINES =
             ResourceKey.create(Registries.STRUCTURE_SET, ArtilianMod.id("crystal_grove_shrines"));
@@ -129,6 +135,8 @@ public final class ArtilianStructures {
             ResourceKey.create(Registries.STRUCTURE_SET, ArtilianMod.id("dragon_roosts"));
     public static final ResourceKey<StructureSet> AMBER_TEMPLES =
             ResourceKey.create(Registries.STRUCTURE_SET, ArtilianMod.id("amber_temples"));
+    public static final ResourceKey<StructureSet> DRAGON_SANCTUMS =
+            ResourceKey.create(Registries.STRUCTURE_SET, ArtilianMod.id("dragon_sanctums"));
 
     public static void bootstrapTemplatePools(BootstrapContext<StructureTemplatePool> context) {
         HolderGetter<StructureTemplatePool> pools = context.lookup(Registries.TEMPLATE_POOL);
@@ -143,6 +151,7 @@ public final class ArtilianStructures {
         registerSinglePool(context, GAZING_SANCTUM_POOL, emptyFallback, "artilian:gazing_sanctum");
         registerSinglePool(context, DRAGON_ROOST_POOL, emptyFallback, "artilian:dragon_roost");
         registerSinglePool(context, AMBER_TEMPLE_POOL, emptyFallback, "artilian:amber_temple");
+        registerSinglePool(context, DRAGON_SANCTUM_POOL, emptyFallback, "artilian:dragon_sanctum");
         registerSinglePool(context, HOLLOW_HOUSE_POOL, emptyFallback, "artilian:hollow_house");
         registerSinglePool(context, GRAVEYARD_POOL, emptyFallback, "artilian:graveyard");
     }
@@ -178,6 +187,9 @@ public final class ArtilianStructures {
         context.register(AMBER_TEMPLE, surfaceStructure(
                 biomes, pools, ArtilianTags.Biomes.HAS_AMBER_TEMPLE,
                 AMBER_TEMPLE_POOL, Map.of()));
+        context.register(DRAGON_SANCTUM, bossArenaStructure(
+                biomes, pools, ArtilianTags.Biomes.HAS_DRAGON_SANCTUM,
+                DRAGON_SANCTUM_POOL));
         context.register(HOLLOW_HOUSE, surfaceStructure(
                 biomes, pools, ArtilianTags.Biomes.HAS_HOLLOW_HOUSE,
                 HOLLOW_HOUSE_POOL, Map.of()));
@@ -199,6 +211,7 @@ public final class ArtilianStructures {
         context.register(GAZING_SANCTUMS, spreadSet(structures, GAZING_SANCTUM, 20, 9, 52637485));
         context.register(DRAGON_ROOSTS, spreadSet(structures, DRAGON_ROOST, 16, 7, 63748596));
         context.register(AMBER_TEMPLES, spreadSet(structures, AMBER_TEMPLE, 18, 8, 74859607));
+        context.register(DRAGON_SANCTUMS, spreadSet(structures, DRAGON_SANCTUM, 26, 12, 96937566));
         context.register(DARK_SKY_LANDMARKS, new StructureSet(
                 List.of(StructureSet.entry(structures.getOrThrow(HOLLOW_HOUSE), 2),
                         StructureSet.entry(structures.getOrThrow(GRAVEYARD), 3)),

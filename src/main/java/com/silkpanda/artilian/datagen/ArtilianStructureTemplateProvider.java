@@ -86,6 +86,7 @@ public class ArtilianStructureTemplateProvider implements DataProvider {
             writeTemplate(cachedOutput, "gazing_sanctum", buildGazingSanctum());
             writeTemplate(cachedOutput, "dragon_roost", buildDragonRoost());
             writeTemplate(cachedOutput, "amber_temple", buildAmberTemple());
+            writeTemplate(cachedOutput, "dragon_sanctum", buildDragonSanctum());
             writeTemplate(cachedOutput, "hollow_house", buildHollowHouse());
             writeTemplate(cachedOutput, "graveyard", buildGraveyard());
         });
@@ -1319,12 +1320,10 @@ public class ArtilianStructureTemplateProvider implements DataProvider {
         b.set(5, 4, 3, blinkingEye);
         b.set(9, 4, 3, blinkingEye);
 
-        // Central Sanctum Altar, chest & braziers
-        b.fillBox(6, 3, 6, 8, 3, 8, starlightSlate);
-        b.set(7, 4, 7, crystalBlock);
-        b.set(7, 5, 7, blinkingEye);
-        b.set(7, 6, 7, amethystUp);
-        b.setChest(7, 3, 5, Direction.SOUTH, ArtilianStructures.GAZING_SANCTUM_CHEST);
+        // Boss Altar as the pupil of a crystal eye in the floor, with nothing between it and the roof, then chest & braziers
+        b.fillBox(6, 2, 6, 8, 2, 8, crystalBlock);
+        b.set(7, 3, 7, ArtilianBlocks.BOSS_ALTAR.get().defaultBlockState());
+        b.setChest(7, 3, 4, Direction.SOUTH, ArtilianStructures.GAZING_SANCTUM_CHEST);
         for (int[] br : new int[][]{{3, 11}, {11, 11}, {4, 4}, {10, 4}}) {
             b.set(br[0], 3, br[1], slateWall);
             b.set(br[0], 4, br[1], soulLantern);
@@ -1602,6 +1601,16 @@ public class ArtilianStructureTemplateProvider implements DataProvider {
         return b.build();
     }
 
+    /** The Embercrown Sovereign's home: the dragon drawn by {@code dragon_sanctum_scene.py}, plus the chest under its heart. */
+    private static CompoundTag buildDragonSanctum() {
+        TemplateBuilder b = new TemplateBuilder(15, 17, 15);
+        b.fillBox(0, 1, 0, 14, 16, 14, Blocks.AIR.defaultBlockState());
+        readLandmark(b, "dragon_sanctum");
+        b.setChest(7, 2, 3, Direction.SOUTH, ArtilianStructures.DRAGON_SANCTUM_CHEST);
+        b.connectFencesAndWalls();
+        return b.build();
+    }
+
     /** The approved Hollow House, plus what the picture could not show: a ladder upstairs and a chest. */
     private static CompoundTag buildHollowHouse() {
         TemplateBuilder b = new TemplateBuilder(15, 24, 15);
@@ -1626,7 +1635,7 @@ public class ArtilianStructureTemplateProvider implements DataProvider {
         return b.build();
     }
 
-    /** Places what {@code dark_sky_scenes.py --export} wrote: one {@code x y z name:shape} per line. */
+    /** Places what {@code dark_sky_scenes.py} or {@code dragon_sanctum_scene.py} wrote with {@code --export}: one {@code x y z name:shape} per line. */
     private static void readLandmark(TemplateBuilder b, String name) {
         String path = "/landmarks/" + name + ".txt";
         try (InputStream in = ArtilianStructureTemplateProvider.class.getResourceAsStream(path)) {
@@ -1678,6 +1687,40 @@ public class ArtilianStructureTemplateProvider implements DataProvider {
             case "bone_bloom:cross" -> ArtilianBlocks.BONE_BLOOM.get().defaultBlockState();
             case "rain_reed:cross" -> ArtilianBlocks.RAIN_REED.get().defaultBlockState();
             case "black_pool:pool" -> ArtilianBlocks.BLACK_POOL.get().defaultBlockState();
+            case "jungle_turf" -> ArtilianBlocks.JUNGLE_TURF.get().defaultBlockState();
+            case "amber_moss" -> ArtilianBlocks.AMBER_MOSS.get().defaultBlockState();
+            case "dragonwood_log" -> ArtilianBlocks.DRAGONWOOD_LOG.get().defaultBlockState();
+            case "dragonwood_planks" -> ArtilianBlocks.DRAGONWOOD_PLANKS.get().defaultBlockState();
+            case "boss_altar" -> ArtilianBlocks.BOSS_ALTAR.get().defaultBlockState();
+            case "primal_basalt" -> ArtilianBlocks.PRIMAL_BASALT.get().defaultBlockState();
+            case "primal_basalt:slab" -> slab(ArtilianBlocks.PRIMAL_BASALT_SLAB.get(), SlabType.BOTTOM);
+            case "primal_basalt:wall" -> ArtilianBlocks.PRIMAL_BASALT_WALL.get().defaultBlockState();
+            case "primal_basalt:stairs_north" ->
+                    stair(ArtilianBlocks.PRIMAL_BASALT_STAIRS.get(), Direction.NORTH, Half.BOTTOM);
+            case "primal_basalt:stairs_north_top" ->
+                    stair(ArtilianBlocks.PRIMAL_BASALT_STAIRS.get(), Direction.NORTH, Half.TOP);
+            case "primal_basalt:stairs_south" ->
+                    stair(ArtilianBlocks.PRIMAL_BASALT_STAIRS.get(), Direction.SOUTH, Half.BOTTOM);
+            case "primal_basalt:stairs_east" ->
+                    stair(ArtilianBlocks.PRIMAL_BASALT_STAIRS.get(), Direction.EAST, Half.BOTTOM);
+            case "primal_basalt:stairs_east_top" ->
+                    stair(ArtilianBlocks.PRIMAL_BASALT_STAIRS.get(), Direction.EAST, Half.TOP);
+            case "primal_basalt:stairs_west" ->
+                    stair(ArtilianBlocks.PRIMAL_BASALT_STAIRS.get(), Direction.WEST, Half.BOTTOM);
+            case "primal_basalt:stairs_west_top" ->
+                    stair(ArtilianBlocks.PRIMAL_BASALT_STAIRS.get(), Direction.WEST, Half.TOP);
+            case "smooth_basalt" -> Blocks.SMOOTH_BASALT.defaultBlockState();
+            case "gilded_blackstone" -> Blocks.GILDED_BLACKSTONE.defaultBlockState();
+            case "gold_block" -> Blocks.GOLD_BLOCK.defaultBlockState();
+            case "shroomlight" -> Blocks.SHROOMLIGHT.defaultBlockState();
+            case "diorite" -> Blocks.DIORITE.defaultBlockState();
+            case "diorite:slab" -> slab(Blocks.DIORITE_SLAB, SlabType.BOTTOM);
+            case "diorite:wall" -> Blocks.DIORITE_WALL.defaultBlockState();
+            case "orange_terracotta" -> Blocks.ORANGE_TERRACOTTA.defaultBlockState();
+            case "orange_stained_glass:pane_z" -> Blocks.ORANGE_STAINED_GLASS_PANE.defaultBlockState()
+                    .setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
+            case "lantern:post" -> Blocks.LANTERN.defaultBlockState();
+            case "fern:cross" -> Blocks.FERN.defaultBlockState();
             default -> throw new IllegalStateException("No block for " + drawn);
         };
     }

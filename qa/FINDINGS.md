@@ -170,11 +170,12 @@ Template for an entry:
 - **Fix:** Both share the set `dark_sky_landmarks`. Test: `DarkSkyGameTests.landmarksOnlyGenerateInTheDarkSky` (red-proven).
 - **Still open:** the other realms also give each landmark its own set, so the same could happen there. Not looked for.
 
-### QA-26 — Gaze Stone and Primal Basalt stairs, slabs and walls look like Starlight Slate — OPEN
+### QA-26 — Gaze Stone and Primal Basalt stairs, slabs and walls look like Starlight Slate — FIXED (`one-road-step-3-boss-homes`)
 - **Steps:** Place Gaze Stone Stairs next to Gaze Stone.
 - **Expected:** The same stone.
 - **Actual:** By the code, they get the Starlight Slate texture. Found by reading it, not seen in the game.
 - **Where:** `slateVariants` in `datagen/ArtilianBlockStateProvider.java` always uses `starlight_slate`.
+- **Fix:** It uses the stone the stairs are named after. Test: `BossHomeGameTests.stairsSlabsAndWallsLookLikeTheirOwnStone`, seen red first with 16 wrong models. Seen in the real client, purple before and basalt after.
 
 ### QA-27 — Ocular Sapling and Dragonwood Sapling have no item picture — OPEN
 - **Steps:** Start the client and read the log.

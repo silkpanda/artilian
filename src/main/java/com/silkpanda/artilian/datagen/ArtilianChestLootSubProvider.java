@@ -47,6 +47,7 @@ public class ArtilianChestLootSubProvider implements LootTableSubProvider {
         output.accept(ArtilianStructures.GAZING_SANCTUM_CHEST, buildGazingSanctumChest());
         output.accept(ArtilianStructures.DRAGON_ROOST_CHEST, buildDragonRoostChest());
         output.accept(ArtilianStructures.AMBER_TEMPLE_CHEST, buildAmberTempleChest());
+        output.accept(ArtilianStructures.DRAGON_SANCTUM_CHEST, buildDragonSanctumChest());
         output.accept(ArtilianStructures.HOLLOW_HOUSE_CHEST, buildHollowHouseChest());
         output.accept(ArtilianStructures.GRAVEYARD_CHEST, buildGraveyardChest());
     }
@@ -243,6 +244,29 @@ public class ArtilianChestLootSubProvider implements LootTableSubProvider {
                                 .setWeight(2))
                         .add(LootItem.lootTableItem(ArtilianItems.GAZING_EYE.get())
                                 .setWeight(1)));
+    }
+
+    private static LootTable.Builder buildDragonSanctumChest() {
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.PRIMAL_DRAGON_CREST.get())))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ArtilianItems.BIOME_TREAT.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 5)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(UniformGenerator.between(2, 3))
+                        .add(LootItem.lootTableItem(ArtilianBlocks.AMBER_MOSS.get())
+                                .setWeight(3)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))))
+                        .add(LootItem.lootTableItem(Items.BLAZE_POWDER)
+                                .setWeight(3)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))))
+                        .add(LootItem.lootTableItem(Items.GOLDEN_APPLE)
+                                .setWeight(1))
+                        .add(LootItem.lootTableItem(ArtilianItems.CAPTURE_CRYSTAL.get())
+                                .setWeight(2)));
     }
 
     private static LootTable.Builder buildBrimstoneBastionChest() {
