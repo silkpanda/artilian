@@ -39,6 +39,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -262,8 +263,23 @@ public final class PetService {
             return InteractionResult.CONSUME;
         }
 
+        Item realmMaterial = PetEvolution.realmMaterialFor(BuiltInRegistries.ENTITY_TYPE.getKey(pet.getType()));
+        if (realmMaterial != null && !player.getAbilities().instabuild
+                && player.getInventory().countItem(realmMaterial) < PetEvolution.REALM_MATERIAL_COUNT) {
+            player.displayClientMessage(Component.translatable("message.artilian.evolution.needs_realm_material",
+                    pet.getDisplayName(), PetEvolution.REALM_MATERIAL_COUNT, realmMaterial.getDescription())
+                    .withStyle(ChatFormatting.YELLOW), true);
+            serverLevel.playSound(null, pet.getX(), pet.getY(), pet.getZ(),
+                    SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.7F, 0.75F);
+            return InteractionResult.CONSUME;
+        }
+
         if (!player.getAbilities().instabuild) {
             stoneStack.shrink(1);
+            if (realmMaterial != null) {
+                player.getInventory().clearOrCountMatchingItems(stack -> stack.is(realmMaterial),
+                        PetEvolution.REALM_MATERIAL_COUNT, player.inventoryMenu.getCraftSlots());
+            }
         }
         Component oldName = pet.getDisplayName();
         pet.setEvolved(true);

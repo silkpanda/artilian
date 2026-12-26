@@ -2,13 +2,18 @@ package com.silkpanda.artilian.client;
 
 import com.silkpanda.artilian.mech.MechActionPayload;
 import com.silkpanda.artilian.mech.MechModuleCatalog;
+import com.silkpanda.artilian.mech.MechPartSource;
 import com.silkpanda.artilian.mech.MechSlot;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -28,6 +33,7 @@ public class MechBayScreen extends PanelScreen {
     private static final int COLOR_MUTED = 0xFFB4A9C8;
 
     private final Button[] slotButtons = new Button[MechSlot.values().length];
+    private final Component[] slotHints = new Component[MechSlot.values().length];
     private Button coopButton;
     private Button deployButton;
 
@@ -44,6 +50,7 @@ public class MechBayScreen extends PanelScreen {
         int left = (this.width - PANEL_WIDTH) / 2;
         int top = (this.height - PANEL_HEIGHT) / 2;
 
+        Arrays.fill(this.slotHints, null);
         MechSlot[] slots = MechSlot.values();
         for (int i = 0; i < slots.length; i++) {
             final MechSlot slot = slots[i];
@@ -102,16 +109,19 @@ public class MechBayScreen extends PanelScreen {
             }
             String moduleId = MechHangarClientCache.getModule(slots[i]);
             Component label = Component.translatable(MechModuleCatalog.displayKey(moduleId));
-            if (slots[i] == MechSlot.CHASSIS || slots[i] == MechSlot.POWER_CORE) {
-                List<String> all = MechModuleCatalog.modulesForSlot(slots[i]);
-                long unlockedCount = all.stream()
-                        .filter(id -> MechHangarClientCache.getUnlockedModules().contains(id))
-                        .count();
-                if (unlockedCount < all.size()) {
-                    label = label.copy().append(" (" + unlockedCount + "/" + all.size() + ")");
-                }
+            List<String> all = MechModuleCatalog.modulesForSlot(slots[i]);
+            List<String> locked = all.stream()
+                    .filter(id -> !MechHangarClientCache.getUnlockedModules().contains(id))
+                    .toList();
+            if (!locked.isEmpty()) {
+                label = label.copy().append(" (" + (all.size() - locked.size()) + "/" + all.size() + ")");
             }
             btn.setMessage(label);
+            Component hint = lockedPartsHint(locked);
+            if (!hint.equals(this.slotHints[i])) {
+                this.slotHints[i] = hint;
+                btn.setTooltip(locked.isEmpty() ? null : Tooltip.create(hint));
+            }
         }
         if (this.coopButton != null) {
             this.coopButton.setMessage(Component.translatable(
@@ -125,6 +135,20 @@ public class MechBayScreen extends PanelScreen {
                             ? "gui.artilian.mech_bay.fold"
                             : "gui.artilian.mech_bay.deploy"));
         }
+    }
+
+    /** Lists the parts still to earn for one slot, and how to earn each. */
+    private static Component lockedPartsHint(List<String> locked) {
+        MutableComponent hint = Component.translatable("gui.artilian.mech_bay.still_to_earn").withStyle(ChatFormatting.GOLD);
+        for (String moduleId : locked) {
+            MechPartSource source = MechPartSource.of(moduleId);
+            if (source != null) {
+                hint.append("\n").append(Component.translatable(MechModuleCatalog.displayKey(moduleId))
+                        .withStyle(ChatFormatting.WHITE));
+                hint.append("\n").append(Component.translatable(source.hintKey()).withStyle(ChatFormatting.GRAY));
+            }
+        }
+        return hint;
     }
 
     @Override

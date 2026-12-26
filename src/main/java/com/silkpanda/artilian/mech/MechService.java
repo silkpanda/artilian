@@ -6,8 +6,10 @@ import com.silkpanda.artilian.registry.ArtilianEntities;
 import com.silkpanda.artilian.registry.ArtilianParticles;
 import com.silkpanda.artilian.registry.ArtilianSounds;
 import com.silkpanda.artilian.vfx.ArtilianVfx;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -266,11 +269,56 @@ public final class MechService {
         ArtilianVfx.spawnSpiral(level, ArtilianParticles.TROPHY_GLINT.get(), player.position(), 1.5, 2.2, 20);
 
         ProgressionService.onMechTierUnlocked(player, chassisId);
+        grantEarnedParts(player);
         syncToPlayer(player);
         player.displayClientMessage(Component.translatable(
                 "message.artilian.mech.tier_unlocked",
                 Component.translatable(MechModuleCatalog.displayKey(chassisId))), true);
         return true;
+    }
+
+    /** Switch for the red-proof of earned parts. */
+    public static boolean isEarningPartsEnabled() {
+        return true;
+    }
+
+    /**
+     * Unlocks every part whose Upgrade Kit the player has used or whose realm they have reached, and tells them
+     * which ones are new. Safe to call at any time: it never locks anything.
+     */
+    public static boolean grantEarnedParts(ServerPlayer player) {
+        if (!isEarningPartsEnabled()) {
+            return false;
+        }
+        MechHangarData hangar = getHangar(player);
+        List<Component> newParts = new ArrayList<>();
+        for (MechPartSource source : MechPartSource.values()) {
+            if (!hasEarned(player, hangar, source)) {
+                continue;
+            }
+            for (String part : source.parts()) {
+                if (hangar.unlockModule(part)) {
+                    Component name = Component.translatable(MechModuleCatalog.displayKey(part));
+                    // "Eye Realm" alone does not sound like a part.
+                    newParts.add(MechModuleCatalog.isValidForSlot(MechSlot.PAINT, part)
+                            ? Component.translatable("message.artilian.mech.paint_name", name)
+                            : name);
+                }
+            }
+        }
+        if (newParts.isEmpty()) {
+            return false;
+        }
+        player.displayClientMessage(Component.translatable("message.artilian.mech.parts_earned",
+                ComponentUtils.formatList(newParts, Component.literal(", "))).withStyle(ChatFormatting.GOLD), false);
+        return true;
+    }
+
+    private static boolean hasEarned(ServerPlayer player, MechHangarData hangar, MechPartSource source) {
+        if (source.kitChassisId() != null) {
+            return hangar.isUnlocked(source.kitChassisId());
+        }
+        return source.advancementId() == null || ProgressionService.hasMilestone(player, source.advancementId());
     }
 
     public static boolean trySetCoopShared(ServerPlayer player, boolean shared) {

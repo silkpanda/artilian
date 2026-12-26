@@ -320,11 +320,12 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("tooltip.artilian.crystal.progression_max", "Lv. %s (MAX) • Bond: %s/100 (%s)");
         this.add("tooltip.artilian.crystal.evolved", "★ Evolved Form");
         this.add("tooltip.artilian.crystal.ready_to_evolve", "Ready to evolve with an Evolution Stone!");
+        this.add("tooltip.artilian.crystal.ready_to_evolve_with_realm_material", "Ready to evolve with an Evolution Stone and %s %s!");
         this.add("tooltip.artilian.crystal.adult_mount", "★ Rideable Adult Dragon Mount");
         this.add("tooltip.artilian.crystal.ready_to_mount", "Ready to saddle with a Dragon Saddle!");
         this.add("item.artilian.evolution_shard", "Evolution Shard");
         this.add("item.artilian.evolution_stone", "Evolution Stone");
-        this.add("item.artilian.evolution_stone.tooltip", "Evolves eligible Level 10+ Devoted pets into their Evolved Form");
+        this.add("item.artilian.evolution_stone.tooltip", "Evolves eligible Level 10+ Devoted pets into their Evolved Form. Some also need a realm material");
         this.add("item.artilian.dragon_saddle", "Dragon Saddle");
         this.add("item.artilian.dragon_saddle.tooltip", "Grows an eligible Level 8+ Bonded (40+) dragonling into a rideable adult mount");
         this.add("item.artilian.dragon_saddle.controls", "Fly: Space to climb, C to descend, Shift to dismount safely");
@@ -359,6 +360,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("message.artilian.evolution.not_supported", "%s doesn't have an Evolved Form yet!");
         this.add("message.artilian.evolution.already_evolved", "%s has already reached its Evolved Form!");
         this.add("message.artilian.evolution.requirements", "%s needs Level %s+ and Friendship %s+ (Devoted) to evolve!");
+        this.add("message.artilian.evolution.needs_realm_material", "%s also needs %s %s to evolve!");
         this.add("message.artilian.evolution.disabled", "Pet evolution is currently disabled.");
         this.add("message.artilian.evolution.success", "✨ %s evolved into %s!");
         this.add("tooltip.artilian.pet.bond.buddy", "Buddy");
@@ -691,7 +693,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.pet_leveling_evolution.summary", "Train your pets from Level 1 to 20 and evolve them into mighty forms!");
         this.add("guide.artilian.page.pet_leveling_evolution.b1", "Pets gain XP from battles and Biome Treats, plus Friendship from treats and petting.");
         this.add("guide.artilian.page.pet_leveling_evolution.b2", "At Level 10+ and Devoted bond (50+), use an Evolution Stone to evolve!");
-        this.add("guide.artilian.page.pet_leveling_evolution.b3", "Most pets have glowing evolved forms with stronger stats and skills.");
+        this.add("guide.artilian.page.pet_leveling_evolution.b3", "Blinky, Shadow Wisp and Fangwing also need 2 Watcherglass. Ember Drake and Cinder Crag need 2 Dragon Scales.");
         this.add("guide.artilian.page.pet_leveling_evolution.tip", "Craft Evolution Shards into an Evolution Stone with a Starlight Crystal.");
 
         this.add("guide.artilian.page.pet_battle_arena.title", "Pet Battle Arena");
@@ -1028,6 +1030,8 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("quest.artilian.eye_realm_scouts.desc", "Visit Alex's Eye Realm dimension");
         this.add("quest.artilian.jungle_explorers.title", "Jungle Explorers");
         this.add("quest.artilian.jungle_explorers.desc", "Visit Steve's Dragon Jungle dimension");
+        this.add("quest.artilian.lightning_collectors.title", "Lightning Collectors");
+        this.add("quest.artilian.lightning_collectors.desc", "Mine 8 Charged Thunderstone in the Dark Sky");
         this.add("quest.artilian.dragon_caretaker.title", "Dragon Caretaker");
         this.add("quest.artilian.dragon_caretaker.desc", "Hatch a Dragon Egg or feed a Dragonling");
 
@@ -1108,7 +1112,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.magic_expansion.b2",
                 "Frost Blossom Staff chills foes; Bubble Bounce Wand lifts foes and boosts allies.");
         this.add("guide.artilian.page.magic_expansion.b3",
-                "Starfall Lantern Staff calls starbeams + Night Vision; Starlight Vortex pulls foes in.");
+                "Starfall Lantern Staff needs Watcherglass; Starlight Vortex Staff needs a Dragon Scale.");
         this.add("guide.artilian.page.magic_expansion.tip",
                 "Watch the Mana bar pips above your hotbar to track Mana Crystal upgrades and spell costs.");
 
@@ -1138,6 +1142,16 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("gui.artilian.mech_bay.slot.legs", "Legs");
         this.add("gui.artilian.mech_bay.slot.power_core", "Power Core");
         this.add("gui.artilian.mech_bay.slot.paint", "Paint");
+        this.add("gui.artilian.mech_bay.still_to_earn", "Still to earn:");
+        this.add("gui.artilian.mech_bay.earn.starter", "Yours from the start");
+        this.add("gui.artilian.mech_bay.earn.starlight_kit", "Use a Starlight Mk.II Upgrade Kit");
+        this.add("gui.artilian.mech_bay.earn.prismatic_kit", "Use a Prismatic Mk.III Upgrade Kit");
+        this.add("gui.artilian.mech_bay.earn.dragonscale_kit", "Use a Dragonscale Mk.IV Upgrade Kit");
+        this.add("gui.artilian.mech_bay.earn.twin_star_kit", "Use a Twin-Star Mk.V Upgrade Kit");
+        this.add("gui.artilian.mech_bay.earn.eye_realm", "Visit the Eye Realm");
+        this.add("gui.artilian.mech_bay.earn.dragon_jungle", "Visit the Dragon Jungle");
+        this.add("message.artilian.mech.paint_name", "%s paint");
+        this.add("message.artilian.mech.parts_earned", "New Mech parts for your Mech Bay: %s!");
         this.add("gui.artilian.mech_bay.coop_off", "Co-op Share: OFF");
         this.add("gui.artilian.mech_bay.coop_on", "Co-op Share: ON");
         this.add("gui.artilian.mech_bay.deploy", "Deploy Mech");
@@ -1223,7 +1237,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.mech_assembly_piloting.b1",
                 "Use the Mech Recall Beacon for one-click deploy or fold with zero lost parts.");
         this.add("guide.artilian.page.mech_assembly_piloting.b2",
-                "Swap Stomp Striders, Hover Jets, or Aqua Treads plus 5 awesome arm modules.");
+                "Start with Sunsteel parts, then earn new arms, legs and paints on your adventure!");
         this.add("guide.artilian.page.mech_assembly_piloting.b3",
                 "Press [R] and [F] to fire your Left and Right Arms; [X] descends on Hover Jets.");
         this.add("guide.artilian.page.mech_assembly_piloting.tip",
@@ -1233,9 +1247,9 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.mech_tiers_copilot.summary",
                 "Upgrade from Sunsteel Mk.I to Twin-Star Mk.V and bring a tamed pet on your shoulder!");
         this.add("guide.artilian.page.mech_tiers_copilot.b1",
-                "Craft Upgrade Kits to unlock up to 500 HP, 260 EN, fire immunity & regen.");
+                "Craft Upgrade Kits for a tougher Mech. Each kit also brings the parts of its tier.");
         this.add("guide.artilian.page.mech_tiers_copilot.b2",
-                "Pick from 6 bespoke liveries including Eye Realm, Dragon Jungle & Twin-Star Royal.");
+                "Visit the Eye Realm for the Grapple Claw and the Dragon Jungle for Aqua Treads.");
         this.add("guide.artilian.page.mech_tiers_copilot.b3",
                 "Press [C] in the cockpit to call your tamed pet onto the shoulder perch!");
         this.add("guide.artilian.page.mech_tiers_copilot.tip",

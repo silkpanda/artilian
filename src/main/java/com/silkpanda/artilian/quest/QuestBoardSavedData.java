@@ -11,6 +11,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -40,6 +41,7 @@ public class QuestBoardSavedData extends SavedData {
     private static final String KEY_OWED_REWARDS = "OwedRewards";
     private static final String KEY_PLAYER = "Player";
     private static final String KEY_QUESTS = "Quests";
+    private static final String KEY_REACHED_PLACES = "ReachedPlaces";
 
     public static final class ActiveQuestSlot {
         private final int slotIndex;
@@ -96,6 +98,7 @@ public class QuestBoardSavedData extends SavedData {
 
     private final List<ActiveQuestSlot> slots = new ArrayList<>(SLOT_COUNT);
     private final Map<UUID, List<ResourceLocation>> owedRewards = new LinkedHashMap<>();
+    private final Set<ResourceLocation> reachedPlaces = new LinkedHashSet<>();
     private long nextInstanceId = 1L;
     private int totalCompletedCount = 0;
     private long lastManualRefreshTick = -1000L;
@@ -149,6 +152,17 @@ public class QuestBoardSavedData extends SavedData {
         return owed;
     }
 
+    /** Dimensions somebody in this world has been to. */
+    public Set<ResourceLocation> getReachedPlaces() {
+        return Collections.unmodifiableSet(this.reachedPlaces);
+    }
+
+    public void markPlaceReached(ResourceLocation dimensionId) {
+        if (this.reachedPlaces.add(dimensionId)) {
+            setDirty();
+        }
+    }
+
     public long getLastManualRefreshTick() {
         return this.lastManualRefreshTick;
     }
@@ -189,7 +203,7 @@ public class QuestBoardSavedData extends SavedData {
         }
         while (this.slots.size() < SLOT_COUNT) {
             int idx = this.slots.size();
-            QuestDefinition def = QuestCatalog.pickNextQuest(this.nextInstanceId + idx * 31L, used);
+            QuestDefinition def = QuestCatalog.pickNextQuest(this.nextInstanceId + idx * 31L, used, this.reachedPlaces);
             used.add(def.id());
             this.slots.add(new ActiveQuestSlot(idx, this.nextInstanceId++, def.id(), 0));
             setDirty();
@@ -197,7 +211,7 @@ public class QuestBoardSavedData extends SavedData {
         for (int i = 0; i < SLOT_COUNT; i++) {
             ActiveQuestSlot slot = this.slots.get(i);
             if (QuestCatalog.byId(slot.questId()) == null) {
-                QuestDefinition def = QuestCatalog.pickNextQuest(this.nextInstanceId + i * 17L, used);
+                QuestDefinition def = QuestCatalog.pickNextQuest(this.nextInstanceId + i * 17L, used, this.reachedPlaces);
                 used.add(def.id());
                 slot.resetFor(this.nextInstanceId++, def.id());
                 setDirty();
@@ -236,6 +250,12 @@ public class QuestBoardSavedData extends SavedData {
             owedList.add(entry);
         });
         tag.put(KEY_OWED_REWARDS, owedList);
+
+        ListTag placeList = new ListTag();
+        for (ResourceLocation place : this.reachedPlaces) {
+            placeList.add(StringTag.valueOf(place.toString()));
+        }
+        tag.put(KEY_REACHED_PLACES, placeList);
         return tag;
     }
 
@@ -300,6 +320,13 @@ public class QuestBoardSavedData extends SavedData {
                 if (questId != null) {
                     data.oweReward(player, questId);
                 }
+            }
+        }
+        ListTag placeList = tag.getList(KEY_REACHED_PLACES, Tag.TAG_STRING);
+        for (int i = 0; i < placeList.size(); i++) {
+            ResourceLocation place = ResourceLocation.tryParse(placeList.getString(i));
+            if (place != null) {
+                data.reachedPlaces.add(place);
             }
         }
         data.ensureInitialized();

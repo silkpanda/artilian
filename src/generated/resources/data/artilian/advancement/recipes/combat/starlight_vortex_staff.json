@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_starlight_crystal": {
+    "has_dragon_scale": {
       "conditions": {
         "items": [
           {
-            "items": "artilian:starlight_crystal"
+            "items": "artilian:dragon_scale"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_starlight_crystal"
+      "has_dragon_scale"
     ]
   ],
   "rewards": {

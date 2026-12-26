@@ -41,6 +41,7 @@ public class MechAssemblyBayGameTests {
     private static ServerPlayer spawnTestPlayer(GameTestHelper helper, String name, Vec3 relPos) {
         ServerPlayer player = CustomTntGameTests.spawnSurvivalPlayer(helper, name, relPos);
         NetworkRegistry.configureMockConnection(player.connection.getConnection());
+        SideSystemsGameTests.unlockAllMechParts(player);
         return player;
     }
 

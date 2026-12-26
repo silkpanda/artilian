@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
@@ -28,6 +29,17 @@ public final class MechEvents {
     @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+            MechService.grantEarnedParts(serverPlayer);
+            MechService.syncToPlayer(serverPlayer);
+        }
+    }
+
+    /** Reaching a realm brings its Mech parts. */
+    @SubscribeEvent
+    public static void onAdvancementEarned(AdvancementEvent.AdvancementEarnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer serverPlayer
+                && MechPartSource.isEarnedBy(event.getAdvancement().id())
+                && MechService.grantEarnedParts(serverPlayer)) {
             MechService.syncToPlayer(serverPlayer);
         }
     }

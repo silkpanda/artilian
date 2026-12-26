@@ -4,8 +4,11 @@ import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.boss.ArtilianBossEntity;
 import com.silkpanda.artilian.dimension.DragonJungleDimension;
 import com.silkpanda.artilian.dimension.EyeRealmDimension;
+import com.silkpanda.artilian.dimension.ThirdRealmDimension;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.pet.PetDragonEntity;
+import com.silkpanda.artilian.progression.ArtilianAdvancements;
+import com.silkpanda.artilian.progression.ProgressionService;
 import com.silkpanda.artilian.quest.QuestBoardSavedData.ActiveQuestSlot;
 import com.silkpanda.artilian.registry.ArtilianBlocks;
 import net.minecraft.ChatFormatting;
@@ -270,7 +273,7 @@ public final class QuestBoardService {
         Set<ResourceLocation> excluded = data.activeQuestIdsExcluding(slotIndex);
         excluded.add(slot.questId());
         long newInstanceId = data.allocateInstanceId();
-        QuestDefinition next = QuestCatalog.pickNextQuest(seed + newInstanceId * 37L + slotIndex * 13L, excluded);
+        QuestDefinition next = QuestCatalog.pickNextQuest(seed + newInstanceId * 37L + slotIndex * 13L, excluded, data.getReachedPlaces());
         slot.resetFor(newInstanceId, next.id());
         data.setDirty();
     }
@@ -316,7 +319,9 @@ public final class QuestBoardService {
             return;
         }
         Block block = state.getBlock();
-        if (block == ArtilianBlocks.SUNSTEEL_ORE.get() || block == ArtilianBlocks.DEEPSLATE_SUNSTEEL_ORE.get()) {
+        if (block == ArtilianBlocks.CHARGED_THUNDERSTONE.get()) {
+            recordProgress(server, QuestObjectiveType.MINE_CHARGED_THUNDERSTONE, 1, player);
+        } else if (block == ArtilianBlocks.SUNSTEEL_ORE.get() || block == ArtilianBlocks.DEEPSLATE_SUNSTEEL_ORE.get()) {
             recordProgress(server, QuestObjectiveType.MINE_SUNSTEEL, 1, player);
         } else if (block == ArtilianBlocks.STARLIGHT_CRYSTAL_ORE.get()
                 || block == ArtilianBlocks.DEEPSLATE_STARLIGHT_CRYSTAL_ORE.get()) {
@@ -379,11 +384,34 @@ public final class QuestBoardService {
         recordProgress(level.getServer(), QuestObjectiveType.HATCH_OR_FEED_DRAGON, 1, hatcher);
     }
 
+    /**
+     * Notes the realms a joining player has already been to, so worlds from before the board kept track
+     * still offer their quests.
+     */
+    public static void rememberReachedPlaces(ServerPlayer player) {
+        MinecraftServer server = player.getServer();
+        if (server == null) {
+            return;
+        }
+        QuestBoardSavedData data = getData(server);
+        data.markPlaceReached(player.level().dimension().location());
+        if (ProgressionService.hasMilestone(player, ArtilianAdvancements.EYE_REALM_TRAVELER)) {
+            data.markPlaceReached(EyeRealmDimension.EYE_REALM_LEVEL.location());
+        }
+        if (ProgressionService.hasMilestone(player, ArtilianAdvancements.DRAGON_JUNGLE_TRAVELER)) {
+            data.markPlaceReached(DragonJungleDimension.DRAGON_JUNGLE_LEVEL.location());
+        }
+        if (ProgressionService.hasMilestone(player, ArtilianAdvancements.THIRD_REALM_TRAVELER)) {
+            data.markPlaceReached(ThirdRealmDimension.THIRD_REALM_LEVEL.location());
+        }
+    }
+
     public static void onDimensionVisited(ServerPlayer player, ResourceKey<Level> dimension) {
         MinecraftServer server = player.getServer();
         if (server == null) {
             return;
         }
+        getData(server).markPlaceReached(dimension.location());
         if (EyeRealmDimension.EYE_REALM_LEVEL.equals(dimension)) {
             recordProgress(server, QuestObjectiveType.VISIT_EYE_REALM, 1, player);
         } else if (DragonJungleDimension.DRAGON_JUNGLE_LEVEL.equals(dimension)) {

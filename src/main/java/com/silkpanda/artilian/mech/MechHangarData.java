@@ -19,6 +19,9 @@ import java.util.UUID;
  * Per-player Mech Hangar persistence attachment. Preserved across death via {@code copyOnDeath()}.
  */
 public class MechHangarData implements INBTSerializable<CompoundTag> {
+    /** Present in every hangar saved since parts are earned. Without it, the hangar is from an older version. */
+    private static final String KEY_PARTS_ARE_EARNED = "PartsAreEarned";
+
     private UUID mechId = UUID.randomUUID();
     private boolean assembled = false;
     private boolean deployed = false;
@@ -93,10 +96,9 @@ public class MechHangarData implements INBTSerializable<CompoundTag> {
         return unlockedModules.contains(moduleId);
     }
 
-    public void unlockModule(String moduleId) {
-        if (moduleId != null && !moduleId.isEmpty()) {
-            unlockedModules.add(moduleId);
-        }
+    /** Returns true when the module was still locked. */
+    public boolean unlockModule(String moduleId) {
+        return moduleId != null && !moduleId.isEmpty() && unlockedModules.add(moduleId);
     }
 
     @Override
@@ -122,6 +124,7 @@ public class MechHangarData implements INBTSerializable<CompoundTag> {
             unlockedList.add(StringTag.valueOf(id));
         }
         tag.put("UnlockedModules", unlockedList);
+        tag.putBoolean(KEY_PARTS_ARE_EARNED, true);
         return tag;
     }
 
@@ -145,7 +148,12 @@ public class MechHangarData implements INBTSerializable<CompoundTag> {
             loadout.load(tag.getCompound("Loadout"));
         }
         unlockedModules.clear();
-        unlockedModules.addAll(MechModuleCatalog.defaultUnlockedModules());
+        unlockedModules.addAll(tag.getBoolean(KEY_PARTS_ARE_EARNED)
+                ? MechModuleCatalog.defaultUnlockedModules()
+                : MechModuleCatalog.modulesUnlockedBeforePartsWereEarned());
+        for (MechSlot slot : MechSlot.values()) {
+            unlockModule(loadout.getModule(slot));
+        }
         if (tag.contains("UnlockedModules", Tag.TAG_LIST)) {
             ListTag list = tag.getList("UnlockedModules", Tag.TAG_STRING);
             for (int i = 0; i < list.size(); i++) {

@@ -814,9 +814,9 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .pattern("S  ")
                 .define('L', Items.LANTERN)
                 .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
-                .define('G', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('G', ArtilianItems.WATCHERGLASS.get())
                 .define('S', Items.STICK)
-                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .unlockedBy("has_watcherglass", has(ArtilianItems.WATCHERGLASS.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ArtilianItems.STARLIGHT_VORTEX_STAFF.get())
@@ -825,9 +825,9 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .pattern("S  ")
                 .define('E', Items.ENDER_PEARL)
                 .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
-                .define('A', Items.AMETHYST_SHARD)
+                .define('A', ArtilianItems.DRAGON_SCALE.get())
                 .define('S', Items.STICK)
-                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .unlockedBy("has_dragon_scale", has(ArtilianItems.DRAGON_SCALE.get()))
                 .save(output);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ArtilianItems.GAZING_EYE.get())
