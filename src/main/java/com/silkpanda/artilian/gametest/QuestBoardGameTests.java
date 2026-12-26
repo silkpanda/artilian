@@ -43,7 +43,7 @@ public class QuestBoardGameTests {
     @GameTest(template = "empty")
     public static void allTwelveQuestsHaveValidIconsRewardsAndLangKeys(GameTestHelper helper) {
         List<QuestDefinition> quests = QuestCatalog.all();
-        helper.assertTrue(quests.size() == 12, "Expected 12 quests, found " + quests.size());
+        helper.assertTrue(quests.size() == 14, "Expected 14 quests, found " + quests.size());
 
         JsonObject lang;
         try (InputStream stream = QuestBoardGameTests.class.getClassLoader()

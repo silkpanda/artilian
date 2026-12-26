@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "artilian:starlight_crystal"
+    },
+    "G": {
+      "item": "artilian:sunsteel_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    " C ",
+    "GRG",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:mech_recall_beacon"
+  }
+}

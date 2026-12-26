@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "artilian:charged_thunderstone"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "artilian:blocks/charged_thunderstone"
+}

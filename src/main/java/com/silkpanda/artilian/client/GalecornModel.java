@@ -10,20 +10,23 @@ public class GalecornModel extends GeoModel<GalecornEntity> {
     private static final ResourceLocation MODEL = ArtilianMod.id("geo/entity/galecorn.geo.json");
     private static final ResourceLocation TEXTURE = ArtilianMod.id("textures/entity/galecorn.png");
     private static final ResourceLocation ANIMATIONS = ArtilianMod.id("animations/entity/galecorn.animation.json");
+    private static final ResourceLocation EVOLVED_MODEL = ArtilianMod.id("geo/entity/galecorn_evolved.geo.json");
+    private static final ResourceLocation EVOLVED_TEXTURE = ArtilianMod.id("textures/entity/galecorn_evolved.png");
+    private static final ResourceLocation EVOLVED_ANIMATIONS = ArtilianMod.id("animations/entity/galecorn_evolved.animation.json");
 
     @Override
     public ResourceLocation getModelResource(GalecornEntity entity) {
-        return MODEL;
+        return entity.isEvolved() ? EVOLVED_MODEL : MODEL;
     }
 
     @Override
     public ResourceLocation getTextureResource(GalecornEntity entity) {
-        return TEXTURE;
+        return entity.isEvolved() ? EVOLVED_TEXTURE : TEXTURE;
     }
 
     @Override
     public ResourceLocation getAnimationResource(GalecornEntity entity) {
-        return ANIMATIONS;
+        return entity.isEvolved() ? EVOLVED_ANIMATIONS : ANIMATIONS;
     }
 
     @Override

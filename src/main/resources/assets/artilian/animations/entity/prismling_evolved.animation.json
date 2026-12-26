@@ -1,0 +1,181 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.prismling.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time*140)*0.6",
+            0
+          ]
+        },
+        "halo": {
+          "position": [
+            0,
+            "math.sin(query.anim_time*140)*0.9",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time*70)*8",
+            0
+          ]
+        },
+        "arm_left": {
+          "rotation": [
+            "math.sin(query.anim_time*140)*5",
+            0,
+            0
+          ]
+        },
+        "arm_right": {
+          "rotation": [
+            "-math.sin(query.anim_time*140)*5",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.prismling.walk": {
+      "loop": true,
+      "bones": {
+        "leg_left": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*26",
+            0,
+            0
+          ]
+        },
+        "leg_right": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*26",
+            0,
+            0
+          ]
+        },
+        "arm_left": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*22",
+            0,
+            0
+          ]
+        },
+        "arm_right": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*22",
+            0,
+            0
+          ]
+        },
+        "halo": {
+          "position": [
+            0,
+            "math.abs(math.sin(query.anim_time*360))*0.8",
+            0
+          ]
+        }
+      }
+    },
+    "animation.prismling.sit": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            -3.5,
+            0
+          ]
+        },
+        "leg_left": {
+          "rotation": [
+            -70,
+            12,
+            0
+          ]
+        },
+        "leg_right": {
+          "rotation": [
+            -70,
+            -12,
+            0
+          ]
+        }
+      }
+    },
+    "animation.prismling.attack": {
+      "animation_length": 0.55,
+      "bones": {
+        "arm_right": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              -65,
+              0,
+              -15
+            ],
+            "0.35": [
+              35,
+              0,
+              10
+            ],
+            "0.55": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_left": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              -65,
+              0,
+              15
+            ],
+            "0.35": [
+              35,
+              0,
+              -10
+            ],
+            "0.55": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "halo": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              12,
+              0,
+              0
+            ],
+            "0.55": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

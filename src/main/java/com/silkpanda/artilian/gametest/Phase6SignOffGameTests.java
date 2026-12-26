@@ -106,7 +106,9 @@ public class Phase6SignOffGameTests {
                 ArtilianEntities.AMBER_DRAGONLING.get(),
                 ArtilianEntities.STORM_DRAGONLING.get(),
                 ArtilianEntities.FANGWING.get(),
-                ArtilianEntities.VINER.get()
+                ArtilianEntities.VINER.get(),
+                ArtilianEntities.SOLARWING.get(),
+                ArtilianEntities.STARLIGHT_STAR_BRIGHT.get()
         );
         Set<String> keys = new HashSet<>();
         for (EntityType<? extends ArtilianPetEntity> petType : allPets) {
@@ -117,7 +119,7 @@ public class Phase6SignOffGameTests {
                     "Pet " + petType.getDescriptionId() + " fell back to default signature key");
             helper.assertTrue(keys.add(key), "Duplicate pet signature key: " + key);
         }
-        helper.assertTrue(keys.size() == 18, "Expected 18 distinct pet signature keys, got " + keys.size());
+        helper.assertTrue(keys.size() == 20, "Expected 20 distinct pet signature keys, got " + keys.size());
         helper.succeed();
     }
 

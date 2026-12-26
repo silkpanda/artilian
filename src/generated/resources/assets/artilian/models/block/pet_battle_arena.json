@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "artilian:block/pet_battle_arena_bottom",
+    "side": "artilian:block/pet_battle_arena_side",
+    "top": "artilian:block/pet_battle_arena_top"
+  }
+}

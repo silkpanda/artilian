@@ -3,7 +3,12 @@ package com.silkpanda.artilian.registry;
 import com.silkpanda.artilian.boss.BossSummonItem;
 import com.silkpanda.artilian.boss.BossTrophyItem;
 import com.silkpanda.artilian.dimension.GazingEyeItem;
+import com.silkpanda.artilian.dimension.TwinStarCoreItem;
 import com.silkpanda.artilian.ArtilianMod;
+import com.silkpanda.artilian.chester.ChesterCosmeticItem;
+import com.silkpanda.artilian.chester.ChesterHat;
+import com.silkpanda.artilian.chester.ChesterTheme;
+import com.silkpanda.artilian.chester.ChesterUpgradeItem;
 import com.silkpanda.artilian.chester.ChesterWhistleItem;
 import com.silkpanda.artilian.gear.ArtilianArmorItem;
 import com.silkpanda.artilian.gear.ArtilianSwordItem;
@@ -35,10 +40,16 @@ import com.silkpanda.artilian.gear.TwinStarPickaxeItem;
 import com.silkpanda.artilian.gear.TwinStarShovelItem;
 import com.silkpanda.artilian.gear.TwinStarStaffItem;
 import com.silkpanda.artilian.guide.FieldGuideItem;
+import com.silkpanda.artilian.mech.MechRecallBeaconItem;
+import com.silkpanda.artilian.mech.MechTiers;
+import com.silkpanda.artilian.mech.MechUpgradeItem;
 import com.silkpanda.artilian.mana.ArtilianWandItem;
+import com.silkpanda.artilian.mana.ManaCrystalItem;
 import com.silkpanda.artilian.mana.WandSpell;
 import com.silkpanda.artilian.pet.BiomeTreatItem;
 import com.silkpanda.artilian.pet.CaptureCrystalItem;
+import com.silkpanda.artilian.pet.DragonSaddleItem;
+import com.silkpanda.artilian.pet.EvolutionStoneItem;
 import com.silkpanda.artilian.pet.PetWhistleItem;
 import com.silkpanda.artilian.quest.AdventureBadgeItem;
 import net.minecraft.ChatFormatting;
@@ -64,6 +75,27 @@ public class ArtilianItems {
 
     public static final DeferredItem<ChesterWhistleItem> CHESTER_WHISTLE =
             ITEMS.register("chester_whistle", () -> new ChesterWhistleItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<ChesterUpgradeItem> CHESTER_POUCH_UPGRADE =
+            ITEMS.register("chester_pouch_upgrade", () -> new ChesterUpgradeItem(
+                    ChesterUpgradeItem.Kind.POUCH, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ChesterUpgradeItem> CHESTER_MAGNET_CHARM =
+            ITEMS.register("chester_magnet_charm", () -> new ChesterUpgradeItem(
+                    ChesterUpgradeItem.Kind.MAGNET, new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_EXPLORER_HAT =
+            ITEMS.register("chester_explorer_hat", () -> ChesterCosmeticItem.hat(
+                    ChesterHat.EXPLORER, "tooltip.artilian.chester_explorer_hat", new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_CROWN =
+            ITEMS.register("chester_crown", () -> ChesterCosmeticItem.hat(
+                    ChesterHat.CROWN, "tooltip.artilian.chester_crown", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_WIZARD_HAT =
+            ITEMS.register("chester_wizard_hat", () -> ChesterCosmeticItem.hat(
+                    ChesterHat.WIZARD, "tooltip.artilian.chester_wizard_hat", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_STARLIGHT_PAINT =
+            ITEMS.register("chester_starlight_paint", () -> ChesterCosmeticItem.theme(
+                    ChesterTheme.STARLIGHT, "tooltip.artilian.chester_starlight_paint", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ChesterCosmeticItem> CHESTER_DRAGONSCALE_PAINT =
+            ITEMS.register("chester_dragonscale_paint", () -> ChesterCosmeticItem.theme(
+                    ChesterTheme.DRAGONSCALE, "tooltip.artilian.chester_dragonscale_paint", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<FieldGuideItem> FIELD_GUIDE =
             ITEMS.register("field_guide", () -> new FieldGuideItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<BlockItem> QUEST_BOARD_ITEM =
@@ -78,6 +110,12 @@ public class ArtilianItems {
             ITEMS.register("biome_treat", () -> new BiomeTreatItem(new Item.Properties().stacksTo(64)));
     public static final DeferredItem<PetWhistleItem> PET_WHISTLE =
             ITEMS.register("pet_whistle", () -> new PetWhistleItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> EVOLUTION_SHARD =
+            ITEMS.register("evolution_shard", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<EvolutionStoneItem> EVOLUTION_STONE =
+            ITEMS.register("evolution_stone", () -> new EvolutionStoneItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+    public static final DeferredItem<DragonSaddleItem> DRAGON_SADDLE =
+            ITEMS.register("dragon_saddle", () -> new DragonSaddleItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
     // Creative spawn eggs (all living entities)
     public static final DeferredItem<DeferredSpawnEggItem> CHESTER_SPAWN_EGG =
@@ -125,6 +163,9 @@ public class ArtilianItems {
     public static final DeferredItem<DeferredSpawnEggItem> VINER_SPAWN_EGG =
             ITEMS.register("viner_spawn_egg", () -> new DeferredSpawnEggItem(
                     ArtilianEntities.VINER, 0x2EA043, 0x38BDF8, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SOLARWING_SPAWN_EGG =
+            ITEMS.register("solarwing_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.SOLARWING, 0xFF9F38, 0xFDE047, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> PRISM_SENTINEL_SPAWN_EGG =
             ITEMS.register("prism_sentinel_spawn_egg", () -> new DeferredSpawnEggItem(
                     ArtilianEntities.PRISM_SENTINEL, 0x3A2F4D, 0x38D9C0, new Item.Properties()));
@@ -146,6 +187,9 @@ public class ArtilianItems {
     public static final DeferredItem<DeferredSpawnEggItem> BLINKY_SPAWN_EGG =
             ITEMS.register("blinky_spawn_egg", () -> new DeferredSpawnEggItem(
                     ArtilianEntities.BLINKY, 0x3C305E, 0x7DF9FF, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> STARLIGHT_STAR_BRIGHT_SPAWN_EGG =
+            ITEMS.register("starlight_star_bright_spawn_egg", () -> new DeferredSpawnEggItem(
+                    ArtilianEntities.STARLIGHT_STAR_BRIGHT, 0x4EB8FF, 0x222A5C, new Item.Properties()));
 
     // Blocks
     public static final DeferredItem<BlockItem> SUNSTEEL_ORE_ITEM =
@@ -267,6 +311,20 @@ public class ArtilianItems {
     public static final DeferredItem<ArtilianWandItem> BRIMSTONE_METEOR_STAFF = ITEMS.register("brimstone_meteor_staff",
             () -> new ArtilianWandItem(WandSpell.BRIMSTONE_METEOR,
                     new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC)));
+    public static final DeferredItem<ManaCrystalItem> MANA_CRYSTAL = ITEMS.register("mana_crystal",
+            () -> new ManaCrystalItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+    public static final DeferredItem<ArtilianWandItem> FROST_BLOSSOM_STAFF = ITEMS.register("frost_blossom_staff",
+            () -> new ArtilianWandItem(WandSpell.FROST_BLOSSOM,
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ArtilianWandItem> BUBBLE_BOUNCE_WAND = ITEMS.register("bubble_bounce_wand",
+            () -> new ArtilianWandItem(WandSpell.BUBBLE_BOUNCE,
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ArtilianWandItem> STARFALL_LANTERN_STAFF = ITEMS.register("starfall_lantern_staff",
+            () -> new ArtilianWandItem(WandSpell.STARFALL_LANTERN,
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ArtilianWandItem> STARLIGHT_VORTEX_STAFF = ITEMS.register("starlight_vortex_staff",
+            () -> new ArtilianWandItem(WandSpell.STARLIGHT_VORTEX,
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     // Raw & refined materials
     public static final DeferredItem<Item> RAW_SUNSTEEL =
@@ -482,6 +540,58 @@ public class ArtilianItems {
                     "item.artilian.all_seers_lens.tooltip",
                     ChatFormatting.AQUA));
 
+    // Phase 11 Stage 2: Dark Sky
+    public static final DeferredItem<BlockItem> STORM_TURF_ITEM =
+            ITEMS.registerSimpleBlockItem("storm_turf", ArtilianBlocks.STORM_TURF);
+    public static final DeferredItem<BlockItem> STORM_TURF_SLAB_ITEM =
+            ITEMS.registerSimpleBlockItem("storm_turf_slab", ArtilianBlocks.STORM_TURF_SLAB);
+    public static final DeferredItem<BlockItem> THUNDERSTONE_ITEM =
+            ITEMS.registerSimpleBlockItem("thunderstone", ArtilianBlocks.THUNDERSTONE);
+    public static final DeferredItem<BlockItem> THUNDERSTONE_STAIRS_ITEM =
+            ITEMS.registerSimpleBlockItem("thunderstone_stairs", ArtilianBlocks.THUNDERSTONE_STAIRS);
+    public static final DeferredItem<BlockItem> THUNDERSTONE_SLAB_ITEM =
+            ITEMS.registerSimpleBlockItem("thunderstone_slab", ArtilianBlocks.THUNDERSTONE_SLAB);
+    public static final DeferredItem<BlockItem> THUNDERSTONE_WALL_ITEM =
+            ITEMS.registerSimpleBlockItem("thunderstone_wall", ArtilianBlocks.THUNDERSTONE_WALL);
+    public static final DeferredItem<BlockItem> CHARGED_THUNDERSTONE_ITEM =
+            ITEMS.registerSimpleBlockItem("charged_thunderstone", ArtilianBlocks.CHARGED_THUNDERSTONE);
+    public static final DeferredItem<BlockItem> CHARGED_THUNDERSTONE_WALL_ITEM =
+            ITEMS.registerSimpleBlockItem("charged_thunderstone_wall", ArtilianBlocks.CHARGED_THUNDERSTONE_WALL);
+    public static final DeferredItem<BlockItem> THUNDERCLOUD_ITEM =
+            ITEMS.registerSimpleBlockItem("thundercloud", ArtilianBlocks.THUNDERCLOUD);
+    public static final DeferredItem<BlockItem> STORMGLASS_ITEM =
+            ITEMS.registerSimpleBlockItem("stormglass", ArtilianBlocks.STORMGLASS);
+    public static final DeferredItem<BlockItem> STORMGLASS_PANE_ITEM =
+            ITEMS.registerSimpleBlockItem("stormglass_pane", ArtilianBlocks.STORMGLASS_PANE);
+    public static final DeferredItem<BlockItem> BOLTWOOD_LOG_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_log", ArtilianBlocks.BOLTWOOD_LOG);
+    public static final DeferredItem<BlockItem> BOLTWOOD_LOG_FACE_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_log_face", ArtilianBlocks.BOLTWOOD_LOG_FACE);
+    public static final DeferredItem<BlockItem> BOLTWOOD_PLANKS_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_planks", ArtilianBlocks.BOLTWOOD_PLANKS);
+    public static final DeferredItem<BlockItem> BOLTWOOD_STAIRS_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_stairs", ArtilianBlocks.BOLTWOOD_STAIRS);
+    public static final DeferredItem<BlockItem> BOLTWOOD_SLAB_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_slab", ArtilianBlocks.BOLTWOOD_SLAB);
+    public static final DeferredItem<BlockItem> BOLTWOOD_FENCE_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_fence", ArtilianBlocks.BOLTWOOD_FENCE);
+    public static final DeferredItem<BlockItem> BOLTWOOD_LEAVES_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_leaves", ArtilianBlocks.BOLTWOOD_LEAVES);
+    public static final DeferredItem<BlockItem> BOLTWOOD_RAGS_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_rags", ArtilianBlocks.BOLTWOOD_RAGS);
+    public static final DeferredItem<BlockItem> BOLTWOOD_SAPLING_ITEM =
+            ITEMS.registerSimpleBlockItem("boltwood_sapling", ArtilianBlocks.BOLTWOOD_SAPLING);
+    public static final DeferredItem<BlockItem> STORM_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("storm_lantern", ArtilianBlocks.STORM_LANTERN);
+    public static final DeferredItem<BlockItem> GRAVESTONE_ITEM =
+            ITEMS.registerSimpleBlockItem("gravestone", ArtilianBlocks.GRAVESTONE);
+    public static final DeferredItem<BlockItem> BONE_BLOOM_ITEM =
+            ITEMS.registerSimpleBlockItem("bone_bloom", ArtilianBlocks.BONE_BLOOM);
+    public static final DeferredItem<BlockItem> RAIN_REED_ITEM =
+            ITEMS.registerSimpleBlockItem("rain_reed", ArtilianBlocks.RAIN_REED);
+    public static final DeferredItem<BlockItem> BLACK_POOL_ITEM =
+            ITEMS.registerSimpleBlockItem("black_pool", ArtilianBlocks.BLACK_POOL);
+
     // Phase 5 Stage 2: Mega-Jungle Worldgen
     public static final DeferredItem<BlockItem> JUNGLE_TURF_ITEM =
             ITEMS.registerSimpleBlockItem("jungle_turf", ArtilianBlocks.JUNGLE_TURF);
@@ -591,7 +701,7 @@ public class ArtilianItems {
 
     // Phase 5 Stage 9: Twin-Star Endgame Rewards
     public static final DeferredItem<BossTrophyItem> TWIN_STAR_CORE =
-            ITEMS.register("twin_star_core", () -> new BossTrophyItem(
+            ITEMS.register("twin_star_core", () -> new TwinStarCoreItem(
                     new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant(),
                     "item.artilian.twin_star_core.tooltip",
                     ChatFormatting.AQUA));
@@ -642,6 +752,60 @@ public class ArtilianItems {
                     new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(46))
                             .fireResistant().rarity(Rarity.EPIC),
                     "twin_star"));
+
+    // Phase 8 Stage 4: Pet Battle Arena
+    public static final DeferredItem<BlockItem> PET_BATTLE_ARENA_ITEM =
+            ITEMS.registerSimpleBlockItem("pet_battle_arena", ArtilianBlocks.PET_BATTLE_ARENA);
+
+    // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+    public static final DeferredItem<BlockItem> TROPHY_PEDESTAL_ITEM =
+            ITEMS.registerSimpleBlockItem("trophy_pedestal", ArtilianBlocks.TROPHY_PEDESTAL);
+    public static final DeferredItem<BlockItem> PET_BED_ITEM =
+            ITEMS.registerSimpleBlockItem("pet_bed", ArtilianBlocks.PET_BED);
+    public static final DeferredItem<BlockItem> PET_PERCH_ITEM =
+            ITEMS.registerSimpleBlockItem("pet_perch", ArtilianBlocks.PET_PERCH);
+    public static final DeferredItem<BlockItem> DISPLAY_RACK_ITEM =
+            ITEMS.registerSimpleBlockItem("display_rack", ArtilianBlocks.DISPLAY_RACK);
+    public static final DeferredItem<BlockItem> CRYSTAL_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("crystal_lantern", ArtilianBlocks.CRYSTAL_LANTERN);
+    public static final DeferredItem<BlockItem> EMBER_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("ember_lantern", ArtilianBlocks.EMBER_LANTERN);
+    public static final DeferredItem<BlockItem> EYE_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("eye_lantern", ArtilianBlocks.EYE_LANTERN);
+    public static final DeferredItem<BlockItem> DRAGON_LANTERN_ITEM =
+            ITEMS.registerSimpleBlockItem("dragon_lantern", ArtilianBlocks.DRAGON_LANTERN);
+
+    // Phase 10 Stage 1: Mech Assembly Bay & Recall Beacon
+    public static final DeferredItem<BlockItem> MECH_BAY_ITEM =
+            ITEMS.registerSimpleBlockItem("mech_bay", ArtilianBlocks.MECH_BAY);
+    public static final DeferredItem<MechRecallBeaconItem> MECH_RECALL_BEACON = ITEMS.register("mech_recall_beacon",
+            () -> new MechRecallBeaconItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
+    // Phase 10 Stage 4: Material Chassis Tier Upgrade Kits
+    public static final DeferredItem<MechUpgradeItem> STARLIGHT_MECH_UPGRADE = ITEMS.register("starlight_mech_upgrade",
+            () -> new MechUpgradeItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON),
+                    MechTiers.CHASSIS_STARLIGHT,
+                    MechTiers.CORE_STARLIGHT,
+                    "tooltip.artilian.starlight_mech_upgrade"));
+    public static final DeferredItem<MechUpgradeItem> PRISMATIC_MECH_UPGRADE = ITEMS.register("prismatic_mech_upgrade",
+            () -> new MechUpgradeItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE),
+                    MechTiers.CHASSIS_PRISMATIC,
+                    MechTiers.CORE_PRISMATIC,
+                    "tooltip.artilian.prismatic_mech_upgrade"));
+    public static final DeferredItem<MechUpgradeItem> DRAGONSCALE_MECH_UPGRADE = ITEMS.register("dragonscale_mech_upgrade",
+            () -> new MechUpgradeItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE),
+                    MechTiers.CHASSIS_DRAGONSCALE,
+                    MechTiers.CORE_DRAGONSCALE,
+                    "tooltip.artilian.dragonscale_mech_upgrade"));
+    public static final DeferredItem<MechUpgradeItem> TWIN_STAR_MECH_UPGRADE = ITEMS.register("twin_star_mech_upgrade",
+            () -> new MechUpgradeItem(
+                    new Item.Properties().stacksTo(1).rarity(Rarity.EPIC),
+                    MechTiers.CHASSIS_TWIN_STAR,
+                    MechTiers.CORE_TWIN_STAR,
+                    "tooltip.artilian.twin_star_mech_upgrade"));
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "artilian:starlight_crystal"
+    },
+    "G": {
+      "item": "artilian:sunsteel_ingot"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " LC",
+    " GL",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:starfall_lantern_staff"
+  }
+}

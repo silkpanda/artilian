@@ -49,6 +49,7 @@ public final class ChesterService {
             throw new IllegalStateException("Could not create a Chester entity");
         }
         chester.setOwner(player);
+        chester.syncCosmeticsFrom(data);
 
         Vec3 inFront = player.position().add(Vec3.directionFromRotation(0.0F, player.getYRot()).scale(1.5));
         float facingOwner = player.getYRot() + 180.0F;

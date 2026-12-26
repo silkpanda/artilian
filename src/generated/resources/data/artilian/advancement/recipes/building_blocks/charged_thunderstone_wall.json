@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_charged_thunderstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "artilian:charged_thunderstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "artilian:charged_thunderstone_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_charged_thunderstone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "artilian:charged_thunderstone_wall"
+    ]
+  }
+}

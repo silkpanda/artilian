@@ -27,6 +27,12 @@ public final class ArtilianTreeGrowers {
             Optional.of(ArtilianWorldGen.OCULAR_TREE),
             Optional.empty());
 
+    public static final TreeGrower BOLTWOOD = new TreeGrower(
+            ArtilianMod.MODID + ":boltwood",
+            Optional.empty(),
+            Optional.of(ArtilianWorldGen.BOLTWOOD_TREE),
+            Optional.empty());
+
     public static final TreeGrower DRAGONWOOD = new TreeGrower(
             ArtilianMod.MODID + ":dragonwood",
             Optional.of(ArtilianWorldGen.MEGA_DRAGONWOOD_TREE),

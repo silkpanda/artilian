@@ -31,6 +31,7 @@ public class PetRosterData implements INBTSerializable<CompoundTag> {
     private static final String KEY_LEVEL = "Level";
     private static final String KEY_XP = "Xp";
     private static final String KEY_FRIENDSHIP = "Friendship";
+    private static final String KEY_EVOLVED = "Evolved";
 
     public record PetRecord(
             @Nullable UUID activeEntityUuid,
@@ -41,8 +42,22 @@ public class PetRosterData implements INBTSerializable<CompoundTag> {
             @Nullable String customName,
             int level,
             int xp,
-            int friendship
+            int friendship,
+            boolean evolved
     ) {
+        public PetRecord(
+                @Nullable UUID activeEntityUuid,
+                boolean fainted,
+                long readyAtTick,
+                float health,
+                float maxHealth,
+                @Nullable String customName,
+                int level,
+                int xp,
+                int friendship) {
+            this(activeEntityUuid, fainted, readyAtTick, health, maxHealth, customName, level, xp, friendship, false);
+        }
+
         public boolean isSummoned() {
             return this.activeEntityUuid != null;
         }
@@ -88,6 +103,7 @@ public class PetRosterData implements INBTSerializable<CompoundTag> {
             tag.putInt(KEY_LEVEL, record.level());
             tag.putInt(KEY_XP, record.xp());
             tag.putInt(KEY_FRIENDSHIP, record.friendship());
+            tag.putBoolean(KEY_EVOLVED, record.evolved());
             list.add(tag);
         }
         root.put(KEY_ENTRIES, list);
@@ -115,8 +131,9 @@ public class PetRosterData implements INBTSerializable<CompoundTag> {
                     : PetProgression.MIN_LEVEL;
             int xp = Math.max(0, tag.getInt(KEY_XP));
             int friendship = Math.clamp(tag.getInt(KEY_FRIENDSHIP), 0, PetProgression.MAX_FRIENDSHIP);
+            boolean evolved = tag.getBoolean(KEY_EVOLVED);
             this.records.put(petId, new PetRecord(
-                    activeEntity, fainted, readyAtTick, health, maxHealth, customName, level, xp, friendship));
+                    activeEntity, fainted, readyAtTick, health, maxHealth, customName, level, xp, friendship, evolved));
         }
     }
 }

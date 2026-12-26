@@ -1,0 +1,27 @@
+{
+  "parent": "artilian:mech_engineer",
+  "criteria": {
+    "board_copilot": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.copilot_buddies.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "artilian:pet_whistle"
+    },
+    "title": {
+      "translate": "advancement.artilian.copilot_buddies.title"
+    }
+  },
+  "requirements": [
+    [
+      "board_copilot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

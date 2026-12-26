@@ -1,0 +1,364 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.zaphox.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time*120)*0.25",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "math.sin(query.anim_time*120)*2.5",
+            "math.cos(query.anim_time*90)*3",
+            0
+          ]
+        },
+        "trunk_mid": {
+          "rotation": [
+            "math.sin(query.anim_time*120)*6",
+            0,
+            0
+          ]
+        },
+        "trunk_tip": {
+          "rotation": [
+            "math.sin(query.anim_time*120)*10",
+            0,
+            0
+          ]
+        },
+        "wing_left": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time*120)*5"
+          ]
+        },
+        "wing_right": {
+          "rotation": [
+            0,
+            0,
+            "-math.sin(query.anim_time*120)*5"
+          ]
+        },
+        "tail_base": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time*160)*12",
+            0
+          ]
+        },
+        "tail_mid": {
+          "rotation": [
+            0,
+            "math.cos(query.anim_time*160)*10",
+            0
+          ]
+        },
+        "tail_bolt": {
+          "rotation": [
+            0,
+            "math.sin(query.anim_time*200)*12",
+            0
+          ]
+        }
+      }
+    },
+    "animation.zaphox.walk": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.abs(math.sin(query.anim_time*360))*0.9",
+            0
+          ]
+        },
+        "waist": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*4",
+            0,
+            0
+          ]
+        },
+        "leg_fl": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*38",
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*38",
+            0,
+            0
+          ]
+        },
+        "leg_fr": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*38",
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*38",
+            0,
+            0
+          ]
+        },
+        "wing_left": {
+          "rotation": [
+            0,
+            0,
+            "8 + math.sin(query.anim_time*360)*6"
+          ]
+        },
+        "wing_right": {
+          "rotation": [
+            0,
+            0,
+            "-8 - math.sin(query.anim_time*360)*6"
+          ]
+        },
+        "tail_base": {
+          "rotation": [
+            6,
+            "math.sin(query.anim_time*360)*14",
+            0
+          ]
+        }
+      }
+    },
+    "animation.zaphox.fly": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time*320)*1.0",
+            0
+          ],
+          "rotation": [
+            10,
+            0,
+            0
+          ]
+        },
+        "wing_left": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time*480)*24"
+          ]
+        },
+        "wing_right": {
+          "rotation": [
+            0,
+            0,
+            "-math.sin(query.anim_time*480)*24"
+          ]
+        },
+        "leg_fl": {
+          "rotation": [
+            28,
+            0,
+            0
+          ]
+        },
+        "leg_fr": {
+          "rotation": [
+            28,
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            36,
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            36,
+            0,
+            0
+          ]
+        },
+        "tail_base": {
+          "rotation": [
+            12,
+            "math.sin(query.anim_time*320)*10",
+            0
+          ]
+        }
+      }
+    },
+    "animation.zaphox.sit": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            -4.0,
+            0
+          ],
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "waist": {
+          "rotation": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            -68,
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            -68,
+            0,
+            0
+          ]
+        },
+        "wing_left": {
+          "rotation": [
+            0,
+            0,
+            -10
+          ]
+        },
+        "wing_right": {
+          "rotation": [
+            0,
+            0,
+            10
+          ]
+        }
+      }
+    },
+    "animation.zaphox.attack": {
+      "animation_length": 0.5,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              -16,
+              0,
+              0
+            ],
+            "0.34": [
+              18,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "trunk_mid": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.22": [
+              26,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "trunk_tip": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.22": [
+              30,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "wing_left": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              0,
+              0,
+              26
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "wing_right": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              0,
+              0,
+              -26
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

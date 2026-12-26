@@ -3,6 +3,7 @@ package com.silkpanda.artilian.datagen;
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.dimension.DragonJungleDimension;
 import com.silkpanda.artilian.dimension.EyeRealmDimension;
+import com.silkpanda.artilian.dimension.ThirdRealmDimension;
 import com.silkpanda.artilian.registry.ArtilianTags;
 import com.silkpanda.artilian.worldgen.ArtilianBiomes;
 import net.minecraft.core.HolderLookup;
@@ -49,5 +50,7 @@ public class ArtilianBiomeTagsProvider extends BiomeTagsProvider {
         tag(ArtilianTags.Biomes.HAS_GAZING_SANCTUM).add(EyeRealmDimension.EYE_REALM_BIOME);
         tag(ArtilianTags.Biomes.HAS_DRAGON_ROOST).add(DragonJungleDimension.DRAGON_JUNGLE_BIOME);
         tag(ArtilianTags.Biomes.HAS_AMBER_TEMPLE).add(DragonJungleDimension.AMBER_GROVE_BIOME);
+        tag(ArtilianTags.Biomes.HAS_HOLLOW_HOUSE).add(ThirdRealmDimension.THIRD_REALM_BIOME);
+        tag(ArtilianTags.Biomes.HAS_GRAVEYARD).add(ThirdRealmDimension.THIRD_REALM_BIOME);
     }
 }

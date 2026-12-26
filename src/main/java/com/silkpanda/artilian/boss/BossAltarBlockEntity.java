@@ -74,11 +74,6 @@ public class BossAltarBlockEntity extends BlockEntity {
         return true;
     }
 
-    @Nullable
-    public UUID bossUuid() {
-        return this.bossUuid;
-    }
-
     public static void serverTick(Level level, BlockPos pos, BlockState state, BossAltarBlockEntity altar) {
         if (altar.pendingBoss == null || !(level instanceof ServerLevel serverLevel)) {
             return;

@@ -2,7 +2,7 @@ package com.silkpanda.artilian.gametest;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.chester.ChesterEntity;
-import com.silkpanda.artilian.gear.ArtilianArmorItem;
+import com.silkpanda.artilian.gear.ArmorSetBonuses;
 import com.silkpanda.artilian.mana.ManaData;
 import com.silkpanda.artilian.pet.CrystalFoxEntity;
 import com.silkpanda.artilian.registry.ArtilianEntities;
@@ -127,7 +127,7 @@ public class TwinStarEndgameGameTests {
         player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ArtilianItems.TWIN_STAR_LEGGINGS.get()));
         player.setItemSlot(EquipmentSlot.FEET, new ItemStack(ArtilianItems.TWIN_STAR_BOOTS.get()));
 
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
 
         helper.assertTrue(player.hasEffect(MobEffects.FIRE_RESISTANCE),
                 "Full Twin-Star set should grant Fire Resistance");

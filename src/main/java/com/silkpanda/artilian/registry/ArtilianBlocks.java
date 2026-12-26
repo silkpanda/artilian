@@ -2,9 +2,24 @@ package com.silkpanda.artilian.registry;
 
 import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.boss.BossAltarBlock;
+import com.silkpanda.artilian.darksky.BlackPoolBlock;
+import com.silkpanda.artilian.darksky.BoltwoodPlanksBlock;
+import com.silkpanda.artilian.darksky.ChargedThunderstoneBlock;
+import com.silkpanda.artilian.darksky.DarkSkyPlantBlock;
+import com.silkpanda.artilian.darksky.GravestoneBlock;
+import com.silkpanda.artilian.darksky.ScreamingLogBlock;
+import com.silkpanda.artilian.darksky.ThundercloudBlock;
+import com.silkpanda.artilian.decor.BiomeLanternBlock;
+import com.silkpanda.artilian.decor.DisplayRackBlock;
+import com.silkpanda.artilian.decor.PetBedBlock;
+import com.silkpanda.artilian.decor.PetPerchBlock;
+import com.silkpanda.artilian.decor.TrophyPedestalBlock;
+import com.silkpanda.artilian.mech.MechBayBlock;
 import com.silkpanda.artilian.dimension.GazingPortalBlock;
 import com.silkpanda.artilian.dimension.PrimalPortalBlock;
+import com.silkpanda.artilian.dimension.ThirdRealmPortalBlock;
 import com.silkpanda.artilian.dragon.DragonEggBlock;
+import com.silkpanda.artilian.pet.PetBattleArenaBlock;
 import com.silkpanda.artilian.quest.QuestBoardBlock;
 import com.silkpanda.artilian.tnt.ArtilianTntBlock;
 import com.silkpanda.artilian.tnt.TntVariant;
@@ -19,12 +34,14 @@ import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -333,6 +350,17 @@ public class ArtilianBlocks {
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
                     .noLootTable()));
 
+    // Phase 11 Stage 1: Third Realm
+    public static final DeferredBlock<ThirdRealmPortalBlock> THIRD_REALM_PORTAL = BLOCKS.register("third_realm_portal",
+            () -> new ThirdRealmPortalBlock(BlockBehaviour.Properties.of()
+                    .noCollission()
+                    .randomTicks()
+                    .strength(-1.0F)
+                    .sound(SoundType.GLASS)
+                    .lightLevel(state -> 11)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .noLootTable()));
+
     // Phase 5 Stage 2: Mega-Jungle Worldgen
     public static final DeferredBlock<Block> JUNGLE_TURF = BLOCKS.register("jungle_turf",
             () -> new Block(BlockBehaviour.Properties.of()
@@ -423,6 +451,187 @@ public class ArtilianBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.5F)
                     .sound(SoundType.WOOD)));
+
+    public static final DeferredBlock<PetBattleArenaBlock> PET_BATTLE_ARENA = BLOCKS.register("pet_battle_arena",
+            () -> new PetBattleArenaBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F, 6.0F)
+                    .sound(SoundType.STONE)
+                    .lightLevel(state -> 10)));
+
+    // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+    public static final DeferredBlock<TrophyPedestalBlock> TROPHY_PEDESTAL = BLOCKS.register("trophy_pedestal",
+            () -> new TrophyPedestalBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(TrophyPedestalBlock.OCCUPIED) ? 12 : 4)));
+
+    public static final DeferredBlock<PetBedBlock> PET_BED = BLOCKS.register("pet_bed",
+            () -> new PetBedBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(1.5F, 3.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
+    public static final DeferredBlock<PetPerchBlock> PET_PERCH = BLOCKS.register("pet_perch",
+            () -> new PetPerchBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(1.8F, 3.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
+    public static final DeferredBlock<DisplayRackBlock> DISPLAY_RACK = BLOCKS.register("display_rack",
+            () -> new DisplayRackBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F, 3.5F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
+
+    public static final DeferredBlock<BiomeLanternBlock> CRYSTAL_LANTERN = BLOCKS.register("crystal_lantern",
+            () -> new BiomeLanternBlock(
+                    BiomeLanternBlock.BiomeLanternVariant.CRYSTAL,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
+                            .mapColor(MapColor.COLOR_CYAN)
+                            .lightLevel(state -> 15)));
+
+    public static final DeferredBlock<BiomeLanternBlock> EMBER_LANTERN = BLOCKS.register("ember_lantern",
+            () -> new BiomeLanternBlock(
+                    BiomeLanternBlock.BiomeLanternVariant.EMBER,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
+                            .mapColor(MapColor.COLOR_ORANGE)
+                            .lightLevel(state -> 15)));
+
+    public static final DeferredBlock<BiomeLanternBlock> EYE_LANTERN = BLOCKS.register("eye_lantern",
+            () -> new BiomeLanternBlock(
+                    BiomeLanternBlock.BiomeLanternVariant.EYE,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
+                            .mapColor(MapColor.COLOR_MAGENTA)
+                            .lightLevel(state -> 15)));
+
+    public static final DeferredBlock<BiomeLanternBlock> DRAGON_LANTERN = BLOCKS.register("dragon_lantern",
+            () -> new BiomeLanternBlock(
+                    BiomeLanternBlock.BiomeLanternVariant.DRAGON,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
+                            .mapColor(MapColor.EMERALD)
+                            .lightLevel(state -> 15)));
+
+    // Phase 10 Stage 1: Mech Assembly Bay
+    public static final DeferredBlock<MechBayBlock> MECH_BAY = BLOCKS.register("mech_bay",
+            () -> new MechBayBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5F, 8.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .lightLevel(state -> 6)));
+
+    // Phase 11 Stage 2: Dark Sky
+    public static final DeferredBlock<Block> STORM_TURF = BLOCKS.register("storm_turf",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.65F)
+                    .sound(SoundType.GRASS)));
+    public static final DeferredBlock<SlabBlock> STORM_TURF_SLAB = BLOCKS.register("storm_turf_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(STORM_TURF.get())));
+
+    public static final DeferredBlock<Block> THUNDERSTONE = BLOCKS.register("thunderstone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(1.8F, 6.0F)));
+    public static final DeferredBlock<StairBlock> THUNDERSTONE_STAIRS = BLOCKS.register("thunderstone_stairs",
+            () -> new StairBlock(THUNDERSTONE.get().defaultBlockState(),
+                    BlockBehaviour.Properties.ofFullCopy(THUNDERSTONE.get())));
+    public static final DeferredBlock<SlabBlock> THUNDERSTONE_SLAB = BLOCKS.register("thunderstone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(THUNDERSTONE.get())));
+    public static final DeferredBlock<WallBlock> THUNDERSTONE_WALL = BLOCKS.register("thunderstone_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(THUNDERSTONE.get())));
+
+    public static final DeferredBlock<Block> CHARGED_THUNDERSTONE = BLOCKS.register("charged_thunderstone",
+            () -> new ChargedThunderstoneBlock(BlockBehaviour.Properties.ofFullCopy(THUNDERSTONE.get())
+                    .lightLevel(state -> 9)));
+    public static final DeferredBlock<WallBlock> CHARGED_THUNDERSTONE_WALL = BLOCKS.register("charged_thunderstone_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(THUNDERSTONE.get())
+                    .lightLevel(state -> 9)));
+
+    public static final DeferredBlock<Block> THUNDERCLOUD = BLOCKS.register("thundercloud",
+            () -> new ThundercloudBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.4F)
+                    .sound(SoundType.WOOL)));
+
+    public static final DeferredBlock<Block> STORMGLASS = BLOCKS.register("stormglass",
+            () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
+                    .mapColor(MapColor.COLOR_GRAY)));
+    public static final DeferredBlock<IronBarsBlock> STORMGLASS_PANE = BLOCKS.register("stormglass_pane",
+            () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE)));
+
+    public static final DeferredBlock<RotatedPillarBlock> BOLTWOOD_LOG = BLOCKS.register("boltwood_log",
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)
+                    .mapColor(MapColor.COLOR_BLACK)));
+    public static final DeferredBlock<RotatedPillarBlock> BOLTWOOD_LOG_FACE = BLOCKS.register("boltwood_log_face",
+            () -> new ScreamingLogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)
+                    .mapColor(MapColor.COLOR_BLACK)));
+    public static final DeferredBlock<Block> BOLTWOOD_PLANKS = BLOCKS.register("boltwood_planks",
+            () -> new BoltwoodPlanksBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .mapColor(MapColor.TERRACOTTA_GRAY)));
+    public static final DeferredBlock<StairBlock> BOLTWOOD_STAIRS = BLOCKS.register("boltwood_stairs",
+            () -> new StairBlock(BOLTWOOD_PLANKS.get().defaultBlockState(),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS)
+                            .mapColor(MapColor.TERRACOTTA_GRAY)));
+    public static final DeferredBlock<SlabBlock> BOLTWOOD_SLAB = BLOCKS.register("boltwood_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)
+                    .mapColor(MapColor.TERRACOTTA_GRAY)));
+    public static final DeferredBlock<FenceBlock> BOLTWOOD_FENCE = BLOCKS.register("boltwood_fence",
+            () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)
+                    .mapColor(MapColor.COLOR_BLACK)));
+    public static final DeferredBlock<LeavesBlock> BOLTWOOD_LEAVES = BLOCKS.register("boltwood_leaves",
+            () -> new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+                    .mapColor(MapColor.COLOR_GRAY)));
+    public static final DeferredBlock<Block> BOLTWOOD_RAGS = BLOCKS.register("boltwood_rags",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .sound(SoundType.GRASS)
+                    .noCollission()
+                    .noOcclusion()
+                    .instabreak()));
+    public static final DeferredBlock<SaplingBlock> BOLTWOOD_SAPLING = BLOCKS.register("boltwood_sapling",
+            () -> new SaplingBlock(ArtilianTreeGrowers.BOLTWOOD,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)
+                            .mapColor(MapColor.COLOR_GRAY)));
+
+    public static final DeferredBlock<Block> STORM_LANTERN = BLOCKS.register("storm_lantern",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(1.0F)
+                    .sound(SoundType.LANTERN)
+                    .lightLevel(state -> 12)));
+    public static final DeferredBlock<GravestoneBlock> GRAVESTONE = BLOCKS.register("gravestone",
+            () -> new GravestoneBlock(BlockBehaviour.Properties.ofFullCopy(THUNDERSTONE.get())
+                    .noOcclusion()));
+    public static final DeferredBlock<FlowerBlock> BONE_BLOOM = BLOCKS.register("bone_bloom",
+            () -> new DarkSkyPlantBlock(MobEffects.NIGHT_VISION, 5.0F,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION)
+                            .mapColor(MapColor.SAND)
+                            .lightLevel(state -> 5)));
+    public static final DeferredBlock<FlowerBlock> RAIN_REED = BLOCKS.register("rain_reed",
+            () -> new DarkSkyPlantBlock(MobEffects.WATER_BREATHING, 5.0F,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.DANDELION)
+                            .mapColor(MapColor.COLOR_GRAY)));
+    public static final DeferredBlock<Block> BLACK_POOL = BLOCKS.register("black_pool",
+            () -> new BlackPoolBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .strength(0.4F)
+                    .sound(SoundType.SLIME_BLOCK)
+                    .noCollission()
+                    .noOcclusion()));
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);

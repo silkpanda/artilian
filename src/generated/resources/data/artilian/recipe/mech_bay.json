@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "artilian:sunsteel_block"
+    },
+    "C": {
+      "item": "artilian:starlight_crystal"
+    },
+    "G": {
+      "item": "artilian:sunsteel_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "GCG",
+    "IRI",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:mech_bay"
+  }
+}

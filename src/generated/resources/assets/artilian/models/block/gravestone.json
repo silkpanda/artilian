@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#plain"
+        },
+        "east": {
+          "texture": "#plain"
+        },
+        "north": {
+          "texture": "#grave"
+        },
+        "south": {
+          "texture": "#plain"
+        },
+        "up": {
+          "texture": "#plain"
+        },
+        "west": {
+          "texture": "#plain"
+        }
+      },
+      "from": [
+        2,
+        0,
+        6
+      ],
+      "to": [
+        14,
+        14,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#plain"
+        },
+        "east": {
+          "texture": "#plain"
+        },
+        "north": {
+          "texture": "#grave"
+        },
+        "south": {
+          "texture": "#plain"
+        },
+        "up": {
+          "texture": "#plain"
+        },
+        "west": {
+          "texture": "#plain"
+        }
+      },
+      "from": [
+        4,
+        14,
+        6
+      ],
+      "to": [
+        12,
+        16,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "grave": "artilian:block/gravestone",
+    "particle": "artilian:block/gravestone",
+    "plain": "artilian:block/gravestone_side"
+  }
+}

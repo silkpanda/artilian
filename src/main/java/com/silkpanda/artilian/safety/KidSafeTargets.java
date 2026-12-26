@@ -1,6 +1,7 @@
 package com.silkpanda.artilian.safety;
 
 import com.silkpanda.artilian.chester.ChesterEntity;
+import com.silkpanda.artilian.mech.ArtilianMechEntity;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,6 +34,7 @@ public final class KidSafeTargets {
         }
         if (entity instanceof Player
                 || entity instanceof ChesterEntity
+                || entity instanceof ArtilianMechEntity
                 || entity instanceof ArmorStand
                 || entity instanceof AbstractVillager) {
             return false;

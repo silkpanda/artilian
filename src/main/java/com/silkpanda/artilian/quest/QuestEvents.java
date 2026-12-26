@@ -22,6 +22,7 @@ public final class QuestEvents {
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            QuestBoardService.deliverOwedRewards(player);
             QuestBoardService.syncToPlayer(player);
         }
     }
@@ -29,6 +30,7 @@ public final class QuestEvents {
     @SubscribeEvent
     public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            QuestBoardService.deliverOwedRewards(player);
             QuestBoardService.syncToPlayer(player);
         }
     }
@@ -37,6 +39,7 @@ public final class QuestEvents {
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             QuestBoardService.onDimensionVisited(player, event.getTo());
+            QuestBoardService.deliverOwedRewards(player);
             QuestBoardService.syncToPlayer(player);
         }
     }

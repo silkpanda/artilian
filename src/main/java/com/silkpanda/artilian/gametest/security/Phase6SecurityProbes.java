@@ -4,7 +4,6 @@ import com.silkpanda.artilian.ArtilianMod;
 import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.gametest.CustomTntGameTests;
 import com.silkpanda.artilian.gear.ArmorSetBonuses;
-import com.silkpanda.artilian.gear.ArtilianArmorItem;
 import com.silkpanda.artilian.gear.DragonscaleAbilities;
 import com.silkpanda.artilian.gear.PrismaticAbilities;
 import com.silkpanda.artilian.gear.StarlightAbilities;
@@ -246,7 +245,7 @@ public class Phase6SecurityProbes {
         // Sunsteel: Walking Sun + Solar Nova
         equipFullSet(wearer, ArtilianItems.SUNSTEEL_HELMET.get(), ArtilianItems.SUNSTEEL_CHESTPLATE.get(),
                 ArtilianItems.SUNSTEEL_LEGGINGS.get(), ArtilianItems.SUNSTEEL_BOOTS.get());
-        ArtilianArmorItem.applySetBonus(wearer);
+        ArmorSetBonuses.tickPlayerArmor(wearer);
         helper.assertTrue(level.getBlockState(helper.absolutePos(chestRel)).is(Blocks.CHEST),
                 "EXPLOITED P6-01: Walking Sun overwrote Chest BlockEntity");
         helper.assertTrue(ArmorSetBonuses.triggerSolarNova(level, wearer), "Solar Nova should trigger");

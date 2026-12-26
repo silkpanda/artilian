@@ -1,0 +1,30 @@
+{
+  "parent": "artilian:twin_star_legend",
+  "criteria": {
+    "enter_third_realm": {
+      "conditions": {
+        "to": "artilian:third_realm"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.artilian.third_realm_traveler.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "artilian:gaze_stone"
+    },
+    "title": {
+      "translate": "advancement.artilian.third_realm_traveler.title"
+    }
+  },
+  "requirements": [
+    [
+      "enter_third_realm"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

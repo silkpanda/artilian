@@ -118,10 +118,6 @@ public enum PetElement implements StringRepresentable {
         return this.strongAgainst;
     }
 
-    public Set<PetElement> weakAgainst() {
-        return this.weakAgainst;
-    }
-
     public MutableComponent displayName() {
         return Component.translatable("element.artilian." + this.serializedName)
                 .withStyle(Style.EMPTY.withColor(this.colorRgb));
@@ -213,7 +209,7 @@ public enum PetElement implements StringRepresentable {
             }
             case ELECTRIC -> {
                 target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0));
-                target.hurt(level.damageSources().magic(), 1.5F);
+                PetSignatureAbilities.hurtWithMagic(attacker, target, 1.5F);
             }
             case ICE -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
             case AIR -> {

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "item": "artilian:starlight_crystal"
+    },
+    "W": {
+      "item": "minecraft:purple_wool"
+    }
+  },
+  "pattern": [
+    " A ",
+    "W W",
+    "WCW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:chester_wizard_hat"
+  }
+}

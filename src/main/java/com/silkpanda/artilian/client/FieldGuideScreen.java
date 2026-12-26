@@ -14,18 +14,18 @@ import com.silkpanda.artilian.registry.ArtilianItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -33,16 +33,18 @@ import java.util.function.Supplier;
  * Illustrated, kid-friendly in-game guidebook screen styled with the {@code DESIGN.md} arcane
  * palette (#2B2338 canvas, #3A2F4D cards, #6A5A8C border, #FF9F38 rivets, #38D9C0 tip accent).
  */
-public class FieldGuideScreen extends Screen {
-    private static final int PANEL_WIDTH = 320;
-    private static final int PANEL_HEIGHT = 212;
+public class FieldGuideScreen extends PanelScreen {
+    private static final int MIN_WIDTH = 320;
+    private static final int MAX_WIDTH = 400;
+    private static final int MIN_HEIGHT = 212;
+    private static final int MAX_HEIGHT = 240;
+    private static final int SCREEN_MARGIN = 16;
     private static final int SIDEBAR_X_OFFSET = 6;
     private static final int SIDEBAR_WIDTH = 104;
     private static final int TAB_HEIGHT = 20;
     private static final int TAB_GAP = 2;
 
     private static final int PANE_X_OFFSET = 116;
-    private static final int PANE_WIDTH = 198;
 
     private static final int COLOR_CANVAS = 0xF22B2338;
     private static final int COLOR_CARD = 0xFF3A2F4D;
@@ -53,6 +55,8 @@ public class FieldGuideScreen extends Screen {
     private static final int COLOR_TEXT = 0xFFFFF6D6;
     private static final int COLOR_MUTED = 0xFFB4A9C8;
     private static final int COLOR_DONE = 0xFF4CD964;
+    private static final int TIP_PADDING = 6;
+
     private enum ViewMode {
         GUIDE,
         PROGRESS,
@@ -79,6 +83,8 @@ public class FieldGuideScreen extends Screen {
     private int bestiaryPageIndex;
     @Nullable
     private ResourceLocation selectedBestiaryId;
+    private int panelWidth = MIN_WIDTH;
+    private int panelHeight = MIN_HEIGHT;
     private Button prevButton;
     private Button nextButton;
     private Button progressToggleButton;
@@ -105,10 +111,12 @@ public class FieldGuideScreen extends Screen {
 
     @Override
     protected void init() {
-        int left = (this.width - PANEL_WIDTH) / 2;
-        int top = (this.height - PANEL_HEIGHT) / 2;
+        this.panelWidth = Mth.clamp(this.width - SCREEN_MARGIN, MIN_WIDTH, MAX_WIDTH);
+        this.panelHeight = Mth.clamp(this.height - SCREEN_MARGIN, MIN_HEIGHT, MAX_HEIGHT);
+        int left = (this.width - this.panelWidth) / 2;
+        int top = (this.height - this.panelHeight) / 2;
         int paneX = left + PANE_X_OFFSET;
-        int buttonY = top + 186;
+        int buttonY = top + this.panelHeight - 26;
 
         this.prevButton = this.addRenderableWidget(Button.builder(
                 Component.translatable("gui.artilian.field_guide.prev"),
@@ -125,28 +133,37 @@ public class FieldGuideScreen extends Screen {
         this.addRenderableWidget(Button.builder(
                 Component.translatable("gui.artilian.field_guide.done"),
                 btn -> this.onClose())
-                .bounds(paneX + PANE_WIDTH - 56, buttonY, 52, 18)
+                .bounds(paneX + paneWidth() - 56, buttonY, 52, 18)
                 .build());
 
         this.progressToggleButton = this.addRenderableWidget(Button.builder(
                 progressToggleLabel(),
                 btn -> toggleMode(ViewMode.PROGRESS))
-                .bounds(left + PANEL_WIDTH - 166, top + 2, 80, 16)
+                .bounds(left + this.panelWidth - 162, top + 2, 80, 16)
                 .build());
 
         this.bestiaryToggleButton = this.addRenderableWidget(Button.builder(
                 bestiaryToggleLabel(),
                 btn -> toggleMode(ViewMode.BESTIARY))
-                .bounds(left + PANEL_WIDTH - 82, top + 2, 76, 16)
+                .bounds(left + this.panelWidth - 80, top + 2, 76, 16)
                 .build());
 
         this.addRenderableWidget(Button.builder(
                 questsButtonLabel(),
                 btn -> QuestBoardScreen.open())
-                .bounds(left + PANEL_WIDTH - 224, top + 2, 54, 16)
+                .bounds(left + this.panelWidth - 212, top + 2, 48, 16)
                 .build());
 
         updateButtonStates();
+    }
+
+    private int paneWidth() {
+        return this.panelWidth - PANE_X_OFFSET - 6;
+    }
+
+    /** Lowest y, measured from the top of the pane, that stays clear of the navigation buttons. */
+    private int paneContentBottom() {
+        return this.panelHeight - 52;
     }
 
     private Component progressToggleLabel() {
@@ -367,8 +384,8 @@ public class FieldGuideScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button == 0) {
-            int left = (this.width - PANEL_WIDTH) / 2;
-            int top = (this.height - PANEL_HEIGHT) / 2;
+            int left = (this.width - this.panelWidth) / 2;
+            int top = (this.height - this.panelHeight) / 2;
             int tabX = left + SIDEBAR_X_OFFSET;
             int tabStartY = top + 24;
             if (this.viewMode == ViewMode.BESTIARY) {
@@ -395,7 +412,7 @@ public class FieldGuideScreen extends Screen {
                     int start = this.bestiaryPageIndex * BESTIARY_PER_PAGE;
                     int end = Math.min(entries.size(), start + BESTIARY_PER_PAGE);
                     int cardX = paneX + 6;
-                    int cardW = PANE_WIDTH - 12;
+                    int cardW = paneWidth() - 12;
                     int listY = paneY + 32;
                     int rowH = 24;
                     for (int i = start; i < end; i++) {
@@ -456,17 +473,17 @@ public class FieldGuideScreen extends Screen {
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
 
-        int left = (this.width - PANEL_WIDTH) / 2;
-        int top = (this.height - PANEL_HEIGHT) / 2;
+        int left = (this.width - this.panelWidth) / 2;
+        int top = (this.height - this.panelHeight) / 2;
 
         // Main outer panel + border + Sunsteel gold corner rivets
-        guiGraphics.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, COLOR_CANVAS);
-        guiGraphics.renderOutline(left, top, PANEL_WIDTH, PANEL_HEIGHT, COLOR_BORDER);
-        drawCornerRivets(guiGraphics, left, top, PANEL_WIDTH, PANEL_HEIGHT);
+        guiGraphics.fill(left, top, left + this.panelWidth, top + this.panelHeight, COLOR_CANVAS);
+        guiGraphics.renderOutline(left, top, this.panelWidth, this.panelHeight, COLOR_BORDER);
+        drawCornerRivets(guiGraphics, left, top, this.panelWidth, this.panelHeight);
 
         // Top title bar
-        guiGraphics.fill(left + 1, top + 1, left + PANEL_WIDTH - 1, top + 20, COLOR_CARD);
-        guiGraphics.fill(left + 1, top + 19, left + PANEL_WIDTH - 1, top + 20, COLOR_BORDER);
+        guiGraphics.fill(left + 1, top + 1, left + this.panelWidth - 1, top + 20, COLOR_CARD);
+        guiGraphics.fill(left + 1, top + 19, left + this.panelWidth - 1, top + 20, COLOR_BORDER);
         guiGraphics.drawString(this.font, this.title, left + 10, top + 6, COLOR_RIVET, true);
 
         int tabX = left + SIDEBAR_X_OFFSET;
@@ -504,10 +521,10 @@ public class FieldGuideScreen extends Screen {
         // Right content pane
         int paneX = left + PANE_X_OFFSET;
         int paneY = top + 24;
-        int paneHeight = 182;
+        int paneHeight = this.panelHeight - 30;
 
-        guiGraphics.fill(paneX, paneY, paneX + PANE_WIDTH, paneY + paneHeight, COLOR_CARD);
-        guiGraphics.renderOutline(paneX, paneY, PANE_WIDTH, paneHeight, COLOR_BORDER);
+        guiGraphics.fill(paneX, paneY, paneX + paneWidth(), paneY + paneHeight, COLOR_CARD);
+        guiGraphics.renderOutline(paneX, paneY, paneWidth(), paneHeight, COLOR_BORDER);
 
         if (this.progressToggleButton != null) {
             this.progressToggleButton.setMessage(progressToggleLabel());
@@ -518,7 +535,7 @@ public class FieldGuideScreen extends Screen {
 
         if (this.viewMode == ViewMode.PROGRESS) {
             List<Component> hoveredTooltip = renderProgressionPane(guiGraphics, paneX, paneY, mouseX, mouseY);
-            super.render(guiGraphics, mouseX, mouseY, partialTick);
+            renderWidgets(guiGraphics, mouseX, mouseY, partialTick);
             if (!hoveredTooltip.isEmpty()) {
                 guiGraphics.renderComponentTooltip(this.font, hoveredTooltip, mouseX, mouseY);
             }
@@ -526,7 +543,7 @@ public class FieldGuideScreen extends Screen {
         }
         if (this.viewMode == ViewMode.BESTIARY) {
             List<Component> hoveredTooltip = renderBestiaryPane(guiGraphics, paneX, paneY, mouseX, mouseY);
-            super.render(guiGraphics, mouseX, mouseY, partialTick);
+            renderWidgets(guiGraphics, mouseX, mouseY, partialTick);
             if (!hoveredTooltip.isEmpty()) {
                 guiGraphics.renderComponentTooltip(this.font, hoveredTooltip, mouseX, mouseY);
             }
@@ -550,7 +567,7 @@ public class FieldGuideScreen extends Screen {
                 this.pageIndex + 1,
                 chapter.pages().size());
         int counterW = this.font.width(pageCounter);
-        guiGraphics.drawString(this.font, pageCounter, paneX + PANE_WIDTH - counterW - 6, paneY + 6, COLOR_MUTED, false);
+        guiGraphics.drawString(this.font, pageCounter, paneX + paneWidth() - counterW - 6, paneY + 6, COLOR_MUTED, false);
 
         // Illustrated item showcase slots
         ItemStack hoveredStack = ItemStack.EMPTY;
@@ -569,35 +586,52 @@ public class FieldGuideScreen extends Screen {
             }
         }
 
-        // Wrapped summary & bullet points
-        int textX = paneX + 8;
-        int textY = paneY + 48;
-        int maxTextWidth = PANE_WIDTH - 16;
-
-        textY = drawWrapped(guiGraphics, Component.translatable(page.summaryKey()), textX, textY, maxTextWidth, COLOR_TEXT);
-        textY += 3;
-
+        // Summary, bullet points and tip box share one text size so nothing runs under the tip or the buttons
+        Component summary = Component.translatable(page.summaryKey());
+        List<Component> bullets = new ArrayList<>();
         for (String bulletKey : page.bulletKeys()) {
-            Component bullet = Component.literal("• ").withStyle(style -> style.withColor(chapter.accentColor()))
-                    .append(Component.translatable(bulletKey));
-            textY = drawWrapped(guiGraphics, bullet, textX, textY, maxTextWidth, COLOR_MUTED);
-            textY += 2;
+            bullets.add(Component.literal("• ").withStyle(style -> style.withColor(chapter.accentColor()))
+                    .append(Component.translatable(bulletKey)));
+        }
+        Component tipText = Component.translatable("gui.artilian.field_guide.tip_prefix")
+                .append(Component.translatable(page.tipKey()));
+        int textX = paneX + 8;
+        int textTop = paneY + 48;
+        int textWidth = paneWidth() - 16;
+        int tipWidth = paneWidth() - 20;
+        int bottom = paneY + paneContentBottom();
+        float scale = 1.0F;
+        while (textTop + pageTextHeight(summary, bullets, tipText, textWidth, tipWidth, scale) > bottom
+                && canShrink(scale)) {
+            scale = shrink(scale);
+        }
+
+        float textY = drawWrapped(guiGraphics, summary, textX, textTop, textWidth, COLOR_TEXT, scale) + 3;
+        for (Component bullet : bullets) {
+            textY = drawWrapped(guiGraphics, bullet, textX, textY, textWidth, COLOR_MUTED, scale) + 2;
         }
 
         // Highlighted Tip box above navigation buttons
-        int tipY = paneY + 128;
-        int tipH = 30;
-        guiGraphics.fill(paneX + 6, tipY, paneX + PANE_WIDTH - 6, tipY + tipH, 0xFF2B2338);
-        guiGraphics.renderOutline(paneX + 6, tipY, PANE_WIDTH - 12, tipH, COLOR_TIP_ACCENT);
-        Component tipText = Component.translatable("gui.artilian.field_guide.tip_prefix")
-                .append(Component.translatable(page.tipKey()));
-        drawWrapped(guiGraphics, tipText, paneX + 10, tipY + 4, PANE_WIDTH - 20, COLOR_TIP_ACCENT);
+        int tipH = Mth.ceil(textHeight(tipText, tipWidth, scale)) + TIP_PADDING;
+        int tipY = bottom - tipH;
+        guiGraphics.fill(paneX + 6, tipY, paneX + paneWidth() - 6, tipY + tipH, 0xFF2B2338);
+        guiGraphics.renderOutline(paneX + 6, tipY, paneWidth() - 12, tipH, COLOR_TIP_ACCENT);
+        drawWrapped(guiGraphics, tipText, paneX + 10, tipY + 4, tipWidth, COLOR_TIP_ACCENT, scale);
 
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
+        renderWidgets(guiGraphics, mouseX, mouseY, partialTick);
 
         if (!hoveredStack.isEmpty()) {
             guiGraphics.renderTooltip(this.font, hoveredStack, mouseX, mouseY);
         }
+    }
+
+    private float pageTextHeight(
+            Component summary, List<Component> bullets, Component tip, int textWidth, int tipWidth, float scale) {
+        float height = textHeight(summary, textWidth, scale) + 3;
+        for (Component bullet : bullets) {
+            height += textHeight(bullet, textWidth, scale) + 2;
+        }
+        return height + Mth.ceil(textHeight(tip, tipWidth, scale)) + TIP_PADDING;
     }
 
     private List<Component> renderProgressionPane(GuiGraphics guiGraphics, int paneX, int paneY, int mouseX, int mouseY) {
@@ -615,12 +649,12 @@ public class FieldGuideScreen extends Screen {
 
         Component counter = Component.translatable("gui.artilian.progression.counter", completed, total);
         int counterW = this.font.width(counter);
-        guiGraphics.drawString(this.font, counter, paneX + PANE_WIDTH - counterW - 6, paneY + 5, COLOR_RIVET, false);
+        guiGraphics.drawString(this.font, counter, paneX + paneWidth() - counterW - 6, paneY + 5, COLOR_RIVET, false);
 
         // Progress bar
         int barX = paneX + 8;
         int barY = paneY + 17;
-        int barW = PANE_WIDTH - 16;
+        int barW = paneWidth() - 16;
         int barH = 6;
         guiGraphics.fill(barX, barY, barX + barW, barY + barH, 0xFF2B2338);
         int fillW = Math.round(barW * (completed / (float) total));
@@ -632,7 +666,7 @@ public class FieldGuideScreen extends Screen {
         // Next Adventure highlight card
         int cardX = paneX + 6;
         int cardY = paneY + 26;
-        int cardW = PANE_WIDTH - 12;
+        int cardW = paneWidth() - 12;
         int cardH = 34;
         guiGraphics.fill(cardX, cardY, cardX + cardW, cardY + cardH, 0xFF2B2338);
         guiGraphics.renderOutline(cardX, cardY, cardW, cardH, COLOR_RIVET);
@@ -643,8 +677,9 @@ public class FieldGuideScreen extends Screen {
             Component nextTitle = Component.translatable("gui.artilian.progression.next_adventure")
                     .append(": ")
                     .append(Component.translatable(nextMilestone.titleKey()));
-            guiGraphics.drawString(this.font, nextTitle, cardX + 24, cardY + 4, COLOR_RIVET, false);
-            drawWrapped(guiGraphics, Component.translatable(nextMilestone.hintKey()), cardX + 24, cardY + 14, cardW - 28, COLOR_MUTED);
+            drawFitted(guiGraphics, nextTitle, cardX + 24, cardY + 4, cardW - 28, 10, COLOR_RIVET);
+            drawFitted(guiGraphics, Component.translatable(nextMilestone.hintKey()),
+                    cardX + 24, cardY + 14, cardW - 28, 20, COLOR_MUTED);
         } else {
             drawWrapped(guiGraphics, Component.translatable("gui.artilian.progression.all_complete"),
                     cardX + 6, cardY + 8, cardW - 12, COLOR_DONE);
@@ -760,11 +795,11 @@ public class FieldGuideScreen extends Screen {
 
         Component counter = Component.translatable("gui.artilian.bestiary.counter", seen, total, mastered);
         int counterW = this.font.width(counter);
-        guiGraphics.drawString(this.font, counter, paneX + PANE_WIDTH - counterW - 6, paneY + 5, COLOR_RIVET, false);
+        guiGraphics.drawString(this.font, counter, paneX + paneWidth() - counterW - 6, paneY + 5, COLOR_RIVET, false);
 
         int barX = paneX + 8;
         int barY = paneY + 17;
-        int barW = PANE_WIDTH - 16;
+        int barW = paneWidth() - 16;
         int barH = 6;
         guiGraphics.fill(barX, barY, barX + barW, barY + barH, 0xFF2B2338);
         int fillW = Math.round(barW * (seen / (float) total));
@@ -778,7 +813,7 @@ public class FieldGuideScreen extends Screen {
         List<Component> tooltip = List.of();
 
         int cardX = paneX + 6;
-        int cardW = PANE_WIDTH - 12;
+        int cardW = paneWidth() - 12;
         int listY = paneY + 32;
         int rowH = 24;
         for (int i = start; i < end; i++) {
@@ -830,7 +865,7 @@ public class FieldGuideScreen extends Screen {
 
         Component statusComp = statusBadgeLabel(entry, status);
         int statusW = this.font.width(statusComp);
-        guiGraphics.drawString(this.font, statusComp, paneX + PANE_WIDTH - statusW - 8, paneY + 6,
+        guiGraphics.drawString(this.font, statusComp, paneX + paneWidth() - statusW - 8, paneY + 6,
                 status.isMastered() ? COLOR_RIVET : (status.isDiscovered() ? COLOR_DONE : COLOR_MUTED), false);
 
         guiGraphics.renderItem(new ItemStack(entry.iconItem().get()), paneX + 8, paneY + 22);
@@ -842,7 +877,7 @@ public class FieldGuideScreen extends Screen {
                 paneX + 28, paneY + 33, entry.category().accentColor(), false);
 
         int y = paneY + 46;
-        int maxW = PANE_WIDTH - 16;
+        int maxW = paneWidth() - 16;
 
         if (!status.isDiscovered()) {
             drawWrapped(guiGraphics, Component.translatable("gui.artilian.bestiary.undiscovered_hint"),
@@ -882,10 +917,11 @@ public class FieldGuideScreen extends Screen {
         }
 
         // Tip box at bottom
-        int tipY = paneY + 132;
-        guiGraphics.fill(paneX + 6, tipY, paneX + PANE_WIDTH - 6, tipY + 26, 0xFF2B2338);
-        guiGraphics.renderOutline(paneX + 6, tipY, PANE_WIDTH - 12, 26, COLOR_TIP_ACCENT);
-        drawWrapped(guiGraphics, Component.translatable(entry.tipKey()), paneX + 10, tipY + 4, PANE_WIDTH - 20, COLOR_TIP_ACCENT);
+        int tipY = paneY + paneContentBottom() - 26;
+        guiGraphics.fill(paneX + 6, tipY, paneX + paneWidth() - 6, tipY + 26, 0xFF2B2338);
+        guiGraphics.renderOutline(paneX + 6, tipY, paneWidth() - 12, 26, COLOR_TIP_ACCENT);
+        drawFitted(guiGraphics, Component.translatable(entry.tipKey()),
+                paneX + 10, tipY + 4, paneWidth() - 20, 20, COLOR_TIP_ACCENT);
     }
 
     private Component formatElementSummary(BestiaryCatalog.Entry entry) {
@@ -928,13 +964,7 @@ public class FieldGuideScreen extends Screen {
     }
 
     private int drawWrapped(GuiGraphics guiGraphics, Component text, int x, int y, int width, int color) {
-        List<FormattedCharSequence> lines = this.font.split(text, width);
-        int cursorY = y;
-        for (FormattedCharSequence line : lines) {
-            guiGraphics.drawString(this.font, line, x, cursorY, color, false);
-            cursorY += 10;
-        }
-        return cursorY;
+        return Math.round(drawWrapped(guiGraphics, text, x, y, width, color, 1.0F));
     }
 
     private static void drawCornerRivets(GuiGraphics guiGraphics, int x, int y, int width, int height) {

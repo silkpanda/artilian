@@ -2,6 +2,8 @@
   "values": [
     "artilian:starlight_slate_wall",
     "artilian:gaze_stone_wall",
-    "artilian:primal_basalt_wall"
+    "artilian:primal_basalt_wall",
+    "artilian:thunderstone_wall",
+    "artilian:charged_thunderstone_wall"
   ]
 }

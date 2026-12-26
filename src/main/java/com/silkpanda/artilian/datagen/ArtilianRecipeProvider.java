@@ -38,6 +38,66 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_gold_nugget", has(Items.GOLD_NUGGET))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.CHESTER_POUCH_UPGRADE.get())
+                .pattern("LCL")
+                .pattern("LSL")
+                .pattern("LLL")
+                .define('L', Items.LEATHER)
+                .define('C', Items.CHEST)
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.CHESTER_MAGNET_CHARM.get())
+                .pattern("I I")
+                .pattern("S S")
+                .pattern(" C ")
+                .define('I', Items.IRON_INGOT)
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.CHESTER_EXPLORER_HAT.get())
+                .pattern(" L ")
+                .pattern("LGL")
+                .define('L', Items.LEATHER)
+                .define('G', Items.GOLD_NUGGET)
+                .unlockedBy("has_leather", has(Items.LEATHER))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.CHESTER_CROWN.get())
+                .pattern("S S")
+                .pattern("SCS")
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.CHESTER_WIZARD_HAT.get())
+                .pattern(" A ")
+                .pattern("W W")
+                .pattern("WCW")
+                .define('A', Items.AMETHYST_SHARD)
+                .define('W', Items.PURPLE_WOOL)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ArtilianItems.CHESTER_STARLIGHT_PAINT.get())
+                .requires(Items.BUCKET)
+                .requires(ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .requires(Items.BLUE_DYE)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ArtilianItems.CHESTER_DRAGONSCALE_PAINT.get())
+                .requires(Items.BUCKET)
+                .requires(ArtilianItems.DRAGON_SCALE.get())
+                .requires(Items.GREEN_DYE)
+                .unlockedBy("has_dragon_scale", has(ArtilianItems.DRAGON_SCALE.get()))
+                .save(output);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ArtilianItems.FIELD_GUIDE.get())
                 .requires(Items.BOOK)
                 .requires(Items.GOLD_NUGGET)
@@ -61,6 +121,34 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
                 .define('A', Items.AMETHYST_SHARD)
                 .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ArtilianItems.EVOLUTION_SHARD.get(), 2)
+                .requires(ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .requires(ArtilianItems.SUNSTEEL_INGOT.get())
+                .requires(Items.AMETHYST_SHARD)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.EVOLUTION_STONE.get())
+                .pattern(" S ")
+                .pattern("SCS")
+                .pattern(" S ")
+                .define('S', ArtilianItems.EVOLUTION_SHARD.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .unlockedBy("has_evolution_shard", has(ArtilianItems.EVOLUTION_SHARD.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.DRAGON_SADDLE.get())
+                .pattern("LDL")
+                .pattern("ISI")
+                .pattern(" C ")
+                .define('L', Items.LEATHER)
+                .define('D', ArtilianItems.DRAGON_SCALE.get())
+                .define('I', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('S', Items.SADDLE)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .unlockedBy("has_dragon_scale", has(ArtilianItems.DRAGON_SCALE.get()))
                 .save(output);
 
         List<ItemLike> sunsteelSmeltables = List.of(
@@ -149,6 +237,8 @@ public class ArtilianRecipeProvider extends RecipeProvider {
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, primalBasaltStairs, primalBasalt);
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, primalBasaltSlab, primalBasalt, 2);
         stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, primalBasaltWall, primalBasalt);
+
+        darkSkyRecipes(output);
 
         ItemLike ocularPlanks = ArtilianBlocks.OCULAR_PLANKS.get();
         stairBuilder(ArtilianBlocks.OCULAR_STAIRS.get(), Ingredient.of(ocularPlanks))
@@ -273,6 +363,166 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .define('M', ArtilianItems.AMBER_MOSS_ITEM.get())
                 .define('B', Items.BLAZE_POWDER)
                 .unlockedBy("has_dragon_scale", has(ArtilianItems.DRAGON_SCALE.get()))
+                .save(output);
+
+        // Phase 8 Stage 4: Pet Battle Arena
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.PET_BATTLE_ARENA_ITEM.get())
+                .pattern("SCS")
+                .pattern("BTB")
+                .pattern("BBB")
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('B', net.minecraft.world.level.block.Blocks.STONE_BRICKS)
+                .define('T', ArtilianItems.BIOME_TREAT.get())
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        // Phase 10 Stage 1: Mech Assembly Bay & Recall Beacon
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.MECH_BAY_ITEM.get())
+                .pattern("GCG")
+                .pattern("IRI")
+                .pattern("BBB")
+                .define('G', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('I', Items.IRON_INGOT)
+                .define('R', Items.REDSTONE)
+                .define('B', ArtilianItems.SUNSTEEL_BLOCK_ITEM.get())
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.MECH_RECALL_BEACON.get())
+                .pattern(" C ")
+                .pattern("GRG")
+                .pattern(" I ")
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('G', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('R', Items.REDSTONE)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
+        // Phase 10 Stage 4: Material Chassis Tier Upgrade Kits
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.STARLIGHT_MECH_UPGRADE.get())
+                .pattern("CSC")
+                .pattern("GRG")
+                .pattern("CSC")
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('G', Items.IRON_INGOT)
+                .define('R', Items.REDSTONE)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.PRISMATIC_MECH_UPGRADE.get())
+                .pattern("PBP")
+                .pattern("CRC")
+                .pattern("SSS")
+                .define('P', ArtilianItems.PRISM_CORE.get())
+                .define('B', ArtilianItems.STARLIGHT_CRYSTAL_BLOCK_ITEM.get())
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('R', Items.REDSTONE)
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .unlockedBy("has_prism_core", has(ArtilianItems.PRISM_CORE.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.DRAGONSCALE_MECH_UPGRADE.get())
+                .pattern("DDD")
+                .pattern("BRB")
+                .pattern("SBS")
+                .define('D', ArtilianItems.DRAGON_SCALE.get())
+                .define('B', ArtilianItems.BRIMSTONE_DOUBLOON.get())
+                .define('R', Items.REDSTONE_BLOCK)
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .unlockedBy("has_dragon_scale", has(ArtilianItems.DRAGON_SCALE.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ArtilianItems.TWIN_STAR_MECH_UPGRADE.get())
+                .pattern("LTL")
+                .pattern("HRH")
+                .pattern("DDD")
+                .define('T', ArtilianItems.TWIN_STAR_CORE.get())
+                .define('L', ArtilianItems.ALL_SEERS_LENS.get())
+                .define('H', ArtilianItems.SOVEREIGNS_EMBER_HEART.get())
+                .define('R', ArtilianItems.STARLIGHT_CRYSTAL_BLOCK_ITEM.get())
+                .define('D', ArtilianItems.DRAGON_SCALE.get())
+                .unlockedBy("has_twin_star_core", has(ArtilianItems.TWIN_STAR_CORE.get()))
+                .save(output);
+
+        // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.TROPHY_PEDESTAL_ITEM.get())
+                .pattern(" G ")
+                .pattern(" S ")
+                .pattern("LLL")
+                .define('G', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('S', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('L', ArtilianItems.STARLIGHT_SLATE_ITEM.get())
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.PET_BED_ITEM.get())
+                .pattern("W W")
+                .pattern("WCW")
+                .pattern("PPP")
+                .define('W', ItemTags.WOOL)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('P', ArtilianItems.EMBERWOOD_PLANKS_ITEM.get())
+                .unlockedBy("has_emberwood_planks", has(ArtilianItems.EMBERWOOD_PLANKS_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.PET_PERCH_ITEM.get())
+                .pattern("PSP")
+                .pattern(" G ")
+                .pattern(" P ")
+                .define('P', ArtilianItems.CRYSTAL_CANOPY_PLANKS_ITEM.get())
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('G', Items.STICK)
+                .unlockedBy("has_crystal_canopy_planks", has(ArtilianItems.CRYSTAL_CANOPY_PLANKS_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.DISPLAY_RACK_ITEM.get())
+                .pattern("SGS")
+                .pattern("P P")
+                .pattern("PPP")
+                .define('S', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('G', Items.STICK)
+                .define('P', ItemTags.PLANKS)
+                .unlockedBy("has_sunsteel", has(ArtilianItems.SUNSTEEL_INGOT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.CRYSTAL_LANTERN_ITEM.get())
+                .pattern("NNN")
+                .pattern("NBN")
+                .pattern("NNN")
+                .define('N', Items.IRON_NUGGET)
+                .define('B', ArtilianItems.CRYSTAL_BLOOM_ITEM.get())
+                .unlockedBy("has_crystal_bloom", has(ArtilianItems.CRYSTAL_BLOOM_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.EMBER_LANTERN_ITEM.get())
+                .pattern("NNN")
+                .pattern("NBN")
+                .pattern("NNN")
+                .define('N', Items.IRON_NUGGET)
+                .define('B', ArtilianItems.EMBER_BLOOM_ITEM.get())
+                .unlockedBy("has_ember_bloom", has(ArtilianItems.EMBER_BLOOM_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.EYE_LANTERN_ITEM.get())
+                .pattern("NNN")
+                .pattern("NBN")
+                .pattern("NNN")
+                .define('N', Items.IRON_NUGGET)
+                .define('B', ArtilianItems.BLINKING_EYE_BLOCK_ITEM.get())
+                .unlockedBy("has_blinking_eye_block", has(ArtilianItems.BLINKING_EYE_BLOCK_ITEM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianItems.DRAGON_LANTERN_ITEM.get())
+                .pattern("NNN")
+                .pattern("NBN")
+                .pattern("NNN")
+                .define('N', Items.GOLD_NUGGET)
+                .define('B', ArtilianItems.AMBER_MOSS_ITEM.get())
+                .unlockedBy("has_amber_moss", has(ArtilianItems.AMBER_MOSS_ITEM.get()))
                 .save(output);
     }
 
@@ -407,6 +657,60 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    private static void darkSkyRecipes(RecipeOutput output) {
+        ItemLike planks = ArtilianBlocks.BOLTWOOD_PLANKS.get();
+        logToPlanks(output, ArtilianBlocks.BOLTWOOD_LOG.get(), planks);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, planks, 4)
+                .requires(ArtilianBlocks.BOLTWOOD_LOG_FACE.get())
+                .unlockedBy("has_screaming_log", has(ArtilianBlocks.BOLTWOOD_LOG_FACE.get()))
+                .save(output, ArtilianMod.id("boltwood_planks_from_screaming_log"));
+        stairBuilder(ArtilianBlocks.BOLTWOOD_STAIRS.get(), Ingredient.of(planks))
+                .unlockedBy(getHasName(planks), has(planks))
+                .save(output);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.BOLTWOOD_SLAB.get(), planks);
+        fenceBuilder(ArtilianBlocks.BOLTWOOD_FENCE.get(), Ingredient.of(planks))
+                .unlockedBy(getHasName(planks), has(planks))
+                .save(output);
+
+        ItemLike stone = ArtilianBlocks.THUNDERSTONE.get();
+        ItemLike charged = ArtilianBlocks.CHARGED_THUNDERSTONE.get();
+        ItemLike stormglass = ArtilianBlocks.STORMGLASS.get();
+        stairBuilder(ArtilianBlocks.THUNDERSTONE_STAIRS.get(), Ingredient.of(stone))
+                .unlockedBy(getHasName(stone), has(stone))
+                .save(output);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_SLAB.get(), stone);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.STORM_TURF_SLAB.get(), ArtilianBlocks.STORM_TURF.get());
+        wall(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_WALL.get(), stone);
+        wall(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.CHARGED_THUNDERSTONE_WALL.get(), charged);
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_STAIRS.get(), stone);
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_SLAB.get(), stone, 2);
+        stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ArtilianBlocks.THUNDERSTONE_WALL.get(), stone);
+        stonecutterResultFromBase(output, RecipeCategory.DECORATIONS, ArtilianBlocks.GRAVESTONE.get(), stone);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, stormglass, 8)
+                .pattern("GGG")
+                .pattern("GCG")
+                .pattern("GGG")
+                .define('G', Items.GLASS)
+                .define('C', charged)
+                .unlockedBy(getHasName(charged), has(charged))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianBlocks.STORMGLASS_PANE.get(), 16)
+                .pattern("GGG")
+                .pattern("GGG")
+                .define('G', stormglass)
+                .unlockedBy(getHasName(stormglass), has(stormglass))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ArtilianBlocks.STORM_LANTERN.get())
+                .pattern(" P ")
+                .pattern("PCP")
+                .pattern(" P ")
+                .define('P', planks)
+                .define('C', charged)
+                .unlockedBy(getHasName(charged), has(charged))
+                .save(output);
+    }
+
     private static void wandRecipes(RecipeOutput output) {
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ArtilianItems.SPARK_WAND.get())
                 .pattern("  C")
@@ -457,6 +761,60 @@ public class ArtilianRecipeProvider extends RecipeProvider {
                 .define('B', Items.BLAZE_POWDER)
                 .define('S', Items.STICK)
                 .unlockedBy("has_brimstone_doubloon", has(ArtilianItems.BRIMSTONE_DOUBLOON.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.MANA_CRYSTAL.get())
+                .pattern(" S ")
+                .pattern("CAC")
+                .pattern(" S ")
+                .define('S', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('C', Items.AMETHYST_SHARD)
+                .define('A', ArtilianItems.SUNSTEEL_INGOT.get())
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ArtilianItems.FROST_BLOSSOM_STAFF.get())
+                .pattern(" BC")
+                .pattern(" NB")
+                .pattern("S  ")
+                .define('B', Items.BLUE_ICE)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('N', Items.SNOWBALL)
+                .define('S', Items.STICK)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ArtilianItems.BUBBLE_BOUNCE_WAND.get())
+                .pattern(" LC")
+                .pattern(" FL")
+                .pattern("S  ")
+                .define('L', Items.SLIME_BALL)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('F', Items.FEATHER)
+                .define('S', Items.STICK)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ArtilianItems.STARFALL_LANTERN_STAFF.get())
+                .pattern(" LC")
+                .pattern(" GL")
+                .pattern("S  ")
+                .define('L', Items.LANTERN)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('G', ArtilianItems.SUNSTEEL_INGOT.get())
+                .define('S', Items.STICK)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ArtilianItems.STARLIGHT_VORTEX_STAFF.get())
+                .pattern(" EC")
+                .pattern(" AE")
+                .pattern("S  ")
+                .define('E', Items.ENDER_PEARL)
+                .define('C', ArtilianItems.STARLIGHT_CRYSTAL.get())
+                .define('A', Items.AMETHYST_SHARD)
+                .define('S', Items.STICK)
+                .unlockedBy("has_starlight_crystal", has(ArtilianItems.STARLIGHT_CRYSTAL.get()))
                 .save(output);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ArtilianItems.GAZING_EYE.get())

@@ -24,9 +24,34 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("message.artilian.chester.sleeping", "Chester is sleeping. Shh!");
         this.add("message.artilian.chester.awake", "Chester is awake!");
         this.add("message.artilian.chester.lost", "Chester got lost! Blow your Chester Whistle to call him back.");
+        this.add("message.artilian.chester.upgrades_disabled", "Chester upgrades are currently disabled.");
+        this.add("message.artilian.chester.pouch_upgraded", "Chester's Pouch expanded to 54 slots!");
+        this.add("message.artilian.chester.pouch_already_upgraded", "Chester already has the 54-slot Pouch Upgrade!");
+        this.add("message.artilian.chester.magnet_installed", "Chester Magnet Charm installed and ON!");
+        this.add("message.artilian.chester.magnet_on", "Chester Pickup Magnet: ON");
+        this.add("message.artilian.chester.magnet_off", "Chester Pickup Magnet: OFF");
+        this.add("message.artilian.chester.hat_equipped", "Chester put on: %s");
+        this.add("message.artilian.chester.hat_removed", "Chester took off his hat.");
+        this.add("message.artilian.chester.theme_applied", "Chester painted: %s");
+        this.add("chester_hat.artilian.none", "No Hat");
+        this.add("chester_theme.artilian.oak", "Classic Oak");
 
         this.addItem(ArtilianItems.CHESTER_WHISTLE, "Chester Whistle");
-        this.add("item.artilian.chester_whistle.tooltip", "Calls Chester");
+        this.add("item.artilian.chester_whistle.tooltip", "Calls Chester (Shift+Right-Click Chester with Magnet installed to toggle)");
+        this.addItem(ArtilianItems.CHESTER_POUCH_UPGRADE, "Chester Pouch Upgrade");
+        this.add("tooltip.artilian.chester_pouch_upgrade", "Right-Click your Chester to expand storage from 27 to 54 slots");
+        this.addItem(ArtilianItems.CHESTER_MAGNET_CHARM, "Chester Magnet Charm");
+        this.add("tooltip.artilian.chester_magnet_charm", "Right-Click your Chester to install/toggle automatic item pickup");
+        this.addItem(ArtilianItems.CHESTER_EXPLORER_HAT, "Chester Explorer Hat");
+        this.add("tooltip.artilian.chester_explorer_hat", "Right-Click your Chester to equip or remove an Explorer Hat");
+        this.addItem(ArtilianItems.CHESTER_CROWN, "Chester Royal Crown");
+        this.add("tooltip.artilian.chester_crown", "Right-Click your Chester to equip or remove a Royal Crown");
+        this.addItem(ArtilianItems.CHESTER_WIZARD_HAT, "Chester Wizard Hat");
+        this.add("tooltip.artilian.chester_wizard_hat", "Right-Click your Chester to equip or remove a Wizard Hat");
+        this.addItem(ArtilianItems.CHESTER_STARLIGHT_PAINT, "Starlight Chester Paint");
+        this.add("tooltip.artilian.chester_starlight_paint", "Right-Click your Chester to toggle Starlight Slate paint");
+        this.addItem(ArtilianItems.CHESTER_DRAGONSCALE_PAINT, "Dragonscale Chester Paint");
+        this.add("tooltip.artilian.chester_dragonscale_paint", "Right-Click your Chester to toggle Dragonscale paint");
         this.addItem(ArtilianItems.CHESTER_SPAWN_EGG, "Chester Spawn Egg");
 
         this.addBlock(ArtilianBlocks.SUNSTEEL_ORE, "Sunsteel Ore");
@@ -131,6 +156,18 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("item.artilian.prism_nova_staff.tooltip", "40 Mana — Radiant starlight shockwave!");
         this.addItem(ArtilianItems.BRIMSTONE_METEOR_STAFF, "Brimstone Meteor Staff");
         this.add("item.artilian.brimstone_meteor_staff.tooltip", "45 Mana — Calls a safe fiery meteor!");
+        this.addItem(ArtilianItems.MANA_CRYSTAL, "Mana Crystal");
+        this.add("item.artilian.mana_crystal.tooltip", "+%s Max Mana permanently (up to %s crystals / %s max)");
+        this.addItem(ArtilianItems.FROST_BLOSSOM_STAFF, "Frost Blossom Staff");
+        this.add("item.artilian.frost_blossom_staff.tooltip", "25 Mana — Chills and slows foes in a frost ring!");
+        this.addItem(ArtilianItems.BUBBLE_BOUNCE_WAND, "Bubble Bounce Wand");
+        this.add("item.artilian.bubble_bounce_wand.tooltip", "20 Mana — Floats foes & boosts allies' jump!");
+        this.addItem(ArtilianItems.STARFALL_LANTERN_STAFF, "Starfall Lantern Staff");
+        this.add("item.artilian.starfall_lantern_staff.tooltip", "35 Mana — Drops starbeams & lights the night!");
+        this.addItem(ArtilianItems.STARLIGHT_VORTEX_STAFF, "Starlight Vortex Staff");
+        this.add("item.artilian.starlight_vortex_staff.tooltip", "40 Mana — Pulls foes into a swirling starlight vortex!");
+        this.add("message.artilian.mana_crystal.upgraded", "Max Mana increased to %s! (%s/%s Mana Crystals)");
+        this.add("message.artilian.mana_crystal.maxed", "Your Mana pool is already at maximum (%s)!");
         this.add("message.artilian.mana.not_enough", "Need %s Mana (have %s)");
         this.add("hud.artilian.mana", "%s / %s");
         this.add("hud.artilian.armor_set.sunsteel", "Sunsteel %s/4");
@@ -203,6 +240,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addEntityType(ArtilianEntities.ZAPKIN, "Zapkin");
         this.addEntityType(ArtilianEntities.FANGWING, "Fangwing");
         this.addEntityType(ArtilianEntities.VINER, "Viner");
+        this.addEntityType(ArtilianEntities.SOLARWING, "Solarwing");
         this.addItem(ArtilianItems.CRYSTAL_FOX_SPAWN_EGG, "Crystal Fox Spawn Egg");
         this.addItem(ArtilianItems.SHADOW_WISP_SPAWN_EGG, "Shadow Wisp Spawn Egg");
         this.addItem(ArtilianItems.CINDER_CRAG_SPAWN_EGG, "Cinder Crag Spawn Egg");
@@ -217,6 +255,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.addItem(ArtilianItems.ZAPKIN_SPAWN_EGG, "Zapkin Spawn Egg");
         this.addItem(ArtilianItems.FANGWING_SPAWN_EGG, "Fangwing Spawn Egg");
         this.addItem(ArtilianItems.VINER_SPAWN_EGG, "Viner Spawn Egg");
+        this.addItem(ArtilianItems.SOLARWING_SPAWN_EGG, "Solarwing Spawn Egg");
         // Phase 2 Stage 6: Structure Enemies
         this.addEntityType(ArtilianEntities.PRISM_SENTINEL, "Prism Sentinel");
         this.addEntityType(ArtilianEntities.CINDER_RAIDER, "Cinder Raider");
@@ -256,6 +295,9 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         // Phase 4 Stage 4: Blinky Pet
         this.addEntityType(ArtilianEntities.BLINKY, "Blinky");
         this.addItem(ArtilianItems.BLINKY_SPAWN_EGG, "Blinky Spawn Egg");
+        // Starlight Star Bright Pet
+        this.addEntityType(ArtilianEntities.STARLIGHT_STAR_BRIGHT, "Starlight Star Bright");
+        this.addItem(ArtilianItems.STARLIGHT_STAR_BRIGHT_SPAWN_EGG, "Starlight Star Bright Spawn Egg");
         // Phase 4 Stage 6: The Great All-Seer
         this.addEntityType(ArtilianEntities.GREAT_ALL_SEER, "The Great All-Seer");
         this.addItem(ArtilianItems.GREAT_ALL_SEER_SPAWN_EGG, "Great All-Seer Spawn Egg");
@@ -276,6 +318,49 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("tooltip.artilian.crystal.fainted", "Resting safely — Hold Biome Treat to wake (%s)");
         this.add("tooltip.artilian.crystal.progression", "Lv. %s (%s/%s XP) • Bond: %s/100 (%s)");
         this.add("tooltip.artilian.crystal.progression_max", "Lv. %s (MAX) • Bond: %s/100 (%s)");
+        this.add("tooltip.artilian.crystal.evolved", "★ Evolved Form");
+        this.add("tooltip.artilian.crystal.ready_to_evolve", "Ready to evolve with an Evolution Stone!");
+        this.add("tooltip.artilian.crystal.adult_mount", "★ Rideable Adult Dragon Mount");
+        this.add("tooltip.artilian.crystal.ready_to_mount", "Ready to saddle with a Dragon Saddle!");
+        this.add("item.artilian.evolution_shard", "Evolution Shard");
+        this.add("item.artilian.evolution_stone", "Evolution Stone");
+        this.add("item.artilian.evolution_stone.tooltip", "Evolves eligible Level 10+ Devoted pets into their Evolved Form");
+        this.add("item.artilian.dragon_saddle", "Dragon Saddle");
+        this.add("item.artilian.dragon_saddle.tooltip", "Grows an eligible Level 8+ Bonded (40+) dragonling into a rideable adult mount");
+        this.add("item.artilian.dragon_saddle.controls", "Fly: Space to climb, C to descend, Shift to dismount safely");
+        this.add("key.categories.artilian", "Adventures in Artilian");
+        this.add("key.artilian.dragon_descend", "Dragon Mount Descend");
+        this.add("entity.artilian.canopy_dragonling.adult", "Canopy Sky-Wyvern");
+        this.add("entity.artilian.amber_dragonling.adult", "Amber Flame-Wyvern");
+        this.add("entity.artilian.storm_dragonling.adult", "Storm Sky-Dragon");
+        this.add("message.artilian.dragon_saddle.dragons_only", "Dragon Saddles only fit hatched Canopy, Amber, or Storm dragonlings!");
+        this.add("message.artilian.dragon_mount.disabled", "Dragon mounting is currently disabled.");
+        this.add("message.artilian.dragon_mount.must_be_tamed", "Capture and tame %s with a Capture Crystal first!");
+        this.add("message.artilian.dragon_mount.already_grown", "%s is already a saddled adult dragon mount!");
+        this.add("message.artilian.dragon_mount.requirements", "%s needs Level %s+ and Friendship %s+ (Bonded) to grow!");
+        this.add("message.artilian.dragon_mount.grown", "🐉 %s grew into a rideable %s! Right-click to fly!");
+        this.add("message.artilian.dragon_mount.controls", "Space: Climb • C: Descend • Shift: Safe Dismount");
+        this.add("entity.artilian.crystal_fox.evolved", "Prismtail Fox");
+        this.add("entity.artilian.ember_drake.evolved", "Solarwing Drake");
+        this.add("entity.artilian.galecorn.evolved", "Tempestcorn");
+        this.add("entity.artilian.cinder_crag.evolved", "Magma Titan");
+        this.add("entity.artilian.zaphox.evolved", "Voltphox");
+        this.add("entity.artilian.peepkin.evolved", "Starweaver");
+        this.add("entity.artilian.sunbeam.evolved", "Solarchon");
+        this.add("entity.artilian.blinky.evolved", "Stargazer");
+        this.add("entity.artilian.viner.evolved", "Tidebloom");
+        this.add("entity.artilian.prismling.evolved", "Prismarch");
+        this.add("entity.artilian.flurrywing.evolved", "Glaciara");
+        this.add("entity.artilian.frogduck.evolved", "Tidequack");
+        this.add("entity.artilian.zapkin.evolved", "Voltkin");
+        this.add("entity.artilian.shadow_wisp.evolved", "Umbrax");
+        this.add("entity.artilian.fangwing.evolved", "Dreadwing");
+        this.add("message.artilian.evolution.must_be_tamed", "Tame %s with a Capture Crystal before evolving it!");
+        this.add("message.artilian.evolution.not_supported", "%s doesn't have an Evolved Form yet!");
+        this.add("message.artilian.evolution.already_evolved", "%s has already reached its Evolved Form!");
+        this.add("message.artilian.evolution.requirements", "%s needs Level %s+ and Friendship %s+ (Devoted) to evolve!");
+        this.add("message.artilian.evolution.disabled", "Pet evolution is currently disabled.");
+        this.add("message.artilian.evolution.success", "✨ %s evolved into %s!");
         this.add("tooltip.artilian.pet.bond.buddy", "Buddy");
         this.add("tooltip.artilian.pet.bond.trusted", "Trusted");
         this.add("tooltip.artilian.pet.bond.devoted", "Devoted");
@@ -339,6 +424,51 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         // Phase 5 Stage 1: Giant Dragon Jungle
         this.addBlock(ArtilianBlocks.PRIMAL_PORTAL, "Primal Portal");
         this.add("biome.artilian.dragon_jungle", "Dragon Jungle");
+        this.addBlock(ArtilianBlocks.THIRD_REALM_PORTAL, "Third Realm Portal");
+        this.add("biome.artilian.third_realm", "Dark Sky");
+        this.addBlock(ArtilianBlocks.STORM_TURF, "Dead Turf");
+        this.addBlock(ArtilianBlocks.STORM_TURF_SLAB, "Dead Turf Slab");
+        this.addBlock(ArtilianBlocks.THUNDERSTONE, "Thunderstone");
+        this.addBlock(ArtilianBlocks.THUNDERSTONE_STAIRS, "Thunderstone Stairs");
+        this.addBlock(ArtilianBlocks.THUNDERSTONE_SLAB, "Thunderstone Slab");
+        this.addBlock(ArtilianBlocks.THUNDERSTONE_WALL, "Thunderstone Wall");
+        this.addBlock(ArtilianBlocks.CHARGED_THUNDERSTONE, "Charged Thunderstone");
+        this.addBlock(ArtilianBlocks.CHARGED_THUNDERSTONE_WALL, "Charged Thunderstone Wall");
+        this.addBlock(ArtilianBlocks.THUNDERCLOUD, "Thundercloud");
+        this.addBlock(ArtilianBlocks.STORMGLASS, "Haunted Glass");
+        this.addBlock(ArtilianBlocks.STORMGLASS_PANE, "Haunted Glass Pane");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_LOG, "Dead Log");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_LOG_FACE, "Screaming Log");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_PLANKS, "Rotten Planks");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_STAIRS, "Rotten Plank Stairs");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_SLAB, "Rotten Plank Slab");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_FENCE, "Dead Log Fence");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_LEAVES, "Tattered Leaves");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_RAGS, "Hanging Rags");
+        this.addBlock(ArtilianBlocks.BOLTWOOD_SAPLING, "Dead Sapling");
+        this.addBlock(ArtilianBlocks.STORM_LANTERN, "Watcher Lantern");
+        this.addBlock(ArtilianBlocks.GRAVESTONE, "Gravestone");
+        this.addBlock(ArtilianBlocks.BONE_BLOOM, "Bone Bloom");
+        this.addBlock(ArtilianBlocks.RAIN_REED, "Rain Reed");
+        this.addBlock(ArtilianBlocks.BLACK_POOL, "Black Pool");
+        this.add("commands.artilian.redrain.started", "The sky turns red...");
+        this.add("commands.artilian.redrain.nobody", "Nobody is in the Dark Sky to see it");
+        this.add("artilian.configuration.title", "Adventures in Artilian");
+        this.add("artilian.configuration.section.artilian.client.toml", "Just for me");
+        this.add("artilian.configuration.section.artilian.client.toml.title", "Just for me");
+        this.add("artilian.configuration.section.artilian.common.toml", "The whole world");
+        this.add("artilian.configuration.section.artilian.common.toml.title", "The whole world");
+        this.add("artilian.configuration.darkSky", "Dark Sky");
+        this.add("artilian.configuration.showDarkSkyScares", "Show the scary parts");
+        this.add("artilian.configuration.showDarkSkyScares.tooltip", "Off hides the face in the clouds, the red rain and the blood pools. It only changes your own screen.");
+        this.add("artilian.configuration.tnt", "Custom TNT");
+        this.add("artilian.configuration.allowDestructiveCustomTnt", "Custom TNT breaks blocks");
+        this.add("artilian.configuration.locator", "Player Locator");
+        this.add("artilian.configuration.enablePlayerLocator", "Show the Player Locator bar");
+        this.add("artilian.configuration.hideSneakingPlayersOnLocator", "Hide sneaking players");
+        this.add("artilian.configuration.mech", "Mechs");
+        this.add("artilian.configuration.allowMechTerrainMining", "Mech drills break blocks");
+        this.add("tooltip.artilian.twin_star_core.portal", "Right-click a Gaze Stone and Primal Basalt portal frame to open the Third Realm!");
 
         // Phase 5 Stage 2: Mega-Jungle Worldgen
         this.add("biome.artilian.amber_volcanic_grove", "Amber Volcanic Grove");
@@ -533,6 +663,20 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.pet_synergies.b3", "Prismling counts as a wildcard element to complete any team combo!");
         this.add("guide.artilian.page.pet_synergies.tip", "Bring 2 different elemental pets in co-op for constant team buffs.");
 
+        this.add("guide.artilian.page.pet_leveling_evolution.title", "Pet Leveling & Evolution");
+        this.add("guide.artilian.page.pet_leveling_evolution.summary", "Train your pets from Level 1 to 20 and evolve them into mighty forms!");
+        this.add("guide.artilian.page.pet_leveling_evolution.b1", "Pets gain XP from battles and Biome Treats, plus Friendship from treats and petting.");
+        this.add("guide.artilian.page.pet_leveling_evolution.b2", "At Level 10+ and Devoted bond (50+), use an Evolution Stone to evolve!");
+        this.add("guide.artilian.page.pet_leveling_evolution.b3", "All 15 non-dragon pets have glowing evolved forms with stronger stats and skills.");
+        this.add("guide.artilian.page.pet_leveling_evolution.tip", "Craft Evolution Shards into an Evolution Stone with a Starlight Crystal.");
+
+        this.add("guide.artilian.page.pet_battle_arena.title", "Pet Battle Arena");
+        this.add("guide.artilian.page.pet_battle_arena.summary", "Challenge your co-op friends to safe, friendly pet sparring matches!");
+        this.add("guide.artilian.page.pet_battle_arena.b1", "Place a Pet Battle Arena and have two players Right-Click to enter their pets.");
+        this.add("guide.artilian.page.pet_battle_arena.b2", "Sparring never faints pets or triggers crystal cooldowns—both heal to full HP!");
+        this.add("guide.artilian.page.pet_battle_arena.b3", "Both pets earn bonus XP and Friendship after every friendly duel.");
+        this.add("guide.artilian.page.pet_battle_arena.tip", "Shift + Right-Click the Arena anytime to cancel a match and heal both pets.");
+
         // Chapter 6: Bosses
         this.add("guide.artilian.page.crystal_colossus.title", "Crystal Colossus");
         this.add("guide.artilian.page.crystal_colossus.summary", "A towering stone-and-prism guardian summoned with a Colossus Heart.");
@@ -577,6 +721,25 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.embercrown_twin_star.b2", "Combine Sovereign's Ember Heart + All-Seer's Lens into Twin-Star Core.");
         this.add("guide.artilian.page.embercrown_twin_star.b3", "Craft Twin-Star Blade, Staff, Tools, and Armor for co-op mastery!");
         this.add("guide.artilian.page.embercrown_twin_star.tip", "Twin-Star Harmony links Alex & Steve's teams for the grand finale!");
+        this.add("guide.artilian.page.dark_sky.title", "Dark Sky");
+        this.add("guide.artilian.page.dark_sky.summary", "A storm that never ends, over black peaks and dead trees.");
+        this.add("guide.artilian.page.dark_sky.b1", "Look for the Hollow House and the Graveyard. Both hide a chest.");
+        this.add("guide.artilian.page.dark_sky.b2", "Sometimes the rain turns red and the black pools look like blood.");
+        this.add("guide.artilian.page.dark_sky.b3", "Pools and lightning are only spooky. They never hurt you or your builds.");
+        this.add("guide.artilian.page.dark_sky.tip", "Too scary? Open Mods, Artilian, Config and turn off the scary parts.");
+        this.add("guide.artilian.page.third_realm_portal.title", "The Third Realm");
+        this.add("guide.artilian.page.third_realm_portal.summary", "Join a stone from each realm to open the way to a brand-new world.");
+        this.add("guide.artilian.page.third_realm_portal.b1", "Bring Gaze Stone from the Eye Realm and Primal Basalt from the Jungle.");
+        this.add("guide.artilian.page.third_realm_portal.b2", "Build a 4x5 portal frame from the two stones, in any mix.");
+        this.add("guide.artilian.page.third_realm_portal.b3", "Right-click inside the frame with a Twin-Star Core. You keep the Core!");
+        this.add("guide.artilian.page.third_realm_portal.tip", "Bring a friend. It is always storming on the other side.");
+
+        this.add("guide.artilian.page.rideable_dragon_mounts.title", "Rideable Dragon Mounts");
+        this.add("guide.artilian.page.rideable_dragon_mounts.summary", "Grow hatched dragonlings into giant flying mounts you can ride together!");
+        this.add("guide.artilian.page.rideable_dragon_mounts.b1", "Raise a Canopy, Amber, or Storm Dragonling to Level 8+ and Bonded (40+).");
+        this.add("guide.artilian.page.rideable_dragon_mounts.b2", "Right-Click with a Dragon Saddle to grow it into a saddled adult dragon.");
+        this.add("guide.artilian.page.rideable_dragon_mounts.b3", "Press Space to climb, C to descend, and Shift to dismount with safe Slow Falling.");
+        this.add("guide.artilian.page.rideable_dragon_mounts.tip", "Storm flies fastest, Amber grants Fire Resistance, and Canopy glides smoothly!");
 
         // Phase 7 Stage 2: Co-op Player Locator Bar
         this.add("hud.artilian.locator.distance_m", "%sm");
@@ -586,6 +749,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("hud.artilian.locator.dim.the_end", "The End");
         this.add("hud.artilian.locator.dim.eye_realm", "Eye Realm");
         this.add("hud.artilian.locator.dim.dragon_jungle", "Dragon Jungle");
+        this.add("hud.artilian.locator.dim.third_realm", "Dark Sky");
 
         // Phase 7 Stage 3: Advancement Tree & Field Guide Progression Tracker
         this.add("gui.artilian.field_guide.progress_tab", "Progress");
@@ -663,7 +827,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.dragon_jungle_traveler.title", "Dragon Jungle Explorer");
         this.add("advancement.artilian.dragon_jungle_traveler.description", "Step through a Primal Portal into Steve's Giant Dragon Jungle.");
-        this.add("progression.artilian.hint.dragon_jungle_traveler", "Light an Amber Moss / Dragonwood frame with Brimstone gear.");
+        this.add("progression.artilian.hint.dragon_jungle_traveler", "Throw a boss trophy into a lit Nether Portal.");
 
         this.add("advancement.artilian.dragon_hatcher.title", "Dragon Hatcher");
         this.add("advancement.artilian.dragon_hatcher.description", "Hatch a baby dragonling from a Dragon Egg.");
@@ -711,7 +875,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("bestiary.artilian.category.dragons", "Dragons");
         this.add("bestiary.artilian.category.bosses", "Bosses");
 
-        // Pets (18)
+        // Pets (20)
         this.add("bestiary.artilian.habitat.crystal_fox", "Crystal Canopy Woods");
         this.add("bestiary.artilian.tip.crystal_fox", "Playful prism fox that bursts with Prism Shard Nova.");
         this.add("bestiary.artilian.habitat.shadow_wisp", "Starlight Highlands (Night)");
@@ -740,6 +904,10 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("bestiary.artilian.tip.fangwing", "Swooping purple bat friend with a swift Nightfang Lunge.");
         this.add("bestiary.artilian.habitat.viner", "Crystal Canopy Woods & rivers");
         this.add("bestiary.artilian.tip.viner", "Blossoming vine friend that snares threats with Tidal Vine.");
+        this.add("bestiary.artilian.habitat.solarwing", "Emberbloom Meadows & sunlit skies");
+        this.add("bestiary.artilian.tip.solarwing", "Copper-winged sunsteel bat bursting with a blinding Solar Screech.");
+        this.add("bestiary.artilian.habitat.starlight_star_bright", "Starlight Highlands & Alex's Eye Realm");
+        this.add("bestiary.artilian.tip.starlight_star_bright", "Three-eyed starry pal whose Sevenfold Gaze weakens foes.");
         this.add("bestiary.artilian.habitat.blinky", "Alex's Eye Realm");
         this.add("bestiary.artilian.tip.blinky", "Friendly floating eye pal firing harmless-to-allies Ocular Beams.");
         this.add("bestiary.artilian.habitat.canopy_dragonling", "Hatched from Canopy Dragon Eggs");
@@ -827,5 +995,233 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("quest.artilian.jungle_explorers.desc", "Visit Steve's Dragon Jungle dimension");
         this.add("quest.artilian.dragon_caretaker.title", "Dragon Caretaker");
         this.add("quest.artilian.dragon_caretaker.desc", "Hatch a Dragon Egg or feed a Dragonling");
+
+        // Phase 8 Stage 4: Pet Battle Arena & Friendly Sparring
+        this.addBlock(ArtilianBlocks.PET_BATTLE_ARENA, "Pet Battle Arena");
+        this.add("message.artilian.arena.disabled", "Pet Battle Arena sparring is currently disabled.");
+        this.add("message.artilian.arena.spectator", "Spectators cannot enter the Pet Battle Arena.");
+        this.add("message.artilian.arena.no_pet", "Bring a tamed pet near the Pet Battle Arena to enter!");
+        this.add("message.artilian.arena.already_registered", "Your pet is already waiting in Corner A for a challenger!");
+        this.add("message.artilian.arena.busy", "A friendly spar is already underway in this arena!");
+        this.add("message.artilian.arena.corner_a_ready", "%s is ready in Corner A! Waiting for a challenger...");
+        this.add("message.artilian.arena.countdown_start", "Friendly Spar starting: %s vs %s!");
+        this.add("message.artilian.arena.start", "Spar Begin! %s vs %s — have fun!");
+        this.add("message.artilian.arena.winner", "%s (%s) won the friendly spar! Both pets healed to full!");
+        this.add("message.artilian.arena.cancelled", "Friendly spar ended safely — all pets healed to full!");
+        this.add("message.artilian.arena.timeout", "Time's up! Friendly spar ended in a draw — all pets healed!");
+
+        // Phase 9 Stage 3: Co-op Base Decor & Trophy Displays
+        this.addBlock(ArtilianBlocks.TROPHY_PEDESTAL, "Trophy Pedestal");
+        this.addBlock(ArtilianBlocks.PET_BED, "Pet Bed");
+        this.addBlock(ArtilianBlocks.PET_PERCH, "Pet Perch");
+        this.addBlock(ArtilianBlocks.DISPLAY_RACK, "Display Rack");
+        this.addBlock(ArtilianBlocks.CRYSTAL_LANTERN, "Crystal Lantern");
+        this.addBlock(ArtilianBlocks.EMBER_LANTERN, "Ember Lantern");
+        this.addBlock(ArtilianBlocks.EYE_LANTERN, "Eye Lantern");
+        this.addBlock(ArtilianBlocks.DRAGON_LANTERN, "Dragon Lantern");
+        this.add("message.artilian.decor.disabled", "Base decor interactions are currently disabled.");
+        this.add("message.artilian.decor.spectator", "Spectators cannot interact with base displays.");
+        this.add("message.artilian.trophy_pedestal.only_trophies", "Place a Boss Trophy or Adventure Badge on the pedestal!");
+        this.add("message.artilian.pet_rest.no_pet", "Bring one of your tamed pets nearby to rest here!");
+        this.add("message.artilian.pet_rest.assigned", "%s is now resting peacefully!");
+        this.add("message.artilian.pet_rest.released", "%s is ready to adventure again!");
+        this.add("message.artilian.pet_rest.not_yours", "That resting pet belongs to another player!");
+        this.add("message.artilian.display_rack.invalid_item", "Place a weapon, wand, tool, or armor piece on the rack!");
+
+        // Phase 9 Stage 4: Custom Soundscape Subtitles & Field Guide Pages
+        this.add("subtitle.artilian.spell.mana_crystal_chime", "Mana Crystal resonates");
+        this.add("subtitle.artilian.spell.frost_blossom", "Frost Blossom blooms");
+        this.add("subtitle.artilian.spell.bubble_bounce", "Bubble Bounce pops");
+        this.add("subtitle.artilian.spell.starfall_lantern", "Starfall Lantern chimes");
+        this.add("subtitle.artilian.spell.starlight_vortex", "Starlight Vortex swirls");
+        this.add("subtitle.artilian.pet.capture", "Pet captured in crystal");
+        this.add("subtitle.artilian.pet.evolve", "Pet evolves");
+        this.add("subtitle.artilian.pet.spar_bell", "Arena spar bell rings");
+        this.add("subtitle.artilian.boss.telegraph_bell", "Boss warning bell tolls");
+        this.add("subtitle.artilian.boss.impact_boom", "Boss attack impacts");
+        this.add("subtitle.artilian.chester.upgrade", "Chester upgraded");
+        this.add("subtitle.artilian.decor.trophy_chime", "Trophy placed on pedestal");
+        this.add("subtitle.artilian.storm.rain", "Rain falls");
+        this.add("subtitle.artilian.storm.red_rain", "Something heavier falls");
+        this.add("subtitle.artilian.storm.thunder", "Thunder rolls far away");
+        this.add("subtitle.artilian.storm.creak", "Old boards creak");
+        this.add("subtitle.artilian.storm.whisper", "Something whispers");
+        this.add("subtitle.artilian.mech.step", "Mech stomps along");
+        this.add("subtitle.artilian.mech.stomp", "Mech slams the ground");
+        this.add("subtitle.artilian.mech.jet_ignite", "Hover Jets ignite");
+        this.add("subtitle.artilian.mech.jet_hover", "Hover Jets hum");
+        this.add("subtitle.artilian.mech.latch", "Mech part latches");
+        this.add("subtitle.artilian.mech.power_down", "Mech folds away");
+
+        this.add("guide.artilian.page.chester_upgrades.title", "Chester Upgrades & Hats");
+        this.add("guide.artilian.page.chester_upgrades.summary",
+                "Expand Chester from 27 to 54 slots, add an owner-only item magnet, and dress him up!");
+        this.add("guide.artilian.page.chester_upgrades.b1",
+                "Right-click Chester with a Chester Pouch Upgrade to unlock 54 storage slots.");
+        this.add("guide.artilian.page.chester_upgrades.b2",
+                "Install a Chester Magnet Charm so awake Chester vacuums nearby drops for you.");
+        this.add("guide.artilian.page.chester_upgrades.b3",
+                "Try Explorer Hat, Royal Crown, Wizard Hat, or Starlight/Dragonscale Paint!");
+        this.add("guide.artilian.page.chester_upgrades.tip",
+                "Chester always hides his hat and paint when asleep so his oak-chest disguise stays intact.");
+
+        this.add("guide.artilian.page.magic_expansion.title", "Mana Crystals & New Staves");
+        this.add("guide.artilian.page.magic_expansion.summary",
+                "Raise your max Mana to 200 with Mana Crystals and cast four playful co-op spells.");
+        this.add("guide.artilian.page.magic_expansion.b1",
+                "Use up to 5 Mana Crystals (+20 max Mana each) to reach 200 Mana and faster regen.");
+        this.add("guide.artilian.page.magic_expansion.b2",
+                "Frost Blossom Staff chills foes; Bubble Bounce Wand lifts foes and boosts allies.");
+        this.add("guide.artilian.page.magic_expansion.b3",
+                "Starfall Lantern Staff calls starbeams + Night Vision; Starlight Vortex pulls foes in.");
+        this.add("guide.artilian.page.magic_expansion.tip",
+                "Watch the Mana bar pips above your hotbar to track Mana Crystal upgrades and spell costs.");
+
+        this.add("guide.artilian.page.coop_base_decor.title", "Co-op Base Decor & Trophies");
+        this.add("guide.artilian.page.coop_base_decor.summary",
+                "Show off boss trophies, rest your pets, light up rooms, and rack your favorite gear.");
+        this.add("guide.artilian.page.coop_base_decor.b1",
+                "Trophy Pedestals spin and glow with Boss Trophies or Adventure Badges.");
+        this.add("guide.artilian.page.coop_base_decor.b2",
+                "Pet Beds & Perches let your tamed pets rest, heal up, and gain bonus friendship.");
+        this.add("guide.artilian.page.coop_base_decor.b3",
+                "Display Racks hold 1 weapon/wand + 4 armor pieces; Biome Lanterns give cozy light.");
+        this.add("guide.artilian.page.coop_base_decor.tip",
+                "Shift + Right-Click a Display Rack to quick-swap your worn armor with the rack!");
+
+        // Phase 10 Stage 1: Mech Assembly Bay & Giant Mech Suit
+        this.addBlock(ArtilianBlocks.MECH_BAY, "Mech Assembly Bay");
+        this.addItem(ArtilianItems.MECH_RECALL_BEACON, "Mech Recall Beacon");
+        this.add("entity.artilian.artilian_mech", "Artilian Mech Suit");
+        this.add("tooltip.artilian.mech_recall_beacon",
+                "One-click deploy or fold your 9-block-tall Mech Suit anywhere!");
+        this.add("gui.artilian.mech_bay.title", "Mech Assembly Bay");
+        this.add("gui.artilian.mech_bay.subtitle", "9.0 Blocks  |  HP: %s/%s  |  EN: %s/%s");
+        this.add("gui.artilian.mech_bay.slot.chassis", "Chassis");
+        this.add("gui.artilian.mech_bay.slot.left_arm", "Left Arm");
+        this.add("gui.artilian.mech_bay.slot.right_arm", "Right Arm");
+        this.add("gui.artilian.mech_bay.slot.legs", "Legs");
+        this.add("gui.artilian.mech_bay.slot.power_core", "Power Core");
+        this.add("gui.artilian.mech_bay.slot.paint", "Paint");
+        this.add("gui.artilian.mech_bay.coop_off", "Co-op Share: OFF");
+        this.add("gui.artilian.mech_bay.coop_on", "Co-op Share: ON");
+        this.add("gui.artilian.mech_bay.deploy", "Deploy Mech");
+        this.add("gui.artilian.mech_bay.fold", "Fold Mech");
+        this.add("mech_module.artilian.sunsteel_mk1", "Sunsteel Mk.I");
+        this.add("mech_module.artilian.standard_fist", "Standard Gauntlet");
+        this.add("mech_module.artilian.standard_legs", "Hydraulic Striders");
+        this.add("mech_module.artilian.sunsteel_core", "Sunsteel Core");
+        this.add("mech_module.artilian.sunsteel_gold", "Sunsteel Gold");
+        this.add("mech_module.artilian.starlight_teal", "Starlight Teal");
+        this.add("mech_module.artilian.arcane_slate", "Arcane Slate");
+        this.add("message.artilian.mech.deployed", "Mech Suit deployed!");
+        this.add("message.artilian.mech.folded", "Mech Suit folded into your Hangar.");
+        this.add("message.artilian.mech.already_deployed", "Your Mech Suit is already deployed!");
+        this.add("message.artilian.mech.owner_only", "Only this Mech's owner can fold or customize it.");
+        this.add("message.artilian.mech.locked", "This Mech Suit is locked to its owner.");
+
+        // Phase 10 Stage 2: Kid-Friendly Piloting, Safe Eject & Mobility Modules
+        this.add("mech_module.artilian.stomp_striders", "Stomp Striders");
+        this.add("mech_module.artilian.hover_jets", "Hover Jets");
+        this.add("mech_module.artilian.aqua_treads", "Aqua Treads");
+        this.add("key.artilian.mech_descend", "Mech Descend / Dive");
+        this.add("hud.artilian.mech.integrity", "Integrity: %s / %s");
+        this.add("hud.artilian.mech.energy", "Energy: %s / %s");
+        this.add("hud.artilian.mech.status_hover", "HOVER");
+        this.add("hud.artilian.mech.status_aqua", "AQUA");
+        this.add("hud.artilian.mech.status_stomp", "STOMP");
+        this.add("message.artilian.mech.emergency_eject",
+                "Emergency Shutdown! Safely ejected \u2014 Mech returned to Recall Beacon with all parts intact.");
+
+        // Phase 10 Stage 3: Swappable Arm Modules
+        this.add("mech_module.artilian.sunsteel_shield_arm", "Sunsteel Shield Arm");
+        this.add("mech_module.artilian.starlight_plasma_cannon", "Starlight Plasma Cannon");
+        this.add("mech_module.artilian.prismatic_drill_arm", "Prismatic Drill Arm");
+        this.add("mech_module.artilian.grapple_magnet_claw", "Grapple / Magnet Claw");
+        this.add("mech_module.artilian.dragonfire_frost_blaster", "Dragonfire / Frost Blaster");
+        this.add("key.artilian.mech_left_arm", "Fire Mech Left Arm");
+        this.add("key.artilian.mech_right_arm", "Fire Mech Right Arm");
+        this.add("hud.artilian.mech.left_arm", "[L] %s");
+        this.add("hud.artilian.mech.right_arm", "[R] %s");
+        this.add("message.artilian.mech.drill_mining_disabled",
+                "Prismatic Drill terrain mining is off (kid-safe default).");
+
+        // Phase 10 Stage 4: Material Chassis Tiers, Liveries & Pet Co-Pilot Perch
+        this.addItem(ArtilianItems.STARLIGHT_MECH_UPGRADE, "Starlight Mk.II Upgrade Kit");
+        this.addItem(ArtilianItems.PRISMATIC_MECH_UPGRADE, "Prismatic Mk.III Upgrade Kit");
+        this.addItem(ArtilianItems.DRAGONSCALE_MECH_UPGRADE, "Dragonscale Mk.IV Upgrade Kit");
+        this.addItem(ArtilianItems.TWIN_STAR_MECH_UPGRADE, "Twin-Star Mk.V Upgrade Kit");
+        this.add("tooltip.artilian.starlight_mech_upgrade", "Unlocks 260 HP, 135 EN, Night Vision & +15% arm power.");
+        this.add("tooltip.artilian.prismatic_mech_upgrade", "Unlocks 320 HP, 170 EN, auto-repair & +30% arm power.");
+        this.add("tooltip.artilian.dragonscale_mech_upgrade", "Unlocks 400 HP, 210 EN, fire immunity & +45% arm power.");
+        this.add("tooltip.artilian.twin_star_mech_upgrade", "Unlocks 500 HP, 260 EN, Speed, regen & +65% arm power.");
+        this.add("tooltip.artilian.mech_upgrade.hint", "Right-click to unlock & install into your Mech Hangar.");
+
+        this.add("mech_module.artilian.starlight_mk2", "Starlight Mk.II");
+        this.add("mech_module.artilian.prismatic_mk3", "Prismatic Mk.III");
+        this.add("mech_module.artilian.dragonscale_mk4", "Dragonscale Mk.IV");
+        this.add("mech_module.artilian.twin_star_mk5", "Twin-Star Mk.V");
+        this.add("mech_module.artilian.starlight_core", "Starlight Core");
+        this.add("mech_module.artilian.prismatic_core", "Prismatic Core");
+        this.add("mech_module.artilian.dragonscale_core", "Dragonscale Core");
+        this.add("mech_module.artilian.twin_star_core", "Twin-Star Core");
+        this.add("mech_module.artilian.eye_realm", "Eye Realm");
+        this.add("mech_module.artilian.dragon_jungle", "Dragon Jungle");
+        this.add("mech_module.artilian.twin_star_royal", "Twin-Star Royal");
+
+        this.add("key.artilian.mech_copilot", "Mech Pet Co-Pilot / Signature");
+        this.add("hud.artilian.mech.copilot_active", "[C] Co-Pilot: %s");
+        this.add("hud.artilian.mech.copilot_empty", "[C] Call Pet Co-Pilot");
+
+        this.add("message.artilian.mech.tier_unlocked", "Unlocked & installed %s!");
+        this.add("message.artilian.mech.tier_already_unlocked", "That Mech Chassis tier is already unlocked!");
+        this.add("message.artilian.mech.copilot_boarded", "%s hopped onto your Mech shoulder perch!");
+        this.add("message.artilian.mech.copilot_dismounted", "%s hopped down safely!");
+        this.add("message.artilian.mech.copilot_none_nearby", "Bring one of your tamed pets nearby to co-pilot!");
+        this.add("message.artilian.mech.copilot_not_yours", "Only that pet's owner can board or dismount it!");
+        this.add("message.artilian.mech.copilot_no_target", "No hostile targets nearby for your Co-Pilot!");
+        this.add("message.artilian.mech.copilot_cooldown", "Your Co-Pilot's signature ability is recharging!");
+
+        this.add("guide.artilian.page.mech_assembly_piloting.title", "Mech Bay & Piloting");
+        this.add("guide.artilian.page.mech_assembly_piloting.summary",
+                "Build a 9-block-tall Mech Suit at the Mech Assembly Bay and deploy it anywhere!");
+        this.add("guide.artilian.page.mech_assembly_piloting.b1",
+                "Use the Mech Recall Beacon for one-click deploy or fold with zero lost parts.");
+        this.add("guide.artilian.page.mech_assembly_piloting.b2",
+                "Swap Stomp Striders, Hover Jets, or Aqua Treads plus 5 awesome arm modules.");
+        this.add("guide.artilian.page.mech_assembly_piloting.b3",
+                "Press [R] and [F] to fire your Left and Right Arms; [X] descends on Hover Jets.");
+        this.add("guide.artilian.page.mech_assembly_piloting.tip",
+                "Emergency shutdown always ejects you safely with Slow Falling and folds your Mech!");
+
+        this.add("guide.artilian.page.mech_tiers_copilot.title", "Mech Tiers & Co-Pilot");
+        this.add("guide.artilian.page.mech_tiers_copilot.summary",
+                "Upgrade from Sunsteel Mk.I to Twin-Star Mk.V and bring a tamed pet on your shoulder!");
+        this.add("guide.artilian.page.mech_tiers_copilot.b1",
+                "Craft Upgrade Kits to unlock up to 500 HP, 260 EN, fire immunity & regen.");
+        this.add("guide.artilian.page.mech_tiers_copilot.b2",
+                "Pick from 6 bespoke liveries including Eye Realm, Dragon Jungle & Twin-Star Royal.");
+        this.add("guide.artilian.page.mech_tiers_copilot.b3",
+                "Press [C] in the cockpit to call your tamed pet onto the shoulder perch!");
+        this.add("guide.artilian.page.mech_tiers_copilot.tip",
+                "Press [X] + [C] to let your Co-Pilot hop down safely with Slow Falling!");
+
+        this.add("advancement.artilian.mech_engineer.title", "Mech Engineer");
+        this.add("advancement.artilian.mech_engineer.description", "Build a Mech Bay, Recall Beacon, or deploy your giant Mech Suit.");
+        this.add("progression.artilian.hint.mech_engineer", "Craft a Mech Assembly Bay or Mech Recall Beacon!");
+        this.add("advancement.artilian.copilot_buddies.title", "Co-Pilot Buddies");
+        this.add("advancement.artilian.copilot_buddies.description", "Seat one of your tamed pets on your Mech's shoulder perch.");
+        this.add("progression.artilian.hint.copilot_buddies", "Press [C] inside your Mech near a tamed pet!");
+        this.add("advancement.artilian.twin_star_titan.title", "Twin-Star Titan");
+        this.add("advancement.artilian.twin_star_titan.description", "Unlock the legendary Twin-Star Mk.V Mech Chassis.");
+        this.add("progression.artilian.hint.twin_star_titan", "Craft and use a Twin-Star Mk.V Upgrade Kit!");
+        this.add("advancement.artilian.third_realm_traveler.title", "Third Realm Pathfinder");
+        this.add("advancement.artilian.third_realm_traveler.description", "Unite both realms and step through a Third Realm Portal.");
+        this.add("progression.artilian.hint.third_realm_traveler", "Light a Gaze Stone and Primal Basalt frame with a Twin-Star Core.");
+
+        this.add("quest.artilian.mech_test_drive.title", "Mech Test Drive");
+        this.add("quest.artilian.mech_test_drive.desc", "Fire Mech arms or Co-Pilot strikes 6 times");
+        this.add("quest.artilian.copilot_patrol.title", "Co-Pilot Patrol");
+        this.add("quest.artilian.copilot_patrol.desc", "Team up with a perched Pet Co-Pilot 2 times");
     }
 }

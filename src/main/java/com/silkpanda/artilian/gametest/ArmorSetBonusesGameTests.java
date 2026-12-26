@@ -63,7 +63,7 @@ public class ArmorSetBonusesGameTests {
 
         helper.assertTrue(ArtilianArmorItem.hasTwoPieceSet(player, "sunsteel"),
                 "Sunsteel 2-piece must be detected");
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
 
         helper.assertTrue(level.getBlockState(helper.absolutePos(headRel)).is(Blocks.CHEST),
                 "Walking Sun must never overwrite a Chest BlockEntity");
@@ -72,7 +72,7 @@ public class ArmorSetBonusesGameTests {
 
         // Unequip to 1 piece and tick -> light must be cleaned up.
         player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
         helper.assertFalse(level.getBlockState(helper.absolutePos(feetRel)).is(Blocks.LIGHT),
                 "Walking Sun light must be removed when unequipped below 2 pieces");
 
@@ -119,7 +119,7 @@ public class ArmorSetBonusesGameTests {
         player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ArtilianItems.STARLIGHT_HELMET.get()));
         player.setItemSlot(EquipmentSlot.FEET, new ItemStack(ArtilianItems.STARLIGHT_BOOTS.get()));
 
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
         helper.assertTrue(player.hasEffect(MobEffects.JUMP),
                 "Starlight 2-piece must grant Jump Boost II");
 
@@ -162,7 +162,7 @@ public class ArmorSetBonusesGameTests {
         player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ArtilianItems.PRISMATIC_CHESTPLATE.get()));
         player.setItemSlot(EquipmentSlot.FEET, new ItemStack(ArtilianItems.PRISMATIC_BOOTS.get()));
 
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
         helper.assertTrue(player.hasEffect(MobEffects.FIRE_RESISTANCE),
                 "Prismatic 2-piece must grant Fire Resistance");
 
@@ -207,7 +207,7 @@ public class ArmorSetBonusesGameTests {
         player.setOnGround(false);
         player.setShiftKeyDown(true);
 
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
         helper.assertTrue(player.hasEffect(MobEffects.FIRE_RESISTANCE),
                 "Dragonscale 2-piece must grant Fire Resistance");
         helper.assertTrue(player.hasEffect(MobEffects.SLOW_FALLING),
@@ -215,7 +215,7 @@ public class ArmorSetBonusesGameTests {
 
         player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ArtilianItems.DRAGONSCALE_HELMET.get()));
         player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ArtilianItems.DRAGONSCALE_LEGGINGS.get()));
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
         helper.assertTrue(player.hasEffect(MobEffects.DAMAGE_BOOST),
                 "Dragonscale 4-piece must grant Strength");
 
@@ -254,13 +254,13 @@ public class ArmorSetBonusesGameTests {
         player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ArtilianItems.TWIN_STAR_HELMET.get()));
         player.setItemSlot(EquipmentSlot.FEET, new ItemStack(ArtilianItems.TWIN_STAR_BOOTS.get()));
 
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
         helper.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION) && player.hasEffect(MobEffects.FIRE_RESISTANCE),
                 "Twin-Star 2-piece must grant Night Vision and Fire Resistance");
 
         player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ArtilianItems.TWIN_STAR_CHESTPLATE.get()));
         player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ArtilianItems.TWIN_STAR_LEGGINGS.get()));
-        ArtilianArmorItem.applySetBonus(player);
+        ArmorSetBonuses.tickPlayerArmor(player);
         helper.assertTrue(player.hasEffect(MobEffects.DAMAGE_BOOST) && player.hasEffect(MobEffects.REGENERATION),
                 "Twin-Star 4-piece must grant Strength and Regeneration");
 

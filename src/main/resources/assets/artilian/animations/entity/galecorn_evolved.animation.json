@@ -1,0 +1,159 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.galecorn.idle": {
+      "loop": true,
+      "bones": {
+        "neck_lower": {
+          "rotation": [
+            "math.sin(query.anim_time*120)*2.5",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "math.sin(query.anim_time*120)*3",
+            0,
+            0
+          ]
+        },
+        "tail_base": {
+          "rotation": [
+            "math.sin(query.anim_time*170)*6",
+            "math.cos(query.anim_time*130)*7",
+            0
+          ]
+        },
+        "tail_mid": {
+          "rotation": [
+            "math.cos(query.anim_time*170)*7",
+            "math.sin(query.anim_time*130)*9",
+            0
+          ]
+        },
+        "tail_top": {
+          "rotation": [
+            0,
+            "query.anim_time*45",
+            0
+          ]
+        }
+      }
+    },
+    "animation.galecorn.walk": {
+      "loop": true,
+      "bones": {
+        "leg_fl": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*32",
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*32",
+            0,
+            0
+          ]
+        },
+        "leg_fr": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*32",
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*32",
+            0,
+            0
+          ]
+        },
+        "tail_base": {
+          "rotation": [
+            "10",
+            "math.sin(query.anim_time*360)*12",
+            0
+          ]
+        }
+      }
+    },
+    "animation.galecorn.sit": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            -5,
+            0
+          ],
+          "rotation": [
+            -12,
+            0,
+            0
+          ]
+        },
+        "leg_bl": {
+          "rotation": [
+            -75,
+            0,
+            0
+          ]
+        },
+        "leg_br": {
+          "rotation": [
+            -75,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.galecorn.attack": {
+      "animation_length": 0.5,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              180,
+              0
+            ],
+            "0.5": [
+              0,
+              360,
+              0
+            ]
+          }
+        },
+        "tail_base": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              20,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

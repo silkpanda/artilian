@@ -47,6 +47,10 @@ PALETTE = {
     "R": (255, 77, 90, 255),     # #FF4D5A Brimstone coral-red
     "r": (174, 34, 42, 255),     # Shaded crimson
     "M": (249, 115, 22, 255),    # #F97316 Ember orange
+    # Frost Blossom Staff (Ice / Frost / Deep Glacier)
+    "I": (198, 244, 255, 255),   # Bright frost ice
+    "i": (108, 198, 236, 255),   # Mid glacier blue
+    "N": (36, 98, 146, 255),     # Deep ice outline
 }
 
 
@@ -180,6 +184,101 @@ TWIN_STAR_STAFF = [
     "................",
 ]
 
+MANA_CRYSTAL = [
+    "................",
+    ".......OO.......",
+    "......OHHO......",
+    ".....OHBBHO.....",
+    "....OHBCCBHO....",
+    "....DCBVVBCD....",
+    "...ODCVVVVCDO...",
+    "...ODCVUUVCDO...",
+    "....OCVVVVCO....",
+    "....OGGYYGGO....",
+    ".....OgGGgO.....",
+    ".....ODCCDO.....",
+    "......ODDO......",
+    ".......OO.......",
+    "................",
+    "................",
+]
+
+FROST_BLOSSOM_STAFF = [
+    ".........NN.NN..",
+    "........NIB.BIN.",
+    "......NNIBBiBINN",
+    "......NIBBBHBBN.",
+    ".......NiBHHBiN.",
+    "......NNiBBBBiNN",
+    "......NIBBiBiiN.",
+    ".......NNiNiNN..",
+    ".......OGGiNO...",
+    "......OSGgO.....",
+    ".....OSsO.......",
+    "....OSsO........",
+    "...OSsO.........",
+    "..OSsO..........",
+    ".OGgO...........",
+    "..OO............",
+]
+
+BUBBLE_BOUNCE_WAND = [
+    "........DD...DD.",
+    ".......DHBD.DPHD",
+    "......DHBBH..DD.",
+    "......DCCCD.....",
+    ".....DCCHCCD.DD.",
+    ".....DCCPPCD.DHD",
+    "......DCppCD..DD",
+    ".......DDDD.....",
+    ".......OGGYO....",
+    "......OSGgO.....",
+    ".....OSsO.......",
+    "....OSsO........",
+    "...OSsO.........",
+    "..OSsO..........",
+    ".OGgO...........",
+    "..OO............",
+]
+
+STARFALL_LANTERN_STAFF = [
+    ".......OOOOO....",
+    "......OGGGGYO...",
+    "......OG.OGGO...",
+    "......O..OBBO...",
+    "........OGYYGO..",
+    "........OGBBGO..",
+    ".......OOGYYGOO.",
+    ".......OSGGGGSO.",
+    "......OSGgOOO...",
+    ".....OSsO.......",
+    "....OSsO........",
+    "...OSsO.........",
+    "..OSsO..........",
+    ".OWwO...........",
+    "OGgO............",
+    ".OO.............",
+]
+
+STARLIGHT_VORTEX_STAFF = [
+    "........DDDD....",
+    ".......DHCCCD...",
+    "......KKVVVCHD..",
+    ".....KVVUUBBCHD.",
+    ".....KVUVVUVCKD.",
+    "......KVVVVVKD..",
+    "......DKCCCCHD..",
+    ".......OGGYDD...",
+    "......OSGgO.....",
+    ".....OSsO.......",
+    "....OSsO........",
+    "...OSsO.........",
+    "..OSsO..........",
+    ".OSsO...........",
+    "OGgO............",
+    ".OO.............",
+]
+
 
 def main():
     paint(SPARK_WAND, "spark_wand.png")
@@ -188,6 +287,11 @@ def main():
     paint(PRISM_NOVA_STAFF, "prism_nova_staff.png")
     paint(BRIMSTONE_METEOR_STAFF, "brimstone_meteor_staff.png")
     paint(TWIN_STAR_STAFF, "twin_star_staff.png")
+    paint(MANA_CRYSTAL, "mana_crystal.png")
+    paint(FROST_BLOSSOM_STAFF, "frost_blossom_staff.png")
+    paint(BUBBLE_BOUNCE_WAND, "bubble_bounce_wand.png")
+    paint(STARFALL_LANTERN_STAFF, "starfall_lantern_staff.png")
+    paint(STARLIGHT_VORTEX_STAFF, "starlight_vortex_staff.png")
 
 
 if __name__ == "__main__":

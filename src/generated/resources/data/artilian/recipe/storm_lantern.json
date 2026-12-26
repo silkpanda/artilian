@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "artilian:charged_thunderstone"
+    },
+    "P": {
+      "item": "artilian:boltwood_planks"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PCP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:storm_lantern"
+  }
+}

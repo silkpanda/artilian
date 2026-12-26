@@ -1,5 +1,7 @@
 package com.silkpanda.artilian.boss;
 
+import com.silkpanda.artilian.registry.ArtilianSounds;
+import com.silkpanda.artilian.vfx.ArtilianVfx;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -34,7 +36,11 @@ public final class BossTelegraphs {
     }
 
     public static void bell(Level level, double x, double y, double z, float pitch) {
-        level.playSound(null, x, y, z, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.HOSTILE, 2.0F, pitch);
+        ArtilianVfx.playSound(
+                level, x, y, z,
+                ArtilianSounds.BOSS_TELEGRAPH_BELL.get(),
+                SoundEvents.NOTE_BLOCK_BELL.value(),
+                SoundSource.HOSTILE, 2.0F, pitch);
     }
 
     /**

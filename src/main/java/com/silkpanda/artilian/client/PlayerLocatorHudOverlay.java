@@ -271,7 +271,7 @@ public final class PlayerLocatorHudOverlay {
         if (dimId.getNamespace().equals("minecraft") || dimId.getNamespace().equals(ArtilianMod.MODID)) {
             String path = dimId.getPath();
             if (path.equals("overworld") || path.equals("the_nether") || path.equals("the_end")
-                    || path.equals("eye_realm") || path.equals("dragon_jungle")) {
+                    || path.equals("eye_realm") || path.equals("dragon_jungle") || path.equals("third_realm")) {
                 return Component.translatable("hud.artilian.locator.dim." + path);
             }
         }
@@ -296,6 +296,7 @@ public final class PlayerLocatorHudOverlay {
             case "the_end" -> 0xFF9C5CFF;
             case "eye_realm" -> 0xFFD946EF;
             case "dragon_jungle" -> 0xFF22C55E;
+            case "third_realm" -> 0xFFFF9F38;
             default -> COLOR_BORDER;
         };
     }

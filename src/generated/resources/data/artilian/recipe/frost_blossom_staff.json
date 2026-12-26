@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:blue_ice"
+    },
+    "C": {
+      "item": "artilian:starlight_crystal"
+    },
+    "N": {
+      "item": "minecraft:snowball"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " BC",
+    " NB",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:frost_blossom_staff"
+  }
+}

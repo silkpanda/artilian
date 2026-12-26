@@ -1,0 +1,46 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#pool"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#pool"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#pool"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#pool"
+        },
+        "up": {
+          "texture": "#pool"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#pool"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "artilian:block/black_pool",
+    "pool": "artilian:block/black_pool"
+  }
+}

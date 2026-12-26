@@ -1,32 +1,24 @@
 package com.silkpanda.artilian.gear;
 
-import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.safety.KidSafeTargets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -38,7 +30,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Queue;
 import java.util.Set;
-import java.util.UUID;
 
 /**
  * Server-side Tier 4 Dragonscale ability service for all five Phase 6 Stage 1D items.
@@ -81,9 +72,8 @@ public final class DragonscaleAbilities {
     public static final int PRIMAL_VINES_SLOWNESS_TICKS = 80;
     public static final int PRIMAL_VINES_POISON_TICKS = 60;
 
-    private record PendingDropAction(ResourceKey<Level> dimension, UUID minerId, BlockPos pos, boolean smelt) {}
-
-    private static final List<PendingDropAction> PENDING_DROP_ACTIONS = new ArrayList<>();
+    private static final DropPull DROP_PULL = new DropPull(0.28, 0.6, 0.32, 0.45, 0.25);
+    private static final MinedDropQueue MINED_DROPS = new MinedDropQueue();
 
     private DragonscaleAbilities() {}
 
@@ -149,9 +139,8 @@ public final class DragonscaleAbilities {
         miner.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, WYVERN_FORGE_HASTE_TICKS, 1));
         boolean smelt = !PrismaticAbilities.hasSilkTouch(level, toolStack);
         processNearbyDrops(level, miner, pos, smelt);
-        synchronized (PENDING_DROP_ACTIONS) {
-            PENDING_DROP_ACTIONS.add(new PendingDropAction(level.dimension(), miner.getUUID(), pos.immutable(), smelt));
-        }
+        BlockPos dropPos = pos.immutable();
+        MINED_DROPS.add(level, miner, m -> processNearbyDrops(level, m, dropPos, smelt));
         level.sendParticles(ParticleTypes.DRAGON_BREATH,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.25, 0.25, 0.25, 0.02);
         level.sendParticles(ParticleTypes.FLAME,
@@ -204,7 +193,7 @@ public final class DragonscaleAbilities {
                 broken++;
                 for (ItemStack drop : drops) {
                     ItemStack out = (smelt && isOre) ? PrismaticAbilities.trySmeltItemStack(level, drop) : drop;
-                    spawnAndPullDrop(level, player, targetPos, out);
+                    DROP_PULL.spawnAndPull(level, player, targetPos, out);
                 }
                 level.sendParticles(ParticleTypes.DRAGON_BREATH,
                         targetPos.getX() + 0.5, targetPos.getY() + 0.5, targetPos.getZ() + 0.5,
@@ -257,7 +246,7 @@ public final class DragonscaleAbilities {
                 entity.setDeltaMovement(dirX * 0.95, Math.max(entity.getDeltaMovement().y, 0.38), dirZ * 0.95);
                 entity.hurtMarked = true;
                 entity.hasImpulse = true;
-            } else if (isFriendlyAlly(entity)) {
+            } else if (AbilityTargets.isFriendlyAlly(entity)) {
                 entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, WINGBEAT_ROAR_RESISTANCE_TICKS, 0));
             }
         }
@@ -277,16 +266,6 @@ public final class DragonscaleAbilities {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1.0F, 0.8F);
         return true;
-    }
-
-    private static boolean isFriendlyAlly(LivingEntity entity) {
-        if (entity instanceof Player || entity instanceof ChesterEntity) {
-            return true;
-        }
-        if (entity instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) {
-            return true;
-        }
-        return entity instanceof TamableAnimal tamable && tamable.isTame();
     }
 
     /** Dragonscale Axe utility active: fells up to 24 connected matching BlockTags.LOGS blocks safely. */
@@ -349,7 +328,7 @@ public final class DragonscaleAbilities {
             level.removeBlock(pos, false);
             broken++;
             for (ItemStack drop : drops) {
-                spawnAndPullDrop(level, player, pos, drop);
+                DROP_PULL.spawnAndPull(level, player, pos, drop);
             }
             level.sendParticles(ParticleTypes.DRAGON_BREATH,
                     pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.02);
@@ -371,9 +350,8 @@ public final class DragonscaleAbilities {
         miner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, SOVEREIGN_SCOOP_SPEED_TICKS, 1));
         miner.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, SOVEREIGN_SCOOP_HASTE_TICKS, 0));
         processNearbyDrops(level, miner, pos, false);
-        synchronized (PENDING_DROP_ACTIONS) {
-            PENDING_DROP_ACTIONS.add(new PendingDropAction(level.dimension(), miner.getUUID(), pos.immutable(), false));
-        }
+        BlockPos dropPos = pos.immutable();
+        MINED_DROPS.add(level, miner, m -> processNearbyDrops(level, m, dropPos, false));
         level.sendParticles(ParticleTypes.DRAGON_BREATH,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.25, 0.2, 0.25, 0.02);
     }
@@ -418,7 +396,7 @@ public final class DragonscaleAbilities {
                     level.removeBlock(targetPos, false);
                     broken++;
                     for (ItemStack drop : drops) {
-                        spawnAndPullDrop(level, player, targetPos, drop);
+                        DROP_PULL.spawnAndPull(level, player, targetPos, drop);
                     }
                     level.sendParticles(ParticleTypes.DRAGON_BREATH,
                             targetPos.getX() + 0.5, targetPos.getY() + 0.5, targetPos.getZ() + 0.5,
@@ -511,52 +489,11 @@ public final class DragonscaleAbilities {
 
     /** Processes queued Wyvern Forge / Sovereign Scoop drop pulls and auto-smelting for {@code level}. */
     public static void tickServerLevel(ServerLevel level) {
-        ResourceKey<Level> dimension = level.dimension();
-        List<PendingDropAction> due = List.of();
-        synchronized (PENDING_DROP_ACTIONS) {
-            if (!PENDING_DROP_ACTIONS.isEmpty()) {
-                List<PendingDropAction> remaining = new ArrayList<>();
-                List<PendingDropAction> matched = new ArrayList<>();
-                for (PendingDropAction action : PENDING_DROP_ACTIONS) {
-                    if (action.dimension().equals(dimension)) {
-                        matched.add(action);
-                    } else {
-                        remaining.add(action);
-                    }
-                }
-                PENDING_DROP_ACTIONS.clear();
-                PENDING_DROP_ACTIONS.addAll(remaining);
-                due = matched;
-            }
-        }
-        for (PendingDropAction action : due) {
-            Entity entity = level.getEntity(action.minerId());
-            if (entity instanceof LivingEntity miner && miner.isAlive()) {
-                processNearbyDrops(level, miner, action.pos(), action.smelt());
-            }
-        }
-    }
-
-    private static void spawnAndPullDrop(ServerLevel level, Player player, BlockPos pos, ItemStack stack) {
-        if (stack.isEmpty()) {
-            return;
-        }
-        ItemEntity entity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
-        entity.setDefaultPickUpDelay();
-        level.addFreshEntity(entity);
-        pullDropToward(entity, player);
+        MINED_DROPS.run(level);
     }
 
     private static void processNearbyDrops(ServerLevel level, LivingEntity miner, BlockPos pos, boolean smelt) {
-        Vec3 center = Vec3.atCenterOf(pos);
-        AABB box = new AABB(pos).inflate(DRAGONSCALE_PULL_RADIUS);
-        double maxDistSqr = DRAGONSCALE_PULL_RADIUS * DRAGONSCALE_PULL_RADIUS;
-        List<ItemEntity> drops = level.getEntitiesOfClass(
-                ItemEntity.class,
-                box,
-                item -> item.isAlive() && item.position().distanceToSqr(center) <= maxDistSqr);
-
-        for (ItemEntity drop : drops) {
+        for (ItemEntity drop : DropPull.dropsNear(level, pos, DRAGONSCALE_PULL_RADIUS)) {
             if (smelt) {
                 ItemStack current = drop.getItem();
                 ItemStack smelted = PrismaticAbilities.trySmeltItemStack(level, current);
@@ -564,19 +501,12 @@ public final class DragonscaleAbilities {
                     drop.setItem(smelted);
                 }
             }
-            pullDropToward(drop, miner);
+            DROP_PULL.pull(drop, miner);
         }
     }
 
-    private static void pullDropToward(ItemEntity drop, LivingEntity miner) {
-        Vec3 target = miner.position().add(0.0, 0.5, 0.0);
-        Vec3 toMiner = target.subtract(drop.position());
-        double dist = toMiner.length();
-        if (dist > 0.05) {
-            Vec3 dir = toMiner.scale(1.0 / dist);
-            drop.setDeltaMovement(dir.scale(Math.min(0.6, Math.max(0.28, dist * 0.32))));
-            drop.setPos(drop.position().add(dir.scale(Math.min(0.45, dist * 0.25))));
-            drop.hasImpulse = true;
-        }
+    /** Forgets everything in flight when the server stops. */
+    static void clearState() {
+        MINED_DROPS.clear();
     }
 }

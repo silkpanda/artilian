@@ -1,0 +1,321 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.fangwing_evolved",
+        "texture_width": 256,
+        "texture_height": 128,
+        "visible_bounds_width": 4.2,
+        "visible_bounds_height": 2.8,
+        "visible_bounds_offset": [
+          0,
+          1.1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0,
+            11.0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                8.0,
+                -3.0
+              ],
+              "size": [
+                9,
+                9,
+                6
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -5.0,
+                16.5,
+                -3.5
+              ],
+              "size": [
+                10,
+                2,
+                7
+              ],
+              "uv": [
+                31,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -2.0,
+                8.8,
+                -3.5
+              ],
+              "size": [
+                4,
+                2,
+                1
+              ],
+              "uv": [
+                66,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2.5,
+                18.0,
+                -1.0
+              ],
+              "size": [
+                2,
+                5,
+                2
+              ],
+              "uv": [
+                77,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                16
+              ],
+              "pivot": [
+                3.5,
+                18.0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4.5,
+                18.0,
+                -1.0
+              ],
+              "size": [
+                2,
+                5,
+                2
+              ],
+              "uv": [
+                86,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -16
+              ],
+              "pivot": [
+                -3.5,
+                18.0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                1.5,
+                3.0,
+                1.5
+              ],
+              "size": [
+                1,
+                5,
+                1
+              ],
+              "uv": [
+                95,
+                0
+              ],
+              "rotation": [
+                16,
+                0,
+                10
+              ],
+              "pivot": [
+                2.0,
+                8.0,
+                2.0
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                3.0,
+                1.5
+              ],
+              "size": [
+                1,
+                5,
+                1
+              ],
+              "uv": [
+                100,
+                0
+              ],
+              "rotation": [
+                16,
+                0,
+                -10
+              ],
+              "pivot": [
+                -2.0,
+                8.0,
+                2.0
+              ]
+            }
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "wing_left",
+          "pivot": [
+            4.5,
+            14.0,
+            1.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4.5,
+                11.0,
+                1.0
+              ],
+              "size": [
+                8,
+                5,
+                0
+              ],
+              "uv": [
+                105,
+                0
+              ]
+            }
+          ],
+          "parent": "body",
+          "rotation": [
+            0,
+            8,
+            -10
+          ]
+        },
+        {
+          "name": "wing_left_tip",
+          "pivot": [
+            12.5,
+            14.0,
+            1.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                12.5,
+                11.0,
+                1.0
+              ],
+              "size": [
+                8,
+                5,
+                0
+              ],
+              "uv": [
+                122,
+                0
+              ]
+            }
+          ],
+          "parent": "wing_left",
+          "rotation": [
+            0,
+            16,
+            12
+          ]
+        },
+        {
+          "name": "wing_right",
+          "pivot": [
+            -4.5,
+            14.0,
+            1.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -12.5,
+                11.0,
+                1.0
+              ],
+              "size": [
+                8,
+                5,
+                0
+              ],
+              "uv": [
+                139,
+                0
+              ]
+            }
+          ],
+          "parent": "body",
+          "rotation": [
+            0,
+            -8,
+            10
+          ]
+        },
+        {
+          "name": "wing_right_tip",
+          "pivot": [
+            -12.5,
+            14.0,
+            1.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -20.5,
+                11.0,
+                1.0
+              ],
+              "size": [
+                8,
+                5,
+                0
+              ],
+              "uv": [
+                156,
+                0
+              ]
+            }
+          ],
+          "parent": "wing_right",
+          "rotation": [
+            0,
+            -16,
+            -12
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -17,10 +17,6 @@ public enum BestiaryCategory {
         this.accentColor = accentColor;
     }
 
-    public String serializedName() {
-        return this.serializedName;
-    }
-
     public int accentColor() {
         return this.accentColor;
     }

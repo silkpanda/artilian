@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 85970718,
+    "separation": 4,
+    "spacing": 10
+  },
+  "structures": [
+    {
+      "structure": "artilian:hollow_house",
+      "weight": 2
+    },
+    {
+      "structure": "artilian:graveyard",
+      "weight": 3
+    }
+  ]
+}

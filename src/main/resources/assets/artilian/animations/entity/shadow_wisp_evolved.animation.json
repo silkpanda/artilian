@@ -1,0 +1,155 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.shadow_wisp.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "1.0 + math.sin(query.anim_time*140)*0.7",
+            0
+          ]
+        },
+        "arm_left": {
+          "rotation": [
+            "math.sin(query.anim_time*140)*8",
+            0,
+            -30
+          ]
+        },
+        "arm_right": {
+          "rotation": [
+            "-math.sin(query.anim_time*140)*8",
+            0,
+            30
+          ]
+        },
+        "leg_left": {
+          "rotation": [
+            "math.sin(query.anim_time*140)*10",
+            0,
+            -14
+          ]
+        },
+        "leg_right": {
+          "rotation": [
+            "-math.sin(query.anim_time*140)*10",
+            0,
+            14
+          ]
+        }
+      }
+    },
+    "animation.shadow_wisp.walk": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "1.4 + math.sin(query.anim_time*360)*0.8",
+            0
+          ],
+          "rotation": [
+            12,
+            0,
+            0
+          ]
+        },
+        "leg_left": {
+          "rotation": [
+            24,
+            0,
+            -14
+          ]
+        },
+        "leg_right": {
+          "rotation": [
+            24,
+            0,
+            14
+          ]
+        }
+      }
+    },
+    "animation.shadow_wisp.sit": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            -3.0,
+            0
+          ]
+        },
+        "arm_left": {
+          "rotation": [
+            -20,
+            0,
+            -24
+          ]
+        },
+        "arm_right": {
+          "rotation": [
+            -20,
+            0,
+            24
+          ]
+        }
+      }
+    },
+    "animation.shadow_wisp.attack": {
+      "animation_length": 0.55,
+      "bones": {
+        "arm_left": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              -30
+            ],
+            "0.2": [
+              -75,
+              0,
+              -10
+            ],
+            "0.4": [
+              25,
+              0,
+              -30
+            ],
+            "0.55": [
+              0,
+              0,
+              -30
+            ]
+          }
+        },
+        "arm_right": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              30
+            ],
+            "0.2": [
+              -75,
+              0,
+              10
+            ],
+            "0.4": [
+              25,
+              0,
+              30
+            ],
+            "0.55": [
+              0,
+              0,
+              30
+            ]
+          }
+        }
+      }
+    }
+  }
+}

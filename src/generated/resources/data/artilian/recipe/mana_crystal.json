@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "artilian:sunsteel_ingot"
+    },
+    "C": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "S": {
+      "item": "artilian:starlight_crystal"
+    }
+  },
+  "pattern": [
+    " S ",
+    "CAC",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "artilian:mana_crystal"
+  }
+}

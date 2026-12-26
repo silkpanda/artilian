@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,occupied=false": {
+      "model": "artilian:block/trophy_pedestal",
+      "y": 90
+    },
+    "facing=east,occupied=true": {
+      "model": "artilian:block/trophy_pedestal",
+      "y": 90
+    },
+    "facing=north,occupied=false": {
+      "model": "artilian:block/trophy_pedestal"
+    },
+    "facing=north,occupied=true": {
+      "model": "artilian:block/trophy_pedestal"
+    },
+    "facing=south,occupied=false": {
+      "model": "artilian:block/trophy_pedestal",
+      "y": 180
+    },
+    "facing=south,occupied=true": {
+      "model": "artilian:block/trophy_pedestal",
+      "y": 180
+    },
+    "facing=west,occupied=false": {
+      "model": "artilian:block/trophy_pedestal",
+      "y": 270
+    },
+    "facing=west,occupied=true": {
+      "model": "artilian:block/trophy_pedestal",
+      "y": 270
+    }
+  }
+}

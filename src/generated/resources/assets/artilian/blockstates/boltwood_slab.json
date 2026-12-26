@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "artilian:block/boltwood_slab"
+    },
+    "type=double": {
+      "model": "artilian:block/boltwood_planks"
+    },
+    "type=top": {
+      "model": "artilian:block/boltwood_slab_top"
+    }
+  }
+}

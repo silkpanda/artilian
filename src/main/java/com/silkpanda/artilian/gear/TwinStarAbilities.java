@@ -1,7 +1,6 @@
 package com.silkpanda.artilian.gear;
 
 import com.silkpanda.artilian.chester.ChesterData;
-import com.silkpanda.artilian.chester.ChesterEntity;
 import com.silkpanda.artilian.pet.ArtilianPetEntity;
 import com.silkpanda.artilian.safety.KidSafeTargets;
 import net.minecraft.core.BlockPos;
@@ -15,9 +14,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -90,8 +87,6 @@ public final class TwinStarAbilities {
     public static final int TWIN_REALM_GENESIS_MANA = 30;
     public static final int TWIN_REALM_GENESIS_COOLDOWN = 90;
 
-    private record PendingDropAction(ResourceKey<Level> dimension, UUID minerId, BlockPos pos, boolean smelt, boolean warpToChester) {}
-
     private static final class ActiveOrbit {
         final ResourceKey<Level> dimension;
         final UUID ownerId;
@@ -108,7 +103,8 @@ public final class TwinStarAbilities {
 
     private record StarGlideState(ResourceKey<Level> dimension, long startTick, long expiresAt) {}
 
-    private static final List<PendingDropAction> PENDING_DROP_ACTIONS = new ArrayList<>();
+    private static final DropPull DROP_PULL = new DropPull(0.3, 0.65, 0.35, 0.5, 0.28);
+    private static final MinedDropQueue MINED_DROPS = new MinedDropQueue();
     private static final Map<UUID, Long> ASTRAL_PHASE_UNTIL = new ConcurrentHashMap<>();
     private static final List<ActiveOrbit> ACTIVE_ORBITS = new CopyOnWriteArrayList<>();
     private static final Map<UUID, StarGlideState> ACTIVE_STAR_GLIDES = new ConcurrentHashMap<>();
@@ -162,7 +158,7 @@ public final class TwinStarAbilities {
                 allyBox,
                 entity -> entity.isAlive()
                         && entity.distanceToSqr(player) <= healDistSqr
-                        && isFriendlyAlly(entity));
+                        && AbilityTargets.isFriendlyAlly(entity));
         for (LivingEntity ally : allies) {
             ally.heal(ECLIPSE_BLINK_ALLY_HEAL);
             level.sendParticles(ParticleTypes.HEART,
@@ -227,18 +223,11 @@ public final class TwinStarAbilities {
         for (Vec3 candidate : candidates) {
             BlockPos foot = BlockPos.containing(candidate.x, candidate.y, candidate.z);
             BlockPos head = BlockPos.containing(candidate.x, candidate.y + 1.0, candidate.z);
-            if (isPassable(level, foot) && isPassable(level, head)) {
+            if (AbilityTargets.isPassable(level, foot) && AbilityTargets.isPassable(level, head)) {
                 return candidate;
             }
         }
         return player.position();
-    }
-
-    private static boolean isPassable(ServerLevel level, BlockPos pos) {
-        if (!level.isInWorldBounds(pos)) {
-            return false;
-        }
-        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
     }
 
     /**
@@ -263,7 +252,7 @@ public final class TwinStarAbilities {
                 entity -> entity.isAlive() && entity.distanceToSqr(player) <= maxDistSqr);
 
         for (LivingEntity entity : nearby) {
-            if (isFriendlyAlly(entity)) {
+            if (AbilityTargets.isFriendlyAlly(entity)) {
                 cleanseHarmfulEffects(entity);
                 entity.clearFire();
                 entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 1));
@@ -345,17 +334,13 @@ public final class TwinStarAbilities {
         miner.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, ASTRAL_SIGHT_HASTE_TICKS, 2));
         boolean smelt = isOre && !PrismaticAbilities.hasSilkTouch(level, toolStack);
         processNearbyDrops(level, miner, pos, smelt, phaseActive);
-        synchronized (PENDING_DROP_PULLS_LOCK) {
-            PENDING_DROP_ACTIONS.add(new PendingDropAction(
-                    level.dimension(), miner.getUUID(), pos.immutable(), smelt, phaseActive));
-        }
+        BlockPos dropPos = pos.immutable();
+        MINED_DROPS.add(level, miner, m -> processNearbyDrops(level, m, dropPos, smelt, phaseActive));
         level.sendParticles(ParticleTypes.END_ROD,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.25, 0.25, 0.25, 0.02);
         level.sendParticles(ParticleTypes.PORTAL,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.02);
     }
-
-    private static final Object PENDING_DROP_PULLS_LOCK = new Object();
 
     /**
      * Twin-Star Pickaxe active (Astral Phase): activates a 10-second buff (Haste III + Night Vision)
@@ -431,7 +416,7 @@ public final class TwinStarAbilities {
                 allyBox,
                 entity -> entity.isAlive()
                         && entity.distanceToSqr(player) <= allyDistSqr
-                        && isFriendlyAlly(entity));
+                        && AbilityTargets.isFriendlyAlly(entity));
         for (LivingEntity ally : allies) {
             ally.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 80, 0));
         }
@@ -489,10 +474,8 @@ public final class TwinStarAbilities {
         miner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, STARLIGHT_GLIDE_SPEED_TICKS, 1));
         miner.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, STARLIGHT_GLIDE_HASTE_TICKS, 1));
         processNearbyDrops(level, miner, pos, false, false);
-        synchronized (PENDING_DROP_PULLS_LOCK) {
-            PENDING_DROP_ACTIONS.add(new PendingDropAction(
-                    level.dimension(), miner.getUUID(), pos.immutable(), false, false));
-        }
+        BlockPos dropPos = pos.immutable();
+        MINED_DROPS.add(level, miner, m -> processNearbyDrops(level, m, dropPos, false, false));
         level.sendParticles(ParticleTypes.END_ROD,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.25, 0.2, 0.25, 0.02);
     }
@@ -564,7 +547,7 @@ public final class TwinStarAbilities {
                 double tx = player.getX() + Math.cos(angle) * 1.8;
                 double tz = player.getZ() + Math.sin(angle) * 1.8;
                 BlockPos foot = BlockPos.containing(tx, player.getY(), tz);
-                if (isPassable(level, foot) && isPassable(level, foot.above())) {
+                if (AbilityTargets.isPassable(level, foot) && AbilityTargets.isPassable(level, foot.above())) {
                     entity.teleportTo(tx, player.getY(), tz);
                 } else {
                     entity.teleportTo(player.getX(), player.getY(), player.getZ());
@@ -577,7 +560,7 @@ public final class TwinStarAbilities {
                 level.sendParticles(ParticleTypes.HEART,
                         entity.getX(), entity.getY(0.85), entity.getZ(), 5, 0.25, 0.25, 0.25, 0.02);
                 rallied++;
-            } else if (isFriendlyAlly(entity) && entity.distanceToSqr(player) <= 64.0) {
+            } else if (AbilityTargets.isFriendlyAlly(entity) && entity.distanceToSqr(player) <= 64.0) {
                 entity.heal(4.0F);
                 entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1));
             }
@@ -638,7 +621,7 @@ public final class TwinStarAbilities {
                     List<ItemStack> drops = Block.getDrops(cropState, level, cropPos, null, player, stack);
                     level.setBlock(cropPos, crop.getStateForAge(0), 3);
                     for (ItemStack drop : drops) {
-                        spawnAndPullDrop(level, player, cropPos, drop);
+                        DROP_PULL.spawnAndPull(level, player, cropPos, drop);
                     }
                     level.sendParticles(ParticleTypes.END_ROD,
                             cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
@@ -674,7 +657,7 @@ public final class TwinStarAbilities {
                 allyBox,
                 entity -> entity.isAlive()
                         && entity.distanceToSqr(player) <= allyDistSqr
-                        && isFriendlyAlly(entity));
+                        && AbilityTargets.isFriendlyAlly(entity));
         for (LivingEntity ally : allies) {
             ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1));
         }
@@ -682,16 +665,6 @@ public final class TwinStarAbilities {
         level.playSound(null, baseCropPos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 1.15F);
         level.playSound(null, baseCropPos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.75F, 1.3F);
         return true;
-    }
-
-    private static boolean isFriendlyAlly(LivingEntity entity) {
-        if (entity instanceof Player || entity instanceof ChesterEntity) {
-            return true;
-        }
-        if (entity instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) {
-            return true;
-        }
-        return entity instanceof TamableAnimal tamable && tamable.isTame();
     }
 
     /** Processes Twin-Realm Orbits, Star-Glide hover, and queued drop pulls/Chester warps for {@code level}. */
@@ -752,52 +725,12 @@ public final class TwinStarAbilities {
             }
         }
 
-        List<PendingDropAction> due = List.of();
-        synchronized (PENDING_DROP_PULLS_LOCK) {
-            if (!PENDING_DROP_ACTIONS.isEmpty()) {
-                List<PendingDropAction> remaining = new ArrayList<>();
-                List<PendingDropAction> matched = new ArrayList<>();
-                for (PendingDropAction action : PENDING_DROP_ACTIONS) {
-                    if (action.dimension().equals(dimension)) {
-                        matched.add(action);
-                    } else {
-                        remaining.add(action);
-                    }
-                }
-                PENDING_DROP_ACTIONS.clear();
-                PENDING_DROP_ACTIONS.addAll(remaining);
-                due = matched;
-            }
-        }
-        for (PendingDropAction action : due) {
-            Entity entity = level.getEntity(action.minerId());
-            if (entity instanceof LivingEntity miner && miner.isAlive()) {
-                processNearbyDrops(level, miner, action.pos(), action.smelt(), action.warpToChester());
-            }
-        }
-    }
-
-    private static void spawnAndPullDrop(ServerLevel level, Player player, BlockPos pos, ItemStack stack) {
-        if (stack.isEmpty()) {
-            return;
-        }
-        ItemEntity entity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
-        entity.setDefaultPickUpDelay();
-        level.addFreshEntity(entity);
-        pullDropToward(entity, player);
+        MINED_DROPS.run(level);
     }
 
     private static void processNearbyDrops(
             ServerLevel level, LivingEntity miner, BlockPos pos, boolean smelt, boolean warpToChester) {
-        Vec3 center = Vec3.atCenterOf(pos);
-        AABB box = new AABB(pos).inflate(TWIN_STAR_PULL_RADIUS);
-        double maxDistSqr = TWIN_STAR_PULL_RADIUS * TWIN_STAR_PULL_RADIUS;
-        List<ItemEntity> drops = level.getEntitiesOfClass(
-                ItemEntity.class,
-                box,
-                item -> item.isAlive() && item.position().distanceToSqr(center) <= maxDistSqr);
-
-        for (ItemEntity drop : drops) {
+        for (ItemEntity drop : DropPull.dropsNear(level, pos, TWIN_STAR_PULL_RADIUS)) {
             if (smelt) {
                 ItemStack current = drop.getItem();
                 ItemStack smelted = PrismaticAbilities.trySmeltItemStack(level, current);
@@ -813,19 +746,15 @@ public final class TwinStarAbilities {
                 }
                 drop.setItem(remainder);
             }
-            pullDropToward(drop, miner);
+            DROP_PULL.pull(drop, miner);
         }
     }
 
-    private static void pullDropToward(ItemEntity drop, LivingEntity miner) {
-        Vec3 target = miner.position().add(0.0, 0.5, 0.0);
-        Vec3 toMiner = target.subtract(drop.position());
-        double dist = toMiner.length();
-        if (dist > 0.05) {
-            Vec3 dir = toMiner.scale(1.0 / dist);
-            drop.setDeltaMovement(dir.scale(Math.min(0.65, Math.max(0.3, dist * 0.35))));
-            drop.setPos(drop.position().add(dir.scale(Math.min(0.5, dist * 0.28))));
-            drop.hasImpulse = true;
-        }
+    /** Forgets everything in flight when the server stops. */
+    static void clearState() {
+        ASTRAL_PHASE_UNTIL.clear();
+        ACTIVE_ORBITS.clear();
+        ACTIVE_STAR_GLIDES.clear();
+        MINED_DROPS.clear();
     }
 }

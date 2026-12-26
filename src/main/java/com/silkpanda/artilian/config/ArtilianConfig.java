@@ -8,9 +8,12 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class ArtilianConfig {
     public static final ModConfigSpec COMMON_SPEC;
+    public static final ModConfigSpec CLIENT_SPEC;
+    public static final ModConfigSpec.BooleanValue SHOW_DARK_SKY_SCARES;
     public static final ModConfigSpec.BooleanValue ALLOW_DESTRUCTIVE_CUSTOM_TNT;
     public static final ModConfigSpec.BooleanValue ENABLE_PLAYER_LOCATOR;
     public static final ModConfigSpec.BooleanValue HIDE_SNEAKING_PLAYERS_ON_LOCATOR;
+    public static final ModConfigSpec.BooleanValue ALLOW_MECH_TERRAIN_MINING;
 
     @Nullable
     private static volatile Boolean testOverride;
@@ -18,6 +21,8 @@ public final class ArtilianConfig {
     private static volatile Boolean playerLocatorTestOverride;
     @Nullable
     private static volatile Boolean hideSneakingTestOverride;
+    @Nullable
+    private static volatile Boolean mechTerrainMiningTestOverride;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -36,10 +41,29 @@ public final class ArtilianConfig {
                 .define("hideSneakingPlayersOnLocator", false);
         builder.pop();
 
+        builder.push("mech");
+        ALLOW_MECH_TERRAIN_MINING = builder
+                .comment("When false (the kid-safe default), the Mech Prismatic Drill Arm never breaks blocks in the world.")
+                .define("allowMechTerrainMining", false);
+        builder.pop();
+
         COMMON_SPEC = builder.build();
+
+        ModConfigSpec.Builder client = new ModConfigSpec.Builder();
+        client.push("darkSky");
+        SHOW_DARK_SKY_SCARES = client
+                .comment("When false, this player never sees the face in the clouds, the red rain or the blood pools.")
+                .define("showDarkSkyScares", true);
+        client.pop();
+        CLIENT_SPEC = client.build();
     }
 
     private ArtilianConfig() {}
+
+    /** Whether this player's own screen shows the scariest parts of the Dark Sky. Only read on the client. */
+    public static boolean showDarkSkyScares() {
+        return !CLIENT_SPEC.isLoaded() || SHOW_DARK_SKY_SCARES.getAsBoolean();
+    }
 
     /**
      * Returns whether destructive-capable custom TNTs (e.g., Cluster Quarry TNT) may break blocks.
@@ -97,5 +121,25 @@ public final class ArtilianConfig {
      */
     public static void setHideSneakingTestOverride(@Nullable Boolean override) {
         hideSneakingTestOverride = override;
+    }
+
+    /**
+     * Returns whether the Mech Prismatic Drill Arm may break terrain blocks.
+     * Defaults to {@code false} until explicitly enabled in config.
+     */
+    public static boolean isMechTerrainMiningAllowed() {
+        Boolean override = mechTerrainMiningTestOverride;
+        if (override != null) {
+            return override;
+        }
+        return COMMON_SPEC.isLoaded() && ALLOW_MECH_TERRAIN_MINING.getAsBoolean();
+    }
+
+    /**
+     * Overrides {@link #isMechTerrainMiningAllowed()} deterministically inside tests. Always reset to
+     * {@code null} in a {@code finally} block.
+     */
+    public static void setMechTerrainMiningTestOverride(@Nullable Boolean override) {
+        mechTerrainMiningTestOverride = override;
     }
 }

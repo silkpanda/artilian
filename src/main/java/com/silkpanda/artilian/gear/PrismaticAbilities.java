@@ -83,8 +83,6 @@ public final class PrismaticAbilities {
     public static final double FIRE_SCYTHE_RANGE = 5.0;
     public static final float FIRE_SCYTHE_DAMAGE = 8.0F;
 
-    private record PendingDropAction(ResourceKey<Level> dimension, UUID minerId, BlockPos pos, boolean smelt) {}
-
     private static final class ActiveBoomerang {
         final ResourceKey<Level> dimension;
         final UUID ownerId;
@@ -104,7 +102,8 @@ public final class PrismaticAbilities {
         }
     }
 
-    private static final List<PendingDropAction> PENDING_DROP_ACTIONS = new ArrayList<>();
+    private static final DropPull DROP_PULL = new DropPull(0.25, 0.55, 0.3, 0.4, 0.25);
+    private static final MinedDropQueue MINED_DROPS = new MinedDropQueue();
     private static final List<ActiveBoomerang> ACTIVE_BOOMERANGS = new CopyOnWriteArrayList<>();
 
     private PrismaticAbilities() {}
@@ -237,9 +236,8 @@ public final class PrismaticAbilities {
         miner.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, PRISM_SMELT_HASTE_TICKS, 1));
         boolean smelt = !hasSilkTouch(level, toolStack);
         processNearbyDrops(level, miner, pos, smelt);
-        synchronized (PENDING_DROP_ACTIONS) {
-            PENDING_DROP_ACTIONS.add(new PendingDropAction(level.dimension(), miner.getUUID(), pos.immutable(), smelt));
-        }
+        BlockPos dropPos = pos.immutable();
+        MINED_DROPS.add(level, miner, m -> processNearbyDrops(level, m, dropPos, smelt));
         level.sendParticles(ParticleTypes.END_ROD,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.25, 0.25, 0.25, 0.02);
         level.sendParticles(ParticleTypes.FLAME,
@@ -306,7 +304,7 @@ public final class PrismaticAbilities {
             broken++;
             for (ItemStack drop : drops) {
                 ItemStack out = smelt ? trySmeltItemStack(level, drop) : drop;
-                spawnAndPullDrop(level, player, pos, out);
+                DROP_PULL.spawnAndPull(level, player, pos, out);
             }
             level.sendParticles(ParticleTypes.END_ROD,
                     pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 5, 0.2, 0.2, 0.2, 0.02);
@@ -348,7 +346,7 @@ public final class PrismaticAbilities {
             Vec3 candidate = start.add(forward.scale(step));
             BlockPos footPos = BlockPos.containing(candidate.x, candidate.y, candidate.z);
             BlockPos headPos = BlockPos.containing(candidate.x, candidate.y + 1.0, candidate.z);
-            if (!isPassable(level, footPos) || !isPassable(level, headPos)) {
+            if (!AbilityTargets.isPassable(level, footPos) || !AbilityTargets.isPassable(level, headPos)) {
                 break;
             }
             safePos = candidate;
@@ -400,13 +398,6 @@ public final class PrismaticAbilities {
         return true;
     }
 
-    private static boolean isPassable(ServerLevel level, BlockPos pos) {
-        if (!level.isInWorldBounds(pos)) {
-            return false;
-        }
-        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
-    }
-
     /** Rolls a bonus treasure item for the Magma-Sieve shovel passive. */
     public static ItemStack rollMagmaSieveTreasure(RandomSource random) {
         return switch (random.nextInt(5)) {
@@ -431,9 +422,8 @@ public final class PrismaticAbilities {
             level.addFreshEntity(bonus);
         }
         processNearbyDrops(level, miner, pos, false);
-        synchronized (PENDING_DROP_ACTIONS) {
-            PENDING_DROP_ACTIONS.add(new PendingDropAction(level.dimension(), miner.getUUID(), pos.immutable(), false));
-        }
+        BlockPos dropPos = pos.immutable();
+        MINED_DROPS.add(level, miner, m -> processNearbyDrops(level, m, dropPos, false));
         level.sendParticles(ParticleTypes.FLAME,
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.25, 0.2, 0.25, 0.02);
     }
@@ -483,7 +473,7 @@ public final class PrismaticAbilities {
                 ItemStack smeltedDrop = targetState.is(Blocks.GRAVEL)
                         ? new ItemStack(Items.FLINT)
                         : new ItemStack(Items.GLASS);
-                spawnAndPullDrop(level, player, targetPos, smeltedDrop);
+                DROP_PULL.spawnAndPull(level, player, targetPos, smeltedDrop);
                 level.sendParticles(ParticleTypes.FLAME,
                         targetPos.getX() + 0.5, targetPos.getY() + 0.5, targetPos.getZ() + 0.5,
                         3, 0.2, 0.2, 0.2, 0.02);
@@ -547,7 +537,7 @@ public final class PrismaticAbilities {
                         List<ItemStack> drops = Block.getDrops(cropState, level, cropPos, null, player, stack);
                         level.setBlock(cropPos, crop.getStateForAge(0), 3);
                         for (ItemStack drop : drops) {
-                            spawnAndPullDrop(level, player, cropPos, drop);
+                            DROP_PULL.spawnAndPull(level, player, cropPos, drop);
                         }
                         level.sendParticles(ParticleTypes.FLAME,
                                 cropPos.getX() + 0.5, cropPos.getY() + 0.4, cropPos.getZ() + 0.5,
@@ -584,51 +574,11 @@ public final class PrismaticAbilities {
             }
         }
 
-        List<PendingDropAction> due = List.of();
-        synchronized (PENDING_DROP_ACTIONS) {
-            if (!PENDING_DROP_ACTIONS.isEmpty()) {
-                List<PendingDropAction> remaining = new ArrayList<>();
-                List<PendingDropAction> matched = new ArrayList<>();
-                for (PendingDropAction action : PENDING_DROP_ACTIONS) {
-                    if (action.dimension().equals(dimension)) {
-                        matched.add(action);
-                    } else {
-                        remaining.add(action);
-                    }
-                }
-                PENDING_DROP_ACTIONS.clear();
-                PENDING_DROP_ACTIONS.addAll(remaining);
-                due = matched;
-            }
-        }
-        for (PendingDropAction action : due) {
-            Entity entity = level.getEntity(action.minerId());
-            if (entity instanceof LivingEntity miner && miner.isAlive()) {
-                processNearbyDrops(level, miner, action.pos(), action.smelt());
-            }
-        }
-    }
-
-    private static void spawnAndPullDrop(ServerLevel level, Player player, BlockPos pos, ItemStack stack) {
-        if (stack.isEmpty()) {
-            return;
-        }
-        ItemEntity entity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
-        entity.setDefaultPickUpDelay();
-        level.addFreshEntity(entity);
-        pullDropToward(entity, player);
+        MINED_DROPS.run(level);
     }
 
     private static void processNearbyDrops(ServerLevel level, LivingEntity miner, BlockPos pos, boolean smelt) {
-        Vec3 center = Vec3.atCenterOf(pos);
-        AABB box = new AABB(pos).inflate(PRISM_PULL_RADIUS);
-        double maxDistSqr = PRISM_PULL_RADIUS * PRISM_PULL_RADIUS;
-        List<ItemEntity> drops = level.getEntitiesOfClass(
-                ItemEntity.class,
-                box,
-                item -> item.isAlive() && item.position().distanceToSqr(center) <= maxDistSqr);
-
-        for (ItemEntity drop : drops) {
+        for (ItemEntity drop : DropPull.dropsNear(level, pos, PRISM_PULL_RADIUS)) {
             if (smelt) {
                 ItemStack current = drop.getItem();
                 ItemStack smelted = trySmeltItemStack(level, current);
@@ -636,19 +586,13 @@ public final class PrismaticAbilities {
                     drop.setItem(smelted);
                 }
             }
-            pullDropToward(drop, miner);
+            DROP_PULL.pull(drop, miner);
         }
     }
 
-    private static void pullDropToward(ItemEntity drop, LivingEntity miner) {
-        Vec3 target = miner.position().add(0.0, 0.5, 0.0);
-        Vec3 toMiner = target.subtract(drop.position());
-        double dist = toMiner.length();
-        if (dist > 0.05) {
-            Vec3 dir = toMiner.scale(1.0 / dist);
-            drop.setDeltaMovement(dir.scale(Math.min(0.55, Math.max(0.25, dist * 0.3))));
-            drop.setPos(drop.position().add(dir.scale(Math.min(0.4, dist * 0.25))));
-            drop.hasImpulse = true;
-        }
+    /** Forgets everything in flight when the server stops. */
+    static void clearState() {
+        ACTIVE_BOOMERANGS.clear();
+        MINED_DROPS.clear();
     }
 }

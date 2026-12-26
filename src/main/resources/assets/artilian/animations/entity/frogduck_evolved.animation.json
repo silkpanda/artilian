@@ -1,0 +1,185 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.frogduck.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time*140)*0.4",
+            0
+          ]
+        },
+        "duck_head": {
+          "rotation": [
+            "math.sin(query.anim_time*140)*6",
+            0,
+            0
+          ]
+        },
+        "duck_wing_left": {
+          "rotation": [
+            0,
+            12,
+            "-14 + math.sin(query.anim_time*240)*10"
+          ]
+        },
+        "duck_wing_right": {
+          "rotation": [
+            0,
+            -12,
+            "14 - math.sin(query.anim_time*240)*10"
+          ]
+        }
+      }
+    },
+    "animation.frogduck.walk": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.abs(math.sin(query.anim_time*360))*1.6",
+            0
+          ]
+        },
+        "leg_front_left": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*26",
+            0,
+            0
+          ]
+        },
+        "leg_front_right": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*26",
+            0,
+            0
+          ]
+        },
+        "leg_back_left": {
+          "rotation": [
+            "-math.sin(query.anim_time*360)*26",
+            0,
+            0
+          ]
+        },
+        "leg_back_right": {
+          "rotation": [
+            "math.sin(query.anim_time*360)*26",
+            0,
+            0
+          ]
+        },
+        "duck_wing_left": {
+          "rotation": [
+            0,
+            12,
+            "-14 + math.sin(query.anim_time*540)*22"
+          ]
+        },
+        "duck_wing_right": {
+          "rotation": [
+            0,
+            -12,
+            "14 - math.sin(query.anim_time*540)*22"
+          ]
+        }
+      }
+    },
+    "animation.frogduck.sit": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            -2.0,
+            0
+          ]
+        },
+        "duck_wing_left": {
+          "rotation": [
+            0,
+            6,
+            -4
+          ]
+        },
+        "duck_wing_right": {
+          "rotation": [
+            0,
+            -6,
+            4
+          ]
+        }
+      }
+    },
+    "animation.frogduck.attack": {
+      "animation_length": 0.55,
+      "bones": {
+        "body": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              0,
+              3.0,
+              -2.0
+            ],
+            "0.38": [
+              0,
+              0,
+              0
+            ],
+            "0.55": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "duck_wing_left": {
+          "rotation": {
+            "0.0": [
+              0,
+              12,
+              -14
+            ],
+            "0.2": [
+              0,
+              24,
+              -40
+            ],
+            "0.55": [
+              0,
+              12,
+              -14
+            ]
+          }
+        },
+        "duck_wing_right": {
+          "rotation": {
+            "0.0": [
+              0,
+              -12,
+              14
+            ],
+            "0.2": [
+              0,
+              -24,
+              40
+            ],
+            "0.55": [
+              0,
+              -12,
+              14
+            ]
+          }
+        }
+      }
+    }
+  }
+}

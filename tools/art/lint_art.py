@@ -38,6 +38,13 @@ PHASE5_ENTITIES = (
 )
 PHASE5_ARMORS = ("dragonscale_armor", "twin_star_armor")
 BOSS_ENTITIES = ("training_golem", "crystal_colossus", "captain_brimstone", "great_all_seer", "embercrown_sovereign")
+MECH_LIVERY_VARIANTS = (
+    "artilian_mech_starlight_teal",
+    "artilian_mech_arcane_slate",
+    "artilian_mech_eye_realm",
+    "artilian_mech_dragon_jungle",
+    "artilian_mech_twin_star_royal",
+)
 SHARED_RIGS = {
     "dragon_rig": ("canopy_wyvern",),
 }
@@ -237,6 +244,9 @@ def collect_pairs(
             min_w = 256 if eid in ("crystal_colossus", "captain_brimstone", "great_all_seer") else 128
             min_h = 128 if eid in BOSS_ENTITIES else 64
         pairs.append((f"entity/{eid}", geo_path, ENTITY_TEX_DIR / f"{eid}.png", min_w, min_h))
+
+    for vid in MECH_LIVERY_VARIANTS:
+        pairs.append((f"entity/{vid}", ENTITY_GEO_DIR / "artilian_mech.geo.json", ENTITY_TEX_DIR / f"{vid}.png", 512, 1024))
 
     for geo_path in sorted(ARMOR_GEO_DIR.glob("*.geo.json")):
         aid = geo_path.name.removesuffix(".geo.json")

@@ -11,7 +11,11 @@ public enum WandSpell {
     ZEPHYR_DASH(25, 15, "item.artilian.zephyr_dash_wand.tooltip", ChatFormatting.LIGHT_PURPLE),
     PRISM_NOVA(40, 25, "item.artilian.prism_nova_staff.tooltip", ChatFormatting.LIGHT_PURPLE),
     BRIMSTONE_METEOR(45, 30, "item.artilian.brimstone_meteor_staff.tooltip", ChatFormatting.GOLD),
-    TWIN_STAR_HARMONY(50, 35, "item.artilian.twin_star_staff.tooltip", ChatFormatting.AQUA);
+    TWIN_STAR_HARMONY(50, 35, "item.artilian.twin_star_staff.tooltip", ChatFormatting.AQUA),
+    FROST_BLOSSOM(25, 20, "item.artilian.frost_blossom_staff.tooltip", ChatFormatting.AQUA),
+    BUBBLE_BOUNCE(20, 18, "item.artilian.bubble_bounce_wand.tooltip", ChatFormatting.LIGHT_PURPLE),
+    STARFALL_LANTERN(35, 25, "item.artilian.starfall_lantern_staff.tooltip", ChatFormatting.GOLD),
+    STARLIGHT_VORTEX(40, 30, "item.artilian.starlight_vortex_staff.tooltip", ChatFormatting.DARK_PURPLE);
 
     private final int manaCost;
     private final int cooldownTicks;

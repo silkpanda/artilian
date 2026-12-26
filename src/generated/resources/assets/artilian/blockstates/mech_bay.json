@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "artilian:block/mech_bay",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "artilian:block/mech_bay"
+    },
+    "facing=south": {
+      "model": "artilian:block/mech_bay",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "artilian:block/mech_bay",
+      "y": 270
+    }
+  }
+}
