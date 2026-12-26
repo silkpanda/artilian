@@ -185,3 +185,10 @@ Template for an entry:
 - **Actual:** `mechRecallBeaconOneClickDeployFoldAndGiantScale` and `stompFiresFromServerTrackedFallWithoutTravel` failed once each in about six runs. The branch without the Dark Sky tests passed 10 out of 10.
 - **Likely cause:** both run in the 3-block `empty` arena but use a mech and mobs that reach outside it, into whichever test is next door. New tests change the neighbors.
 - **Done:** both now use the larger `structure_arena`. No mech failure in the 16 full runs since. The exact neighbor was never identified, so if either fails again, look at the mech code too.
+
+### QA-29 — The Field Guide names places and items that do not exist — FIXED (`plan/2026-12-25-one-road`)
+- **Steps:** Follow the Field Guide, the progress hints or the Bestiary.
+- **Expected:** They describe what is in the game.
+- **Actual:** Four Overworld biomes were listed, three of them made up or misnamed (there are three biomes). The last boss was at a "Dragon Sanctum" that does not exist, and the All-Seer at the Gazing Sanctum, where the altar is decoration. The Colossus Heart was called a "Crystal Colossus Core", the Brimstone Compass was said to point the way, and dragon eggs were said to be in nests (wild dragons drop them). Found by reading the code.
+- **Where:** `datagen/ArtilianLanguageProvider.java`
+- **Fix:** 30 lines of text. Test: `fieldGuideUsesTheNamesPlayersSeeInTheGame`, seen red first with 17 wrong names. Not seen in the game.

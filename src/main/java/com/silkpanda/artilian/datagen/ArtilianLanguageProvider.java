@@ -424,7 +424,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         // Phase 5 Stage 1: Giant Dragon Jungle
         this.addBlock(ArtilianBlocks.PRIMAL_PORTAL, "Primal Portal");
         this.add("biome.artilian.dragon_jungle", "Dragon Jungle");
-        this.addBlock(ArtilianBlocks.THIRD_REALM_PORTAL, "Third Realm Portal");
+        this.addBlock(ArtilianBlocks.THIRD_REALM_PORTAL, "Dark Sky Portal");
         this.add("biome.artilian.third_realm", "Dark Sky");
         this.addBlock(ArtilianBlocks.STORM_TURF, "Dead Turf");
         this.addBlock(ArtilianBlocks.STORM_TURF_SLAB, "Dead Turf Slab");
@@ -468,7 +468,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("artilian.configuration.hideSneakingPlayersOnLocator", "Hide sneaking players");
         this.add("artilian.configuration.mech", "Mechs");
         this.add("artilian.configuration.allowMechTerrainMining", "Mech drills break blocks");
-        this.add("tooltip.artilian.twin_star_core.portal", "Right-click a Gaze Stone and Primal Basalt portal frame to open the Third Realm!");
+        this.add("tooltip.artilian.twin_star_core.portal", "Right-click a Gaze Stone and Primal Basalt portal frame to open the Dark Sky!");
 
         // Phase 5 Stage 2: Mega-Jungle Worldgen
         this.add("biome.artilian.amber_volcanic_grove", "Amber Volcanic Grove");
@@ -628,17 +628,17 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         // Chapter 4: Biomes
         this.add("guide.artilian.page.overworld_biomes.title", "Overworld Biomes");
-        this.add("guide.artilian.page.overworld_biomes.summary", "Explore 4 custom Overworld biomes packed with new trees and pets.");
-        this.add("guide.artilian.page.overworld_biomes.b1", "Crystal Canopy & Emberwood Groves glow with colorful wood and blooms.");
-        this.add("guide.artilian.page.overworld_biomes.b2", "Frostpine Peaks & Starlight Meadow host rare icy and cosmic pets.");
+        this.add("guide.artilian.page.overworld_biomes.summary", "Explore 3 custom Overworld biomes packed with new trees and pets.");
+        this.add("guide.artilian.page.overworld_biomes.b1", "Crystal Canopy Woods & Emberbloom Meadows glow with colorful blooms.");
+        this.add("guide.artilian.page.overworld_biomes.b2", "Starlight Highlands hosts snowy, starry, and electric pets.");
         this.add("guide.artilian.page.overworld_biomes.b3", "Collect logs, flowers, and glowing turf to decorate your base.");
         this.add("guide.artilian.page.overworld_biomes.tip", "Each Artilian biome is home to its own wild pet species!");
 
         this.add("guide.artilian.page.shrines_and_ruins.title", "Shrines & Ruins");
         this.add("guide.artilian.page.shrines_and_ruins.summary", "Discover ancient structures guarded by Sentinel, Raider, and Stalker foes.");
-        this.add("guide.artilian.page.shrines_and_ruins.b1", "Prism Shrines, Ember Outposts, and Starlight Ruins hold chest loot.");
-        this.add("guide.artilian.page.shrines_and_ruins.b2", "Boss Altars let you summon and rematch bosses whenever you are ready.");
-        this.add("guide.artilian.page.shrines_and_ruins.b3", "Use a Brimstone Compass to point toward Brimstone pirate coves.");
+        this.add("guide.artilian.page.shrines_and_ruins.b1", "Crystal Grove Shrines, Emberbloom Outposts & Starlight Watchtowers hold loot.");
+        this.add("guide.artilian.page.shrines_and_ruins.b2", "Use a boss item on a Boss Altar to start a fight, as often as you like.");
+        this.add("guide.artilian.page.shrines_and_ruins.b3", "Find altars in Crystal Canopy Woods & Emberbloom Meadows, or craft one.");
         this.add("guide.artilian.page.shrines_and_ruins.tip", "Bring Heart-Bloom Staff and a pet friend before raiding a ruin.");
 
         // Chapter 5: Pets
@@ -657,7 +657,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.pet_whistle_stances.tip", "Switch pets to Passive when building so they stay relaxed.");
 
         this.add("guide.artilian.page.pet_synergies.title", "Skills & Team Synergies");
-        this.add("guide.artilian.page.pet_synergies.summary", "All 18 pets have signature attacks and team up for elemental combos!");
+        this.add("guide.artilian.page.pet_synergies.summary", "Every pet has a signature attack, and pets team up for elemental combos!");
         this.add("guide.artilian.page.pet_synergies.b1", "Pair 2+ pets of matching elements within 16 blocks for bonus buffs.");
         this.add("guide.artilian.page.pet_synergies.b2", "Fire + Water triggers Steam Surge; Electric + Ice triggers Superconductor.");
         this.add("guide.artilian.page.pet_synergies.b3", "Prismling counts as a wildcard element to complete any team combo!");
@@ -667,7 +667,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.pet_leveling_evolution.summary", "Train your pets from Level 1 to 20 and evolve them into mighty forms!");
         this.add("guide.artilian.page.pet_leveling_evolution.b1", "Pets gain XP from battles and Biome Treats, plus Friendship from treats and petting.");
         this.add("guide.artilian.page.pet_leveling_evolution.b2", "At Level 10+ and Devoted bond (50+), use an Evolution Stone to evolve!");
-        this.add("guide.artilian.page.pet_leveling_evolution.b3", "All 15 non-dragon pets have glowing evolved forms with stronger stats and skills.");
+        this.add("guide.artilian.page.pet_leveling_evolution.b3", "Most pets have glowing evolved forms with stronger stats and skills.");
         this.add("guide.artilian.page.pet_leveling_evolution.tip", "Craft Evolution Shards into an Evolution Stone with a Starlight Crystal.");
 
         this.add("guide.artilian.page.pet_battle_arena.title", "Pet Battle Arena");
@@ -680,14 +680,14 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         // Chapter 6: Bosses
         this.add("guide.artilian.page.crystal_colossus.title", "Crystal Colossus");
         this.add("guide.artilian.page.crystal_colossus.summary", "A towering stone-and-prism guardian summoned with a Colossus Heart.");
-        this.add("guide.artilian.page.crystal_colossus.b1", "Craft a Colossus Heart and use it at a Shrine Altar or open arena.");
+        this.add("guide.artilian.page.crystal_colossus.b1", "Craft a Colossus Heart and use it on a Boss Altar.");
         this.add("guide.artilian.page.crystal_colossus.b2", "Watch the red ground telegraph rings before its shockwave slams.");
         this.add("guide.artilian.page.crystal_colossus.b3", "Drops Prism Cores to forge Tier 3 Prismatic gear and staves.");
         this.add("guide.artilian.page.crystal_colossus.tip", "Dash sideways with Zephyr Dash or Starstep Dash when the ring glows.");
 
         this.add("guide.artilian.page.captain_brimstone.title", "Captain Brimstone");
-        this.add("guide.artilian.page.captain_brimstone.summary", "A fiery pirate boss who rains ember volleys from his Brimstone Cove.");
-        this.add("guide.artilian.page.captain_brimstone.b1", "Follow the Brimstone Compass or summon him with his pirate relic.");
+        this.add("guide.artilian.page.captain_brimstone.summary", "A fiery pirate boss who rains ember volleys on his Brimstone Bastion.");
+        this.add("guide.artilian.page.captain_brimstone.b1", "Craft a Brimstone Compass and use it on a Boss Altar.");
         this.add("guide.artilian.page.captain_brimstone.b2", "Fire Resistance from Prismatic Armor or potions helps a ton!");
         this.add("guide.artilian.page.captain_brimstone.b3", "Drops Brimstone Doubloons for the Brimstone Meteor Staff.");
         this.add("guide.artilian.page.captain_brimstone.tip", "Combine Prism Cores + Brimstone Doubloons for full Tier 3 gear.");
@@ -695,14 +695,14 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         // Chapter 7: Eye Realm
         this.add("guide.artilian.page.eye_portal_blinky.title", "The Eye Realm & Blinky");
         this.add("guide.artilian.page.eye_portal_blinky.summary", "Alex's twilight dimension of floating ocular islands and glowing eyes.");
-        this.add("guide.artilian.page.eye_portal_blinky.b1", "Build an Eye Realm portal frame and light it with a Gazing Eye.");
+        this.add("guide.artilian.page.eye_portal_blinky.b1", "Build a 4x5 Starlight Slate frame and light it with a Gazing Eye.");
         this.add("guide.artilian.page.eye_portal_blinky.b2", "Watch out for Peepers, Oculus Slimes, and Lens Guardians.");
         this.add("guide.artilian.page.eye_portal_blinky.b3", "Befriend Blinky, a floating friendly eye pet with a gaze beam!");
         this.add("guide.artilian.page.eye_portal_blinky.tip", "Bring a spare Gazing Eye and Biome Treats on your first trip.");
 
         this.add("guide.artilian.page.great_all_seer.title", "The Great All-Seer");
-        this.add("guide.artilian.page.great_all_seer.summary", "Master of the Eye Realm Sanctum, unlocked with an Ocular Key.");
-        this.add("guide.artilian.page.great_all_seer.b1", "Find or craft an Ocular Key to challenge the Great All-Seer.");
+        this.add("guide.artilian.page.great_all_seer.summary", "Master of the Eye Realm, summoned with an Ocular Key.");
+        this.add("guide.artilian.page.great_all_seer.b1", "Craft an Ocular Key and use it on a Boss Altar.");
         this.add("guide.artilian.page.great_all_seer.b2", "Dodge its sweeping twilight beams using cover and dashes.");
         this.add("guide.artilian.page.great_all_seer.b3", "Drops the All-Seer's Lens, half of the mythic Twin-Star Core!");
         this.add("guide.artilian.page.great_all_seer.tip", "Keep All-Seer's Lens safe in Chester until you beat Dragon Jungle.");
@@ -710,14 +710,14 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         // Chapter 8: Dragon Jungle
         this.add("guide.artilian.page.dragon_portal_hatchlings.title", "Dragon Jungle & Hatchlings");
         this.add("guide.artilian.page.dragon_portal_hatchlings.summary", "Steve's giant jungle dimension of towering wyverns and dragon eggs.");
-        this.add("guide.artilian.page.dragon_portal_hatchlings.b1", "Gather Dragon Scales from wild wyverns to forge Dragonscale gear.");
-        this.add("guide.artilian.page.dragon_portal_hatchlings.b2", "Find Canopy, Amber, and Storm Dragon Eggs in jungle nests.");
-        this.add("guide.artilian.page.dragon_portal_hatchlings.b3", "Hatch adorable dragonlings to fight beside you with breath skills!");
+        this.add("guide.artilian.page.dragon_portal_hatchlings.b1", "Throw a boss trophy into a lit Nether Portal to open the way.");
+        this.add("guide.artilian.page.dragon_portal_hatchlings.b2", "Wild dragons drop Dragon Scales for gear, and sometimes an egg.");
+        this.add("guide.artilian.page.dragon_portal_hatchlings.b3", "Place eggs on moss to hatch dragonlings that fight beside you!");
         this.add("guide.artilian.page.dragon_portal_hatchlings.tip", "Dragonscale Armor gives dragon wings for safe gliding in the canopy.");
 
         this.add("guide.artilian.page.embercrown_twin_star.title", "Embercrown & Twin-Star");
         this.add("guide.artilian.page.embercrown_twin_star.summary", "Defeat the Embercrown Sovereign to forge the ultimate Twin-Star set!");
-        this.add("guide.artilian.page.embercrown_twin_star.b1", "Use a Primal Dragon Crest at the Dragon Sanctum to summon the boss.");
+        this.add("guide.artilian.page.embercrown_twin_star.b1", "Craft a Primal Dragon Crest and use it on a Boss Altar.");
         this.add("guide.artilian.page.embercrown_twin_star.b2", "Combine Sovereign's Ember Heart + All-Seer's Lens into Twin-Star Core.");
         this.add("guide.artilian.page.embercrown_twin_star.b3", "Craft Twin-Star Blade, Staff, Tools, and Armor for co-op mastery!");
         this.add("guide.artilian.page.embercrown_twin_star.tip", "Twin-Star Harmony links Alex & Steve's teams for the grand finale!");
@@ -727,7 +727,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("guide.artilian.page.dark_sky.b2", "Sometimes the rain turns red and the black pools look like blood.");
         this.add("guide.artilian.page.dark_sky.b3", "Pools and lightning are only spooky. They never hurt you or your builds.");
         this.add("guide.artilian.page.dark_sky.tip", "Too scary? Open Mods, Artilian, Config and turn off the scary parts.");
-        this.add("guide.artilian.page.third_realm_portal.title", "The Third Realm");
+        this.add("guide.artilian.page.third_realm_portal.title", "The Dark Sky Portal");
         this.add("guide.artilian.page.third_realm_portal.summary", "Join a stone from each realm to open the way to a brand-new world.");
         this.add("guide.artilian.page.third_realm_portal.b1", "Bring Gaze Stone from the Eye Realm and Primal Basalt from the Jungle.");
         this.add("guide.artilian.page.third_realm_portal.b2", "Build a 4x5 portal frame from the two stones, in any mix.");
@@ -756,7 +756,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("gui.artilian.field_guide.guide_tab", "Guide");
         this.add("gui.artilian.progression.title", "Adventure Tracker");
         this.add("gui.artilian.progression.next_adventure", "Next Adventure");
-        this.add("gui.artilian.progression.all_complete", "All 20 Milestones Complete! You are Twin-Star Legends!");
+        this.add("gui.artilian.progression.all_complete", "All Milestones Complete! You are Twin-Star Legends!");
         this.add("gui.artilian.progression.counter", "%s / %s");
         this.add("progression.artilian.category.starter", "Starter");
         this.add("progression.artilian.category.pets", "Pets");
@@ -803,7 +803,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.colossus_vanquisher.title", "Colossus Vanquisher");
         this.add("advancement.artilian.colossus_vanquisher.description", "Defeat the Crystal Colossus and claim its Prism Core.");
-        this.add("progression.artilian.hint.colossus_vanquisher", "Use a Crystal Colossus Core at a Boss Altar in Crystal Canopy Woods.");
+        this.add("progression.artilian.hint.colossus_vanquisher", "Use a Colossus Heart on a Boss Altar in Crystal Canopy Woods.");
 
         this.add("advancement.artilian.brimstone_breaker.title", "Brimstone Breaker");
         this.add("advancement.artilian.brimstone_breaker.description", "Defeat Captain Brimstone and claim a Brimstone Doubloon.");
@@ -823,7 +823,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.all_seer_defeated.title", "All-Seer Vanquished");
         this.add("advancement.artilian.all_seer_defeated.description", "Defeat the Great All-Seer and claim the All-Seer's Lens.");
-        this.add("progression.artilian.hint.all_seer_defeated", "Bring an Ocular Key to the Gazing Sanctum in the Eye Realm.");
+        this.add("progression.artilian.hint.all_seer_defeated", "Craft an Ocular Key and use it on a Boss Altar.");
 
         this.add("advancement.artilian.dragon_jungle_traveler.title", "Dragon Jungle Explorer");
         this.add("advancement.artilian.dragon_jungle_traveler.description", "Step through a Primal Portal into Steve's Giant Dragon Jungle.");
@@ -831,7 +831,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.dragon_hatcher.title", "Dragon Hatcher");
         this.add("advancement.artilian.dragon_hatcher.description", "Hatch a baby dragonling from a Dragon Egg.");
-        this.add("progression.artilian.hint.dragon_hatcher", "Place a Canopy, Amber, or Storm Egg on warm moss or feed treats.");
+        this.add("progression.artilian.hint.dragon_hatcher", "Place a dragon egg on moss, or feed it Biome Treats to hatch faster.");
 
         this.add("advancement.artilian.dragonscale_smith.title", "Dragonscale Smith");
         this.add("advancement.artilian.dragonscale_smith.description", "Craft a piece of Dragonscale gear.");
@@ -839,7 +839,7 @@ public class ArtilianLanguageProvider extends LanguageProvider {
 
         this.add("advancement.artilian.sovereign_slayer.title", "Sovereign Slayer");
         this.add("advancement.artilian.sovereign_slayer.description", "Defeat the Embercrown Sovereign and claim its Ember Heart.");
-        this.add("progression.artilian.hint.sovereign_slayer", "Use a Primal Dragon Crest at the Dragon Sanctum.");
+        this.add("progression.artilian.hint.sovereign_slayer", "Craft a Primal Dragon Crest and use it on a Boss Altar.");
 
         this.add("advancement.artilian.twin_star_legend.title", "Twin-Star Legend");
         this.add("advancement.artilian.twin_star_legend.description", "Unite both realms by forging Twin-Star endgame gear!");
@@ -944,9 +944,9 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("bestiary.artilian.tip.crystal_colossus", "Watch its glowing ground rings and strike after its slam!");
         this.add("bestiary.artilian.habitat.captain_brimstone", "Boss Altar (Emberbloom Meadows)");
         this.add("bestiary.artilian.tip.captain_brimstone", "Water and Crystal pets shine against this magma pirate!");
-        this.add("bestiary.artilian.habitat.great_all_seer", "Gazing Sanctum (Eye Realm)");
+        this.add("bestiary.artilian.habitat.great_all_seer", "Any Boss Altar");
         this.add("bestiary.artilian.tip.great_all_seer", "Dodge its sweeping laser telegraphs and use Crystal/Sunsteel!");
-        this.add("bestiary.artilian.habitat.embercrown_sovereign", "Dragon Sanctum (Dragon Jungle)");
+        this.add("bestiary.artilian.habitat.embercrown_sovereign", "Any Boss Altar");
         this.add("bestiary.artilian.tip.embercrown_sovereign", "Apex dragon ruler; bring Ice, Starlight, and co-op allies!");
 
         // Phase 7 Stage 5: Co-op Quest Board & Adventure Badge
@@ -1215,8 +1215,8 @@ public class ArtilianLanguageProvider extends LanguageProvider {
         this.add("advancement.artilian.twin_star_titan.title", "Twin-Star Titan");
         this.add("advancement.artilian.twin_star_titan.description", "Unlock the legendary Twin-Star Mk.V Mech Chassis.");
         this.add("progression.artilian.hint.twin_star_titan", "Craft and use a Twin-Star Mk.V Upgrade Kit!");
-        this.add("advancement.artilian.third_realm_traveler.title", "Third Realm Pathfinder");
-        this.add("advancement.artilian.third_realm_traveler.description", "Unite both realms and step through a Third Realm Portal.");
+        this.add("advancement.artilian.third_realm_traveler.title", "Dark Sky Pathfinder");
+        this.add("advancement.artilian.third_realm_traveler.description", "Unite both realms and step through a Dark Sky Portal.");
         this.add("progression.artilian.hint.third_realm_traveler", "Light a Gaze Stone and Primal Basalt frame with a Twin-Star Core.");
 
         this.add("quest.artilian.mech_test_drive.title", "Mech Test Drive");
